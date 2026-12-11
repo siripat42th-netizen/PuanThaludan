@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 56" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#293A63"/>
+      <stop offset="100%" stop-color="#141F3D"/>
+    </linearGradient>
+    <linearGradient id="pgl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B9873A"/>
+      <stop offset="50%" stop-color="#FCE29C"/>
+      <stop offset="100%" stop-color="#B9873A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="356" height="52" rx="14" fill="#0B1124"/>
+  <rect x="3.5" y="3.5" width="353" height="49" rx="12.5" fill="url(#pbg)" stroke="url(#pgl)" stroke-width="2.2"/>
+  <rect x="7" y="7" width="346" height="42" rx="9.5" fill="none" stroke="#F1C56A" stroke-opacity="0.28" stroke-width="1"/>
+  <polygon points="10,28 15,23 20,28 15,33" fill="#F1C56A"/>
+  <polygon points="340,28 345,23 350,28 345,33" fill="#F1C56A"/>
+</svg>

@@ -1,0 +1,195 @@
+{
+  "package": "Pre_Milestone_C_UIUX_2Minigames",
+  "version": "0.7.1-prec-2games",
+  "newMinigames": [
+    "Relic Rush — ชิงผลึกข้ามมิติ",
+    "Fair Judgment — ตัดสินอย่างเป็นธรรม"
+  ],
+  "fileCount": 46,
+  "files": [
+    {
+      "path": "README_TH.md",
+      "bytes": 2627
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/HANDOFF_NEXT_MONTHS_04_05_TH.md",
+      "bytes": 5181
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/README.md",
+      "bytes": 1439
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/01_PROJECT_CHARTER_TH.md",
+      "bytes": 4252
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/02_BASELINE_TECHNICAL_AUDIT_TH.md",
+      "bytes": 5417
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/03_PRODUCT_REQUIREMENTS_TH.md",
+      "bytes": 4390
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/04_HOST_SCREEN_AND_AUTOMATION_TH.md",
+      "bytes": 4222
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/07_NETWORK_AND_ARCHITECTURE_TH.md",
+      "bytes": 3059
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/08_QA_TEST_PLAN_TH.md",
+      "bytes": 3263
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/Handoff/09_RELEASE_ACCEPTANCE_TH.md",
+      "bytes": 1899
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/docs/GAME_GUIDE_TH.md",
+      "bytes": 8598
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/docs/KNOWN_ISSUES.md",
+      "bytes": 672
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/docs/SCORE_RULES.md",
+      "bytes": 1313
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/docs/STATE_MACHINE.md",
+      "bytes": 1144
+    },
+    {
+      "path": "00_EXISTING_GAME_BASELINE/docs/TEST_REPORT.md",
+      "bytes": 681
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/00_READ_ME_FIRST_TH.md",
+      "bytes": 2945
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/01_MINIGAME_SELECTION_TH.md",
+      "bytes": 2252
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/02_TWO_GAME_DESIGNS_TH.md",
+      "bytes": 15091
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/03_HOST_AND_PLAYER_UX_TH.md",
+      "bytes": 2473
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/04_SCORE_FLOW_AND_PLAYLIST_TH.md",
+      "bytes": 1858
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/05_TECH_INTEGRATION_TH.md",
+      "bytes": 1734
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/06_ART_SOUND_MOTION_TH.md",
+      "bytes": 961
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/07_PLAYTEST_AND_QA_TH.md",
+      "bytes": 1799
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/08_IMPLEMENTATION_ROADMAP_TH.md",
+      "bytes": 2049
+    },
+    {
+      "path": "01_NEW_MINIGAMES_HANDOFF/09_GEMINI_GPT_MASTER_PROMPT_TH.md",
+      "bytes": 1820
+    },
+    {
+      "path": "02_RESEARCH_REFERENCES/SOURCES_AND_DESIGN_NOTES_TH.md",
+      "bytes": 2685
+    },
+    {
+      "path": "03_NEW_GAME_PROTOTYPE/README_TH.md",
+      "bytes": 592
+    },
+    {
+      "path": "03_NEW_GAME_PROTOTYPE/new_minigames_concept_preview.html",
+      "bytes": 9992
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/README_TH.md",
+      "bytes": 5237
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/00_VISION_AND_ART_DIRECTION_TH.md",
+      "bytes": 6461
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/01_END_TO_END_JOURNEY_TH.md",
+      "bytes": 6979
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/02_SCREEN_MAP_TH.md",
+      "bytes": 4745
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/03_HOST_EXPERIENCE_SPEC_TH.md",
+      "bytes": 7736
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/04_JOIN_PLAYER_EXPERIENCE_SPEC_TH.md",
+      "bytes": 8390
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/05_GAMEPLAY_HUD_SPEC_TH.md",
+      "bytes": 5332
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/06_VISUAL_DESIGN_SYSTEM_TH.md",
+      "bytes": 4709
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/07_MOTION_SOUND_FEEDBACK_TH.md",
+      "bytes": 2584
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/08_STATES_ACCESSIBILITY_RESPONSIVE_TH.md",
+      "bytes": 2697
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/09_ASSET_PRODUCTION_GUIDE_TH.md",
+      "bytes": 2573
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/10_IMPLEMENTATION_ROADMAP_TH.md",
+      "bytes": 5982
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/11_QA_ACCEPTANCE_CHECKLIST_TH.md",
+      "bytes": 3805
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/12_EXISTING_GAME_MAPPING_TH.md",
+      "bytes": 5229
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/docs/13_FRONTEND_INTEGRATION_MAP_TH.md",
+      "bytes": 4780
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/prompts/GEMINI_GPT_UIUX_MASTER_PROMPT_TH.md",
+      "bytes": 5061
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/prototype/README_TH.md",
+      "bytes": 1099
+    },
+    {
+      "path": "PuanThaluDan_UIUX_Fantasy_Handoff/prototype/index.html",
+      "bytes": 24213
+    }
+  ]
+}

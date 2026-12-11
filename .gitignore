@@ -1,0 +1,11 @@
+.github_remote_url.txt
+__pycache__/
+*.pyc
+_site/
+release-apk/
+build-sha256.txt
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+android/local.properties

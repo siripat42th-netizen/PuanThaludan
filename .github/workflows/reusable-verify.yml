@@ -1,0 +1,42 @@
+name: Reusable Build & Verification Gate
+
+on:
+  workflow_call:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install --upgrade pip pillow numpy scipy
+
+      - name: Build deterministic app & run all automated suites + JS syntax check
+        run: |
+          test -d assets
+          test ! -d Assets
+          python3 build.py
+          for f in tests/run_*.py; do
+            echo "=== Running $f ==="
+            python3 "$f"
+          done
+          python3 - <<'PY'
+          import re
+          html = open('index.html', 'r', encoding='utf-8').read()
+          blocks = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert len(blocks) == 1, f'Expected 1 inline script block, got {len(blocks)}'
+          open('/tmp/app_check.js', 'w', encoding='utf-8').write(blocks[0])
+          PY
+          node --check /tmp/app_check.js

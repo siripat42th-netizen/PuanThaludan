@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="jrbg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A3B5E" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#0E1B3A" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#070E22" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="50%" stop-color="#D49A3A"/>
+      <stop offset="100%" stop-color="#7A4F17"/>
+    </linearGradient>
+    <linearGradient id="jcyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BF5FF"/>
+      <stop offset="100%" stop-color="#2DA3C9"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="url(#jrbg)" stroke="url(#jgold)" stroke-width="5"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#62D8E8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="100" cy="100" r="64" fill="none" stroke="url(#jgold)" stroke-opacity="0.65" stroke-width="2"/>
+  <circle cx="100" cy="100" r="46" fill="none" stroke="#62D8E8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- 8-point arcane compass lines -->
+  <g stroke="#F1C56A" stroke-opacity="0.45" stroke-width="1.5">
+    <line x1="100" y1="18" x2="100" y2="38"/>
+    <line x1="100" y1="162" x2="100" y2="182"/>
+    <line x1="18" y1="100" x2="38" y2="100"/>
+    <line x1="162" y1="100" x2="182" y2="100"/>
+    <line x1="42" y1="42" x2="56" y2="56"/>
+    <line x1="158" y1="42" x2="144" y2="56"/>
+    <line x1="42" y1="158" x2="56" y2="144"/>
+    <line x1="158" y1="158" x2="144" y2="144"/>
+  </g>
+  <!-- 4 Cardinal crystal arrowheads -->
+  <polygon points="100,8 109,22 100,19 91,22" fill="url(#jcyan)" stroke="#071124" stroke-width="1.5"/>
+  <polygon points="100,192 109,178 100,181 91,178" fill="url(#jcyan)" stroke="#071124" stroke-width="1.5"/>
+  <polygon points="8,100 22,91 19,100 22,109" fill="url(#jcyan)" stroke="#071124" stroke-width="1.5"/>
+  <polygon points="192,100 178,91 181,100 178,109" fill="url(#jcyan)" stroke="#071124" stroke-width="1.5"/>
+  <!-- Corner golden rune diamonds -->
+  <polygon points="34,34 40,28 46,34 40,40" fill="#FFE6A5"/>
+  <polygon points="154,34 160,28 166,34 160,40" fill="#FFE6A5"/>
+  <polygon points="34,166 40,160 46,166 40,172" fill="#FFE6A5"/>
+  <polygon points="154,166 160,160 166,166 160,172" fill="#FFE6A5"/>
+</svg>

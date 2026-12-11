@@ -1,0 +1,13 @@
+Product: ป่วนทะลุด่าน (MAD DASH)
+Version: 1.2.10-practice-mode
+Android versionName: 1.2.10
+Android versionCode: 22
+Date: 2026-12-11
+Target Repo: https://github.com/siripat42th-netizen/PuanThaludan.git
+Pages URL: https://siripat42th-netizen.github.io/PuanThaludan/
+Built App: index.html
+Built SHA-256: e8a850fa9ab6b2d81a1cc23e72c70dccc2d1a08c202f45d622db7b68eddb2e9d
+Baseline Source: Source/index.html
+Baseline SHA-256: 353d482e079849b4cd55158c48671622ebb4a63a55db6649517826e492787fc1
+Roster: 116 characters (10 BEAST + 50 ANIME + 56 HERO incl. 6 new featured heroes)
+Build Command: python3 build.py

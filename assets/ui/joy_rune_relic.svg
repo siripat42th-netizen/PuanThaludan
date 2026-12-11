@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="rrbg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#124E59" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#0A2238" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#061224" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="rrgold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0B0"/>
+      <stop offset="50%" stop-color="#E5A93B"/>
+      <stop offset="100%" stop-color="#8A5416"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="url(#rrbg)" stroke="url(#rrgold)" stroke-width="5"/>
+  <polygon points="100,14 160,40 186,100 160,160 100,186 40,160 14,100 40,40" fill="none" stroke="#45E8C6" stroke-opacity="0.6" stroke-width="2.2"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#F1C56A" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="8 5"/>
+  <polygon points="100,8 110,25 100,21 90,25" fill="#FFE6A5" stroke="#081C2E" stroke-width="1.5"/>
+  <polygon points="100,192 110,175 100,179 90,175" fill="#FFE6A5" stroke="#081C2E" stroke-width="1.5"/>
+  <polygon points="8,100 25,90 21,100 25,110" fill="#FFE6A5" stroke="#081C2E" stroke-width="1.5"/>
+  <polygon points="192,100 175,90 179,100 175,110" fill="#FFE6A5" stroke="#081C2E" stroke-width="1.5"/>
+</svg>

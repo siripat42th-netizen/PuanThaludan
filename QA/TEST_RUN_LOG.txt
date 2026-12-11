@@ -1,0 +1,259 @@
+TEST RUN LOG — ป่วนทะลุด่าน (MAD DASH) v1.2.10 (Kotlin BOM APK Fix)
+Date: 2026-12-11
+Built index.html SHA-256: e8a850fa9ab6b2d81a1cc23e72c70dccc2d1a08c202f45d622db7b68eddb2e9d
+Baseline Source/index.html SHA-256: 353d482e079849b4cd55158c48671622ebb4a63a55db6649517826e492787fc1
+Suites Found: 22
+========================================================================
+
+>>> run_m03_suite.py (rc=0)
+[PASS] M01-BASE-01: Baseline Source/index.html untouched SHA-256 (353d482e079849b4)
+[PASS] M01-BUILD-01: Deterministic reproducible GitHub Pages build (e8a850fa9ab6b2d8)
+[PASS] M01-JS-01: Single compiled inline script block present
+[PASS] M01-JS-02: JavaScript syntax delimiter/string balance (Balanced)
+[PASS] M01-JS-03: Zero duplicate top-level declarations across modules (256 unique)
+[PASS] M01-DOM-01: All 76 baseline DOM IDs preserved (orig=76)
+[PASS] M01-DOM-02: All HTML event handlers defined in global scope (count=67, missing=[])
+[PASS] M01-GAME-01: All 4 game modes registered via GameAdapter
+[PASS] M01-GAME-02: All 4 Dash stages & 4-stage queue preserved
+[PASS] M01-GAME-03: All 4 Aeiou monster variants preserved
+[PASS] M02-ART-01: All 110 custom full-body character PNGs present
+[PASS] M02-ART-02: All 110 custom character portrait PNGs present
+[PASS] M02-ART-03: All 4 Aeiou Boss Monster transparent PNGs present
+[PASS] M02-ART-04: All 6 HD scene backgrounds present (Stage/Dance, Aeiou, Dash 1-4)
+[PASS] M02-PROD-01: Production Mascot_01..05 slots cleanly reserved for final art
+[PASS] M03-HOST-01: Host Local Player reserved ID + keyboard adapter implemented
+[PASS] M03-HOST-02: Host focus guard (inputs/modals) & blur key-release safety
+[PASS] M03-FSM-01: PartyDirector full state machine states present
+[PASS] M03-FSM-02: All 3 minigames notify PartyDirector on completion
+[PASS] M03-FSM-03: Host controls: Pause/Resume, Skip, Restart, End, Rematch, Playlist config
+[PASS] M03-SCORE-01: Score normalization (0-1000) + duplicate roundId lock + deterministic tie-break
+[PASS] HANDOFF-01: Remaining Handoff prompts (Month 04 & 05) & specs bundled
+[PASS] M03-SCORE-02: Equal normalized weight across different raw scales (Dance vs Aeiou) (dance={'host': 1000, 'p2': 500, 'p3': 100}, aeiou={'host': 1000, 'p2': 500, 'p3': 100})
+
+SUMMARY: 23 PASS, 0 FAIL
+
+>>> run_m04_suite.py (rc=0)
+[PASS] M04-NET-01: Session token persistence & auto-reconnect with backoff
+[PASS] M04-NET-02: Message schema validation & per-sender rate limiter
+[PASS] M04-NET-03: RoundId stale-input guard & explicit leave/room_closed handling
+[PASS] M04-NET-04: Late-join spectator mode & automatic next-round admission
+[PASS] M04-DIAG-01: Diagnostics service & live modal present
+[PASS] M04-UX-01: Mobile safe-area viewport-fit=cover & landscape split layout
+[PASS] M04-UX-02: Reduced motion mode & separate Music/SFX volume sliders
+[PASS] M04-UX-03: Host optional Gamepad polling integrated
+[PASS] M04-ART-01: All 8 transparent Dash obstacle PNGs present & wired in renderer
+[PASS] M04-ART-02: Victory Celebration Arena backdrop present & wired
+
+SUMMARY: 10 PASS, 0 FAIL
+
+>>> run_mb_security_suite.py (rc=0)
+[PASS] MB-SEC-01: Web Crypto crypto.getRandomValues used for tokens & IDs with zero Math.random fallback
+[PASS] MB-SEC-02: Authoritative conn.peer <-> playerId <-> sessionToken binding present
+[PASS] MB-SEC-03: Fail-closed private unicast for join_ack & player_feedback (no broadcast fallback)
+[PASS] MB-SEC-04: Session token excluded from live_frame & host_state payloads
+[PASS] MB-SEC-05: Gameplay messages reject both missing roundId and stale roundId
+[PASS] MB-SEC-06: Monotonic SequenceGuard & MsgIdDeduper enforced on incoming messages
+[PASS] MB-SEC-07: Rate limiter keyed by transport connection ID and authenticated player ID
+[PASS] MB-SEC-08: Payload size limit, roomCode match, strict numeric types & phase guard present
+[PASS] MB-SEC-09: Mobile controller tags roomCode/seq/msgId and uses private connection path
+[PASS] MB-SEC-10: Security matrix (spoof/leak/missing-stale round/replay/dedupe/oversize/flood) verified
+
+SUMMARY: 10 PASS, 0 FAIL
+
+>>> run_mc_reconnect_suite.py (rc=0)
+[PASS] MC-HB-01: Host heartbeat loop (host_heartbeat + hostSessionId) & silent-drop detector implemented
+[PASS] MC-HB-02: Client heartbeat (client_heartbeat) & silent-drop watchdog implemented without starving gameplay
+[PASS] MC-REC-01: Client reconnect backoff capped at max attempts, manual retry & closed-room terminal state
+[PASS] MC-PEER-01: Host Peer unavailable-id bounded retry & clean room-code rotation with Host/QR notification
+[PASS] MC-PERSIST-01: Versioned Host session persistence (ptd_host_recovery_v1) & explicit Start Fresh Room action
+[PASS] MC-GAME-01: Reconnect restores playerId, score, Relic Rush carry & Fair Judgment private clue via unicast
+[PASS] MC-ICE-01: Explicit public STUN iceServers configured & zero hardcoded TURN secrets in public source
+[PASS] MC-SEC-01: Zero sessionToken leakage in host_heartbeat & Milestone B security preserved
+[PASS] MC-DIAG-01: Diagnostics tracks & displays heartbeats, silent drops, peer conflicts & host recovery status
+[PASS] MC-SIM-01: Lifecycle matrix (silent-drop watchdog / retry cap / room_closed terminal / unavailable-id rotation) verified
+
+SUMMARY: 10 PASS, 0 FAIL
+
+>>> run_md_ci_deploy_suite.py (rc=0)
+[PASS] MD-CI-01: GitHub Actions CI workflow builds, runs all Python suites, node --check, SHA-256 & uploads artifact
+[PASS] MD-PAGES-01: Separate GitHub Pages deploy workflow & root .nojekyll present
+[PASS] MD-DEP-01: Pinned dependency versions, licenses & fallbacks documented (PeerJS 1.5.4, QRCode.js 1.0.0, Fonts)
+[PASS] MD-CDN-01: Secondary CDN fallback & graceful offline/blocked room-code fallback wired for PeerJS & QRCode.js
+[PASS] MD-URL-01: normalizePartyWebBase & custom web base URL setting wired with security guards
+[PASS] MD-URL-02: URL normalization edge cases (Pages subpath, index.html, query/hash, javascript:, credentials, file://) verified
+[PASS] MD-DOC-01: Deployment guide present & README updated to v1.1.0 with all 6 modes
+[PASS] MD-ROOT-01: Root static deployment structure ready (index.html, .nojekyll, assets/)
+
+SUMMARY: 8 PASS, 0 FAIL
+
+>>> run_v04_suite.py (rc=0)
+[PASS] V04-HERO-01: All 110 custom full-body RGBA PNGs (200x224) present
+[PASS] V04-HERO-02: All 110 custom portrait RGBA PNGs (128x128) present
+[PASS] V04-HERO-03: Manifest registers all 110 characters (10 BEAST + 50 ANIME + 50 HERO) (total=116)
+[PASS] V04-BOT-01: Bot difficulty catalog (easy/medium/hard) & controls present
+[PASS] V04-BGM-01: Enhanced BGM tracks for every mode & all 4 Dash stages + toggle
+[PASS] V04-LIVE-01: Real-time live stage streaming & mobile live canvas renderer present
+
+SUMMARY: 6 PASS, 0 FAIL
+
+>>> run_v06_guide_suite.py (rc=0)
+[PASS] V06-GUIDE-01: Game Guide Modal with all 4 tabs (Rules, How-to, Characters, Scoring)
+[PASS] V06-GUIDE-02: Guide entry buttons on both Host topbar and Mobile screen
+[PASS] V06-CHAR-01: All 110 characters have complete title, bio & signature in manifest and runtime
+[PASS] V06-BOSS-01: All 4 Aeiou boss monsters have ability & survival tip descriptions
+[PASS] V06-SCORE-01: Complete scoring rules, tie-breakers & guideModal keyboard focus guard
+[PASS] V06-DOC-01: Complete Thai Game Guide document present (docs/GAME_GUIDE_TH.md)
+
+SUMMARY: 6 PASS, 0 FAIL
+
+>>> run_v07_roster_bot_bgm_suite.py (rc=0)
+[PASS] V07-ROSTER-01: All 18 legacy hero sprites/portraits deleted & zero legacy refs in app
+[PASS] V07-ROSTER-02: 110 new characters wired with category filters (BEAST/ANIME/HERO), lazy loading & model scale
+[PASS] V07-BOT-01: 6 human-like bot personas (rusher/clutch/joker/steady/panicker/rival) & emote gimmicks wired
+[PASS] V07-BGM-01: Multi-layer thrilling BGM (lead/arp/bass/kick/snare/hat + climax) & royalty-free audio drop-in ready
+[PASS] V07-HANDOFF-01: Pre-Milestone C Handoff holds 2 games (Relic Rush + Fair Judgment) before Milestone C
+[PASS] V07-SCOPE-01: Milestone B security & 6-mode architecture intact with Milestone C lifecycle
+
+SUMMARY: 6 PASS, 0 FAIL
+
+>>> run_v08_astral_ui_suite.py (rc=0)
+[PASS] V08-TOKEN-01: All Astral Carnival design tokens, tabular numbers, focus-visible & dvh present
+[PASS] V08-HOST-01: Host collapsible side roster rail, empty lobby invite card & toast notifications wired
+[PASS] V08-HOST-02: Tabbed Host Settings, 110-char search & fullscreen QR toggle wired
+[PASS] V08-MOB-01: Mobile truthful connection status, pending join ack, manual room fallback, search & haptic toggle
+[PASS] V08-SAFE-01: Milestone B security preserved, Astral UI intact & implementation notes documented
+
+SUMMARY: 5 PASS, 0 FAIL
+
+>>> run_v09_relic_rush_suite.py (rc=0)
+[PASS] V09-RELIC-01: Relic Rush registered as GameAdapter & wired into PartyDirector playlist
+[PASS] V09-RELIC-02: Host tab, banner, controls, arena renderer & keyboard/gamepad inputs wired
+[PASS] V09-RELIC-03: Mobile Relic Rush controller (joystick, dash cooldown, carry badge & safe release)
+[PASS] V09-RELIC-04: Milestone B security covers relic_move & relic_dash (allowlist, roundId, msgId, phase, rate limit)
+[PASS] V09-RELIC-05: Dedicated Relic Rush BGM track, 10s climax surge & in-game guide updated
+[PASS] V09-RELIC-06: Gameplay rules verified (max carry 3, rare+normal deposit, streak cap 100, rare-first drop) (g1=450, capped=200, dropped=rare)
+[PASS] V09-SCOPE-01: All 4 original modes + Relic Rush preserved cleanly
+
+SUMMARY: 7 PASS, 0 FAIL
+
+>>> run_v10_fair_judgment_suite.py (rc=0)
+[PASS] V10-FAIR-01: Fair Judgment registered as GameAdapter & wired into PartyDirector playlist
+[PASS] V10-FAIR-02: Curated 8 Thai scenarios (40 distributed factual clues, 60s timer, zero free-text) (scenarios=8, clues=40)
+[PASS] V10-FAIR-03: Private clues sent ONLY via sendPrivateToConnection (fail-closed) & excluded from public state before reveal
+[PASS] V10-FAIR-04: Reconnect resends private clue & Milestone B enforces strict fj_vote schema/roundId/msgId/phase
+[PASS] V10-FAIR-05: Host board, Mobile private clue card/voting, BGM track, Canvas scales & Guide wired
+[PASS] V10-FAIR-06: Asymmetric clues, zero leak, single-vote lock & 70/30 fair scoring verified (verdict=A, team=924, p1=947, p4=767)
+[PASS] V10-SCOPE-01: All 6 game modes registered (Stage/Dance/Aeiou/Dash/RelicRush/FairJudgment) cleanly
+
+SUMMARY: 7 PASS, 0 FAIL
+
+>>> run_v1210_practice_mode_suite.py (rc=0)
+[PASS] V1210-PRAC-01: Practice buttons wired on all 5 minigames + stage HUD badge + mobile host quick bar
+[PASS] V1210-PRAC-02: All 5 minigames route score awards through PracticeMode.awardScore() with full begin/end/button sync (issues=[])
+[PASS] V1210-PRAC-03: Snapshot backup/restore, HostPersistence guard, ScoringService guard & Party/GameRegistry cleanup wired
+[PASS] V1210-PRAC-04: Practice state synced to player phones via host_state & live_frame with clear UI indicators
+
+SUMMARY: 4 PASS, 0 FAIL
+
+>>> run_v1210_release_blockers_suite.py (rc=0)
+[PASS] V1210-REL-01: Version aligned to 1.2.10 (versionCode > 16) across Gradle, APK workflow, README & BUILD_INFO (versionName=1.2.10, versionCode=22)
+[PASS] V1210-REL-02: PAT is strictly session-only in memory (never written to localStorage), allowBackup=false & crossorigin pinned
+[PASS] V1210-REL-03: Honest static-site trust boundary stated in UI & Privacy docs
+[PASS] V1210-REL-04: Reusable CI test gate wired to Pages & APK workflows (no publish on fail) + optional Release-signed track
+[PASS] V1210-HERO-01: All 6 new HERO characters (char_111..char_116) valid RGBA (200x224 & 128x128), zero EXIF & registered (total 116, HERO 56) (total=116, HERO=56)
+[PASS] V1210-CI-01: Zero invalid `if: ... secrets.` expressions across all GitHub Actions workflows (bad=[])
+[PASS] V1210-APK-BOM-01: Kotlin BOM (1.8.22) pinned in android/app/build.gradle to prevent duplicate stdlib classes
+
+SUMMARY: 7 PASS, 0 FAIL
+
+>>> run_v121_uiux_qa_suite.py (rc=0)
+[PASS] V121-QA01-A: Android MainActivity passes ?apk=1 pre-bootstrap & main.js defines resolveInitialRoute()
+[PASS] V121-QA01-B: Pre-bootstrap routing matrix (tablet APK / landscape APK / desktop Pages / ?room= / ?host=1) verified
+[PASS] V121-QA02: Single FORCE_UP_GITHUB.bat uses safe push first, requires Y confirmation for force, stops on build.py fail & removes duplicate .sh
+[PASS] V121-QA03: Compact Mobile/Tablet Host bottom bar, slide-up control sheet, bot toggle & roster backdrop wired
+[PASS] V121-QA04: Quiet 4-tier button hierarchy & refined flat-satin surfaces present in v1.2.1 CSS
+[PASS] V121-QA05: Mobile Player header simplified (score + conn pill + "เพิ่มเติม" menu) & sticky Join CTA wired
+[PASS] V121-QA06: Viewport meta preserves pinch-zoom accessibility (no user-scalable=no / maximum-scale=1.0) (width=device-width, initial-scale=1.0, viewport-fit=cover)
+[PASS] V121-QA07: Current-state docs aligned to v1.2.1/6 modes & clean UTF-8 + ASCII upload guides present
+[PASS] V121-STACK-01: Zero prohibited Game Engines, UI frameworks or extra CDNs introduced
+[PASS] V121-DELIV-01: Delivery protocol artifacts present with honest BLOCKED / NOT VERIFIED status
+
+SUMMARY: 10 PASS, 0 FAIL
+
+>>> run_v122_audio_both_speakers_suite.py (rc=0)
+[PASS] V122-AUD-01: All 11 CC0 royalty-free stage BGM WAV files exist, valid PCM, >=5s & audible RMS (files=11, min_rms=0.129)
+[PASS] V122-AUD-02: bgm-manifest.json & BGM_AUDIO_FILES map all 11 CC0 WAV tracks
+[PASS] V122-AUD-03: Web Audio gapless BufferSource engine, silent iOS/Android unlock & continuous gesture resume wired
+[PASS] V122-AUD-04: Host syncs all 11 tracks & broadcasts climax state to User phones
+[PASS] V122-AUD-05: User mobile/APK speaker plays synced BGM + SFX for all 6 modes with synchronous Join unlock & SFX toggle
+[PASS] V122-AUD-06: Android WebView enables media playback & Web Audio over HTTPS asset origin
+
+SUMMARY: 6 PASS, 0 FAIL
+
+>>> run_v123_hotfix_suite.py (rc=0)
+[PASS] V123-CASE-01: Zero case-insensitive path collisions across entire project (no Assets/ vs assets/) (collisions=0)
+[PASS] V123-RT-01: Host LoopController includes 20 FPS background fallback ticker for hidden/2-tab real-time sync
+[PASS] V123-RT-02: WebRTC bufferedAmount backpressure, BC duplicate live_frame guard & dirty-flag mobile UI/audio sync wired
+[PASS] V123-APK-01: build-apk.yml removes broken setup-android@v3, uses preinstalled SDK 34 & publishes single APK to Releases
+[PASS] V123-CI-01: Push triggers ONLY 2 clean workflows (Pages + APK) & Pages installs pillow+numpy+scipy
+[PASS] V123-UX-01: Player screen centered on wide viewports (no clipped header) & FORCE_UP_GITHUB.bat enforces lowercase assets/
+
+SUMMARY: 6 PASS, 0 FAIL
+
+>>> run_v125_fantasy_ui_fix_suite.py (rc=0)
+[PASS] V125-FIX-01: drawCoverImage ReferenceError fixed in renderer.js and safe alias + resilient RAF loops added
+[PASS] V125-MOB-01: All 11 dynamic stage themes wired in mobile-controller.js and main.css
+[PASS] V125-ART-01: All 25 custom illustrated fantasy adventure SVG UI assets exist, valid XML & wired in index.html (count=25)
+[PASS] V125-CASE-01: Zero case-insensitive path collisions across entire project
+
+SUMMARY: 4 PASS, 0 FAIL
+
+>>> run_v126_fantasy_art_chat_suite.py (rc=0)
+[PASS] V126-CHAT-01: Host & Mobile Chat + Emoji inputs, buttons, speech bubble renderer & Sarabun readable font wired
+[PASS] V126-CHAT-02: chat_msg protected by Milestone B allowlist, msgId dedupe, rate limit & text sanitization
+[PASS] V126-ART-01: All 13 hand-painted fantasy UI PNG assets valid RGBA & wired in index.html (count=13)
+[PASS] V126-ART-02: All 9 HD backgrounds (1600x900) & 4 hand-painted RGBA bosses (384x384) verified
+
+SUMMARY: 4 PASS, 0 FAIL
+
+>>> run_v127_moba_audio_suite.py (rc=0)
+[PASS] V127-MOBA-01: MOBA Landscape toggle button, floating HUD bar, fullscreen + orientation lock & CSS-rotated fallback wired
+[PASS] V127-MOBA-02: All 6 game modes & rotated/native/simulator MOBA CSS rules present in main.css
+[PASS] V127-AUD-01: AudioSession playback mode, shared primed HTML5 audio channel, non-permanent autoplay retry & gesture resume wired
+[PASS] V127-AUD-02: 1-tap mobile header speaker button & MOBA topbar speaker button wired with auto-unlock
+
+SUMMARY: 4 PASS, 0 FAIL
+
+>>> run_v128_privacy_hardening_suite.py (rc=0)
+[PASS] V128-PRIV-01: robots.txt (Disallow: /) & noindex/nofollow meta tags present & staged by deploy-pages.yml
+[PASS] V128-PRIV-02: site-config.json configured with maintenance flag, SHA-256 hash (64 hex), 10-fail/48h lockout & staged to APK
+[PASS] V128-PRIV-03: PrivacyGate (SHA-256 + 48h lockout), Maintenance Overlay & Security Settings tab wired in index.html
+[PASS] V128-PRIV-04: Zero local user paths, real surname, or plaintext Host password in repository files (leaks=[])
+[PASS] V128-PRIV-05: Zero EXIF metadata across all media & launcher images (exif=0)
+[PASS] V128-PRIV-06: FORCE_UP_GITHUB.bat enforces local noreply email on every run
+[PASS] V128-PRIV-07: SWITCH_WEB_ON_OFF.bat present, toggles siteEnabled in site-config.json, enforces noreply email & pushes
+
+SUMMARY: 7 PASS, 0 FAIL
+
+>>> run_v129_web_switch_app_suite.py (rc=0)
+[PASS] V129-SW-01: Web ON/OFF switch buttons wired on Host Utility, Settings, Mobile/APK Launcher & Maintenance Screen
+[PASS] V129-SW-02: APK fetches live GitHub Pages config, GitHub API PUT enforces noreply email & zero hardcoded token
+[PASS] V129-SW-03: Switch modal protected by SHA-256 Host Gate with clean cancel support
+[PASS] V129-SW-04: All v1.2.9 switch UI & logic built into index.html
+
+SUMMARY: 4 PASS, 0 FAIL
+
+>>> run_v12_premium_apk_suite.py (rc=0)
+[PASS] V12-AUDIT-01: deploy-pages.yml triggers on both main and master branches
+[PASS] V12-UI-01: 3-tier Host header, collapsible utility menu, Fair 60/75/90s timer & 70/30 note wired
+[PASS] V12-ART-01: Illustrated Relic Rush & Fair Judgment HD BGs (1600x900), 3 RGBA sprites & 512px App Icon valid & wired
+[PASS] V12-BTN-01: Premium sculpted buttons & Thai typography applied to Host and ALL 6 Player controllers
+[PASS] V12-MOB-01: Mobile & Android APK Entry Launcher, WakeLock & APK QR notice wired
+[PASS] V12-APK-01: Complete Android APK Gradle project with WebViewAssetLoader HTTPS context & launcher icons
+[PASS] V12-APK-02: GitHub Actions build-apk.yml builds & uploads downloadable Android APK artifact
+[PASS] V12-UP-01: Single unified FORCE_UP_GITHUB.bat wired to target repo with safe-first push & confirmation + single guide
+
+SUMMARY: 8 PASS, 0 FAIL
+
+========================================================================
+TOTAL (22 suites): 162 PASS, 0 FAIL

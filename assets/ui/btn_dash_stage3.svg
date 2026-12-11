@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0FBFF"/>
+      <stop offset="55%" stop-color="#58C4E8"/>
+      <stop offset="100%" stop-color="#1C6C96"/>
+    </linearGradient>
+    <linearGradient id="drim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#98EEFF"/>
+      <stop offset="100%" stop-color="#1E1408"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="177" height="107" rx="18" fill="#0A1024"/>
+  <rect x="3" y="3" width="174" height="104" rx="16.5" fill="url(#drim)"/>
+  <rect x="7" y="7" width="166" height="96" rx="13" fill="url(#dg)"/>
+  <!-- Faceted crystal bevel lines -->
+  <polygon points="14,12 166,12 154,28 26,28" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="10" y="10" width="160" height="90" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="16" cy="16" r="3" fill="#FFFFFF"/>
+  <circle cx="164" cy="16" r="3" fill="#FFFFFF"/>
+  <circle cx="16" cy="94" r="3" fill="#FFFFFF"/>
+  <circle cx="164" cy="94" r="3" fill="#FFFFFF"/>
+</svg>

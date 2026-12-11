@@ -1,0 +1,592 @@
+<div id="hostApp" class="app-shell astral-host">
+  <!-- 3-Tier Redesigned Host Header (Per UI/UX Audit 2026-12-11) -->
+  <header class="host-header-shell">
+    <!-- Tier 1: Brand + Room + Host Profile + Primary Party CTA + Quick Tools & Utility Drawer -->
+    <div class="topbar astral-topbar tier-primary">
+      <div class="brand">
+        <span class="astral-crest" aria-hidden="true">
+          <img src="assets/ui/app_icon_512.png" alt="" class="crest-icon-img" />
+        </span>
+        <span class="brand-badge">ป่วนทะลุด่าน</span>
+        <span class="brand-sub">MAD DASH</span>
+        <button type="button" class="room-pill" id="roomPill" onclick="copyJoinUrl()" title="คลิกเพื่อคัดลอกลิงก์เชิญเข้าห้อง">
+          <span class="status-dot" id="hostStatusDot"></span>
+          <span>ห้อง: <strong id="roomCodeText" class="tabular-num">----</strong></span>
+        </button>
+        <button type="button" class="host-card-pill" id="btnHostProfile" onclick="openPartySettingsModal('profile')" title="ตั้งค่าพิธีกรและรายการเกม">
+          <img id="hostPillAvatar" src="assets/mascots/portraits/char_001.png" alt="พิธีกร" />
+          <span id="hostPillName">👑 พิธีกร</span>
+        </button>
+      </div>
+
+      <div class="primary-actions-bar">
+        <button type="button" class="btn party-start" id="btnStartParty" onclick="startPartyFlow()">🚀 เริ่มปาร์ตี้!</button>
+        <button type="button" class="btn sm cyan" onclick="openQrModal()" aria-label="เปิดคิวอาร์โค้ด">📲 คิวอาร์</button>
+        <button type="button" class="btn sm gold" onclick="openLeaderboardModal()" aria-label="ดูตารางคะแนน">🏆 คะแนน</button>
+        <button type="button" class="btn sm" id="btnHostChat" onclick="toggleHostChatBar()" aria-label="เปิดปิดแชทและอีโมจิ">💬 แชท</button>
+        <button type="button" class="btn sm" id="btnToggleRoster" onclick="toggleHostRoster()" aria-label="แสดงหรือซ่อนรายชื่อผู้เล่น">👥 รายชื่อ</button>
+
+        <!-- Tier 3: Collapsible Utility Toolbar -->
+        <div class="utility-menu-wrap" id="utilityMenuWrap">
+          <button type="button" class="btn sm utility-toggle-btn" id="btnUtilityMenu" onclick="toggleUtilityMenu()" aria-expanded="false" aria-controls="utilityMenuPanel">🧰 เครื่องมือ ▾</button>
+          <div class="utility-menu-panel" id="utilityMenuPanel">
+            <button type="button" class="btn sm" id="btnPartySettings" onclick="closeUtilityMenu(); openPartySettingsModal('profile')" aria-label="ตั้งค่าปาร์ตี้">⚙️ ตั้งค่า</button>
+            <button type="button" class="btn sm red" id="btnHostSiteSwitch" onclick="PrivacyGate.openSiteSwitchModal()" aria-label="เปิดปิดเว็บชั่วคราว">🔌 เปิด/ปิดเว็บ</button>
+            <button type="button" class="btn sm" id="btnGuide" onclick="closeUtilityMenu(); openGameGuide('rules')" aria-label="คู่มือเกม">📖 คู่มือ</button>
+            <button type="button" class="btn sm" id="btnToggleSplit" onclick="closeUtilityMenu(); toggleSplitSim()" aria-label="ทดลอง 2 จอ">⚡ 2 จอ</button>
+            <button type="button" class="btn sm" id="btnMusic" onclick="toggleMusic()" aria-label="เปิดปิดเพลงประกอบ">🎵 เพลง: เปิด</button>
+            <button type="button" class="btn sm" id="btnSound" onclick="toggleSound()" aria-label="เปิดปิดเสียงเอฟเฟกต์">🔊 เสียง: เปิด</button>
+            <button type="button" class="btn sm" id="btnDiag" onclick="closeUtilityMenu(); openDiagModal()" aria-label="สถานะระบบ">📡 สถานะ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Dedicated 6-Mode Game Navigation Bar -->
+    <nav class="mode-nav-bar" role="tablist" aria-label="เลือกโหมดเกม">
+      <div class="mode-tabs-track">
+        <button type="button" class="btn mode-pill active" id="tabStage" onclick="requestSwitchMode('stage')">🎤 เวทีอิสระ</button>
+        <button type="button" class="btn mode-pill" id="tabDance" onclick="requestSwitchMode('dance')">🎵 เต้นตามจังหวะ</button>
+        <button type="button" class="btn mode-pill" id="tabRelic" onclick="requestSwitchMode('relic_rush')">💎 ชิงผลึกข้ามมิติ</button>
+        <button type="button" class="btn mode-pill" id="tabAeiou" onclick="requestSwitchMode('aeiou')">🐱 เออีไอโอยู</button>
+        <button type="button" class="btn mode-pill" id="tabFair" onclick="requestSwitchMode('fair_judgment')">⚖️ ตัดสินอย่างเป็นธรรม</button>
+        <button type="button" class="btn mode-pill" id="tabDash" onclick="requestSwitchMode('dash')">🏃 วิ่งฝ่าด่าน</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Party Director Control Strip -->
+  <div class="party-strip hidden" id="partyStrip">
+    <div class="party-strip-left">
+      <span class="party-status-pill" id="partyStatusPill">🎉 โหมดปาร์ตี้อัตโนมัติ</span>
+      <span class="party-sub-text" id="partySubPill">กำลังเตรียมความพร้อม...</span>
+    </div>
+    <div class="party-strip-actions">
+      <button type="button" class="btn sm gold" id="btnPartyPause" onclick="togglePartyPause()">⏸ พักเกม</button>
+      <button type="button" class="btn sm cyan" id="btnPartySkip" onclick="confirmPartyAction('skip')">⏭ ข้ามรอบ</button>
+      <button type="button" class="btn sm" id="btnPartyRestartRound" onclick="confirmPartyAction('restart_round')">🔄 เริ่มเกมนี้ใหม่</button>
+      <button type="button" class="btn sm red" id="btnPartyEnd" onclick="confirmPartyAction('end')">⏹ จบปาร์ตี้</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="host-pane">
+      <div class="stage-wrap">
+        <canvas id="stageCanvas"></canvas>
+
+        <div class="stage-hud-top">
+          <div class="hud-card hud-count" id="playerCountHud">
+            <span class="hud-pill-dot"></span>
+            👥 ผู้เล่น: <strong id="playerCountNum" class="tabular-num">0</strong> คน
+          </div>
+          <div class="hud-card practice-mode-badge hidden" id="practiceModeBadge">🧪 โหมดทดลองเล่น • รอบนี้ไม่เก็บคะแนน</div>
+          <div class="hud-card hud-hint" id="modeHintHud">
+            สแกนคิวอาร์โค้ด หรือกด "เริ่มปาร์ตี้!" เพื่อเล่นอัตโนมัติครบทุกเกม
+          </div>
+        </div>
+
+        <div class="dance-banner hidden" id="danceBanner">
+          <div class="banner-kicker" id="danceRoundLabel">รอบที่ 1 / 6</div>
+          <div class="arrow-seq" id="danceArrowSeq"></div>
+          <div class="timer-track"><div class="timer-fill" id="danceTimerFill" style="width:100%"></div></div>
+        </div>
+
+        <div class="top-banner aeiou-green hidden" id="aeiouBanner">
+          <div class="banner-title-lg" id="aeiouBannerTitle">🟢 เดินหน้าได้!</div>
+          <div class="banner-sub-txt tabular-num" id="aeiouBannerSub">เหลือเวลา 45 วิ</div>
+        </div>
+
+        <div class="top-banner dash-banner hidden" id="dashBanner">
+          <div class="banner-title-md" id="dashBannerTitle">🏃 ด่านที่ 1 / 4 — สะพานไม้ผุ</div>
+          <div class="banner-sub-txt tabular-num" id="dashBannerSub">เหลือเวลา 35 วิ • เข้าเส้นชัย 0 คน</div>
+        </div>
+
+        <div class="top-banner relic-banner hidden" id="relicBanner">
+          <div class="banner-title-md tabular-num" id="relicBannerTitle">💎 ชิงผลึกข้ามมิติ — เหลือเวลา 60 วิ</div>
+          <div class="banner-sub-txt" id="relicBannerSub">เก็บผลึกแล้วนำกลับแท่นฝากซ้าย–ขวาเพื่อรับคะแนน!</div>
+        </div>
+
+        <div class="fair-board-wrap hidden" id="fairBoard"></div>
+
+        <div class="host-chat-toast hidden" id="hostChatBanner" role="status" aria-live="polite"></div>
+
+        <div class="host-chat-bar hidden" id="hostChatBar">
+          <div class="chat-input-row">
+            <span class="chat-bar-lbl">💬 พิธีกร:</span>
+            <input type="text" id="hostChatInput" class="chat-text-input" maxlength="48" placeholder="พิมพ์ข้อความส่งขึ้นหน้าจอ..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();sendHostChat();}" />
+            <button type="button" class="btn sm cyan chat-send-btn" onclick="sendHostChat()">ส่ง</button>
+            <button type="button" class="btn sm chat-close-btn" onclick="toggleHostChatBar()" aria-label="ปิดแถบแชท">✕</button>
+          </div>
+          <div class="chat-emoji-strip" id="hostChatEmojiRow">
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('👍')">👍</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('😂')">😂</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('❤️')">❤️</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('🔥')">🔥</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('🎉')">🎉</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('⚔️')">⚔️</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('💎')">💎</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('👏')">👏</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('😮')">😮</button>
+            <button type="button" class="emoji-chip" onclick="sendHostEmoji('🏃')">🏃</button>
+          </div>
+        </div>
+
+        <div class="kbd-hint-bar" id="hostKbdHint">
+          ⌨️ พิธีกรเล่นได้ทันที: ลูกศร/WASD เดิน • Space กระโดด • E เชียร์ • Esc พักเกม
+        </div>
+
+        <div class="party-overlay hidden" id="partyOverlay">
+          <div class="party-card" id="partyOverlayCard"></div>
+        </div>
+      </div>
+
+      <!-- Compact Mobile/Tablet Host Bottom Bar (<=900px) -->
+      <div class="host-mobile-bar" id="hostMobileActionBar">
+        <button type="button" class="btn gold host-quick-start" id="btnHostQuickStart" onclick="triggerHostQuickStart()">🚀 เริ่มปาร์ตี้!</button>
+        <button type="button" class="btn cyan host-quick-practice hidden" id="btnHostQuickPractice" onclick="triggerHostQuickPractice()">🧪 ทดลอง</button>
+        <button type="button" class="btn host-sheet-btn" id="btnToggleHostSheet" onclick="toggleHostControlSheet()" aria-expanded="false" aria-controls="hostControlsSheet">⚙️ ตั้งค่าการเล่น</button>
+      </div>
+
+      <div class="host-sheet-backdrop hidden" id="hostSheetBackdrop" onclick="closeHostControlSheet()"></div>
+      <div class="host-controls-sheet" id="hostControlsSheet">
+        <div class="host-sheet-head">
+          <span class="host-sheet-title">⚙️ ตั้งค่าการเล่นและบอท</span>
+          <button type="button" class="btn sm" onclick="closeHostControlSheet()" aria-label="ปิดแผงตั้งค่าการเล่น">✕ ปิด</button>
+        </div>
+      <div class="host-controls astral-dock">
+        <button type="button" class="btn sm bot-panel-toggle" id="btnToggleBotPanel" onclick="toggleBotToolbar()" aria-expanded="false" aria-controls="botToolbar">🤖 จัดการบอท ▾</button>
+        <div class="ctrl-group bot-toolbar" id="botToolbar">
+          <span class="dock-label">🤖 บอท:</span>
+          <select id="botDifficultySelect" class="styled" onchange="setBotDifficulty(this.value)" title="เลือกระดับความเก่งของบอท">
+            <option value="easy">🟢 ระดับง่าย</option>
+            <option value="medium" selected>🟡 ระดับปานกลาง</option>
+            <option value="hard">🔴 ระดับยาก</option>
+          </select>
+          <select id="botCountSelect" class="styled" title="จำนวนบอทที่จะเพิ่ม">
+            <option value="1">+1 ตัว</option>
+            <option value="3">+3 ตัว</option>
+            <option value="5" selected>+5 ตัว</option>
+            <option value="10">+10 ตัว</option>
+            <option value="20">+20 ตัว</option>
+          </select>
+          <button type="button" class="btn sm cyan" id="btnAddCustomBots" onclick="addConfiguredBots()">+เพิ่มบอท</button>
+          <button type="button" class="btn sm red" onclick="clearBots()">ล้างบอท</button>
+        </div>
+
+        <div class="ctrl-group" id="ctrlStage">
+          <button type="button" class="btn sm cyan" onclick="addBots(10)">+10 คนจำลอง</button>
+          <button type="button" class="btn sm green" onclick="setBotTarget(50)">🚀 ทดสอบ 50 คน</button>
+          <button type="button" class="btn sm" onclick="resetAllScores()">รีเซ็ตคะแนน</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="ctrlDance">
+          <label class="dock-label-sub" for="danceRoundsSelect">จำนวนรอบ:</label>
+          <select id="danceRoundsSelect" class="styled">
+            <option value="5">5 รอบ</option>
+            <option value="6" selected>6 รอบ</option>
+            <option value="7">7 รอบ</option>
+            <option value="8">8 รอบ</option>
+          </select>
+          <button type="button" class="btn green" id="btnStartDance" onclick="startDanceGame()">▶ เริ่มแข่งเต้น!</button>
+          <button type="button" class="btn cyan practice-btn" id="btnPracticeDance" onclick="startDanceGame(false, true)" title="ทดลองเล่น 3 รอบ โดยไม่เก็บคะแนน">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
+          <button type="button" class="btn red hidden" id="btnStopDance" onclick="stopDanceGame()">⏹ จบรอบทันที</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="ctrlAeiou">
+          <label class="dock-label-sub" for="monsterSelect">สัตว์ประหลาด:</label>
+          <select id="monsterSelect" class="styled">
+            <option value="random">🎲 สุ่มสัตว์ประหลาด</option>
+            <option value="cat">🐱 แมวยักษ์ตาแดง (ตัวหลัก)</option>
+            <option value="octopus">🐙 ปลาหมึกยักษ์ (ส่องไฟฉาย)</option>
+            <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก)</option>
+            <option value="ghost">👻 ผีไทยสุดป่วน (โผล่สุ่ม)</option>
+          </select>
+          <button type="button" class="btn green" id="btnStartAeiou" onclick="startAeiouGame()">▶ เริ่มเออีไอโอยู!</button>
+          <button type="button" class="btn cyan practice-btn" id="btnPracticeAeiou" onclick="startAeiouGame(false, true)" title="ทดลองเล่น 25 วินาที โดยไม่เก็บคะแนน">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
+          <button type="button" class="btn red hidden" id="btnStopAeiou" onclick="stopAeiouGame()">⏹ จบเกม</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="ctrlDash">
+          <label class="dock-label-sub" for="dashStageSelect">รูปแบบด่าน:</label>
+          <select id="dashStageSelect" class="styled">
+            <option value="all" selected>🔥 แข่งครบ 4 ด่านต่อเนื่อง</option>
+            <option value="1">🌉 ด่าน 1: สะพานไม้ผุ</option>
+            <option value="2">🌪️ ด่าน 2: พายุลมแรง</option>
+            <option value="3">🧊 ด่าน 3: ลานน้ำแข็งลื่น</option>
+            <option value="4">💣 ด่าน 4: ดงหินกลิ้งและระเบิด</option>
+          </select>
+          <select id="dashTimeSelect" class="styled">
+            <option value="30">ด่านละ 30 วิ</option>
+            <option value="35" selected>ด่านละ 35 วิ</option>
+            <option value="45">ด่านละ 45 วิ</option>
+          </select>
+          <button type="button" class="btn green" id="btnStartDash" onclick="startDashGame()">▶ เริ่มวิ่งข้ามฟาก!</button>
+          <button type="button" class="btn cyan practice-btn" id="btnPracticeDash" onclick="startDashGame(false, true)" title="ทดลองวิ่งฝ่าด่าน 22 วินาที โดยไม่เก็บคะแนน">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
+          <button type="button" class="btn red hidden" id="btnStopDash" onclick="stopDashGame()">⏹ จบเกม</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="ctrlRelic">
+          <label class="dock-label-sub" for="relicTimeSelect">เวลาแข่ง:</label>
+          <select id="relicTimeSelect" class="styled">
+            <option value="45">45 วินาที</option>
+            <option value="60" selected>60 วินาที</option>
+            <option value="75">75 วินาที</option>
+          </select>
+          <button type="button" class="btn green" id="btnStartRelic" onclick="startRelicRushGame()">▶ เริ่มชิงผลึก!</button>
+          <button type="button" class="btn cyan practice-btn" id="btnPracticeRelic" onclick="startRelicRushGame(false, true)" title="ทดลองเล่น 30 วินาที โดยไม่เก็บคะแนน">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
+          <button type="button" class="btn red hidden" id="btnStopRelic" onclick="stopRelicRushGame()">⏹ จบเกม</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="ctrlFair">
+          <label class="dock-label-sub" for="fairCaseSelect">สถานการณ์:</label>
+          <select id="fairCaseSelect" class="styled">
+            <option value="random" selected>🎲 สุ่มเคสจำลอง (8 เคส)</option>
+            <option value="energy_crystal">⚡ ผลึกพลังงานสำรอง</option>
+            <option value="bridge_festival">🌉 สะพานหมู่บ้านชำรุด</option>
+            <option value="secret_recipe">🍰 ข้อกล่าวหาขโมยสูตรขนม</option>
+            <option value="market_stall">🎪 ข้อพิพาทแผงลอยหน้าลาน</option>
+            <option value="water_canal">💧 แบ่งน้ำคลองหน้าแล้ง</option>
+            <option value="airship_seat">🎈 ที่นั่งเรือเหาะเที่ยวสุดท้าย</option>
+            <option value="lost_trophy">🏆 คะแนนรอบชิงคลาดเคลื่อน</option>
+            <option value="night_noise">🎵 เวทีดนตรีกลางคืน</option>
+          </select>
+          <select id="fairTimeSelect" class="styled" title="เวลาคิดและแลกเปลี่ยนข้อมูล">
+            <option value="60" selected>60 วินาที (มาตรฐาน)</option>
+            <option value="75">75 วินาที</option>
+            <option value="90">90 วินาที (กลุ่มใหญ่)</option>
+          </select>
+          <button type="button" class="btn green" id="btnStartFair" onclick="startFairJudgmentGame()">▶ เริ่มตัดสิน!</button>
+          <button type="button" class="btn cyan practice-btn" id="btnPracticeFair" onclick="startFairJudgmentGame(false, true)" title="ทดลองเล่น 1 เคส โดยไม่เก็บคะแนน">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
+          <button type="button" class="btn red hidden" id="btnStopFair" onclick="stopFairJudgmentGame()">⏹ จบเกม</button>
+        </div>
+
+        <div class="ctrl-group dock-log-wrap">
+          <span id="hostLogText">พร้อมเชื่อมต่อห้อง — สแกนคิวอาร์โค้ด หรือกด "เริ่มปาร์ตี้!"</span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="roster-backdrop hidden" id="rosterBackdrop" onclick="toggleHostRoster()"></div>
+    <aside class="host-roster-rail" id="hostRosterRail" aria-label="รายชื่อผู้ร่วมปาร์ตี้">
+      <div class="rail-header">
+        <div>
+          <div class="rail-eyebrow">ASTRAL ARENA</div>
+          <h3 class="rail-title">ผู้ร่วมปาร์ตี้ <span class="rail-count-badge tabular-num" id="rosterCountBadge">0</span></h3>
+        </div>
+        <button type="button" class="btn sm" onclick="toggleHostRoster()" title="ซ่อนแถบรายชื่อ" aria-label="ซ่อนแถบรายชื่อ">✕</button>
+      </div>
+
+      <div class="rail-invite-strip">
+        <button type="button" class="btn sm cyan" style="flex:1;" onclick="openQrModal()">📲 เปิดคิวอาร์</button>
+        <button type="button" class="btn sm" style="flex:1;" onclick="copyJoinUrl()">📋 คัดลอกลิงก์</button>
+      </div>
+
+      <div class="rail-body" id="rosterListBox"></div>
+
+      <div class="rail-footer">
+        <div class="rail-playlist-hint" id="rosterPlaylistHint">รายการปาร์ตี้: เต้น → ชิงผลึก → เออีไอโอยู → ตัดสิน → วิ่งฝ่าด่าน</div>
+        <button type="button" class="btn party-start rail-start-btn" onclick="startPartyFlow()">🚀 เริ่มปาร์ตี้เลย!</button>
+      </div>
+    </aside>
+
+    <div class="sim-pane" id="simPane">
+      <div class="sim-pane-head">
+        <span>📱 จำลองจอมือถือผู้เล่น (เชื่อมต่อสด)</span>
+        <button type="button" class="btn sm red" onclick="toggleSplitSim()">ปิด</button>
+      </div>
+      <div id="embeddedMobileMount" style="flex:1;overflow:hidden;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile / Android APK Entry Launcher -->
+<div id="mobileEntryHub" class="mobile-entry-hub hidden">
+  <div class="launcher-card">
+    <img src="assets/ui/app_icon_512.png" alt="ป่วนทะลุด่าน" class="launcher-crest" />
+    <div class="modal-eyebrow">ASTRAL CARNIVAL • MOBILE &amp; APK</div>
+    <h1 class="launcher-title">ป่วนทะลุด่าน</h1>
+    <p class="launcher-sub">MAD DASH • 6 โหมดปาร์ตี้ • 116 ตัวละคร</p>
+
+    <div class="launcher-join-box">
+      <label class="launcher-label" for="launcherRoomInput">📱 เข้าร่วมห้องปาร์ตี้ (กรอกรหัสห้อง 4 ตัวจากจอใหญ่)</label>
+      <div class="launcher-input-row">
+        <input id="launcherRoomInput" class="input-box launcher-code-input" maxlength="6" placeholder="เช่น ABCD" autocomplete="off" />
+        <button type="button" class="btn gold launcher-go-btn" id="btnLauncherJoin" onclick="joinRoomFromLauncher()">เข้าห้อง!</button>
+      </div>
+    </div>
+
+    <div class="launcher-divider"><span>หรือ</span></div>
+
+    <button type="button" class="btn launcher-host-btn" id="btnLauncherHost" onclick="openHostFromLauncher()">
+      👑 เปิดเครื่องนี้เป็นจอหลักพิธีกร
+    </button>
+    <div class="launcher-apk-note" id="launcherApkNote">โหมดพิธีกรในแอป: ให้เพื่อนกรอกรหัสห้อง 4 ตัว หรือตั้งค่าลิงก์เว็บในหน้าตั้งค่าเพื่อสร้างคิวอาร์</div>
+    <button type="button" class="btn sm launcher-switch-btn" id="btnLauncherSiteSwitch" onclick="PrivacyGate.openSiteSwitchModal()">🔌 เปิด-ปิดเว็บชั่วคราว (เฉพาะพิธีกร)</button>
+    <button type="button" class="btn-link launcher-guide-btn" onclick="openGameGuide('rules')">📖 อ่านคู่มือและกติกาเกม</button>
+  </div>
+</div>
+
+<div id="mobileStandalone" class="app-shell hidden"></div>
+<div id="astralToast" class="astral-toast hidden" role="status" aria-live="polite"></div>
+
+<!-- QR Modal -->
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeModal('qrModal')">
+  <div class="modal-box astral-modal" id="qrModalBox">
+    <div class="modal-eyebrow">SCAN TO JOIN THE CARNIVAL</div>
+    <h2 class="modal-heading">📲 สแกนเข้าเล่นเกมบนจอใหญ่</h2>
+    <p class="modal-sub">ใช้กล้องมือถือสแกนคิวอาร์โค้ด หรือกรอกรหัสห้องในแอปป่วนทะลุด่านได้เลย</p>
+    <div class="qr-box"><div id="qrCanvasBox"></div></div>
+    <div class="qr-room-display">รหัสห้อง: <span id="qrRoomCode" class="tabular-num">----</span></div>
+    <div class="qr-env-warning hidden" id="qrEnvWarning"></div>
+    <div class="qr-url-box" id="qrUrlText"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn cyan" onclick="copyJoinUrl()">📋 คัดลอกลิงก์</button>
+      <button type="button" class="btn gold" id="btnQrFullscreen" onclick="toggleQrLargeMode()">🔍 ขยายคิวอาร์เต็มจอ</button>
+      <button type="button" class="btn" onclick="closeModal('qrModal')">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+
+<!-- Leaderboard Modal -->
+<div class="modal-backdrop" id="leaderModal" onclick="if(event.target===this) closeModal('leaderModal')">
+  <div class="modal-box astral-modal">
+    <div class="modal-eyebrow">HALL OF CHAMPIONS</div>
+    <h2 class="modal-heading" id="leaderTitle">🏆 ตารางคะแนนรวมงานเลี้ยง</h2>
+    <div class="modal-sub" id="leaderSub">รวมคะแนนจากทุกโหมดเกม</div>
+    <div class="podium-row" id="podiumRow"></div>
+    <div class="rank-list" id="rankList"></div>
+    <div class="modal-actions" id="leaderFooterBtns">
+      <button type="button" class="btn active" onclick="closeModal('leaderModal')">กลับสู่เวที</button>
+    </div>
+  </div>
+</div>
+
+<!-- Party Settings Modal -->
+<div class="modal-backdrop" id="partySettingsModal" onclick="if(event.target===this) closeModal('partySettingsModal')">
+  <div class="modal-box astral-modal" style="max-width:640px;">
+    <div class="modal-eyebrow">HOST SANCTUARY</div>
+    <h2 class="modal-heading">⚙️ ตั้งค่าพิธีกรและรายการเกมปาร์ตี้</h2>
+
+    <div class="settings-tab-bar" id="settingsTabBar" role="tablist">
+      <button type="button" class="btn sm active" data-stab="profile" onclick="switchSettingsTab('profile')">👑 ตัวละครพิธีกร</button>
+      <button type="button" class="btn sm" data-stab="playlist" onclick="switchSettingsTab('playlist')">📋 ลำดับเกมปาร์ตี้</button>
+      <button type="button" class="btn sm" data-stab="rules" onclick="switchSettingsTab('rules')">🎛️ กติกาและเสียง</button>
+      <button type="button" class="btn sm" data-stab="security" onclick="switchSettingsTab('security')">🔐 ความปลอดภัย</button>
+    </div>
+
+    <div class="settings-section" id="settingsTabProfile">
+      <h4>👑 ตัวละครพิธีกร (เลือกได้ครบ 116 ตัว: สัตว์วิเศษ + อนิเมะ + ผู้กล้า 56 คน)</h4>
+      <div class="settings-inline-row">
+        <label class="chk-label">
+          <input type="checkbox" id="chkHostParticipate" checked onchange="applyHostPlayerSettings()" />
+          ให้พิธีกรร่วมเล่นในเกมด้วย
+        </label>
+        <input class="input-box input-compact" id="hostNameInput" maxlength="12" value="พิธีกร" oninput="applyHostPlayerSettings()" placeholder="ชื่อพิธีกร..." />
+      </div>
+      <div class="hero-filter-row" id="hostHeroFilterRow">
+        <button type="button" class="btn sm active" data-region="ALL" onclick="setHostHeroFilter('ALL')">ทั้งหมด (116)</button>
+        <button type="button" class="btn sm" data-region="BEAST" onclick="setHostHeroFilter('BEAST')">🐾 สัตว์วิเศษ (10)</button>
+        <button type="button" class="btn sm" data-region="ANIME" onclick="setHostHeroFilter('ANIME')">✨ อนิเมะ (50)</button>
+        <button type="button" class="btn sm" data-region="HERO" onclick="setHostHeroFilter('HERO')">🦸 ผู้กล้า (56)</button>
+      </div>
+      <input class="input-box hero-search-input" id="hostHeroSearchInput" type="search" maxlength="24" placeholder="🔍 ค้นหาชื่อตัวละคร หรืออาชีพ..." oninput="renderHostHeroPicker()" />
+      <div class="host-hero-picker" id="hostHeroPicker"></div>
+      <div class="hero-preview-card" id="hostHeroInfoCard"></div>
+    </div>
+
+    <div class="settings-section hidden" id="settingsTabPlaylist">
+      <h4>📋 ลำดับรายการเกมปาร์ตี้อัตโนมัติ (จัดลำดับ / เปิด-ปิดได้)</h4>
+      <div id="playlistConfigBox"></div>
+    </div>
+
+    <div class="settings-section hidden" id="settingsTabRules">
+      <h4>🎛️ นโยบายการเริ่ม เสียง และการแสดงผล</h4>
+      <div class="settings-stack">
+        <label class="settings-row-between">
+          <span>เวลาเตรียมตัวก่อนเริ่มเกมแรก:</span>
+          <select id="readyTimerSelect" class="styled">
+            <option value="4" selected>อัตโนมัติ 4 วินาที</option>
+            <option value="8">อัตโนมัติ 8 วินาที</option>
+            <option value="0">รอพิธีกรกด "เริ่มเลย"</option>
+          </select>
+        </label>
+        <label class="chk-label">
+          <input type="checkbox" id="chkExcludeBotsScore" checked />
+          ไม่นับผู้เล่นจำลอง (Bot) บนแท่นรางวัลเมื่อมีผู้เล่นจริง
+        </label>
+        <label class="chk-label">
+          <input type="checkbox" id="chkReducedMotion" onchange="setReducedMotion(this.checked)" />
+          โหมดลดการเคลื่อนไหวและเอฟเฟกต์ (สบายตา)
+        </label>
+        <label class="settings-row-between">
+          <span>🎵 ความดังเพลงประกอบ (<strong id="musicVolLabel" class="tabular-num">70%</strong>):</span>
+          <input type="range" id="musicVolSlider" min="0" max="100" value="70" oninput="setMusicVolume(this.value)" class="astral-range" />
+        </label>
+        <label class="settings-row-between">
+          <span>🔊 ความดังเสียงเอฟเฟกต์ (<strong id="sfxVolLabel" class="tabular-num">85%</strong>):</span>
+          <input type="range" id="sfxVolSlider" min="0" max="100" value="85" oninput="setSfxVolume(this.value)" class="astral-range" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+          <span>🌐 ลิงก์หน้าเว็บสำหรับคิวอาร์โค้ด (เว้นว่างเพื่อใช้ลิงก์ปัจจุบันอัตโนมัติ):</span>
+          <input class="input-box hero-search-input" id="customWebBaseInput" type="url" maxlength="160" placeholder="ค่าเริ่มต้น: https://siripat42th-netizen.github.io/PuanThaludan/" />
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section hidden" id="settingsTabSecurity">
+      <h4>🔐 ความปลอดภัยหน้าพิธีกรและการปิด-เปิดเว็บชั่วคราว</h4>
+      <div class="settings-stack">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn gold" id="btnSettingsSiteSwitch" style="flex:1;" onclick="closeModal('partySettingsModal'); PrivacyGate.openSiteSwitchModal()">🔌 เปิดแผงสวิตช์ เปิด–ปิดเว็บทั้งเว็บ (ใช้ได้บนมือถือ/แอป/เว็บ)</button>
+        </div>
+        <div class="security-info-card">
+          <div>• หมายเหตุด้านความปลอดภัย: หน้าเว็บนี้เป็นเว็บสถิตสาธารณะ หน้าล็อกพิธีกรและ robots.txt เป็นเพียง <strong>Host UI Gate / แนวกั้นเบื้องต้น</strong> (ไม่ใช่ระบบยืนยันตัวตนฝั่งเซิร์ฟเวอร์)</div>
+          <div>• ปิด-เปิดการเข้าถึงเว็บทั้งเว็บชั่วคราวได้ตลอดเวลา โดยแก้ค่าในไฟล์ <strong>site-config.json</strong> บน GitHub เป็น <strong>false</strong></div>
+          <div>• ใส่รหัสผิดครบ 10 ครั้ง ระบบจะล็อกหน้าพิธีกรอัตโนมัติ 48 ชั่วโมง</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="input-box hero-search-input" id="newHostPassInput" type="password" maxlength="64" placeholder="ตั้งรหัสผ่านพิธีกรใหม่ (แนะนำ 10+ ตัวอักษร ผสมตัวเลขและสัญลักษณ์)..." style="flex:1;margin:0;" />
+          <button type="button" class="btn sm cyan" onclick="generateNewHostPassConfig()">🔑 สร้างรหัสเข้ารหัสใหม่</button>
+        </div>
+        <div id="newHostPassStatus" style="font-size:0.8rem;color:var(--sun-gold-bright);"></div>
+        <textarea id="newHostPassOutput" class="security-config-out hidden" rows="7" readonly></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+          <button type="button" class="btn sm red" onclick="PrivacyGate.logoutHost()">🔒 ล็อกหน้าพิธีกรทันที</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn gold" onclick="savePartySettingsAndClose()">💾 บันทึกการตั้งค่า</button>
+      <button type="button" class="btn" onclick="closeModal('partySettingsModal')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Dialog Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box astral-modal" style="max-width:430px;">
+    <div class="modal-eyebrow">CONFIRM ACTION</div>
+    <h3 class="modal-heading" id="confirmTitle">ยืนยันการดำเนินการ</h3>
+    <p class="modal-sub" id="confirmDesc" style="margin-bottom:16px;"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn red" id="confirmOkBtn" onclick="executeConfirmedAction()">ยืนยัน</button>
+      <button type="button" class="btn" onclick="closeModal('confirmModal')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Network & Performance Diagnostics Modal -->
+<div class="modal-backdrop" id="diagModal" onclick="if(event.target===this) closeModal('diagModal')">
+  <div class="modal-box astral-modal" style="max-width:580px;text-align:left;">
+    <div class="modal-eyebrow" style="text-align:center;">SYSTEM OBSERVATORY</div>
+    <h2 class="modal-heading" style="text-align:center;">📡 สถานะห้องและประสิทธิภาพระบบ</h2>
+    <div class="diag-grid" id="diagStatsGrid"></div>
+    <div class="diag-log-title">บันทึกเหตุการณ์ล่าสุด</div>
+    <div class="diag-log-box" id="diagEventLog"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn cyan sm" onclick="refreshDiagModal()">🔄 รีเฟรช</button>
+      <button type="button" class="btn red sm" id="btnStartNewRoom" onclick="confirmStartNewRoom()">🆕 ปิดห้องเดิมและเปิดห้องใหม่</button>
+      <button type="button" class="btn" onclick="closeModal('diagModal')">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full Game Guide Modal -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeModal('guideModal')">
+  <div class="modal-box astral-modal guide-modal-box">
+    <div class="guide-modal-head">
+      <div>
+        <div class="modal-eyebrow">ASTRAL CODEX</div>
+        <h2 style="margin:0;">📖 คู่มือเกม ป่วนทะลุด่าน (MAD DASH)</h2>
+      </div>
+      <button type="button" class="btn sm red" onclick="closeModal('guideModal')">✕ ปิด</button>
+    </div>
+    <div class="guide-tab-bar" id="guideTabBar">
+      <button type="button" class="btn sm active" data-gtab="rules" onclick="switchGuideTab('rules')">📜 กติกาเกม</button>
+      <button type="button" class="btn sm" data-gtab="howto" onclick="switchGuideTab('howto')">🎮 วิธีการเล่น</button>
+      <button type="button" class="btn sm" data-gtab="characters" onclick="switchGuideTab('characters')">🦸 ตัวละคร</button>
+      <button type="button" class="btn sm" data-gtab="scoring" onclick="switchGuideTab('scoring')">🏆 ระบบคะแนน</button>
+    </div>
+    <div class="guide-body" id="guideBodyContent"></div>
+  </div>
+</div>
+
+<!-- Site-Wide Maintenance Screen (controlled via site-config.json) -->
+<div class="privacy-overlay hidden" id="siteMaintenanceOverlay" role="dialog" aria-modal="true" aria-labelledby="siteMaintenanceTitle">
+  <div class="modal-box astral-modal privacy-gate-box">
+    <img src="assets/ui/app_icon_512.png" alt="ป่วนทะลุด่าน" class="m-join-crest" />
+    <div class="modal-eyebrow">TEMPORARY MAINTENANCE</div>
+    <h2 class="modal-heading" id="siteMaintenanceTitle">🛠️ ปิดการเข้าถึงชั่วคราว</h2>
+    <p class="modal-sub" id="siteMaintenanceMsg">ขออภัย ระบบปิดปรับปรุงชั่วคราว กรุณาติดต่อผู้จัดกิจกรรม</p>
+    <div style="margin-top:18px;">
+      <button type="button" class="btn-link maint-admin-btn" id="btnMaintHostSwitch" onclick="PrivacyGate.openSiteSwitchModal()">🔐 สำหรับพิธีกร: เปิดเว็บกลับคืน</button>
+    </div>
+  </div>
+</div>
+
+<!-- Host Access Gate (SHA-256 Hash + 10-Attempt / 48-Hour Lockout) -->
+<div class="privacy-overlay hidden" id="hostGateOverlay" role="dialog" aria-modal="true" aria-labelledby="hostGateTitle">
+  <div class="modal-box astral-modal privacy-gate-box">
+    <img src="assets/ui/app_icon_512.png" alt="ป่วนทะลุด่าน" class="m-join-crest" />
+    <div class="modal-eyebrow">HOST ACCESS PROTECTION</div>
+    <h2 class="modal-heading" id="hostGateTitle">🔐 ยืนยันสิทธิ์พิธีกร</h2>
+    <p class="modal-sub">กรุณากรอกรหัสผ่านพิธีกรเพื่อเปิดห้องเกม (ผู้เล่นทั่วไปเข้าเล่นผ่านลิงก์ห้องหรือคิวอาร์โค้ดได้ทันที)</p>
+    <input class="input-box privacy-pass-input" id="hostGatePassInput" type="password" maxlength="64" placeholder="กรอกรหัสผ่านพิธีกร..." autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();PrivacyGate.submitHostPass();}" />
+    <label class="chk-label" style="justify-content:center;margin:6px 0 10px;">
+      <input type="checkbox" id="hostGateRemember" checked />
+      จำเครื่องนี้ไว้ 24 ชั่วโมง
+    </label>
+    <div class="privacy-err hidden" id="hostGateError"></div>
+    <div class="modal-actions" style="justify-content:center;">
+      <button type="button" class="btn gold" id="hostGateSubmitBtn" onclick="PrivacyGate.submitHostPass()">🔓 ยืนยันสิทธิ์พิธีกร</button>
+      <button type="button" class="btn hidden" id="hostGateCancelBtn" onclick="PrivacyGate.cancelHostGate()">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Universal Web ON/OFF Control Modal (Works on APK, Mobile Web & GitHub Pages) -->
+<div class="privacy-overlay hidden" id="siteSwitchOverlay" role="dialog" aria-modal="true" aria-labelledby="siteSwitchTitle">
+  <div class="modal-box astral-modal site-switch-box">
+    <div class="modal-eyebrow">HOST REMOTE CONTROL</div>
+    <h2 class="modal-heading" id="siteSwitchTitle">🔌 สวิตช์เปิด–ปิดเว็บทั้งเว็บ</h2>
+    <p class="modal-sub">สั่งเปิดหรือปิดหน้าเว็บและแอปของทุกคนได้ทันทีจากมือถือ แอป APK หรือคอมพิวเตอร์</p>
+
+    <div class="switch-status-row">
+      <div class="switch-status-badge is-on" id="siteSwitchBadge">🟢 สถานะปัจจุบัน: เปิดให้เข้าเล่นได้ปกติ (ON)</div>
+      <button type="button" class="btn sm cyan" id="btnRefreshSwitchStatus" onclick="PrivacyGate.refreshLiveSwitchStatus(false)" title="ตรวจสถานะล่าสุด">🔄</button>
+    </div>
+
+    <div class="switch-btn-row">
+      <button type="button" class="btn green switch-big-btn" id="btnRemoteSiteOn" onclick="PrivacyGate.setRemoteSiteEnabled(true)">🟢 เปิดเว็บ (ON)</button>
+      <button type="button" class="btn red switch-big-btn" id="btnRemoteSiteOff" onclick="PrivacyGate.setRemoteSiteEnabled(false)">🔴 ปิดเว็บชั่วคราว (OFF)</button>
+    </div>
+
+    <label class="switch-msg-wrap">
+      <span>ข้อความแจ้งเตือนตอนปิดเว็บ (ปรับแก้ได้):</span>
+      <input class="input-box switch-msg-input" id="siteSwitchMsgInput" type="text" maxlength="160" placeholder="ขออภัย ระบบปิดปรับปรุงชั่วคราว กรุณาติดต่อผู้จัดกิจกรรม" />
+    </label>
+
+    <div class="switch-feedback hidden" id="siteSwitchFeedback" role="status" aria-live="polite"></div>
+
+    <details class="switch-token-box" id="siteSwitchTokenDetails">
+      <summary>🔑 วางกุญแจควบคุมสำหรับเซสชันนี้ (ไม่บันทึกลงเครื่อง)</summary>
+      <div class="switch-token-body">
+        <div class="switch-token-stat warn" id="siteSwitchTokenStatus">⚠️ ยังไม่ได้ใส่กุญแจควบคุมบนเครื่องนี้</div>
+        <div class="switch-token-row">
+          <input class="input-box switch-token-input" id="siteSwitchTokenInput" type="password" maxlength="200" placeholder="วางรหัสกุญแจจาก GitHub ที่นี่..." autocomplete="off" />
+          <button type="button" class="btn sm gold" id="btnSaveSwitchToken" onclick="PrivacyGate.saveSwitchTokenFromInput()">💾 บันทึก</button>
+        </div>
+        <div class="switch-token-help">
+          เพื่อความปลอดภัย กุญแจจะถูกเก็บชั่วคราวในหน่วยความจำของหน้าต่างนี้เท่านั้น (ไม่บันทึกลง localStorage และหายทันทีเมื่อปิดหน้าต่าง) แนะนำใช้ Fine-grained PAT ที่จำกัดสิทธิ์เฉพาะ Contents: Read & Write ของคลังนี้เท่านั้น
+        </div>
+        <button type="button" class="btn sm red hidden" id="btnClearSwitchToken" onclick="PrivacyGate.clearSwitchToken()">🗑️ ลบกุญแจออกจากเครื่องนี้</button>
+      </div>
+    </details>
+
+    <div class="modal-actions" style="justify-content:center;margin-top:14px;">
+      <button type="button" class="btn" onclick="PrivacyGate.closeSiteSwitchModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
