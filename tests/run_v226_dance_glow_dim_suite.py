@@ -22,7 +22,7 @@ check('V226-DANCE-01', 'Mobile & Host dance orbs show warm soft glow on correct,
       'localDanceFailed' in REND
       and 'rgba(255, 228, 138, 0.56)' in REND
       and 'rgba(8, 12, 26, 0.58)' in REND
-      and "else if (failed && idx > prog) stateCls = ' is-dim';" in DANCE
+      and "else if (timedOut && idx >= prog)" in DANCE
       and 'ptdDanceMissShake' in CSS
       and 'pulseDanceOrbButton' in MOB
       and "dot.textContent = '✓'" not in MOB)

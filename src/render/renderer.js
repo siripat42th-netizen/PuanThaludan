@@ -793,10 +793,11 @@ function drawChatBubbleTo(c, px, topY, text, isMobile) {
 function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
   if (world.mode === 'dance' && world.dance && world.dance.active && Array.isArray(world.dance.seq) && world.dance.seq.length) {
     const seq = world.dance.seq;
-    const chipSz = Math.min(38, Math.max(24, (w - 56) / (seq.length + 1.45)));
-    const gap = Math.max(7, Math.round(chipSz * 0.24));
+    const maxChip = seq.length >= 7 ? 35 : 38;
+    const chipSz = Math.min(maxChip, Math.max(21, (w - 44) / (seq.length + 1.45)));
+    const gap = Math.max(5, Math.min(9, Math.round(chipSz * 0.22)));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.max(totalW + 28, 176);
+    const boxW = Math.min(w - 16, Math.max(totalW + 24, 176));
     const boxH = chipSz + 26;
     const bx = (w - boxW) / 2, by = isMobaMode ? 52 : 34;
 
@@ -810,20 +811,23 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
     const colors = { up: '#a855f7', down: '#ef4444', left: '#38bdf8', right: '#f59e0b' };
     const syms = { up: '▲', down: '▼', left: '◄', right: '►' };
     const prog = typeof world.localDanceProg === 'number' ? world.localDanceProg : -1;
-    const isFailed = Boolean(world.localDanceFailed);
-    const failIdx = typeof world.localDanceFailIdx === 'number' ? world.localDanceFailIdx : prog;
+    const resArr = Array.isArray(world.localDanceResults) ? world.localDanceResults : [];
+    const isTimedOut = Boolean(world.localDanceFailed);
+    const failIdx = typeof world.localDanceFailIdx === 'number' ? world.localDanceFailIdx : -1;
     const failAgeMs = world.localDanceFailAt ? Math.max(0, performance.now() - world.localDanceFailAt) : 999;
     const nowT = Number(world.time) || 0;
 
     seq.forEach((k, idx) => {
-      const isDone = prog >= 0 && idx < prog;
-      const isMiss = isFailed && idx === failIdx;
-      const isDimAfterMiss = isFailed && idx > failIdx;
-      const isNext = !isFailed && prog >= 0 && idx === prog;
-      const isUpcoming = !isFailed && prog >= 0 && idx > prog;
+      const pressed = prog >= 0 && idx < prog;
+      const isMiss = pressed && resArr[idx] === 'miss';
+      const isDone = pressed && !isMiss;
+      const isDimAfterMiss = isTimedOut && idx >= prog;
+      const isNext = !isTimedOut && prog >= 0 && idx === prog;
+      const isUpcoming = !isTimedOut && prog >= 0 && idx > prog;
+      const shouldShake = isMiss && idx === failIdx;
 
       let shakeX = 0;
-      if (isMiss && !HOST.reducedMotion && failAgeMs < 280) {
+      if (shouldShake && !HOST.reducedMotion && failAgeMs < 280) {
         const decay = 1 - (failAgeMs / 280);
         shakeX = Math.sin(failAgeMs * 0.055) * 3.5 * decay;
       }
@@ -903,7 +907,7 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
     const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
     c.fillStyle = 'rgba(255,255,255,0.14)';
     c.fillRect(bx + 12, by + boxH - 8, boxW - 24, 4);
-    c.fillStyle = isFailed ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
+    c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
     c.fillRect(bx + 12, by + boxH - 8, (boxW - 24) * frac, 4);
     c.restore();
   }

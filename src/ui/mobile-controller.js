@@ -57,7 +57,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 4, danceProg: 0, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
+    danceSeqLen: 5, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -1243,6 +1243,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             });
             state.liveWorld.time += dt;
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
+            state.liveWorld.localDanceResults = state.mode === 'dance' ? state.danceResults : [];
             state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
             state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
             state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
@@ -2349,11 +2350,59 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 4; state.danceProg = 0; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
-      if (fb.danceResult === 'step') { state.danceProg = fb.danceProgress; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); }
-      else if (fb.danceResult === 'ok') { state.danceProg = fb.danceProgress; state.danceLocked = true; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); pulseHaptic([25, 20, 40]); playUserSfx('perfect'); q('#mDanceTitle').textContent = (fb.isPractice || state.practiceRound) ? '🧪 ทดลอง: เยี่ยมมาก! (ไม่เก็บคะแนน)' : `✨ เยี่ยมมาก! +${fb.gained} แต้ม`; }
-      else if (fb.danceResult === 'fail') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss'); q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม'; }
-      else if (fb.danceResult === 'timeout') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); q('#mDanceTitle').textContent = '⏰ หมดเวลา! รอบนี้ 0 แต้ม'; }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (Array.isArray(fb.danceResults)) state.danceResults = fb.danceResults.slice();
+      if (fb.danceResult === 'step') {
+        state.danceProg = fb.danceProgress;
+        pulseDanceOrbButton('ok');
+        pulseSoftDanceFlash('ok');
+      } else if (fb.danceResult === 'miss_step') {
+        state.danceProg = fb.danceProgress;
+        state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
+        state.danceFailAt = performance.now();
+        pulseDanceOrbButton('miss');
+        pulseSoftDanceFlash('miss');
+        pulseHaptic([30, 20, 30]);
+        playUserSfx('miss');
+      } else if (fb.danceResult === 'ok') {
+        state.danceProg = fb.danceProgress;
+        state.danceLocked = true;
+        const isLastMiss = Boolean(fb.lastWasMiss);
+        if (isLastMiss) {
+          state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
+          state.danceFailAt = performance.now();
+        }
+        pulseDanceOrbButton(isLastMiss ? 'miss' : 'ok');
+        pulseSoftDanceFlash(isLastMiss ? 'miss' : 'ok');
+        const hits = typeof fb.hits === 'number' ? fb.hits : state.danceSeqLen;
+        const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;
+        const allPerf = Boolean(fb.allPerfect);
+        if (allPerf) { pulseHaptic([25, 20, 40]); playUserSfx('perfect'); }
+        else if (hits > 0) { pulseHaptic(18); playUserSfx('hit'); }
+        else { pulseHaptic([45, 25, 45]); playUserSfx('miss'); }
+        if (fb.isPractice || state.practiceRound) {
+          q('#mDanceTitle').textContent = allPerf ? '🧪 ทดลอง: ครบทุกปุ่ม! (ไม่เก็บคะแนน)' : `🧪 ทดลอง: ถูก ${hits}/${total} ปุ่ม`;
+        } else if (allPerf) {
+          q('#mDanceTitle').textContent = `✨ ครบทุกปุ่ม! +${fb.gained} แต้ม`;
+        } else if (hits > 0) {
+          q('#mDanceTitle').textContent = `🎵 ถูก ${hits}/${total} ปุ่ม! +${fb.gained} แต้ม`;
+        } else {
+          q('#mDanceTitle').textContent = '💥 พลาดหมด! รอบนี้ 0 แต้ม';
+        }
+      } else if (fb.danceResult === 'fail') {
+        state.danceLocked = true; state.danceFailed = true;
+        state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now();
+        pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss');
+        q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม';
+      } else if (fb.danceResult === 'timeout') {
+        state.danceLocked = true; state.danceFailed = true;
+        const gained = Number(fb.gained) || 0;
+        const hits = typeof fb.hits === 'number' ? fb.hits : 0;
+        const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;
+        q('#mDanceTitle').textContent = gained > 0
+          ? `⏰ หมดเวลา! ถูก ${hits}/${total} (+${gained} แต้ม)`
+          : '⏰ หมดเวลา! รอบนี้ 0 แต้ม';
+      }
       syncControllerUi();
     },
     destroy() {
