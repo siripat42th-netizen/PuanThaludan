@@ -83,7 +83,8 @@ check('M01-JS-03', 'Zero duplicate top-level declarations across modules', len(d
 
 orig_ids = set(re.findall(r'\bid=["\']([^"\']+)["\']', orig))
 dist_ids = set(re.findall(r'\bid=["\']([^"\']+)["\']', dist))
-check('M01-DOM-01', 'All 76 baseline DOM IDs preserved', len(orig_ids - dist_ids) == 0, f"orig={len(orig_ids)}")
+RETIRED_DASH_BTN_IDS = {'mDashUp', 'mDashDown', 'mDashRun'}
+check('M01-DOM-01', 'All baseline DOM IDs preserved (excluding retired Dash buttons replaced by Joystick)', len((orig_ids - RETIRED_DASH_BTN_IDS) - dist_ids) == 0, f"orig={len(orig_ids)}")
 
 JS_KEYWORDS = {'if', 'for', 'while', 'switch', 'return', 'typeof', 'new'}
 onclick_calls = set()

@@ -30,7 +30,7 @@ check('V125-MOB-01', 'All 11 dynamic stage themes wired in mobile-controller.js 
       all(f'data-stage-theme="{t}"' in CSS for t in themes)
       and 'id="mStageThemeBanner"' in MOB
       and 'dataset.stageTheme = stageTheme' in MOB
-      and 'runBtnEl.dataset.dashStage' in MOB)
+      and 'dataset.dashStage' in MOB)
 
 # 3. Fix #3: Custom illustrated fantasy adventure SVG button & controller assets valid XML & wired
 expected_svgs = [

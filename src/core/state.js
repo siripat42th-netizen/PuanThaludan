@@ -248,7 +248,7 @@ const RoomService = {
       chatText: '', chatTimer: 0,
       holding: false, alive: true, finished: false, finishRank: 0,
       flyVx: 0, flyVy: 0, flySpin: 0, flyAngle: 0,
-      dashVx: 0, dashVy: 0, dashDirY: 0, stunTimer: 0, fallingTimer: 0,
+      dashVx: 0, dashVy: 0, dashDirX: 0, dashDirY: 0, stunTimer: 0, fallingTimer: 0,
       botTimer: Math.random() * 2, botTargetX: 0.5, botTargetY: 0.6,
       botStepIdx: 0, botNextPress: 0, botReactionDelay: reactDelay,
       botDashTapTimer: dashTap,

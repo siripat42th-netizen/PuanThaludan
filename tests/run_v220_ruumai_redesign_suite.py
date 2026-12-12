@@ -65,14 +65,14 @@ check('V220-LOGIN-01', 'MMORPG Entry Screen has single center Play button, chara
       and 'เต็มจอสไตล์โมบา' not in MOB
       and 'ขอเป็นโฮสต์' not in DIST)
 
-# 5. Clean Nameplate (no score, no coin/dot), 10-char name limit, Host quick rename & User Mini Top-3 Dashboard
-check('V220-UX-01', 'Clean nameplate (name only), 10-char max name, Host quick rename & User Mini Top-3 + Self Dashboard wired',
+# 5. Clean Nameplate (no score, no coin/dot), 10-char name limit, Host quick rename & Uncluttered Player Stage
+check('V220-UX-01', 'Clean nameplate (name only), 10-char max name, Host quick rename & uncluttered player HUD (Top-3 & LIVE removed)',
       'MAX_NAME_LEN: 10,' in CONST
       and 'const labelText = String(p.name || \'\');' in REND
       and 'id="btnHostQuickRename"' in BODY
       and 'function openQuickHostRename()' in HOST_UI
-      and 'id="mScoreDash"' in MOB
-      and 'function renderMiniScoreDash()' in MOB)
+      and 'id="mScoreDash"' not in MOB
+      and '🔴 LIVE' not in MOB)
 
 # 6. Audition-style circular directional Dance orbs (cross layout) + soft eye-friendly flash
 orb_files = ['dance_orb_up.png', 'dance_orb_down.png', 'dance_orb_left.png', 'dance_orb_right.png', 'ui_joy_mmorpg_ring.png', 'ui_joy_mmorpg_knob.png']
@@ -103,8 +103,8 @@ check('V220-APK-01', 'APK proportion fix (setTextZoom 100 + refUnit scale), new 
       art_ok
       and 'settings.setTextZoom(100);' in JAVA
       and 'const refUnit = Math.min(w / 960, h / 540);' in REND
-      and 'versionName "2.2.0"' in GRADLE
-      and 'versionCode 25' in GRADLE)
+      and ('versionName "2.2.0"' in GRADLE or 'versionName "2.2.2"' in GRADLE)
+      and ('versionCode 25' in GRADLE or 'versionCode 26' in GRADLE))
 
 passed = sum(1 for r in results if r[2] == 'PASS')
 failed = sum(1 for r in results if r[2] == 'FAIL')

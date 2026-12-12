@@ -5153,3 +5153,239 @@ html.android-apk .moba-dance-cross .orb-up    { top: 0;    left: 58px; }
 html.android-apk .moba-dance-cross .orb-down  { bottom: 0; left: 58px; }
 html.android-apk .moba-dance-cross .orb-left  { top: 58px; left: 0; }
 html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
+
+/* ============================================================================
+   v2.2.2 — User Fullscreen 100% Fix, Dance D-Pad Bottom-Right Fix,
+            Dash 360° Joystick, Clean Topbar & No Top-3 Clutter
+   ============================================================================ */
+
+/* 1) Override legacy #mobileStandalone landscape split (54%) & max-height (270px) in fullscreen */
+#mobileStandalone .mobile-shell.moba-mode,
+#mobileStandalone .mobile-shell.moba-mode.moba-landscape-native,
+#mobileStandalone .mobile-shell.moba-mode.moba-rotated {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .ctrl-area {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .m-live-wrap,
+#mobileStandalone .mobile-shell.moba-mode .m-live-wrap.expanded {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode #mLiveCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .m-controls-pane {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 50 !important;
+}
+
+/* 2) Permanently hide Top-3 Score Dashboard on player screen */
+.m-score-dash,
+#mScoreDash {
+  display: none !important;
+}
+
+/* 3) Fix Dance Cross D-Pad jumping to top-left (clear inset:0 from .dance-pad!) */
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad {
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  width: 196px !important;
+  height: 196px !important;
+  max-width: 196px !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 70 !important;
+}
+
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .dance-btn {
+  position: absolute !important;
+  width: 68px !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  pointer-events: auto !important;
+}
+
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-up    { top: 0 !important;    left: 64px !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-down  { bottom: 0 !important; left: 64px !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-left  { top: 64px !important; left: 0 !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-right { top: 64px !important; right: 0 !important; }
+
+.mobile-shell.moba-mode #mDanceTitle {
+  top: auto !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+  transform: none !important;
+  max-width: calc(100vw - 236px) !important;
+  white-space: normal !important;
+  text-align: left !important;
+  font-size: 0.76rem !important;
+  z-index: 65 !important;
+}
+
+.mobile-shell.moba-mode #mDanceProg {
+  top: calc(max(6px, env(safe-area-inset-top)) + 108px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 65 !important;
+}
+
+/* Portrait fullscreen Dance D-Pad: center cleanly near bottom */
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad {
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(22px, env(safe-area-inset-bottom)) !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mDanceTitle {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 206px) !important;
+  max-width: calc(100vw - 28px) !important;
+  text-align: center !important;
+}
+
+/* 4) Dash 360° Joystick — MMORPG Gold Ring & Knob, Left-Bottom in Fullscreen */
+.dash-joy-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.mobile-shell.moba-mode #mModeDash .dash-joy-wrap {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+}
+
+.mobile-shell.moba-mode #mModeDash #mDashJoyBase {
+  position: fixed !important;
+  left: max(20px, env(safe-area-inset-left)) !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  width: 126px !important;
+  height: 126px !important;
+  opacity: 0.9 !important;
+  pointer-events: auto !important;
+  background: url('assets/ui/ui_joy_mmorpg_ring.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-shell.moba-mode #mModeDash #mDashJoyKnob,
+#mDashJoyKnob {
+  background: url('assets/ui/ui_joy_mmorpg_knob.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+#mDashJoyBase {
+  background: url('assets/ui/ui_joy_mmorpg_ring.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDash #mDashJoyBase {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(28px, env(safe-area-inset-bottom)) !important;
+  width: 138px !important;
+  height: 138px !important;
+}
+
+/* 5) Prevent Top Bar right-edge clipping on Portrait & Small Screens */
+.mobile-shell.moba-mode .m-moba-topbar {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-shell.moba-mode .m-moba-top-left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.mobile-shell.moba-mode .m-moba-top-right {
+  flex: 0 0 auto !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-pill {
+  font-size: 0.68rem !important;
+  padding: 3px 7px !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-pill.live {
+  display: none !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-hud-btn {
+  min-width: 34px !important;
+  min-height: 36px !important;
+  padding: 3px 7px !important;
+  font-size: 0.78rem !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-exit-safe {
+  min-width: 40px !important;
+  min-height: 36px !important;
+  padding: 4px 9px !important;
+  font-size: 0.74rem !important;
+}
+

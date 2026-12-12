@@ -54,7 +54,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
     fairData: null, fairPickChoice: '', fairPickReason: '', fairLocked: false, fairPinged: false, fairReveal: null,
     triviaData: null, triviaPicked: -1, triviaLastQKey: '', top3: [], myRank: 0,
-    dashTitle: 'ด่าน 1: สะพานไม้ผุ', dashTip: 'กดรัวเพื่อวิ่ง และกดขึ้น–ลงเพื่อหลบ!',
+    dashTitle: 'ด่าน 1: สะพานไม้ผุ', dashTip: 'ลากจอยสติ๊กบังคับตัวละครหลบสิ่งกีดขวาง!',
     partyState: 'LOBBY', partyPaused: false, practiceRound: false,
     liveExpanded: true,
     mobaMode: false,
@@ -372,7 +372,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
       <div class="join-card" id="mJoinScreen">
         <div class="m-join-mascot-banner">
-          <div class="m-join-eyebrow">🌟 แก๊งตัวป่วนทะลุด่าน • แตะทักทายก่อนเข้าห้อง</div>
+          <div class="m-join-eyebrow">🌟 แก๊งตัวป่วนทะลุด่าน แตะทักทายก่อนเข้าห้อง</div>
           <div class="start-mascot-stage compact" id="mJoinMascotStage"></div>
           <div class="start-mascot-bubble compact hidden" id="mJoinMascotBubble"></div>
         </div>
@@ -412,7 +412,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-live-wrap" id="mLiveStageWrap">
           <canvas id="mLiveCanvas"></canvas>
           <div class="m-live-hud">
-            <span class="m-live-badge" id="mLiveStageBadge">🔴 LIVE • เวทีอิสระ</span>
+            <span class="m-live-badge" id="mLiveStageBadge">เวทีอิสระ</span>
             <div class="m-live-hud-actions">
               <button type="button" class="m-live-expand-btn m-moba-btn" id="mMobaToggleBtn" aria-label="ขยายเต็มจอ">⛶ เต็มจอ</button>
               <button type="button" class="m-live-expand-btn" id="mLiveToggleBtn">🔭 ขยายจอ</button>
@@ -420,9 +420,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           </div>
           <div class="m-moba-topbar hidden" id="mMobaTopbar">
             <div class="m-moba-top-left">
-              <span class="m-moba-pill" id="mMobaPlayerPill">✦ ห้อง ${escapeHtml(targetRoom)}</span>
+              <span class="m-moba-pill" id="mMobaPlayerPill">ห้อง ${escapeHtml(targetRoom)}</span>
               <span class="m-moba-pill score tabular-num" id="mMobaScorePill">0 แต้ม</span>
-              <span class="m-moba-pill live" id="mMobaStagePill">🔴 เวทีอิสระ</span>
+              <span class="m-moba-pill live" id="mMobaStagePill">เวทีอิสระ</span>
             </div>
             <div class="m-moba-top-right">
               <button type="button" class="btn sm gold m-moba-lounge-btn hidden" id="mMobaLoungeBtn" aria-label="สถานะรอโฮสต์และทดลองแข่งกับบอท">⏳ รอโฮสต์ 5:00</button>
@@ -442,7 +442,6 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             <button type="button" class="moba-em-btn" data-moba-emoji="😮">😮</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="🏃">🏃</button>
           </div>
-          <div class="m-score-dash hidden" id="mScoreDash" aria-label="อันดับคะแนนสูงสุด 3 อันดับแรกและคะแนนของคุณ"></div>
           <div class="m-lounge-chat-toast hidden" id="mLoungeChatToast" role="status" aria-live="polite"></div>
           <div class="m-lounge-practice-menu hidden" id="mLoungePracticeMenu" role="dialog" aria-label="เลือกเกมทดลองแข่งกับบอท">
             <div class="m-lp-head">
@@ -482,7 +481,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-controls-pane" id="mControlsPane" data-stage-theme="stage">
           <div class="m-stage-theme-banner" id="mStageThemeBanner">
             <span class="m-stage-theme-icon" id="mStageThemeIcon">🎪</span>
-            <span class="m-stage-theme-text" id="mStageThemeText">เวทีอิสระ • เทศกาลแห่งดวงดาว</span>
+            <span class="m-stage-theme-text" id="mStageThemeText">เวทีอิสระ เทศกาลแห่งดวงดาว</span>
           </div>
 
           <div class="m-party-notice hidden" id="mPartyNotice"></div>
@@ -528,21 +527,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
           <div id="mModeDash" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.94rem;color:var(--sun-gold-bright);text-align:center;" id="mDashTitle">🏃 ด่าน 1: สะพานไม้ผุ</div>
-            <div style="font-size:0.78rem;color:var(--muted-lavender);text-align:center;" id="mDashTip">กดรัวปุ่มทองเพื่อวิ่ง • กดขึ้น–ลงเพื่อหลบ</div>
-            <div class="dash-pad m-dash-compact">
-              <div class="dash-ud-col">
-                <button type="button" class="dash-ud-btn" id="mDashUp">▲<span>หลบขึ้น</span></button>
-                <button type="button" class="dash-ud-btn" id="mDashDown">▼<span>หลบลง</span></button>
-              </div>
-              <button type="button" class="dash-run-btn" id="mDashRun">
-                <span style="font-size:2.1rem;">🏃💨</span>
-                <span>กดรัวเดินหน้า!</span>
-              </button>
+            <div style="font-size:0.78rem;color:var(--muted-lavender);text-align:center;" id="mDashTip">ลากจอยสติ๊กบังคับตัวละครหลบสิ่งกีดขวาง!</div>
+            <div class="dash-joy-wrap">
+              <div class="joystick-base m-joy-compact" id="mDashJoyBase"><div class="joystick-knob" id="mDashJoyKnob"></div></div>
             </div>
           </div>
 
           <div id="mModeRelic" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
-            <div class="m-relic-carry-pill" id="mRelicCarry">💎 ถืออยู่: 0 / 3 • เก็บผลึกแล้วนำไปฝากที่แท่น!</div>
+            <div class="m-relic-carry-pill" id="mRelicCarry">💎 ถืออยู่: 0 / 3 เก็บผลึกแล้วนำไปฝากที่แท่น!</div>
             <div class="m-relic-pad">
               <div class="joystick-base m-joy-compact" id="mRelicJoyBase"><div class="joystick-knob" id="mRelicJoyKnob"></div></div>
               <button type="button" class="relic-dash-btn" id="mRelicDashBtn">
@@ -1104,38 +1096,40 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const badge = q('#mLiveStageBadge');
     if (!badge || !w) return;
     if (w.mode === 'stage') {
-      badge.textContent = `🔴 LIVE • เวทีอิสระ (${w.players.length} คน)`;
+      badge.textContent = `เวทีอิสระ (${w.players.length} คน)`;
     } else if (w.mode === 'dance') {
       const d = w.dance || {};
       badge.textContent = d.active
-        ? `🔴 LIVE • 🎵 เต้นรอบ ${d.round}/${d.totalRounds}`
-        : '🔴 LIVE • 🎵 เวทีเต้นตามจังหวะ';
+        ? `🎵 เต้นรอบ ${d.round}/${d.totalRounds}`
+        : '🎵 เวทีเต้นตามจังหวะ';
     } else if (w.mode === 'aeiou') {
       const a = w.aeiou || {};
       const m = MONSTERS[a.monsterKey] || MONSTERS.cat;
-      const light = a.phase === 'red' ? '🔴 หยุด!' : (a.phase === 'warn' ? '🟡 ระวัง!' : '🟢 เดินได้');
+      const light = a.phase === 'red' ? 'หยุด!' : (a.phase === 'warn' ? 'ระวัง!' : 'เดินได้');
       badge.textContent = a.active
-        ? `🔴 LIVE • ${m.emoji} ${light} • ${a.totalTime || 0} วิ`
-        : `🔴 LIVE • ${m.emoji} เออีไอโอยู`;
+        ? `${m.emoji} ${light} ${a.totalTime || 0} วิ`
+        : `${m.emoji} เออีไอโอยู`;
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
       badge.textContent = d.active
-        ? `🔴 LIVE • ${ds.emoji} ด่าน ${ds.id}/4 • ${d.timer || 0} วิ`
-        : `🔴 LIVE • ${ds.emoji} ${ds.title}`;
+        ? `${ds.emoji} ด่าน ${ds.id}/4 (${d.timer || 0} วิ)`
+        : `${ds.emoji} ${ds.title}`;
     } else if (w.mode === 'relic_rush') {
       const r = w.relic || {};
       badge.textContent = r.active
-        ? `🔴 LIVE • 💎 ชิงผลึก${r.climax ? ' ⚡10 วิท้าย!' : ''} • ${r.timer || 0} วิ`
-        : '🔴 LIVE • 💎 ลานชิงผลึกข้ามมิติ';
+        ? `💎 ชิงผลึก${r.climax ? ' ⚡10 วิท้าย!' : ''} (${r.timer || 0} วิ)`
+        : '💎 ลานชิงผลึกข้ามมิติ';
     } else if (w.mode === 'trivia') {
       const tr = w.trivia || {};
-      badge.textContent = tr.active ? `🔴 LIVE • ❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10} • ${tr.timer || 0} วิ` : '🔴 LIVE • ❓ รู้มั้ย?';
+      badge.textContent = tr.active
+        ? `❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10} (${tr.timer || 0} วิ)`
+        : '❓ รู้มั้ย?';
     } else if (w.mode === 'fair_judgment') {
       const f = w.fair || {};
       badge.textContent = f.active
-        ? `🔴 LIVE • ⚖️ ตัดสินอย่างเป็นธรรม • ${f.timer || 0} วิ`
-        : '🔴 LIVE • ⚖️ ศาลาตราชั่งดาราจักร';
+        ? `⚖️ ตัดสินอย่างเป็นธรรม (${f.timer || 0} วิ)`
+        : '⚖️ ศาลาตราชั่งดาราจักร';
     }
     const msb = q('#mMobaStagePill');
     if (msb) msb.textContent = badge.textContent;
@@ -1161,11 +1155,17 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         }
 
         if (state.joined && liveCtx) {
-          if (liveCanvas.width === 0) resizeMobileLiveCanvas();
+          if (liveWrap) {
+            const curW = Math.round(liveWrap.clientWidth || 0);
+            const curH = Math.round(liveWrap.clientHeight || 0);
+            if (liveCanvas.width === 0 || (curW >= 20 && curH >= 20 && (Math.abs(curW - liveW) > 2 || Math.abs(curH - liveH) > 2))) {
+              resizeMobileLiveCanvas();
+            }
+          }
           if (state.liveWorld) {
             const remoteAlpha = 1 - Math.exp(-14 * dt);
-            const predMode = (state.liveWorld.mode === 'stage' || state.liveWorld.mode === 'relic_rush');
-            const predSpeed = state.liveWorld.mode === 'relic_rush' ? 0.24 : 0.22;
+            const predMode = (state.liveWorld.mode === 'stage' || state.liveWorld.mode === 'relic_rush' || state.liveWorld.mode === 'dash');
+            const predSpeed = state.liveWorld.mode === 'relic_rush' ? 0.24 : (state.liveWorld.mode === 'dash' ? 0.195 : 0.22);
             const hasLocalMove = predMode && !state.spectating && Math.hypot(state.localMoveX, state.localMoveY) > 0.04;
 
             state.liveWorld.players.forEach(p => {
@@ -1202,6 +1202,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld, {
               isMobileView: true,
+              isMobaMode: Boolean(state.mobaMode),
               highlightPlayerId: state.playerId,
               lowFx: state.lowFx
             });
@@ -1405,27 +1406,40 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   holdBtn.addEventListener('pointercancel', () => setHolding(false));
   holdBtn.addEventListener('lostpointercapture', () => setHolding(false));
 
-  const btnUp = q('#mDashUp'), btnDown = q('#mDashDown'), btnRun = q('#mDashRun');
-  let lastTapAt = 0;
-  const sendSteer = (d) => { if (!state.spectating) sendToHost({ type: 'dash_steer', dirY: d }); };
-  btnUp.addEventListener('pointerdown', (e) => { e.preventDefault(); try { btnUp.setPointerCapture(e.pointerId); } catch (err) {} sendSteer(-1); });
-  btnUp.addEventListener('pointerup', () => sendSteer(0));
-  btnUp.addEventListener('pointercancel', () => sendSteer(0));
-  btnUp.addEventListener('lostpointercapture', () => sendSteer(0));
-  btnDown.addEventListener('pointerdown', (e) => { e.preventDefault(); try { btnDown.setPointerCapture(e.pointerId); } catch (err) {} sendSteer(1); });
-  btnDown.addEventListener('pointerup', () => sendSteer(0));
-  btnDown.addEventListener('pointercancel', () => sendSteer(0));
-  btnDown.addEventListener('lostpointercapture', () => sendSteer(0));
-  btnRun.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    if (state.spectating) return;
+  const dJoyBase = q('#mDashJoyBase'), dJoyKnob = q('#mDashJoyKnob');
+  let dJoyActive = false, lastDashMoveSent = 0;
+  function updateDashJoy(clientX, clientY) {
+    if (!dJoyBase || !dJoyKnob) return;
+    const { dx, dy, maxR } = getLocalJoyDelta(dJoyBase, clientX, clientY);
+    dJoyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    const nx = dx / maxR;
+    const ny = dy / maxR;
+    state.localMoveX = nx;
+    state.localMoveY = ny;
     const now = performance.now();
-    if (now - lastTapAt < 55) return;
-    lastTapAt = now;
-    pulseHaptic(10);
-    playUserSfx('tap');
-    sendToHost({ type: 'dash_tap' });
-  });
+    const delta = Math.hypot(nx - state.lastSentMoveX, ny - state.lastSentMoveY);
+    if (now - lastDashMoveSent > 45 && delta > 0.035) {
+      lastDashMoveSent = now;
+      state.lastSentMoveX = nx;
+      state.lastSentMoveY = ny;
+      if (!state.spectating) sendToHost({ type: 'dash_move', dx: nx, dy: ny });
+    }
+  }
+  function releaseDashJoy() {
+    if (!dJoyActive) return;
+    dJoyActive = false;
+    state.localMoveX = 0; state.localMoveY = 0;
+    state.lastSentMoveX = 0; state.lastSentMoveY = 0;
+    if (dJoyKnob) dJoyKnob.style.transform = 'translate(-50%, -50%)';
+    if (!state.spectating) sendToHost({ type: 'dash_move', dx: 0, dy: 0 });
+  }
+  if (dJoyBase) {
+    dJoyBase.addEventListener('pointerdown', (e) => { e.preventDefault(); dJoyActive = true; playUserSfx('tap'); try { dJoyBase.setPointerCapture(e.pointerId); } catch (err) {} updateDashJoy(e.clientX, e.clientY); });
+    dJoyBase.addEventListener('pointermove', (e) => { if (dJoyActive) updateDashJoy(e.clientX, e.clientY); });
+    dJoyBase.addEventListener('pointerup', releaseDashJoy);
+    dJoyBase.addEventListener('pointercancel', releaseDashJoy);
+    dJoyBase.addEventListener('lostpointercapture', releaseDashJoy);
+  }
 
   const rJoyBase = q('#mRelicJoyBase'), rJoyKnob = q('#mRelicJoyKnob'), rDashBtn = q('#mRelicDashBtn');
   let rJoyActive = false, lastRelicMoveSent = 0, relicCdTimer = null;
@@ -1485,7 +1499,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     relicCdTimer = setInterval(syncRelicDashCooldownUi, 120);
   });
 
-  const onWindowBlur = () => { releaseJoy(); releaseRelicJoy(); setHolding(false); sendSteer(0); };
+  const onWindowBlur = () => { releaseJoy(); releaseDashJoy(); releaseRelicJoy(); setHolding(false); };
   const onVisChange = () => { if (document.hidden) onWindowBlur(); };
   const onWindowResize = () => { if (state.mobaMode) syncMobaOrientation(); if (state.joined) setTimeout(resizeMobileLiveCanvas, 60); };
   const onBeforeUnload = () => { if (state.joined) sendToHost({ type: 'leave' }); };
@@ -1506,7 +1520,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       else if (state.practiceRound) msg = '🧪 โหมดทดลองเล่น — ซ้อมมือได้เลย รอบนี้ไม่เก็บคะแนน!';
       else if (state.partyState === 'READY_CHECK') msg = '🚀 ปาร์ตี้กำลังจะเริ่ม — เตรียมตัวให้พร้อม!';
       else if (state.partyState === 'COUNTDOWN') msg = '⏳ กำลังนับถอยหลังเริ่มเกม!';
-      else if (state.partyState === 'ROUND_RESULTS') msg = `🏆 จบรอบนี้แล้ว • คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
+      else if (state.partyState === 'ROUND_RESULTS') msg = `🏆 จบรอบนี้แล้ว คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
       else if (state.partyState === 'INTERMISSION') msg = '✨ พักสั้นๆ กำลังเตรียมลุยเกมถัดไป!';
       else if (state.partyState === 'FINAL_RESULTS') msg = `🎉 จบปาร์ตี้แล้ว! คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
       pNotice.textContent = msg;
@@ -1524,24 +1538,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     // Dynamic per-stage fantasy theme on mobile controller & simulator
     let stageTheme = state.mode || 'stage';
     let themeIcon = '🎪';
-    let themeText = 'เวทีอิสระ • เทศกาลแห่งดวงดาว';
+    let themeText = 'เวทีอิสระ เทศกาลแห่งดวงดาว';
     if (state.mode === 'dance') {
       stageTheme = 'dance';
       themeIcon = '🎵';
-      themeText = 'เวทีเต้นเวทมนตร์ • กดอัญมณีตามจังหวะ!';
+      themeText = 'เวทีเต้นเวทมนตร์ กดอัญมณีตามจังหวะ!';
     } else if (state.mode === 'relic_rush') {
       stageTheme = 'relic_rush';
       themeIcon = '💎';
-      themeText = 'ลานผลึกเกาะลอยฟ้า • เก็บและพุ่งชิงผลึก!';
+      themeText = 'ลานผลึกเกาะลอยฟ้า เก็บและพุ่งชิงผลึก!';
     } else if (state.mode === 'fair_judgment') {
       stageTheme = 'fair_judgment';
       themeIcon = '⚖️';
-      themeText = 'ศาลาสภาดาราจักร • แลกเปลี่ยนข้อมูลแล้วตัดสิน!';
+      themeText = 'ศาลาสภาดาราจักร แลกเปลี่ยนข้อมูลแล้วตัดสิน!';
     } else if (state.mode === 'aeiou') {
       if (state.aeiouPhase === 'red') {
         stageTheme = 'aeiou_red';
         themeIcon = '🔥';
-        themeText = 'บอสกำลังจ้อง! • ปล่อยนิ้วหยุดนิ่งทันที!';
+        themeText = 'บอสกำลังจ้อง! ปล่อยนิ้วหยุดนิ่งทันที!';
       } else if (state.aeiouPhase === 'warn') {
         stageTheme = 'aeiou_warn';
         themeIcon = '⚠️';
@@ -1549,16 +1563,16 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       } else {
         stageTheme = 'aeiou_green';
         themeIcon = '🌿';
-        themeText = 'ลานโบราณสถาน • กดค้างย่องเข้าเส้นชัย!';
+        themeText = 'ลานโบราณสถาน กดค้างย่องเข้าเส้นชัย!';
       }
     } else if (state.mode === 'dash') {
       const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
       stageTheme = 'dash_' + sid;
       const dashThemes = {
-        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ • ระวังแผ่นไม้พัง!'],
-        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า • ต้านลมหรือหลบหลังหิน!'],
-        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น • หลบผลึกน้ำแข็ง!'],
-        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา • หนีหินกลิ้งและระเบิด!']
+        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ ระวังแผ่นไม้พัง!'],
+        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า ต้านลมหรือหลบหลังหิน!'],
+        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น หลบผลึกน้ำแข็ง!'],
+        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา หนีหินกลิ้งและระเบิด!']
       };
       themeIcon = dashThemes[sid][0];
       themeText = dashThemes[sid][1];
@@ -1580,7 +1594,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       holdBtn.classList.toggle('is-red', state.alive && !state.finished && state.aeiouPhase === 'red');
       if (!state.alive) { pill.classList.add('aeiou-red'); pill.textContent = '💥 ตกรอบแล้ว! รอรอบถัดไปนะ'; }
       else if (state.finished) { pill.classList.add('aeiou-green'); pill.textContent = '🏁 เข้าเส้นชัยแล้ว! สุดยอด!'; }
-      else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🔴 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
+      else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🚨 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
       else if (state.aeiouPhase === 'warn') { pill.classList.add('aeiou-warn'); pill.textContent = '🟡 ระวัง! เตรียมปล่อยนิ้ว!'; }
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
@@ -1588,18 +1602,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
       q('#mDashTitle').textContent = state.finished ? '🏁 เข้าเส้นชัยด่านนี้แล้ว!' : ('🏃 ' + state.dashTitle);
       q('#mDashTip').textContent = state.finished ? 'รอเพื่อนๆ หรือเตรียมลุยด่านต่อไป!' : state.dashTip;
-      const runBtnEl = q('#mDashRun');
-      if (runBtnEl) {
-        runBtnEl.dataset.dashStage = String(sid);
-        const runMeta = {
-          1: ['🌉💨', 'วิ่งข้ามสะพาน!'],
-          2: ['⚡💨', 'พุ่งฝ่าพายุ!'],
-          3: ['❄️💨', 'สไลด์น้ำแข็ง!'],
-          4: ['🔥💨', 'ซิ่งหนีระเบิด!']
-        };
-        const pair = runMeta[sid] || ['🏃💨', 'กดรัวเดินหน้า!'];
-        runBtnEl.innerHTML = `<span style="font-size:2.1rem;">${pair[0]}</span><span>${pair[1]}</span>`;
-      }
+      const dJoyEl = q('#mDashJoyBase');
+      if (dJoyEl) dJoyEl.dataset.dashStage = String(sid);
     }
     if (state.mode === 'relic_rush') {
       const pill = q('#mRelicCarry');
@@ -1608,8 +1612,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         pill.classList.toggle('has-rare', (state.relicRare || 0) > 0);
         if (total >= 3) pill.textContent = `🎒 เต็มแล้ว! (${total}/3${state.relicRare ? ' มีผลึกทอง!' : ''}) รีบไปฝากที่แท่นซ้าย–ขวา!`;
         else if (state.relicRare > 0) pill.textContent = `🌟 ถือผลึกทองอยู่! (${total}/3) ระวังโดนชน รีบฝากเลย!`;
-        else if (total > 0) pill.textContent = `💎 ถืออยู่: ${total} / 3 ชิ้น • นำไปฝากที่แท่นเพื่อรับแต้ม`;
-        else pill.textContent = '💎 ถืออยู่: 0 / 3 • เก็บผลึกแล้วนำไปฝากที่แท่น!';
+        else if (total > 0) pill.textContent = `💎 ถืออยู่: ${total} / 3 ชิ้น นำไปฝากที่แท่นเพื่อรับแต้ม`;
+        else pill.textContent = '💎 ถืออยู่: 0 / 3 เก็บผลึกแล้วนำไปฝากที่แท่น!';
       }
     }
     if (state.mode === 'trivia') renderMobileTriviaUi();
@@ -1626,25 +1630,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function renderMiniScoreDash() {
-    const el = q('#mScoreDash');
-    if (!el) return;
-    if (!state.joined || !Array.isArray(state.top3) || state.top3.length === 0) {
-      el.classList.add('hidden');
-      return;
-    }
-    const medals = ['🥇', '🥈', '🥉'];
-    const rows = state.top3.map((row, idx) => {
-      const isMe = row[0] === state.playerId;
-      return `<div class="msd-row ${isMe ? 'is-me' : ''}"><span>${medals[idx] || (idx + 1)} ${escapeHtml(row[1])}</span><strong class="tabular-num">${row[2]}</strong></div>`;
-    }).join('');
-    const myPts = (state.partyScore && state.partyState !== 'LOBBY') ? state.partyScore : (state.score || 0);
-    const myRankTxt = state.myRank > 0 ? ('#' + state.myRank) : '-';
-    el.innerHTML = `
-      <div class="msd-head">🏆 TOP 3</div>
-      ${rows}
-      <div class="msd-me"><span>คุณ (${myRankTxt})</span><strong class="tabular-num">${myPts}</strong></div>
-    `;
-    el.classList.remove('hidden');
+    // Removed per user request to keep player stage uncluttered
   }
 
   function renderMobileTriviaUi() {
@@ -1664,7 +1650,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       ? '<div class="m-trivia-elim">💥 ตกรอบแล้ว — ชมสดและเชียร์เพื่อนต่อได้เลย!</div>'
       : (isReveal
           ? `<div class="m-trivia-reveal">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</div>`
-          : `<div class="m-trivia-timer">⏱ เหลือ ${tr.timer || 0} วิ • กดเลือกคำตอบ (เปลี่ยนใจได้ก่อนหมดเวลา)</div>`);
+          : `<div class="m-trivia-timer">⏱ เหลือ ${tr.timer || 0} วิ กดเลือกคำตอบ (เปลี่ยนใจได้ก่อนหมดเวลา)</div>`);
 
     const btnsHtml = (qObj.choices || []).map((txt, idx) => {
       const picked = state.triviaPicked === idx;
@@ -1707,7 +1693,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-fj-locked-card">
           <div style="font-size:1.2rem;margin-bottom:4px;">${rv.isPractice ? '🧪 จบรอบทดลองแล้ว! (ไม่เก็บคะแนน)' : ('⚖️ เฉลยผลแล้ว! +' + (rv.gained || 0) + ' แต้ม')}</div>
           <div style="color:var(--warm-ivory);margin-bottom:6px;">มติทีม: ${escapeHtml(rv.verdictLabel || '')}</div>
-          <div style="font-size:0.78rem;color:var(--sun-gold-bright);">คะแนนทีม: ${rv.teamTotal || 0} • ${escapeHtml(rv.explanation || '')}</div>
+          <div style="font-size:0.78rem;color:var(--sun-gold-bright);">คะแนนทีม: ${rv.teamTotal || 0} ${escapeHtml(rv.explanation || '')}</div>
         </div>
       `;
       return;

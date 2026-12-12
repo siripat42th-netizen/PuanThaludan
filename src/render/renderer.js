@@ -100,46 +100,149 @@ function drawScene() {
   });
 }
 
+function computePlayfieldViewport(w, h, mode) {
+  const safeW = Math.max(1, w);
+  const safeH = Math.max(1, h);
+  const ar = safeW / safeH;
+  if (ar > 1.92) {
+    const vw = Math.round(safeH * 1.88);
+    return { x: Math.round((safeW - vw) / 2), y: 0, w: vw, h: safeH };
+  }
+  if (ar < 1.25) {
+    const targetAr = (mode === 'stage' || mode === 'dance') ? 1.15 : 1.42;
+    const isTallPortrait = safeH > safeW * 1.22;
+    const maxH = isTallPortrait ? Math.round(safeH * 0.58) : safeH;
+    const vh = Math.max(150, Math.round(Math.min(maxH, safeW / targetAr)));
+    const vy = isTallPortrait
+      ? Math.max(54, Math.round((safeH - vh) * 0.36))
+      : Math.round((safeH - vh) / 2);
+    return { x: 0, y: vy, w: safeW, h: vh };
+  }
+  return { x: 0, y: 0, w: safeW, h: safeH };
+}
+
+function drawFullBleedBackdropTo(c, w, h, world, mode, t) {
+  if (world.partyState === 'FINAL_RESULTS' || world.partyState === 'ROUND_RESULTS') {
+    const vbg = AssetLoader.getReady('bg_victory');
+    if (vbg) { drawCoverImageTo(c, vbg, 0, 0, w, h, 1); return; }
+    drawPartyStageBgTo(c, w, h, mode, t);
+    return;
+  }
+  if (mode === 'stage' || mode === 'dance') {
+    drawPartyStageBgTo(c, w, h, mode, t);
+  } else if (mode === 'aeiou') {
+    const a = world.aeiou || {};
+    const isRed = a.active && a.phase === 'red';
+    const bg = AssetLoader.getReady('bg_aeiou');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';
+      c.fillRect(0, 0, w, h);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, isRed ? '#38091a' : '#132436');
+      g.addColorStop(0.26, isRed ? '#4d1025' : '#1b384a');
+      g.addColorStop(0.27, '#274c3c'); g.addColorStop(1, '#19332a');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'dash') {
+    const d = world.dash || {};
+    const sid = Number(d.stageId) || 1;
+    const stInfo = DASH_STAGES[sid - 1] || DASH_STAGES[0];
+    const bg = AssetLoader.getReady(stInfo.bgKey);
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      c.fillStyle = sid === 3 ? 'rgba(12, 34, 62, 0.14)' : 'rgba(8, 12, 26, 0.18)';
+      c.fillRect(0, 0, w, h);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      if (sid === 1) { g.addColorStop(0, '#1e293b'); g.addColorStop(0.25, '#0f172a'); g.addColorStop(1, '#082f49'); }
+      else if (sid === 2) { g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.25, '#334155'); g.addColorStop(1, '#1e293b'); }
+      else if (sid === 3) { g.addColorStop(0, '#0c4a6e'); g.addColorStop(0.25, '#7dd3fc'); g.addColorStop(1, '#38bdf8'); }
+      else { g.addColorStop(0, '#450a0a'); g.addColorStop(0.25, '#431407'); g.addColorStop(1, '#292524'); }
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'relic_rush') {
+    const rel = world.relic || {};
+    const bg = AssetLoader.getReady('bg_relic_rush');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      if (rel.climaxTriggered || rel.climax) {
+        const pulse = HOST.reducedMotion ? 0.16 : (0.14 + Math.sin(t * 7) * 0.06);
+        const vg = c.createRadialGradient(w * 0.5, h * 0.54, w * 0.22, w * 0.5, h * 0.54, w * 0.65);
+        vg.addColorStop(0, 'rgba(241, 197, 106, 0)');
+        vg.addColorStop(1, `rgba(241, 197, 106, ${pulse.toFixed(3)})`);
+        c.fillStyle = vg;
+        c.fillRect(0, 0, w, h);
+      }
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#07122B'); g.addColorStop(0.35, '#13284F'); g.addColorStop(1, '#0A1C3A');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'trivia') {
+    const bg = AssetLoader.getReady('bg_trivia');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      if (w / Math.max(1, h) < 1.35) {
+        c.fillStyle = 'rgba(8, 13, 32, 0.42)';
+        c.fillRect(0, 0, w, h);
+      }
+    } else {
+      drawPartyStageBgTo(c, w, h, 'stage', t);
+    }
+  } else if (mode === 'fair_judgment') {
+    drawFairJudgmentBgTo(c, w, h, world.fair || {}, t, false);
+  }
+}
+
 function renderWorldToCanvas(c, w, h, world, opts = {}) {
   if (!c || !world) return;
   const isMobile = Boolean(opts.isMobileView);
+  const isMobaMode = Boolean(opts.isMobaMode);
   const highlightId = opts.highlightPlayerId || null;
   const mode = world.mode || 'stage';
   const t = Number(world.time) || 0;
 
   c.clearRect(0, 0, w, h);
+  drawFullBleedBackdropTo(c, w, h, world, mode, t);
 
-  if (world.partyState === 'FINAL_RESULTS' || world.partyState === 'ROUND_RESULTS') {
-    const vbg = AssetLoader.getReady('bg_victory');
-    if (vbg) drawCoverImageTo(c, vbg, 0, 0, w, h, 1);
-    else drawPartyStageBgTo(c, w, h, mode, t);
-  } else if (mode === 'stage' || mode === 'dance') drawPartyStageBgTo(c, w, h, mode, t);
-  else if (mode === 'aeiou') drawAeiouFieldBgTo(c, w, h, world.aeiou || {}, t, isMobile);
-  else if (mode === 'dash') drawDashFieldBgTo(c, w, h, world.dash || {}, t, isMobile);
-  else if (mode === 'relic_rush') drawRelicArenaBgTo(c, w, h, world.relic || {}, t, isMobile);
-  else if (mode === 'trivia') drawTriviaArenaBgTo(c, w, h, world.trivia || {}, t, isMobile);
-  else if (mode === 'fair_judgment') drawFairJudgmentBgTo(c, w, h, world.fair || {}, t, isMobile);
+  const vp = computePlayfieldViewport(w, h, mode);
+  const vw = vp.w, vh = vp.h;
+
+  // v2.2 APK 16:9 Proportion Fix: normalize sprite scale strictly against min(w/960, h/540)
+  const refUnit = Math.min(w / 960, h / 540);
+  const playRefUnit = Math.min(vw / 960, vh / 540);
+
+  c.save();
+  c.translate(vp.x, vp.y);
+
+  if (world.partyState !== 'FINAL_RESULTS' && world.partyState !== 'ROUND_RESULTS') {
+    if (mode === 'aeiou') drawAeiouFieldBgTo(c, vw, vh, world.aeiou || {}, t, isMobile);
+    else if (mode === 'dash') drawDashFieldBgTo(c, vw, vh, world.dash || {}, t, isMobile);
+    else if (mode === 'relic_rush') drawRelicArenaBgTo(c, vw, vh, world.relic || {}, t, isMobile);
+    else if (mode === 'trivia') drawTriviaArenaBgTo(c, vw, vh, world.trivia || {}, t, isMobile, w / Math.max(1, h) < 1.35);
+    else if (mode === 'fair_judgment' && isMobile) drawFairJudgmentBgTo(c, vw, vh, world.fair || {}, t, true);
+  }
 
   const players = (Array.isArray(world.players) ? world.players : []).filter(p => !p.spectating);
   const sorted = players.slice().sort((a, b) => (a.y || 0) - (b.y || 0));
   const lowFx = Boolean(opts.lowFx);
   const compact = sorted.length > 26 || isMobile;
-  // v2.2 APK 16:9 Proportion Fix: normalize sprite scale strictly against min(w/960, h/540)
-  const refUnit = Math.min(w / 960, h / 540);
   const baseScale = isMobile
-    ? Math.max(0.58, Math.min(0.92, refUnit * 1.04))
-    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, refUnit * 0.86)) : Math.max(0.62, Math.min(1.02, refUnit * 1.02)));
+    ? Math.max(0.50, Math.min(0.92, playRefUnit * 1.12))
+    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02)));
 
   if (!(mode === 'fair_judgment' && world.fair && world.fair.active)) {
-    sorted.forEach(p => drawCharacterTo(c, w, h, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
+    sorted.forEach(p => drawCharacterTo(c, vw, vh, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
   }
 
   const aeiou = world.aeiou || {};
   if (mode === 'aeiou' && aeiou.active && aeiou.monsterKey === 'octopus' && aeiou.phase === 'red') {
-    drawOctopusBeamTo(c, w, h, aeiou.beamX || 0.5);
+    drawOctopusBeamTo(c, vw, vh, aeiou.beamX || 0.5);
   }
-  if (mode === 'dash') drawDashForegroundTo(c, w, h, world.dash || {}, isMobile);
-  if (mode === 'relic_rush') drawRelicForegroundTo(c, w, h, world.relic || {}, t, isMobile);
+  if (mode === 'dash') drawDashForegroundTo(c, vw, vh, world.dash || {}, isMobile);
+  if (mode === 'relic_rush') drawRelicForegroundTo(c, vw, vh, world.relic || {}, t, isMobile);
 
   const rawParticles = Array.isArray(world.particles) ? world.particles : [];
   const maxMobParticles = lowFx ? 10 : 24;
@@ -147,7 +250,7 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   particles.forEach(pt => {
     c.globalAlpha = Math.max(0, (pt.life || 0) / (pt.maxLife || 1));
     c.fillStyle = pt.color || '#ffd43b';
-    c.beginPath(); c.arc(pt.x * w, pt.y * h, (pt.size || 3) * (isMobile ? 0.65 : 1), 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(pt.x * vw, pt.y * vh, (pt.size || 3) * (isMobile ? 0.65 : 1), 0, Math.PI * 2); c.fill();
   });
   c.globalAlpha = 1;
 
@@ -157,15 +260,16 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
     c.globalAlpha = Math.min(1, (pop.life || 0.5) / 0.4);
     c.font = isMobile ? '800 11px Kanit, sans-serif' : '800 17px Kanit, sans-serif';
     c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = isMobile ? 3 : 4;
-    c.strokeText(pop.text, pop.x * w, pop.y * h);
+    c.strokeText(pop.text, pop.x * vw, pop.y * vh);
     c.fillStyle = pop.color || '#ffd43b';
-    c.fillText(pop.text, pop.x * w, pop.y * h);
+    c.fillText(pop.text, pop.x * vw, pop.y * vh);
   });
   c.globalAlpha = 1;
 
-  // On Mobile Real-Time View, draw crisp stage HUD overlays (Dance Arrows / Countdown / Pause)
+  c.restore();
+
   if (isMobile) {
-    drawMobileLiveOverlays(c, w, h, world);
+    drawMobileLiveOverlays(c, w, h, world, isMobaMode);
   }
 }
 
@@ -196,20 +300,6 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
 }
 
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile) {
-  const isRed = a.active && a.phase === 'red';
-  const bg = AssetLoader.getReady('bg_aeiou');
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';
-    c.fillRect(0, 0, w, h);
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, isRed ? '#38091a' : '#132436');
-    g.addColorStop(0.26, isRed ? '#4d1025' : '#1b384a');
-    g.addColorStop(0.27, '#274c3c'); g.addColorStop(1, '#19332a');
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  }
-
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.fillRect(0, h * 0.24, w * 0.13, h * 0.76);
   drawFinishLineTo(c, w, h, 0.82, isMobile);
@@ -234,60 +324,128 @@ function drawFinishLineTo(c, w, h, normX, isMobile) {
 function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
   const sid = Number(d.stageId) || 1;
   const topY = h * 0.25;
-  const stInfo = DASH_STAGES[sid - 1] || DASH_STAGES[0];
-  const bg = AssetLoader.getReady(stInfo.bgKey);
+  const radiusUnit = Math.min(w, h * 1.75);
 
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    c.fillStyle = sid === 3 ? 'rgba(12, 34, 62, 0.22)' : 'rgba(8, 12, 26, 0.28)';
-    c.fillRect(0, topY, w, h - topY);
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    if (sid === 1) { g.addColorStop(0, '#1e293b'); g.addColorStop(0.25, '#0f172a'); g.addColorStop(1, '#082f49'); }
-    else if (sid === 2) { g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.25, '#334155'); g.addColorStop(1, '#1e293b'); }
-    else if (sid === 3) { g.addColorStop(0, '#0c4a6e'); g.addColorStop(0.25, '#7dd3fc'); g.addColorStop(1, '#38bdf8'); }
-    else { g.addColorStop(0, '#450a0a'); g.addColorStop(0.25, '#431407'); g.addColorStop(1, '#292524'); }
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  }
+  c.fillStyle = sid === 3 ? 'rgba(186, 230, 253, 0.16)' : 'rgba(10, 16, 36, 0.16)';
+  c.fillRect(0, topY, w, h - topY);
 
-  c.fillStyle = sid === 3 ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.40)';
-  c.fillRect(0, topY, w * 0.17, h - topY);
-  c.fillRect(w * 0.83, topY, w * 0.17, h - topY);
+  c.fillStyle = sid === 3 ? 'rgba(255,255,255,0.28)' : 'rgba(30, 41, 59, 0.40)';
+  c.fillRect(0, topY, w * 0.175, h - topY);
+  c.fillRect(w * 0.825, topY, w * 0.175, h - topY);
+  c.strokeStyle = 'rgba(241, 197, 106, 0.42)';
+  c.lineWidth = isMobile ? 1.5 : 2.2;
+  c.beginPath();
+  c.moveTo(w * 0.175, topY); c.lineTo(w * 0.175, h);
+  c.moveTo(w * 0.825, topY); c.lineTo(w * 0.825, h);
+  c.stroke();
 
   if (sid === 1 && Array.isArray(d.tiles)) {
+    c.save();
+    c.strokeStyle = 'rgba(120, 63, 24, 0.85)';
+    c.lineWidth = isMobile ? 3 : 5;
+    c.beginPath();
+    c.moveTo(w * 0.175, h * 0.275); c.lineTo(w * 0.825, h * 0.275);
+    c.moveTo(w * 0.175, h * 0.885); c.lineTo(w * 0.825, h * 0.885);
+    c.stroke();
+    c.strokeStyle = 'rgba(217, 155, 72, 0.55)';
+    c.lineWidth = isMobile ? 1 : 1.6;
+    c.beginPath();
+    c.moveTo(w * 0.175, h * 0.272); c.lineTo(w * 0.825, h * 0.272);
+    c.moveTo(w * 0.175, h * 0.882); c.lineTo(w * 0.825, h * 0.882);
+    c.stroke();
+    c.restore();
+
     d.tiles.forEach(tile => {
       const tx = tile.x * w, ty = tile.y * h, tw = tile.w * w, th = tile.h * h;
+      const pad = isMobile ? 1.8 : 2.6;
+      const rx = tx + pad, ry = ty + pad, rw = Math.max(4, tw - pad * 2), rh = Math.max(4, th - pad * 2);
+
       if (tile.state === 'broken') {
-        c.fillStyle = 'rgba(3, 7, 18, 0.86)';
-        c.fillRect(tx + 2, ty + 2, tw - 4, th - 4);
-        c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 1.5 : 2.5;
-        c.strokeRect(tx + 2, ty + 2, tw - 4, th - 4);
+        // See-through open-air broken gap (no dark black boxes/circles!)
+        c.save();
+        c.fillStyle = 'rgba(15, 28, 52, 0.14)';
+        c.beginPath(); safeRoundRect(c, rx, ry, rw, rh, 5); c.fill();
+
+        const splW = Math.max(3, Math.min(8, rw * 0.11));
+        c.fillStyle = 'rgba(124, 65, 24, 0.82)';
+        c.fillRect(rx, ry + rh * 0.14, splW, rh * 0.24);
+        c.fillRect(rx, ry + rh * 0.62, splW * 0.85, rh * 0.22);
+        c.fillRect(rx + rw - splW, ry + rh * 0.20, splW, rh * 0.22);
+        c.fillRect(rx + rw - splW * 0.85, ry + rh * 0.58, splW * 0.85, rh * 0.24);
+
+        c.setLineDash([4, 4]);
+        c.strokeStyle = 'rgba(253, 224, 155, 0.48)';
+        c.lineWidth = isMobile ? 1.2 : 1.6;
+        c.beginPath(); safeRoundRect(c, rx + 1, ry + 1, rw - 2, rh - 2, 5); c.stroke();
+        c.setLineDash([]);
+        c.restore();
       } else {
-        const amp = HOST.reducedMotion ? 0 : (isMobile ? 3 : 6);
-        const jx = tile.state === 'shaking' ? (Math.sin(t * 50 + tx) * amp * 0.5) : 0;
-        const jy = tile.state === 'shaking' ? (Math.cos(t * 55 + ty) * amp * 0.5) : 0;
-        const plankImg = AssetLoader.getReady(tile.state === 'shaking' ? 'obs_plank_crack' : 'obs_plank_solid');
-        if (plankImg) {
-          c.drawImage(plankImg, tx + 1 + jx, ty + 1 + jy, tw - 2, th - 2);
+        const shaking = tile.state === 'shaking';
+        const amp = HOST.reducedMotion ? 0 : (isMobile ? 2.4 : 4.5);
+        const jx = shaking ? (Math.sin(t * 50 + tx) * amp * 0.5) : 0;
+        const jy = shaking ? (Math.cos(t * 55 + ty) * amp * 0.5) : 0;
+        const px = rx + jx, py = ry + jy;
+
+        c.save();
+        c.fillStyle = 'rgba(58, 28, 10, 0.88)';
+        c.beginPath(); safeRoundRect(c, px, py + 3, rw, rh, 6); c.fill();
+
+        const wg = c.createLinearGradient(px, py, px, py + rh);
+        if (shaking) {
+          wg.addColorStop(0, '#e58e26');
+          wg.addColorStop(0.5, '#c26518');
+          wg.addColorStop(1, '#8c3f0e');
         } else {
-          c.fillStyle = tile.state === 'shaking' ? 'rgba(217, 119, 6, 0.94)' : 'rgba(146, 64, 14, 0.88)';
-          c.strokeStyle = tile.state === 'shaking' ? '#fef08a' : '#451a03';
-          c.lineWidth = isMobile ? 1.5 : 2.5;
-          c.fillRect(tx + 1.5 + jx, ty + 1.5 + jy, tw - 3, th - 3);
-          c.strokeRect(tx + 1.5 + jx, ty + 1.5 + jy, tw - 3, th - 3);
+          wg.addColorStop(0, '#c68346');
+          wg.addColorStop(0.5, '#9f5e2a');
+          wg.addColorStop(1, '#75401a');
         }
+        c.fillStyle = wg;
+        c.strokeStyle = shaking ? '#fde047' : '#4a250d';
+        c.lineWidth = shaking ? (isMobile ? 1.8 : 2.5) : (isMobile ? 1.2 : 1.8);
+        c.beginPath(); safeRoundRect(c, px, py, rw, rh - 2, 6); c.fill(); c.stroke();
+
+        c.strokeStyle = 'rgba(62, 28, 8, 0.45)';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(px + 2, py + rh * 0.33); c.lineTo(px + rw - 2, py + rh * 0.33);
+        c.moveTo(px + 2, py + rh * 0.66); c.lineTo(px + rw - 2, py + rh * 0.66);
+        c.stroke();
+
+        c.strokeStyle = 'rgba(255, 232, 185, 0.28)';
+        c.beginPath();
+        c.moveTo(px + 4, py + 2.5); c.lineTo(px + rw - 4, py + 2.5);
+        c.stroke();
+
+        const riv = isMobile ? 1.5 : 2.1;
+        c.fillStyle = '#3b2010';
+        [[px + 5, py + 5], [px + rw - 5, py + 5], [px + 5, py + rh - 7], [px + rw - 5, py + rh - 7]].forEach(([nx, ny]) => {
+          c.beginPath(); c.arc(nx, ny, riv, 0, Math.PI * 2); c.fill();
+        });
+
+        if (shaking) {
+          c.strokeStyle = '#fef08a';
+          c.lineWidth = isMobile ? 1.5 : 2.2;
+          c.beginPath();
+          c.moveTo(px + rw * 0.25, py + 2);
+          c.lineTo(px + rw * 0.46, py + rh * 0.38);
+          c.lineTo(px + rw * 0.38, py + rh * 0.64);
+          c.lineTo(px + rw * 0.68, py + rh - 4);
+          c.stroke();
+        }
+        c.restore();
       }
     });
   }
 
   if (sid === 2 && Array.isArray(d.shelters)) {
     d.shelters.forEach(s => {
-      const sx = s.x * w, sy = s.y * h, sr = s.r * w;
+      const sx = s.x * w, sy = s.y * h, sr = s.r * radiusUnit;
       c.fillStyle = 'rgba(34,197,94,0.24)';
       c.fillRect(sx - w * 0.08, sy - sr, w * 0.08, sr * 2);
       const rockImg = AssetLoader.getReady('obs_shelter_rock');
       if (rockImg) {
-        c.drawImage(rockImg, sx - sr * 0.85, sy - sr * 1.15, sr * 1.7, sr * 2.3);
+        c.drawImage(rockImg, sx - sr * 0.95, sy - sr * 1.15, sr * 1.9, sr * 2.3);
       } else {
         c.fillStyle = '#475569'; c.strokeStyle = '#e2e8f0'; c.lineWidth = isMobile ? 2 : 3;
         c.beginPath(); safeRoundRect(c, sx - sr * 0.45, sy - sr, sr * 0.9, sr * 2, isMobile ? 6 : 12); c.fill(); c.stroke();
@@ -304,7 +462,7 @@ function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
     }
     if (Array.isArray(d.iceBlocks)) {
       d.iceBlocks.forEach(ob => {
-        const ox = ob.x * w, oy = ob.y * h, or = ob.r * w;
+        const ox = ob.x * w, oy = ob.y * h, or = ob.r * radiusUnit;
         const iceImg = AssetLoader.getReady(ob.kind === '⛄' ? 'obs_snowman' : 'obs_ice_crystal');
         if (iceImg) {
           c.drawImage(iceImg, ox - or * 1.2, oy - or * 1.2, or * 2.4, or * 2.4);
@@ -320,9 +478,9 @@ function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
 
   if (sid === 4 && Array.isArray(d.bombs)) {
     d.bombs.forEach(bm => {
-      const bx = bm.x * w, by = bm.y * h, br = bm.r * w;
+      const bx = bm.x * w, by = bm.y * h, br = bm.r * radiusUnit;
       if (!bm.exploded) {
-        c.fillStyle = 'rgba(239,68,68,0.30)'; c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 2 : 3;
+        c.fillStyle = 'rgba(239,68,68,0.24)'; c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 2 : 3;
         c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill(); c.stroke();
         const prog = Math.max(0.1, (bm.fuse || 0.5) / 1.35);
         c.strokeStyle = '#fef08a'; c.lineWidth = isMobile ? 1.5 : 2.5;
@@ -376,8 +534,9 @@ function drawDashForegroundTo(c, w, h, d, isMobile) {
     }
   }
   if (sid === 4 && Array.isArray(d.boulders)) {
+    const radiusUnit = Math.min(w, h * 1.75);
     d.boulders.forEach(b => {
-      const bx = b.x * w, by = b.y * h, br = b.r * w;
+      const bx = b.x * w, by = b.y * h, br = b.r * radiusUnit;
       c.save(); c.translate(bx, by); c.rotate(b.rot || 0);
       const bldImg = AssetLoader.getReady('obs_boulder');
       if (bldImg) {
@@ -521,7 +680,7 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
     const sprW = 68 * scale * modelScale;
     const sprH = 76 * scale * modelScale;
     c.save();
-    if ((p.facing || 1) < 0 && mode === 'stage') c.scale(-1, 1);
+    if ((p.facing || 1) < 0 && (mode === 'stage' || mode === 'dash' || mode === 'relic_rush')) c.scale(-1, 1);
     c.drawImage(bodyImg, -sprW / 2, -sprH + 14 * scale, sprW, sprH);
     c.restore();
   } else {
@@ -622,16 +781,15 @@ function drawChatBubbleTo(c, px, topY, text, isMobile) {
 }
 
 
-function drawMobileLiveOverlays(c, w, h, world) {
-  // Show live Dance arrow sequence right inside the real-time mobile stage!
+function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
   if (world.mode === 'dance' && world.dance && world.dance.active && Array.isArray(world.dance.seq) && world.dance.seq.length) {
     const seq = world.dance.seq;
-    const chipSz = Math.min(28, Math.max(20, (w - 40) / (seq.length + 1.5)));
+    const chipSz = Math.min(30, Math.max(20, (w - 48) / (seq.length + 1.6)));
     const gap = 6;
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
     const boxW = Math.max(totalW + 24, 150);
-    const boxH = chipSz + 26;
-    const bx = (w - boxW) / 2, by = 6;
+    const boxH = chipSz + 24;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 54 : 38;
 
     c.save();
     c.fillStyle = 'rgba(12, 14, 34, 0.88)';
@@ -701,26 +859,6 @@ function drawMobileLiveOverlays(c, w, h, world) {
 }
 
 function drawRelicArenaBgTo(c, w, h, rel, t, isMobile) {
-  const bg = AssetLoader.getReady('bg_relic_rush');
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    if (rel.climaxTriggered || rel.climax) {
-      const pulse = HOST.reducedMotion ? 0.16 : (0.14 + Math.sin(t * 7) * 0.06);
-      const vg = c.createRadialGradient(w * 0.5, h * 0.54, w * 0.22, w * 0.5, h * 0.54, w * 0.65);
-      vg.addColorStop(0, 'rgba(241, 197, 106, 0)');
-      vg.addColorStop(1, `rgba(241, 197, 106, ${pulse.toFixed(3)})`);
-      c.fillStyle = vg;
-      c.fillRect(0, 0, w, h);
-    }
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#07122B');
-    g.addColorStop(0.35, '#13284F');
-    g.addColorStop(1, '#0A1C3A');
-    c.fillStyle = g;
-    c.fillRect(0, 0, w, h);
-  }
-
   const portals = Array.isArray(rel.portals) ? rel.portals : [];
   portals.forEach(pt => {
     const px = pt.x * w, py = pt.y * h;
@@ -867,17 +1005,23 @@ function drawFairJudgmentBgTo(c, w, h, fair, t, isMobile) {
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const msg = fair.phase === 'reveal'
       ? '✨ เฉลยข้อเท็จจริงครบทุกด้านบนจอใหญ่!'
-      : `⚖️ ลงมติแล้ว ${fair.votedCount || 0}/${fair.totalVoters || 0} คน • เหลือ ${fair.timer || 0} วิ`;
+      : `⚖️ ลงมติแล้ว ${fair.votedCount || 0}/${fair.totalVoters || 0} คน เหลือ ${fair.timer || 0} วิ`;
     c.fillText(msg, w * 0.5, h - bh / 2 - 34);
     c.restore();
   }
 }
 
 
-function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile) {
-  const bg = AssetLoader.getReady('bg_trivia');
-  if (bg) drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-  else drawPartyStageBgTo(c, w, h, 'stage', t);
+function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile, fitNarrow = false) {
+  if (fitNarrow) {
+    const bg = AssetLoader.getReady('bg_trivia');
+    if (bg) {
+      c.save();
+      c.beginPath(); safeRoundRect(c, 2, 2, w - 4, h - 4, 12); c.clip();
+      drawCoverImageTo(c, bg, 0, 0, w, h, 0.96);
+      c.restore();
+    }
+  }
 
   const letters = ['A', 'B', 'C', 'D'];
   const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'];

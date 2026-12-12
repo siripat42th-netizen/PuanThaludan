@@ -5171,6 +5171,242 @@ html.android-apk .moba-dance-cross .orb-up    { top: 0;    left: 58px; }
 html.android-apk .moba-dance-cross .orb-down  { bottom: 0; left: 58px; }
 html.android-apk .moba-dance-cross .orb-left  { top: 58px; left: 0; }
 html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
+
+/* ============================================================================
+   v2.2.2 — User Fullscreen 100% Fix, Dance D-Pad Bottom-Right Fix,
+            Dash 360° Joystick, Clean Topbar & No Top-3 Clutter
+   ============================================================================ */
+
+/* 1) Override legacy #mobileStandalone landscape split (54%) & max-height (270px) in fullscreen */
+#mobileStandalone .mobile-shell.moba-mode,
+#mobileStandalone .mobile-shell.moba-mode.moba-landscape-native,
+#mobileStandalone .mobile-shell.moba-mode.moba-rotated {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .ctrl-area {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .m-live-wrap,
+#mobileStandalone .mobile-shell.moba-mode .m-live-wrap.expanded {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode #mLiveCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+#mobileStandalone .mobile-shell.moba-mode .m-controls-pane {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 50 !important;
+}
+
+/* 2) Permanently hide Top-3 Score Dashboard on player screen */
+.m-score-dash,
+#mScoreDash {
+  display: none !important;
+}
+
+/* 3) Fix Dance Cross D-Pad jumping to top-left (clear inset:0 from .dance-pad!) */
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad {
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  width: 196px !important;
+  height: 196px !important;
+  max-width: 196px !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 70 !important;
+}
+
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .dance-btn {
+  position: absolute !important;
+  width: 68px !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  pointer-events: auto !important;
+}
+
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-up    { top: 0 !important;    left: 64px !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-down  { bottom: 0 !important; left: 64px !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-left  { top: 64px !important; left: 0 !important; }
+.mobile-shell.moba-mode #mModeDance .dance-pad.dance-cross-pad .arrow-right { top: 64px !important; right: 0 !important; }
+
+.mobile-shell.moba-mode #mDanceTitle {
+  top: auto !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+  transform: none !important;
+  max-width: calc(100vw - 236px) !important;
+  white-space: normal !important;
+  text-align: left !important;
+  font-size: 0.76rem !important;
+  z-index: 65 !important;
+}
+
+.mobile-shell.moba-mode #mDanceProg {
+  top: calc(max(6px, env(safe-area-inset-top)) + 108px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 65 !important;
+}
+
+/* Portrait fullscreen Dance D-Pad: center cleanly near bottom */
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad {
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(22px, env(safe-area-inset-bottom)) !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mDanceTitle {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 206px) !important;
+  max-width: calc(100vw - 28px) !important;
+  text-align: center !important;
+}
+
+/* 4) Dash 360° Joystick — MMORPG Gold Ring & Knob, Left-Bottom in Fullscreen */
+.dash-joy-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.mobile-shell.moba-mode #mModeDash .dash-joy-wrap {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+}
+
+.mobile-shell.moba-mode #mModeDash #mDashJoyBase {
+  position: fixed !important;
+  left: max(20px, env(safe-area-inset-left)) !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  width: 126px !important;
+  height: 126px !important;
+  opacity: 0.9 !important;
+  pointer-events: auto !important;
+  background: url('assets/ui/ui_joy_mmorpg_ring.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-shell.moba-mode #mModeDash #mDashJoyKnob,
+#mDashJoyKnob {
+  background: url('assets/ui/ui_joy_mmorpg_knob.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+#mDashJoyBase {
+  background: url('assets/ui/ui_joy_mmorpg_ring.png') center center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDash #mDashJoyBase {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(28px, env(safe-area-inset-bottom)) !important;
+  width: 138px !important;
+  height: 138px !important;
+}
+
+/* 5) Prevent Top Bar right-edge clipping on Portrait & Small Screens */
+.mobile-shell.moba-mode .m-moba-topbar {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-shell.moba-mode .m-moba-top-left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.mobile-shell.moba-mode .m-moba-top-right {
+  flex: 0 0 auto !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-pill {
+  font-size: 0.68rem !important;
+  padding: 3px 7px !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-pill.live {
+  display: none !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-hud-btn {
+  min-width: 34px !important;
+  min-height: 36px !important;
+  padding: 3px 7px !important;
+  font-size: 0.78rem !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native .m-moba-exit-safe {
+  min-width: 40px !important;
+  min-height: 36px !important;
+  padding: 4px 9px !important;
+  font-size: 0.74rem !important;
+}
+
 </style>
 </head>
 <body>
@@ -5867,7 +6103,7 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
     <p class="modal-sub">กรุณากรอกรหัสผ่านพิธีกรเพื่อเปิดห้องเกม (ผู้เล่นทั่วไปเข้าเล่นผ่านลิงก์ห้องหรือคิวอาร์โค้ดได้ทันที)</p>
     <input class="input-box privacy-pass-input" id="hostGatePassInput" type="password" maxlength="64" placeholder="กรอกรหัสผ่านพิธีกร..." autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();PrivacyGate.submitHostPass();}" />
     <label class="chk-label" style="justify-content:center;margin:6px 0 10px;">
-      <input type="checkbox" id="hostGateRemember" checked />
+      <input type="checkbox" id="hostGateRemember" />
       จำเครื่องนี้ไว้ 24 ชั่วโมง
     </label>
     <div class="privacy-err hidden" id="hostGateError"></div>
@@ -7944,10 +8180,10 @@ const MONSTERS = {
 };
 
 const DASH_STAGES = [
-  { id: 1, title: 'ด่าน 1: สะพานไม้ผุ', emoji: '🌉', bgKey: 'bg_dash_1', bgmKey: 'dash_1', tip: 'ระวังแผ่นไม้สั่นแล้วพัง! กดหลบขึ้น–ลงอย่าให้ตกหลุม' },
-  { id: 2, title: 'ด่าน 2: พายุลมแรง', emoji: '🌪️', bgKey: 'bg_dash_2', bgmKey: 'dash_2', tip: 'พายุพัดถอยหลัง! กดรัวต้านลมหรือหลบหลังกำบังหิน' },
-  { id: 3, title: 'ด่าน 3: ลานน้ำแข็งลื่น', emoji: '🧊', bgKey: 'bg_dash_3', bgmKey: 'dash_3', tip: 'พื้นลื่นหยุดยาก! กะจังหวะหลบแท่งน้ำแข็งล่วงหน้า' },
-  { id: 4, title: 'ด่าน 4: ดงหินกลิ้งและระเบิด', emoji: '💣', bgKey: 'bg_dash_4', bgmKey: 'dash_4', tip: 'ซิกแซกหลบหินกลิ้งสวนทาง และวงแดงระเบิดจากฟ้า!' }
+  { id: 1, title: 'ด่าน 1: สะพานไม้ผุ', emoji: '🌉', bgKey: 'bg_dash_1', bgmKey: 'dash_1', tip: 'บังคับจอยสติ๊กหลบแผ่นไม้สั่นและช่องขาด อย่าให้ตกหลุม!' },
+  { id: 2, title: 'ด่าน 2: พายุลมแรง', emoji: '🌪️', bgKey: 'bg_dash_2', bgmKey: 'dash_2', tip: 'พายุพัดถอยหลัง! บังคับจอยต้านลมหรือหลบหลังกำบังหิน' },
+  { id: 3, title: 'ด่าน 3: ลานน้ำแข็งลื่น', emoji: '🧊', bgKey: 'bg_dash_3', bgmKey: 'dash_3', tip: 'พื้นน้ำแข็งลื่น! บังคับจอยกะจังหวะหลบแท่งน้ำแข็งล่วงหน้า' },
+  { id: 4, title: 'ด่าน 4: ดงหินกลิ้งและระเบิด', emoji: '💣', bgKey: 'bg_dash_4', bgmKey: 'dash_4', tip: 'บังคับจอยซิกแซกหลบหินกลิ้งสวนทางและวงระเบิดจากฟ้า!' }
 ];
 
 const GAME_CATALOG = {
@@ -7967,9 +8203,9 @@ const GAME_CATALOG = {
     hostKeys: '⌨️ พิธีกร: กดเลข 1-4 หรือแตะแผ่นป้าย A-D เพื่อเลือกคำตอบ • Esc พักเกม'
   },
   dash: {
-    key: 'dash', title: 'เกมวิ่งฝ่าด่าน (ครบ 4 ด่าน)', icon: '🏃',
-    desc: 'กดรัวเพื่อวิ่งข้ามสะพานไม้ พายุ ลานน้ำแข็ง และดงระเบิด!',
-    hostKeys: '⌨️ พิธีกร: กดรัว Space หรือ → / D เพื่อวิ่ง • ↑↓ หรือ W/S หลบ • Esc พักเกม'
+    key: 'dash', title: 'เกมวิ่งฝ่าด่านข้ามฟาก', icon: '🏃',
+    desc: 'บังคับจอยสติ๊กวิ่งฝ่า 4 ด่านสุดโหดให้ถึงเส้นชัยก่อนใคร!',
+    hostKeys: '⌨️ พิธีกร: ลูกศร ↑↓←→ หรือ W/A/S/D บังคับวิ่งฝ่าด่าน • Esc พักเกม'
   },
   relic_rush: {
     key: 'relic_rush', title: 'ชิงผลึกข้ามมิติ', icon: '💎',
@@ -9295,7 +9531,7 @@ const RoomService = {
       chatText: '', chatTimer: 0,
       holding: false, alive: true, finished: false, finishRank: 0,
       flyVx: 0, flyVy: 0, flySpin: 0, flyAngle: 0,
-      dashVx: 0, dashVy: 0, dashDirY: 0, stunTimer: 0, fallingTimer: 0,
+      dashVx: 0, dashVy: 0, dashDirX: 0, dashDirY: 0, stunTimer: 0, fallingTimer: 0,
       botTimer: Math.random() * 2, botTargetX: 0.5, botTargetY: 0.6,
       botStepIdx: 0, botNextPress: 0, botReactionDelay: reactDelay,
       botDashTapTimer: dashTap,
@@ -10397,7 +10633,7 @@ const HostInputAdapter = {
     const hp = this.getHostPlayer();
     if (!hp) return;
     if (PartyDirector.isInputLocked()) {
-      hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirY = 0;
+      hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirX = 0; hp.dashDirY = 0;
       return;
     }
 
@@ -10415,8 +10651,10 @@ const HostInputAdapter = {
     } else if (HOST.mode === 'aeiou') {
       this.dispatch({ type: 'aeiou_hold', holding: action });
     } else if (HOST.mode === 'dash') {
-      const dirY = (down ? 1 : 0) - (up ? 1 : 0);
-      this.dispatch({ type: 'dash_steer', dirY });
+      const dx = (right ? 1 : 0) - (left ? 1 : 0);
+      const dy = (down ? 1 : 0) - (up ? 1 : 0);
+      const len = Math.hypot(dx, dy);
+      this.dispatch({ type: 'dash_move', dx: len > 0 ? dx / len : 0, dy: len > 0 ? dy / len : 0 });
     } else if (HOST.mode === 'relic_rush') {
       const dx = (right ? 1 : 0) - (left ? 1 : 0);
       const dy = (down ? 1 : 0) - (up ? 1 : 0);
@@ -10429,7 +10667,7 @@ const HostInputAdapter = {
     this.heldKeys.clear();
     const hp = this.getHostPlayer();
     if (!hp) return;
-    hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirY = 0;
+    hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirX = 0; hp.dashDirY = 0;
   },
 
   onKeyDown(e) {
@@ -10539,12 +10777,12 @@ const HostInputAdapter = {
         prev.aeiouHold = hold;
       }
     } else if (HOST.mode === 'dash') {
-      const dirY = (dDown ? 1 : 0) - (dUp ? 1 : 0);
-      if (dirY !== (prev.dashDirY || 0)) {
-        this.dispatch({ type: 'dash_steer', dirY });
-        prev.dashDirY = dirY;
+      const gdx = ax !== 0 ? ax : ((dRight ? 1 : 0) - (dLeft ? 1 : 0));
+      const gdy = ay !== 0 ? ay : ((dDown ? 1 : 0) - (dUp ? 1 : 0));
+      if (gdx !== 0 || gdy !== 0 || prev.hadDashAxis) {
+        this.dispatch({ type: 'dash_move', dx: gdx, dy: gdy });
+        prev.hadDashAxis = (gdx !== 0 || gdy !== 0);
       }
-      if (btnA && !prev.btnA) this.dispatch({ type: 'dash_tap' });
     } else if (HOST.mode === 'relic_rush') {
       if (ax !== 0 || ay !== 0 || prev.hadAxis) {
         this.dispatch({ type: 'relic_move', dx: ax, dy: ay });
@@ -11192,13 +11430,13 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
   'move', 'jump', 'cheer',
-  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer',
+  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
 const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
-const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
+const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
 const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
@@ -11400,6 +11638,11 @@ function validateIncomingMessage(msg) {
   } else if (msg.type === 'dash_steer') {
     if (typeof msg.dirY !== 'number' || !Number.isFinite(msg.dirY)) return null;
     clean.dirY = Math.max(-1, Math.min(1, msg.dirY));
+  } else if (msg.type === 'dash_move') {
+    if (typeof msg.dx !== 'number' || typeof msg.dy !== 'number') return null;
+    if (!Number.isFinite(msg.dx) || !Number.isFinite(msg.dy)) return null;
+    clean.dx = Math.max(-1, Math.min(1, msg.dx));
+    clean.dy = Math.max(-1, Math.min(1, msg.dy));
   } else if (msg.type === 'relic_move') {
     if (typeof msg.dx !== 'number' || typeof msg.dy !== 'number') return null;
     if (!Number.isFinite(msg.dx) || !Number.isFinite(msg.dy)) return null;
@@ -11413,9 +11656,9 @@ function validateIncomingMessage(msg) {
     clean.choiceId = cid;
     clean.reasonId = rid;
   } else if (msg.type === 'trivia_answer') {
-    const ci = Number(rawMsg.choiceIdx);
+    const ci = Number(msg.choiceIdx);
     if (!Number.isInteger(ci) || ci < 0 || ci > 3) return null;
-    msg.choiceIdx = ci;
+    clean.choiceIdx = ci;
   } else if (msg.type === 'chat_msg') {
     if (typeof msg.text !== 'string') return null;
     const cleanTxt = sanitizeChatText(msg.text);
@@ -11435,7 +11678,7 @@ function isActionAllowedInCurrentPhase(msgType) {
   if (STAGE_MSG_TYPES.has(msgType)) return HOST.mode === 'stage';
   if (msgType === 'dance_input') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
   if (msgType === 'aeiou_hold') return HOST.mode === 'aeiou' && HOST.aeiou.active;
-  if (msgType === 'dash_tap' || msgType === 'dash_steer') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
+  if (msgType === 'dash_tap' || msgType === 'dash_steer' || msgType === 'dash_move') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
   if (msgType === 'relic_move' || msgType === 'relic_dash') return HOST.mode === 'relic_rush' && HOST.relic.active && HOST.relic.phase === 'play';
   if (msgType === 'trivia_answer') return HOST.mode === 'trivia' && HOST.trivia && HOST.trivia.active && HOST.trivia.phase === 'question';
   if (msgType === 'fj_vote' || msgType === 'fj_ping_topic') return HOST.mode === 'fair_judgment' && HOST.fair.active && HOST.fair.phase === 'deliberate';
@@ -11519,7 +11762,7 @@ const NetworkAdapter = {
         const lastSeen = p.lastSeenAt || 0;
         if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
           p.connected = false;
-          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
           Diagnostics.silentDropCount++;
           Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
           changedRoster = true;
@@ -11707,7 +11950,7 @@ const NetworkAdapter = {
       const p = HOST.players.get(pid);
       if (p) {
         p.connected = false;
-        p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+        p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
         Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (เก็บคะแนนไว้รอเชื่อมใหม่)');
         if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
       }
@@ -11980,7 +12223,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
 
   if (msg.type === 'leave') {
     p.connected = false;
-    p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+    p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
     NetworkAdapter.unbindConnection(connPeer);
     Diagnostics.log('LEAVE', p.name + ' ออกจากห้อง');
     broadcastLiveFrameNow();
@@ -12849,7 +13092,7 @@ function layoutDashStart() {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
     p.x = 0.06 + (i % 3) * 0.022;
     p.y = 0.30 + rowFrac * 0.56;
-    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirY = 0;
+    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirX = 0; p.dashDirY = 0;
     p.alive = true; p.finished = false; p.finishRank = 0;
     p.stunTimer = 0; p.fallingTimer = 0; p.pose = 'idle'; p.flyAngle = 0;
   });
@@ -13065,25 +13308,20 @@ function updateDash(dt) {
       HOST.players.forEach(op => { if (!op.spectating && op.x > leadX) leadX = op.x; });
       const behindBoost = (pers.key === 'rival' && (leadX - p.x) > 0.14) ? 0.86 : 1.0;
 
-      p.botDashTapTimer -= dt;
-      if (p.botDashTapTimer <= 0) {
-        const shelteredNow = (sid === 2 && d.windPhase === 'gust') && d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.016));
-        if (!shelteredNow) {
-          handleDashTap(p);
-        }
-        const burstFactor = p.botBurstTimer > 0 ? 0.82 : (p.botStamina < 0.45 ? 1.24 : 1.0);
-        const clutchFactor = isFinalStretch ? (1 - pers.clutchBoost * 0.42) : 1.0;
-        const baseTap = bp.dashTapMin + Math.random() * (bp.dashTapMax - bp.dashTapMin);
-        p.botDashTapTimer = Math.max(0.085, baseTap * pers.tapBurstMult * burstFactor * clutchFactor * behindBoost);
-      }
-
+      const shelteredNow = (sid === 2 && d.windPhase === 'gust') && d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.016));
+      const burstBoost = p.botBurstTimer > 0 ? 1.08 : (p.botStamina < 0.45 ? 0.76 : 0.90);
+      const clutchBoost = isFinalStretch ? (1 + pers.clutchBoost * 0.18) : 1.0;
+      const rivalBoost = behindBoost < 1 ? 1.08 : 1.0;
+      let desiredDirX = shelteredNow ? 0 : Math.min(0.98, 0.78 * burstBoost * clutchBoost * rivalBoost);
       let desiredDirY = 0;
+
       const willDodge = Math.random() < Math.min(0.99, bp.dashDodgeChance + (isFinalStretch ? pers.clutchBoost * 0.15 : 0));
       if (willDodge) {
         if (sid === 1) {
           const ahead = d.tiles.find(t => (p.x + 0.05) >= t.x && (p.x + 0.05) <= t.x + t.w && p.y >= t.y && p.y <= t.y + t.h);
           if (ahead && ahead.state !== 'solid') {
             desiredDirY = p.y > 0.58 ? -1 : 1;
+            desiredDirX = 0.28;
             if (ahead.state === 'broken') botEmote(p, 'panics', '#fda4af', 0.12);
           }
         } else if (sid === 2 && (d.windPhase === 'warn' || d.windPhase === 'gust')) {
@@ -13095,32 +13333,43 @@ function updateDash(dt) {
           if (bestS && bestD < 0.26) desiredDirY = Math.abs(bestS.y - p.y) > 0.018 ? Math.sign(bestS.y - p.y) : 0;
         } else if (sid === 3) {
           const obs = d.iceBlocks.find(ob => ob.x > p.x - 0.01 && ob.x - p.x < 0.18 && Math.abs(ob.y - p.y) < 0.062);
-          if (obs) desiredDirY = p.y < obs.y ? -1 : 1;
+          if (obs) { desiredDirY = p.y < obs.y ? -1 : 1; desiredDirX = 0.45; }
         } else if (sid === 4) {
           const b = d.boulders.find(bl => bl.x > p.x && bl.x - p.x < 0.22 && Math.abs(bl.y - p.y) < 0.062);
-          if (b) desiredDirY = p.y < b.y ? -1 : 1;
+          if (b) { desiredDirY = p.y < b.y ? -1 : 1; desiredDirX = 0.45; }
           const bm = d.bombs.find(bm => !bm.exploded && Math.hypot(bm.x - p.x, bm.y - p.y) < bm.r + 0.055);
           if (bm) {
             desiredDirY = p.y < bm.y ? -1 : 1;
+            desiredDirX = p.x < bm.x ? -0.35 : 0.75;
             if (bm.fuse < 0.55) botEmote(p, 'panics', '#fb923c', 0.16);
           }
         }
       }
-      // Slight natural wandering micro-drift when no immediate hazard
       if (desiredDirY === 0 && pers.key === 'joker' && Math.random() < 0.06) {
         desiredDirY = Math.random() < 0.5 ? -0.5 : 0.5;
       }
+      p.dashDirX = desiredDirX;
       p.dashDirY = desiredDirY;
     }
 
+    const dirX = Math.max(-1, Math.min(1, Number(p.dashDirX) || 0));
+    const dirY = Math.max(-1, Math.min(1, Number(p.dashDirY) || 0));
+    if (Math.abs(dirX) > 0.08) p.facing = dirX > 0 ? 1 : -1;
+
     if (sid === 3) {
-      p.dashVx *= Math.pow(0.68, dt);
-      p.dashVy += p.dashDirY * 0.42 * dt;
-      p.dashVy *= Math.pow(0.32, dt);
+      p.dashVx += dirX * 0.44 * dt;
+      p.dashVx *= Math.pow(0.28, dt);
+      p.dashVx = Math.max(-0.22, Math.min(0.24, p.dashVx));
+      p.dashVy += dirY * 0.44 * dt;
+      p.dashVy *= Math.pow(0.28, dt);
       p.dashVy = Math.max(-0.24, Math.min(0.24, p.dashVy));
     } else {
-      p.dashVx *= Math.pow(0.06, dt);
-      p.dashVy = p.dashDirY * 0.21;
+      if (Math.abs(dirX) > 0.02) {
+        p.dashVx = dirX * 0.195;
+      } else {
+        p.dashVx *= Math.pow(0.06, dt);
+      }
+      p.dashVy = dirY * 0.21;
     }
 
     if (sid === 2 && d.windPhase === 'gust') {
@@ -13224,7 +13473,7 @@ function stopDashGame(silent = false) {
   const wasActive = HOST.dash.active;
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
-  HOST.players.forEach(p => { p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; });
+  HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
   if (wasActive && wasPractice) PracticeMode.end({ silent: Boolean(silent) });
@@ -13237,8 +13486,17 @@ GameRegistry.register('dash', {
   update(dt) { updateDash(dt); },
   handleInput(p, msg) {
     if (p.spectating) return;
-    if (msg.type === 'dash_tap') handleDashTap(p);
-    else if (msg.type === 'dash_steer') p.dashDirY = Math.max(-1, Math.min(1, Number(msg.dirY) || 0));
+    if (msg.type === 'dash_move') {
+      const dx = Math.max(-1, Math.min(1, Number(msg.dx) || 0));
+      const dy = Math.max(-1, Math.min(1, Number(msg.dy) || 0));
+      const len = Math.hypot(dx, dy);
+      p.dashDirX = len > 1 ? dx / len : dx;
+      p.dashDirY = len > 1 ? dy / len : dy;
+    } else if (msg.type === 'dash_tap') {
+      handleDashTap(p);
+    } else if (msg.type === 'dash_steer') {
+      p.dashDirY = Math.max(-1, Math.min(1, Number(msg.dirY) || 0));
+    }
   },
   stop(silent = false) { stopDashGame(silent); },
   reset() { stopDashGame(true); HOST.dash.finishOrder = []; },
@@ -15164,46 +15422,149 @@ function drawScene() {
   });
 }
 
+function computePlayfieldViewport(w, h, mode) {
+  const safeW = Math.max(1, w);
+  const safeH = Math.max(1, h);
+  const ar = safeW / safeH;
+  if (ar > 1.92) {
+    const vw = Math.round(safeH * 1.88);
+    return { x: Math.round((safeW - vw) / 2), y: 0, w: vw, h: safeH };
+  }
+  if (ar < 1.25) {
+    const targetAr = (mode === 'stage' || mode === 'dance') ? 1.15 : 1.42;
+    const isTallPortrait = safeH > safeW * 1.22;
+    const maxH = isTallPortrait ? Math.round(safeH * 0.58) : safeH;
+    const vh = Math.max(150, Math.round(Math.min(maxH, safeW / targetAr)));
+    const vy = isTallPortrait
+      ? Math.max(54, Math.round((safeH - vh) * 0.36))
+      : Math.round((safeH - vh) / 2);
+    return { x: 0, y: vy, w: safeW, h: vh };
+  }
+  return { x: 0, y: 0, w: safeW, h: safeH };
+}
+
+function drawFullBleedBackdropTo(c, w, h, world, mode, t) {
+  if (world.partyState === 'FINAL_RESULTS' || world.partyState === 'ROUND_RESULTS') {
+    const vbg = AssetLoader.getReady('bg_victory');
+    if (vbg) { drawCoverImageTo(c, vbg, 0, 0, w, h, 1); return; }
+    drawPartyStageBgTo(c, w, h, mode, t);
+    return;
+  }
+  if (mode === 'stage' || mode === 'dance') {
+    drawPartyStageBgTo(c, w, h, mode, t);
+  } else if (mode === 'aeiou') {
+    const a = world.aeiou || {};
+    const isRed = a.active && a.phase === 'red';
+    const bg = AssetLoader.getReady('bg_aeiou');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';
+      c.fillRect(0, 0, w, h);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, isRed ? '#38091a' : '#132436');
+      g.addColorStop(0.26, isRed ? '#4d1025' : '#1b384a');
+      g.addColorStop(0.27, '#274c3c'); g.addColorStop(1, '#19332a');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'dash') {
+    const d = world.dash || {};
+    const sid = Number(d.stageId) || 1;
+    const stInfo = DASH_STAGES[sid - 1] || DASH_STAGES[0];
+    const bg = AssetLoader.getReady(stInfo.bgKey);
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      c.fillStyle = sid === 3 ? 'rgba(12, 34, 62, 0.14)' : 'rgba(8, 12, 26, 0.18)';
+      c.fillRect(0, 0, w, h);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      if (sid === 1) { g.addColorStop(0, '#1e293b'); g.addColorStop(0.25, '#0f172a'); g.addColorStop(1, '#082f49'); }
+      else if (sid === 2) { g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.25, '#334155'); g.addColorStop(1, '#1e293b'); }
+      else if (sid === 3) { g.addColorStop(0, '#0c4a6e'); g.addColorStop(0.25, '#7dd3fc'); g.addColorStop(1, '#38bdf8'); }
+      else { g.addColorStop(0, '#450a0a'); g.addColorStop(0.25, '#431407'); g.addColorStop(1, '#292524'); }
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'relic_rush') {
+    const rel = world.relic || {};
+    const bg = AssetLoader.getReady('bg_relic_rush');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      if (rel.climaxTriggered || rel.climax) {
+        const pulse = HOST.reducedMotion ? 0.16 : (0.14 + Math.sin(t * 7) * 0.06);
+        const vg = c.createRadialGradient(w * 0.5, h * 0.54, w * 0.22, w * 0.5, h * 0.54, w * 0.65);
+        vg.addColorStop(0, 'rgba(241, 197, 106, 0)');
+        vg.addColorStop(1, `rgba(241, 197, 106, ${pulse.toFixed(3)})`);
+        c.fillStyle = vg;
+        c.fillRect(0, 0, w, h);
+      }
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#07122B'); g.addColorStop(0.35, '#13284F'); g.addColorStop(1, '#0A1C3A');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    }
+  } else if (mode === 'trivia') {
+    const bg = AssetLoader.getReady('bg_trivia');
+    if (bg) {
+      drawCoverImageTo(c, bg, 0, 0, w, h, 1);
+      if (w / Math.max(1, h) < 1.35) {
+        c.fillStyle = 'rgba(8, 13, 32, 0.42)';
+        c.fillRect(0, 0, w, h);
+      }
+    } else {
+      drawPartyStageBgTo(c, w, h, 'stage', t);
+    }
+  } else if (mode === 'fair_judgment') {
+    drawFairJudgmentBgTo(c, w, h, world.fair || {}, t, false);
+  }
+}
+
 function renderWorldToCanvas(c, w, h, world, opts = {}) {
   if (!c || !world) return;
   const isMobile = Boolean(opts.isMobileView);
+  const isMobaMode = Boolean(opts.isMobaMode);
   const highlightId = opts.highlightPlayerId || null;
   const mode = world.mode || 'stage';
   const t = Number(world.time) || 0;
 
   c.clearRect(0, 0, w, h);
+  drawFullBleedBackdropTo(c, w, h, world, mode, t);
 
-  if (world.partyState === 'FINAL_RESULTS' || world.partyState === 'ROUND_RESULTS') {
-    const vbg = AssetLoader.getReady('bg_victory');
-    if (vbg) drawCoverImageTo(c, vbg, 0, 0, w, h, 1);
-    else drawPartyStageBgTo(c, w, h, mode, t);
-  } else if (mode === 'stage' || mode === 'dance') drawPartyStageBgTo(c, w, h, mode, t);
-  else if (mode === 'aeiou') drawAeiouFieldBgTo(c, w, h, world.aeiou || {}, t, isMobile);
-  else if (mode === 'dash') drawDashFieldBgTo(c, w, h, world.dash || {}, t, isMobile);
-  else if (mode === 'relic_rush') drawRelicArenaBgTo(c, w, h, world.relic || {}, t, isMobile);
-  else if (mode === 'trivia') drawTriviaArenaBgTo(c, w, h, world.trivia || {}, t, isMobile);
-  else if (mode === 'fair_judgment') drawFairJudgmentBgTo(c, w, h, world.fair || {}, t, isMobile);
+  const vp = computePlayfieldViewport(w, h, mode);
+  const vw = vp.w, vh = vp.h;
+
+  // v2.2 APK 16:9 Proportion Fix: normalize sprite scale strictly against min(w/960, h/540)
+  const refUnit = Math.min(w / 960, h / 540);
+  const playRefUnit = Math.min(vw / 960, vh / 540);
+
+  c.save();
+  c.translate(vp.x, vp.y);
+
+  if (world.partyState !== 'FINAL_RESULTS' && world.partyState !== 'ROUND_RESULTS') {
+    if (mode === 'aeiou') drawAeiouFieldBgTo(c, vw, vh, world.aeiou || {}, t, isMobile);
+    else if (mode === 'dash') drawDashFieldBgTo(c, vw, vh, world.dash || {}, t, isMobile);
+    else if (mode === 'relic_rush') drawRelicArenaBgTo(c, vw, vh, world.relic || {}, t, isMobile);
+    else if (mode === 'trivia') drawTriviaArenaBgTo(c, vw, vh, world.trivia || {}, t, isMobile, w / Math.max(1, h) < 1.35);
+    else if (mode === 'fair_judgment' && isMobile) drawFairJudgmentBgTo(c, vw, vh, world.fair || {}, t, true);
+  }
 
   const players = (Array.isArray(world.players) ? world.players : []).filter(p => !p.spectating);
   const sorted = players.slice().sort((a, b) => (a.y || 0) - (b.y || 0));
   const lowFx = Boolean(opts.lowFx);
   const compact = sorted.length > 26 || isMobile;
-  // v2.2 APK 16:9 Proportion Fix: normalize sprite scale strictly against min(w/960, h/540)
-  const refUnit = Math.min(w / 960, h / 540);
   const baseScale = isMobile
-    ? Math.max(0.58, Math.min(0.92, refUnit * 1.04))
-    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, refUnit * 0.86)) : Math.max(0.62, Math.min(1.02, refUnit * 1.02)));
+    ? Math.max(0.50, Math.min(0.92, playRefUnit * 1.12))
+    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02)));
 
   if (!(mode === 'fair_judgment' && world.fair && world.fair.active)) {
-    sorted.forEach(p => drawCharacterTo(c, w, h, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
+    sorted.forEach(p => drawCharacterTo(c, vw, vh, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
   }
 
   const aeiou = world.aeiou || {};
   if (mode === 'aeiou' && aeiou.active && aeiou.monsterKey === 'octopus' && aeiou.phase === 'red') {
-    drawOctopusBeamTo(c, w, h, aeiou.beamX || 0.5);
+    drawOctopusBeamTo(c, vw, vh, aeiou.beamX || 0.5);
   }
-  if (mode === 'dash') drawDashForegroundTo(c, w, h, world.dash || {}, isMobile);
-  if (mode === 'relic_rush') drawRelicForegroundTo(c, w, h, world.relic || {}, t, isMobile);
+  if (mode === 'dash') drawDashForegroundTo(c, vw, vh, world.dash || {}, isMobile);
+  if (mode === 'relic_rush') drawRelicForegroundTo(c, vw, vh, world.relic || {}, t, isMobile);
 
   const rawParticles = Array.isArray(world.particles) ? world.particles : [];
   const maxMobParticles = lowFx ? 10 : 24;
@@ -15211,7 +15572,7 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   particles.forEach(pt => {
     c.globalAlpha = Math.max(0, (pt.life || 0) / (pt.maxLife || 1));
     c.fillStyle = pt.color || '#ffd43b';
-    c.beginPath(); c.arc(pt.x * w, pt.y * h, (pt.size || 3) * (isMobile ? 0.65 : 1), 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(pt.x * vw, pt.y * vh, (pt.size || 3) * (isMobile ? 0.65 : 1), 0, Math.PI * 2); c.fill();
   });
   c.globalAlpha = 1;
 
@@ -15221,15 +15582,16 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
     c.globalAlpha = Math.min(1, (pop.life || 0.5) / 0.4);
     c.font = isMobile ? '800 11px Kanit, sans-serif' : '800 17px Kanit, sans-serif';
     c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = isMobile ? 3 : 4;
-    c.strokeText(pop.text, pop.x * w, pop.y * h);
+    c.strokeText(pop.text, pop.x * vw, pop.y * vh);
     c.fillStyle = pop.color || '#ffd43b';
-    c.fillText(pop.text, pop.x * w, pop.y * h);
+    c.fillText(pop.text, pop.x * vw, pop.y * vh);
   });
   c.globalAlpha = 1;
 
-  // On Mobile Real-Time View, draw crisp stage HUD overlays (Dance Arrows / Countdown / Pause)
+  c.restore();
+
   if (isMobile) {
-    drawMobileLiveOverlays(c, w, h, world);
+    drawMobileLiveOverlays(c, w, h, world, isMobaMode);
   }
 }
 
@@ -15260,20 +15622,6 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
 }
 
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile) {
-  const isRed = a.active && a.phase === 'red';
-  const bg = AssetLoader.getReady('bg_aeiou');
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';
-    c.fillRect(0, 0, w, h);
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, isRed ? '#38091a' : '#132436');
-    g.addColorStop(0.26, isRed ? '#4d1025' : '#1b384a');
-    g.addColorStop(0.27, '#274c3c'); g.addColorStop(1, '#19332a');
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  }
-
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.fillRect(0, h * 0.24, w * 0.13, h * 0.76);
   drawFinishLineTo(c, w, h, 0.82, isMobile);
@@ -15298,60 +15646,128 @@ function drawFinishLineTo(c, w, h, normX, isMobile) {
 function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
   const sid = Number(d.stageId) || 1;
   const topY = h * 0.25;
-  const stInfo = DASH_STAGES[sid - 1] || DASH_STAGES[0];
-  const bg = AssetLoader.getReady(stInfo.bgKey);
+  const radiusUnit = Math.min(w, h * 1.75);
 
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    c.fillStyle = sid === 3 ? 'rgba(12, 34, 62, 0.22)' : 'rgba(8, 12, 26, 0.28)';
-    c.fillRect(0, topY, w, h - topY);
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    if (sid === 1) { g.addColorStop(0, '#1e293b'); g.addColorStop(0.25, '#0f172a'); g.addColorStop(1, '#082f49'); }
-    else if (sid === 2) { g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.25, '#334155'); g.addColorStop(1, '#1e293b'); }
-    else if (sid === 3) { g.addColorStop(0, '#0c4a6e'); g.addColorStop(0.25, '#7dd3fc'); g.addColorStop(1, '#38bdf8'); }
-    else { g.addColorStop(0, '#450a0a'); g.addColorStop(0.25, '#431407'); g.addColorStop(1, '#292524'); }
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  }
+  c.fillStyle = sid === 3 ? 'rgba(186, 230, 253, 0.16)' : 'rgba(10, 16, 36, 0.16)';
+  c.fillRect(0, topY, w, h - topY);
 
-  c.fillStyle = sid === 3 ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.40)';
-  c.fillRect(0, topY, w * 0.17, h - topY);
-  c.fillRect(w * 0.83, topY, w * 0.17, h - topY);
+  c.fillStyle = sid === 3 ? 'rgba(255,255,255,0.28)' : 'rgba(30, 41, 59, 0.40)';
+  c.fillRect(0, topY, w * 0.175, h - topY);
+  c.fillRect(w * 0.825, topY, w * 0.175, h - topY);
+  c.strokeStyle = 'rgba(241, 197, 106, 0.42)';
+  c.lineWidth = isMobile ? 1.5 : 2.2;
+  c.beginPath();
+  c.moveTo(w * 0.175, topY); c.lineTo(w * 0.175, h);
+  c.moveTo(w * 0.825, topY); c.lineTo(w * 0.825, h);
+  c.stroke();
 
   if (sid === 1 && Array.isArray(d.tiles)) {
+    c.save();
+    c.strokeStyle = 'rgba(120, 63, 24, 0.85)';
+    c.lineWidth = isMobile ? 3 : 5;
+    c.beginPath();
+    c.moveTo(w * 0.175, h * 0.275); c.lineTo(w * 0.825, h * 0.275);
+    c.moveTo(w * 0.175, h * 0.885); c.lineTo(w * 0.825, h * 0.885);
+    c.stroke();
+    c.strokeStyle = 'rgba(217, 155, 72, 0.55)';
+    c.lineWidth = isMobile ? 1 : 1.6;
+    c.beginPath();
+    c.moveTo(w * 0.175, h * 0.272); c.lineTo(w * 0.825, h * 0.272);
+    c.moveTo(w * 0.175, h * 0.882); c.lineTo(w * 0.825, h * 0.882);
+    c.stroke();
+    c.restore();
+
     d.tiles.forEach(tile => {
       const tx = tile.x * w, ty = tile.y * h, tw = tile.w * w, th = tile.h * h;
+      const pad = isMobile ? 1.8 : 2.6;
+      const rx = tx + pad, ry = ty + pad, rw = Math.max(4, tw - pad * 2), rh = Math.max(4, th - pad * 2);
+
       if (tile.state === 'broken') {
-        c.fillStyle = 'rgba(3, 7, 18, 0.86)';
-        c.fillRect(tx + 2, ty + 2, tw - 4, th - 4);
-        c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 1.5 : 2.5;
-        c.strokeRect(tx + 2, ty + 2, tw - 4, th - 4);
+        // See-through open-air broken gap (no dark black boxes/circles!)
+        c.save();
+        c.fillStyle = 'rgba(15, 28, 52, 0.14)';
+        c.beginPath(); safeRoundRect(c, rx, ry, rw, rh, 5); c.fill();
+
+        const splW = Math.max(3, Math.min(8, rw * 0.11));
+        c.fillStyle = 'rgba(124, 65, 24, 0.82)';
+        c.fillRect(rx, ry + rh * 0.14, splW, rh * 0.24);
+        c.fillRect(rx, ry + rh * 0.62, splW * 0.85, rh * 0.22);
+        c.fillRect(rx + rw - splW, ry + rh * 0.20, splW, rh * 0.22);
+        c.fillRect(rx + rw - splW * 0.85, ry + rh * 0.58, splW * 0.85, rh * 0.24);
+
+        c.setLineDash([4, 4]);
+        c.strokeStyle = 'rgba(253, 224, 155, 0.48)';
+        c.lineWidth = isMobile ? 1.2 : 1.6;
+        c.beginPath(); safeRoundRect(c, rx + 1, ry + 1, rw - 2, rh - 2, 5); c.stroke();
+        c.setLineDash([]);
+        c.restore();
       } else {
-        const amp = HOST.reducedMotion ? 0 : (isMobile ? 3 : 6);
-        const jx = tile.state === 'shaking' ? (Math.sin(t * 50 + tx) * amp * 0.5) : 0;
-        const jy = tile.state === 'shaking' ? (Math.cos(t * 55 + ty) * amp * 0.5) : 0;
-        const plankImg = AssetLoader.getReady(tile.state === 'shaking' ? 'obs_plank_crack' : 'obs_plank_solid');
-        if (plankImg) {
-          c.drawImage(plankImg, tx + 1 + jx, ty + 1 + jy, tw - 2, th - 2);
+        const shaking = tile.state === 'shaking';
+        const amp = HOST.reducedMotion ? 0 : (isMobile ? 2.4 : 4.5);
+        const jx = shaking ? (Math.sin(t * 50 + tx) * amp * 0.5) : 0;
+        const jy = shaking ? (Math.cos(t * 55 + ty) * amp * 0.5) : 0;
+        const px = rx + jx, py = ry + jy;
+
+        c.save();
+        c.fillStyle = 'rgba(58, 28, 10, 0.88)';
+        c.beginPath(); safeRoundRect(c, px, py + 3, rw, rh, 6); c.fill();
+
+        const wg = c.createLinearGradient(px, py, px, py + rh);
+        if (shaking) {
+          wg.addColorStop(0, '#e58e26');
+          wg.addColorStop(0.5, '#c26518');
+          wg.addColorStop(1, '#8c3f0e');
         } else {
-          c.fillStyle = tile.state === 'shaking' ? 'rgba(217, 119, 6, 0.94)' : 'rgba(146, 64, 14, 0.88)';
-          c.strokeStyle = tile.state === 'shaking' ? '#fef08a' : '#451a03';
-          c.lineWidth = isMobile ? 1.5 : 2.5;
-          c.fillRect(tx + 1.5 + jx, ty + 1.5 + jy, tw - 3, th - 3);
-          c.strokeRect(tx + 1.5 + jx, ty + 1.5 + jy, tw - 3, th - 3);
+          wg.addColorStop(0, '#c68346');
+          wg.addColorStop(0.5, '#9f5e2a');
+          wg.addColorStop(1, '#75401a');
         }
+        c.fillStyle = wg;
+        c.strokeStyle = shaking ? '#fde047' : '#4a250d';
+        c.lineWidth = shaking ? (isMobile ? 1.8 : 2.5) : (isMobile ? 1.2 : 1.8);
+        c.beginPath(); safeRoundRect(c, px, py, rw, rh - 2, 6); c.fill(); c.stroke();
+
+        c.strokeStyle = 'rgba(62, 28, 8, 0.45)';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(px + 2, py + rh * 0.33); c.lineTo(px + rw - 2, py + rh * 0.33);
+        c.moveTo(px + 2, py + rh * 0.66); c.lineTo(px + rw - 2, py + rh * 0.66);
+        c.stroke();
+
+        c.strokeStyle = 'rgba(255, 232, 185, 0.28)';
+        c.beginPath();
+        c.moveTo(px + 4, py + 2.5); c.lineTo(px + rw - 4, py + 2.5);
+        c.stroke();
+
+        const riv = isMobile ? 1.5 : 2.1;
+        c.fillStyle = '#3b2010';
+        [[px + 5, py + 5], [px + rw - 5, py + 5], [px + 5, py + rh - 7], [px + rw - 5, py + rh - 7]].forEach(([nx, ny]) => {
+          c.beginPath(); c.arc(nx, ny, riv, 0, Math.PI * 2); c.fill();
+        });
+
+        if (shaking) {
+          c.strokeStyle = '#fef08a';
+          c.lineWidth = isMobile ? 1.5 : 2.2;
+          c.beginPath();
+          c.moveTo(px + rw * 0.25, py + 2);
+          c.lineTo(px + rw * 0.46, py + rh * 0.38);
+          c.lineTo(px + rw * 0.38, py + rh * 0.64);
+          c.lineTo(px + rw * 0.68, py + rh - 4);
+          c.stroke();
+        }
+        c.restore();
       }
     });
   }
 
   if (sid === 2 && Array.isArray(d.shelters)) {
     d.shelters.forEach(s => {
-      const sx = s.x * w, sy = s.y * h, sr = s.r * w;
+      const sx = s.x * w, sy = s.y * h, sr = s.r * radiusUnit;
       c.fillStyle = 'rgba(34,197,94,0.24)';
       c.fillRect(sx - w * 0.08, sy - sr, w * 0.08, sr * 2);
       const rockImg = AssetLoader.getReady('obs_shelter_rock');
       if (rockImg) {
-        c.drawImage(rockImg, sx - sr * 0.85, sy - sr * 1.15, sr * 1.7, sr * 2.3);
+        c.drawImage(rockImg, sx - sr * 0.95, sy - sr * 1.15, sr * 1.9, sr * 2.3);
       } else {
         c.fillStyle = '#475569'; c.strokeStyle = '#e2e8f0'; c.lineWidth = isMobile ? 2 : 3;
         c.beginPath(); safeRoundRect(c, sx - sr * 0.45, sy - sr, sr * 0.9, sr * 2, isMobile ? 6 : 12); c.fill(); c.stroke();
@@ -15368,7 +15784,7 @@ function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
     }
     if (Array.isArray(d.iceBlocks)) {
       d.iceBlocks.forEach(ob => {
-        const ox = ob.x * w, oy = ob.y * h, or = ob.r * w;
+        const ox = ob.x * w, oy = ob.y * h, or = ob.r * radiusUnit;
         const iceImg = AssetLoader.getReady(ob.kind === '⛄' ? 'obs_snowman' : 'obs_ice_crystal');
         if (iceImg) {
           c.drawImage(iceImg, ox - or * 1.2, oy - or * 1.2, or * 2.4, or * 2.4);
@@ -15384,9 +15800,9 @@ function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
 
   if (sid === 4 && Array.isArray(d.bombs)) {
     d.bombs.forEach(bm => {
-      const bx = bm.x * w, by = bm.y * h, br = bm.r * w;
+      const bx = bm.x * w, by = bm.y * h, br = bm.r * radiusUnit;
       if (!bm.exploded) {
-        c.fillStyle = 'rgba(239,68,68,0.30)'; c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 2 : 3;
+        c.fillStyle = 'rgba(239,68,68,0.24)'; c.strokeStyle = '#ef4444'; c.lineWidth = isMobile ? 2 : 3;
         c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill(); c.stroke();
         const prog = Math.max(0.1, (bm.fuse || 0.5) / 1.35);
         c.strokeStyle = '#fef08a'; c.lineWidth = isMobile ? 1.5 : 2.5;
@@ -15440,8 +15856,9 @@ function drawDashForegroundTo(c, w, h, d, isMobile) {
     }
   }
   if (sid === 4 && Array.isArray(d.boulders)) {
+    const radiusUnit = Math.min(w, h * 1.75);
     d.boulders.forEach(b => {
-      const bx = b.x * w, by = b.y * h, br = b.r * w;
+      const bx = b.x * w, by = b.y * h, br = b.r * radiusUnit;
       c.save(); c.translate(bx, by); c.rotate(b.rot || 0);
       const bldImg = AssetLoader.getReady('obs_boulder');
       if (bldImg) {
@@ -15585,7 +16002,7 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
     const sprW = 68 * scale * modelScale;
     const sprH = 76 * scale * modelScale;
     c.save();
-    if ((p.facing || 1) < 0 && mode === 'stage') c.scale(-1, 1);
+    if ((p.facing || 1) < 0 && (mode === 'stage' || mode === 'dash' || mode === 'relic_rush')) c.scale(-1, 1);
     c.drawImage(bodyImg, -sprW / 2, -sprH + 14 * scale, sprW, sprH);
     c.restore();
   } else {
@@ -15686,16 +16103,15 @@ function drawChatBubbleTo(c, px, topY, text, isMobile) {
 }
 
 
-function drawMobileLiveOverlays(c, w, h, world) {
-  // Show live Dance arrow sequence right inside the real-time mobile stage!
+function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
   if (world.mode === 'dance' && world.dance && world.dance.active && Array.isArray(world.dance.seq) && world.dance.seq.length) {
     const seq = world.dance.seq;
-    const chipSz = Math.min(28, Math.max(20, (w - 40) / (seq.length + 1.5)));
+    const chipSz = Math.min(30, Math.max(20, (w - 48) / (seq.length + 1.6)));
     const gap = 6;
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
     const boxW = Math.max(totalW + 24, 150);
-    const boxH = chipSz + 26;
-    const bx = (w - boxW) / 2, by = 6;
+    const boxH = chipSz + 24;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 54 : 38;
 
     c.save();
     c.fillStyle = 'rgba(12, 14, 34, 0.88)';
@@ -15765,26 +16181,6 @@ function drawMobileLiveOverlays(c, w, h, world) {
 }
 
 function drawRelicArenaBgTo(c, w, h, rel, t, isMobile) {
-  const bg = AssetLoader.getReady('bg_relic_rush');
-  if (bg) {
-    drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-    if (rel.climaxTriggered || rel.climax) {
-      const pulse = HOST.reducedMotion ? 0.16 : (0.14 + Math.sin(t * 7) * 0.06);
-      const vg = c.createRadialGradient(w * 0.5, h * 0.54, w * 0.22, w * 0.5, h * 0.54, w * 0.65);
-      vg.addColorStop(0, 'rgba(241, 197, 106, 0)');
-      vg.addColorStop(1, `rgba(241, 197, 106, ${pulse.toFixed(3)})`);
-      c.fillStyle = vg;
-      c.fillRect(0, 0, w, h);
-    }
-  } else {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#07122B');
-    g.addColorStop(0.35, '#13284F');
-    g.addColorStop(1, '#0A1C3A');
-    c.fillStyle = g;
-    c.fillRect(0, 0, w, h);
-  }
-
   const portals = Array.isArray(rel.portals) ? rel.portals : [];
   portals.forEach(pt => {
     const px = pt.x * w, py = pt.y * h;
@@ -15931,17 +16327,23 @@ function drawFairJudgmentBgTo(c, w, h, fair, t, isMobile) {
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const msg = fair.phase === 'reveal'
       ? '✨ เฉลยข้อเท็จจริงครบทุกด้านบนจอใหญ่!'
-      : `⚖️ ลงมติแล้ว ${fair.votedCount || 0}/${fair.totalVoters || 0} คน • เหลือ ${fair.timer || 0} วิ`;
+      : `⚖️ ลงมติแล้ว ${fair.votedCount || 0}/${fair.totalVoters || 0} คน เหลือ ${fair.timer || 0} วิ`;
     c.fillText(msg, w * 0.5, h - bh / 2 - 34);
     c.restore();
   }
 }
 
 
-function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile) {
-  const bg = AssetLoader.getReady('bg_trivia');
-  if (bg) drawCoverImageTo(c, bg, 0, 0, w, h, 1);
-  else drawPartyStageBgTo(c, w, h, 'stage', t);
+function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile, fitNarrow = false) {
+  if (fitNarrow) {
+    const bg = AssetLoader.getReady('bg_trivia');
+    if (bg) {
+      c.save();
+      c.beginPath(); safeRoundRect(c, 2, 2, w - 4, h - 4, 12); c.clip();
+      drawCoverImageTo(c, bg, 0, 0, w, h, 0.96);
+      c.restore();
+    }
+  }
 
   const letters = ['A', 'B', 'C', 'D'];
   const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'];
@@ -17118,8 +17520,8 @@ function syncHostTouchPadMode() {
   const dashRunBtn = document.getElementById('hMobaDashRunBtn');
   const fairBtn = document.getElementById('hMobaFairVoteBtn');
 
-  if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush'));
-  if (dashUd) dashUd.classList.toggle('hidden', mode !== 'dash');
+  if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush' || mode === 'dash'));
+  if (dashUd) dashUd.classList.add('hidden');
   if (danceLr) danceLr.classList.add('hidden');
   if (danceUd) danceUd.classList.toggle('hidden', mode !== 'dance');
 
@@ -17127,7 +17529,7 @@ function syncHostTouchPadMode() {
   if (cheerBtn) cheerBtn.classList.toggle('hidden', mode !== 'stage');
   if (relicBtn) relicBtn.classList.toggle('hidden', mode !== 'relic_rush');
   if (aeiouBtn) aeiouBtn.classList.toggle('hidden', mode !== 'aeiou');
-  if (dashRunBtn) dashRunBtn.classList.toggle('hidden', mode !== 'dash');
+  if (dashRunBtn) dashRunBtn.classList.add('hidden');
   if (fairBtn) fairBtn.classList.toggle('hidden', mode !== 'fair_judgment');
 }
 
@@ -17175,6 +17577,7 @@ function initHostTouchController() {
     const ny = dy / maxR;
     if (typeof HostInputAdapter !== 'undefined') {
       if (HOST.mode === 'relic_rush') HostInputAdapter.dispatch({ type: 'relic_move', dx: nx, dy: ny });
+      else if (HOST.mode === 'dash') HostInputAdapter.dispatch({ type: 'dash_move', dx: nx, dy: ny });
       else HostInputAdapter.dispatch({ type: 'move', dx: nx, dy: ny });
     }
   };
@@ -17184,6 +17587,7 @@ function initHostTouchController() {
     if (joyKnob) joyKnob.style.transform = 'translate(-50%, -50%)';
     if (typeof HostInputAdapter !== 'undefined') {
       if (HOST.mode === 'relic_rush') HostInputAdapter.dispatch({ type: 'relic_move', dx: 0, dy: 0 });
+      else if (HOST.mode === 'dash') HostInputAdapter.dispatch({ type: 'dash_move', dx: 0, dy: 0 });
       else HostInputAdapter.dispatch({ type: 'move', dx: 0, dy: 0 });
     }
   };
@@ -17575,7 +17979,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
     fairData: null, fairPickChoice: '', fairPickReason: '', fairLocked: false, fairPinged: false, fairReveal: null,
     triviaData: null, triviaPicked: -1, triviaLastQKey: '', top3: [], myRank: 0,
-    dashTitle: 'ด่าน 1: สะพานไม้ผุ', dashTip: 'กดรัวเพื่อวิ่ง และกดขึ้น–ลงเพื่อหลบ!',
+    dashTitle: 'ด่าน 1: สะพานไม้ผุ', dashTip: 'ลากจอยสติ๊กบังคับตัวละครหลบสิ่งกีดขวาง!',
     partyState: 'LOBBY', partyPaused: false, practiceRound: false,
     liveExpanded: true,
     mobaMode: false,
@@ -17893,7 +18297,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
       <div class="join-card" id="mJoinScreen">
         <div class="m-join-mascot-banner">
-          <div class="m-join-eyebrow">🌟 แก๊งตัวป่วนทะลุด่าน • แตะทักทายก่อนเข้าห้อง</div>
+          <div class="m-join-eyebrow">🌟 แก๊งตัวป่วนทะลุด่าน แตะทักทายก่อนเข้าห้อง</div>
           <div class="start-mascot-stage compact" id="mJoinMascotStage"></div>
           <div class="start-mascot-bubble compact hidden" id="mJoinMascotBubble"></div>
         </div>
@@ -17933,7 +18337,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-live-wrap" id="mLiveStageWrap">
           <canvas id="mLiveCanvas"></canvas>
           <div class="m-live-hud">
-            <span class="m-live-badge" id="mLiveStageBadge">🔴 LIVE • เวทีอิสระ</span>
+            <span class="m-live-badge" id="mLiveStageBadge">เวทีอิสระ</span>
             <div class="m-live-hud-actions">
               <button type="button" class="m-live-expand-btn m-moba-btn" id="mMobaToggleBtn" aria-label="ขยายเต็มจอ">⛶ เต็มจอ</button>
               <button type="button" class="m-live-expand-btn" id="mLiveToggleBtn">🔭 ขยายจอ</button>
@@ -17941,9 +18345,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           </div>
           <div class="m-moba-topbar hidden" id="mMobaTopbar">
             <div class="m-moba-top-left">
-              <span class="m-moba-pill" id="mMobaPlayerPill">✦ ห้อง ${escapeHtml(targetRoom)}</span>
+              <span class="m-moba-pill" id="mMobaPlayerPill">ห้อง ${escapeHtml(targetRoom)}</span>
               <span class="m-moba-pill score tabular-num" id="mMobaScorePill">0 แต้ม</span>
-              <span class="m-moba-pill live" id="mMobaStagePill">🔴 เวทีอิสระ</span>
+              <span class="m-moba-pill live" id="mMobaStagePill">เวทีอิสระ</span>
             </div>
             <div class="m-moba-top-right">
               <button type="button" class="btn sm gold m-moba-lounge-btn hidden" id="mMobaLoungeBtn" aria-label="สถานะรอโฮสต์และทดลองแข่งกับบอท">⏳ รอโฮสต์ 5:00</button>
@@ -17963,7 +18367,6 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             <button type="button" class="moba-em-btn" data-moba-emoji="😮">😮</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="🏃">🏃</button>
           </div>
-          <div class="m-score-dash hidden" id="mScoreDash" aria-label="อันดับคะแนนสูงสุด 3 อันดับแรกและคะแนนของคุณ"></div>
           <div class="m-lounge-chat-toast hidden" id="mLoungeChatToast" role="status" aria-live="polite"></div>
           <div class="m-lounge-practice-menu hidden" id="mLoungePracticeMenu" role="dialog" aria-label="เลือกเกมทดลองแข่งกับบอท">
             <div class="m-lp-head">
@@ -18003,7 +18406,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-controls-pane" id="mControlsPane" data-stage-theme="stage">
           <div class="m-stage-theme-banner" id="mStageThemeBanner">
             <span class="m-stage-theme-icon" id="mStageThemeIcon">🎪</span>
-            <span class="m-stage-theme-text" id="mStageThemeText">เวทีอิสระ • เทศกาลแห่งดวงดาว</span>
+            <span class="m-stage-theme-text" id="mStageThemeText">เวทีอิสระ เทศกาลแห่งดวงดาว</span>
           </div>
 
           <div class="m-party-notice hidden" id="mPartyNotice"></div>
@@ -18049,21 +18452,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
           <div id="mModeDash" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.94rem;color:var(--sun-gold-bright);text-align:center;" id="mDashTitle">🏃 ด่าน 1: สะพานไม้ผุ</div>
-            <div style="font-size:0.78rem;color:var(--muted-lavender);text-align:center;" id="mDashTip">กดรัวปุ่มทองเพื่อวิ่ง • กดขึ้น–ลงเพื่อหลบ</div>
-            <div class="dash-pad m-dash-compact">
-              <div class="dash-ud-col">
-                <button type="button" class="dash-ud-btn" id="mDashUp">▲<span>หลบขึ้น</span></button>
-                <button type="button" class="dash-ud-btn" id="mDashDown">▼<span>หลบลง</span></button>
-              </div>
-              <button type="button" class="dash-run-btn" id="mDashRun">
-                <span style="font-size:2.1rem;">🏃💨</span>
-                <span>กดรัวเดินหน้า!</span>
-              </button>
+            <div style="font-size:0.78rem;color:var(--muted-lavender);text-align:center;" id="mDashTip">ลากจอยสติ๊กบังคับตัวละครหลบสิ่งกีดขวาง!</div>
+            <div class="dash-joy-wrap">
+              <div class="joystick-base m-joy-compact" id="mDashJoyBase"><div class="joystick-knob" id="mDashJoyKnob"></div></div>
             </div>
           </div>
 
           <div id="mModeRelic" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
-            <div class="m-relic-carry-pill" id="mRelicCarry">💎 ถืออยู่: 0 / 3 • เก็บผลึกแล้วนำไปฝากที่แท่น!</div>
+            <div class="m-relic-carry-pill" id="mRelicCarry">💎 ถืออยู่: 0 / 3 เก็บผลึกแล้วนำไปฝากที่แท่น!</div>
             <div class="m-relic-pad">
               <div class="joystick-base m-joy-compact" id="mRelicJoyBase"><div class="joystick-knob" id="mRelicJoyKnob"></div></div>
               <button type="button" class="relic-dash-btn" id="mRelicDashBtn">
@@ -18625,38 +19021,40 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const badge = q('#mLiveStageBadge');
     if (!badge || !w) return;
     if (w.mode === 'stage') {
-      badge.textContent = `🔴 LIVE • เวทีอิสระ (${w.players.length} คน)`;
+      badge.textContent = `เวทีอิสระ (${w.players.length} คน)`;
     } else if (w.mode === 'dance') {
       const d = w.dance || {};
       badge.textContent = d.active
-        ? `🔴 LIVE • 🎵 เต้นรอบ ${d.round}/${d.totalRounds}`
-        : '🔴 LIVE • 🎵 เวทีเต้นตามจังหวะ';
+        ? `🎵 เต้นรอบ ${d.round}/${d.totalRounds}`
+        : '🎵 เวทีเต้นตามจังหวะ';
     } else if (w.mode === 'aeiou') {
       const a = w.aeiou || {};
       const m = MONSTERS[a.monsterKey] || MONSTERS.cat;
-      const light = a.phase === 'red' ? '🔴 หยุด!' : (a.phase === 'warn' ? '🟡 ระวัง!' : '🟢 เดินได้');
+      const light = a.phase === 'red' ? 'หยุด!' : (a.phase === 'warn' ? 'ระวัง!' : 'เดินได้');
       badge.textContent = a.active
-        ? `🔴 LIVE • ${m.emoji} ${light} • ${a.totalTime || 0} วิ`
-        : `🔴 LIVE • ${m.emoji} เออีไอโอยู`;
+        ? `${m.emoji} ${light} ${a.totalTime || 0} วิ`
+        : `${m.emoji} เออีไอโอยู`;
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
       badge.textContent = d.active
-        ? `🔴 LIVE • ${ds.emoji} ด่าน ${ds.id}/4 • ${d.timer || 0} วิ`
-        : `🔴 LIVE • ${ds.emoji} ${ds.title}`;
+        ? `${ds.emoji} ด่าน ${ds.id}/4 (${d.timer || 0} วิ)`
+        : `${ds.emoji} ${ds.title}`;
     } else if (w.mode === 'relic_rush') {
       const r = w.relic || {};
       badge.textContent = r.active
-        ? `🔴 LIVE • 💎 ชิงผลึก${r.climax ? ' ⚡10 วิท้าย!' : ''} • ${r.timer || 0} วิ`
-        : '🔴 LIVE • 💎 ลานชิงผลึกข้ามมิติ';
+        ? `💎 ชิงผลึก${r.climax ? ' ⚡10 วิท้าย!' : ''} (${r.timer || 0} วิ)`
+        : '💎 ลานชิงผลึกข้ามมิติ';
     } else if (w.mode === 'trivia') {
       const tr = w.trivia || {};
-      badge.textContent = tr.active ? `🔴 LIVE • ❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10} • ${tr.timer || 0} วิ` : '🔴 LIVE • ❓ รู้มั้ย?';
+      badge.textContent = tr.active
+        ? `❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10} (${tr.timer || 0} วิ)`
+        : '❓ รู้มั้ย?';
     } else if (w.mode === 'fair_judgment') {
       const f = w.fair || {};
       badge.textContent = f.active
-        ? `🔴 LIVE • ⚖️ ตัดสินอย่างเป็นธรรม • ${f.timer || 0} วิ`
-        : '🔴 LIVE • ⚖️ ศาลาตราชั่งดาราจักร';
+        ? `⚖️ ตัดสินอย่างเป็นธรรม (${f.timer || 0} วิ)`
+        : '⚖️ ศาลาตราชั่งดาราจักร';
     }
     const msb = q('#mMobaStagePill');
     if (msb) msb.textContent = badge.textContent;
@@ -18682,11 +19080,17 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         }
 
         if (state.joined && liveCtx) {
-          if (liveCanvas.width === 0) resizeMobileLiveCanvas();
+          if (liveWrap) {
+            const curW = Math.round(liveWrap.clientWidth || 0);
+            const curH = Math.round(liveWrap.clientHeight || 0);
+            if (liveCanvas.width === 0 || (curW >= 20 && curH >= 20 && (Math.abs(curW - liveW) > 2 || Math.abs(curH - liveH) > 2))) {
+              resizeMobileLiveCanvas();
+            }
+          }
           if (state.liveWorld) {
             const remoteAlpha = 1 - Math.exp(-14 * dt);
-            const predMode = (state.liveWorld.mode === 'stage' || state.liveWorld.mode === 'relic_rush');
-            const predSpeed = state.liveWorld.mode === 'relic_rush' ? 0.24 : 0.22;
+            const predMode = (state.liveWorld.mode === 'stage' || state.liveWorld.mode === 'relic_rush' || state.liveWorld.mode === 'dash');
+            const predSpeed = state.liveWorld.mode === 'relic_rush' ? 0.24 : (state.liveWorld.mode === 'dash' ? 0.195 : 0.22);
             const hasLocalMove = predMode && !state.spectating && Math.hypot(state.localMoveX, state.localMoveY) > 0.04;
 
             state.liveWorld.players.forEach(p => {
@@ -18723,6 +19127,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld, {
               isMobileView: true,
+              isMobaMode: Boolean(state.mobaMode),
               highlightPlayerId: state.playerId,
               lowFx: state.lowFx
             });
@@ -18926,27 +19331,40 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   holdBtn.addEventListener('pointercancel', () => setHolding(false));
   holdBtn.addEventListener('lostpointercapture', () => setHolding(false));
 
-  const btnUp = q('#mDashUp'), btnDown = q('#mDashDown'), btnRun = q('#mDashRun');
-  let lastTapAt = 0;
-  const sendSteer = (d) => { if (!state.spectating) sendToHost({ type: 'dash_steer', dirY: d }); };
-  btnUp.addEventListener('pointerdown', (e) => { e.preventDefault(); try { btnUp.setPointerCapture(e.pointerId); } catch (err) {} sendSteer(-1); });
-  btnUp.addEventListener('pointerup', () => sendSteer(0));
-  btnUp.addEventListener('pointercancel', () => sendSteer(0));
-  btnUp.addEventListener('lostpointercapture', () => sendSteer(0));
-  btnDown.addEventListener('pointerdown', (e) => { e.preventDefault(); try { btnDown.setPointerCapture(e.pointerId); } catch (err) {} sendSteer(1); });
-  btnDown.addEventListener('pointerup', () => sendSteer(0));
-  btnDown.addEventListener('pointercancel', () => sendSteer(0));
-  btnDown.addEventListener('lostpointercapture', () => sendSteer(0));
-  btnRun.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    if (state.spectating) return;
+  const dJoyBase = q('#mDashJoyBase'), dJoyKnob = q('#mDashJoyKnob');
+  let dJoyActive = false, lastDashMoveSent = 0;
+  function updateDashJoy(clientX, clientY) {
+    if (!dJoyBase || !dJoyKnob) return;
+    const { dx, dy, maxR } = getLocalJoyDelta(dJoyBase, clientX, clientY);
+    dJoyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    const nx = dx / maxR;
+    const ny = dy / maxR;
+    state.localMoveX = nx;
+    state.localMoveY = ny;
     const now = performance.now();
-    if (now - lastTapAt < 55) return;
-    lastTapAt = now;
-    pulseHaptic(10);
-    playUserSfx('tap');
-    sendToHost({ type: 'dash_tap' });
-  });
+    const delta = Math.hypot(nx - state.lastSentMoveX, ny - state.lastSentMoveY);
+    if (now - lastDashMoveSent > 45 && delta > 0.035) {
+      lastDashMoveSent = now;
+      state.lastSentMoveX = nx;
+      state.lastSentMoveY = ny;
+      if (!state.spectating) sendToHost({ type: 'dash_move', dx: nx, dy: ny });
+    }
+  }
+  function releaseDashJoy() {
+    if (!dJoyActive) return;
+    dJoyActive = false;
+    state.localMoveX = 0; state.localMoveY = 0;
+    state.lastSentMoveX = 0; state.lastSentMoveY = 0;
+    if (dJoyKnob) dJoyKnob.style.transform = 'translate(-50%, -50%)';
+    if (!state.spectating) sendToHost({ type: 'dash_move', dx: 0, dy: 0 });
+  }
+  if (dJoyBase) {
+    dJoyBase.addEventListener('pointerdown', (e) => { e.preventDefault(); dJoyActive = true; playUserSfx('tap'); try { dJoyBase.setPointerCapture(e.pointerId); } catch (err) {} updateDashJoy(e.clientX, e.clientY); });
+    dJoyBase.addEventListener('pointermove', (e) => { if (dJoyActive) updateDashJoy(e.clientX, e.clientY); });
+    dJoyBase.addEventListener('pointerup', releaseDashJoy);
+    dJoyBase.addEventListener('pointercancel', releaseDashJoy);
+    dJoyBase.addEventListener('lostpointercapture', releaseDashJoy);
+  }
 
   const rJoyBase = q('#mRelicJoyBase'), rJoyKnob = q('#mRelicJoyKnob'), rDashBtn = q('#mRelicDashBtn');
   let rJoyActive = false, lastRelicMoveSent = 0, relicCdTimer = null;
@@ -19006,7 +19424,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     relicCdTimer = setInterval(syncRelicDashCooldownUi, 120);
   });
 
-  const onWindowBlur = () => { releaseJoy(); releaseRelicJoy(); setHolding(false); sendSteer(0); };
+  const onWindowBlur = () => { releaseJoy(); releaseDashJoy(); releaseRelicJoy(); setHolding(false); };
   const onVisChange = () => { if (document.hidden) onWindowBlur(); };
   const onWindowResize = () => { if (state.mobaMode) syncMobaOrientation(); if (state.joined) setTimeout(resizeMobileLiveCanvas, 60); };
   const onBeforeUnload = () => { if (state.joined) sendToHost({ type: 'leave' }); };
@@ -19027,7 +19445,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       else if (state.practiceRound) msg = '🧪 โหมดทดลองเล่น — ซ้อมมือได้เลย รอบนี้ไม่เก็บคะแนน!';
       else if (state.partyState === 'READY_CHECK') msg = '🚀 ปาร์ตี้กำลังจะเริ่ม — เตรียมตัวให้พร้อม!';
       else if (state.partyState === 'COUNTDOWN') msg = '⏳ กำลังนับถอยหลังเริ่มเกม!';
-      else if (state.partyState === 'ROUND_RESULTS') msg = `🏆 จบรอบนี้แล้ว • คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
+      else if (state.partyState === 'ROUND_RESULTS') msg = `🏆 จบรอบนี้แล้ว คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
       else if (state.partyState === 'INTERMISSION') msg = '✨ พักสั้นๆ กำลังเตรียมลุยเกมถัดไป!';
       else if (state.partyState === 'FINAL_RESULTS') msg = `🎉 จบปาร์ตี้แล้ว! คะแนนรวมของคุณ: ${state.partyScore || state.score} แต้ม`;
       pNotice.textContent = msg;
@@ -19045,24 +19463,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     // Dynamic per-stage fantasy theme on mobile controller & simulator
     let stageTheme = state.mode || 'stage';
     let themeIcon = '🎪';
-    let themeText = 'เวทีอิสระ • เทศกาลแห่งดวงดาว';
+    let themeText = 'เวทีอิสระ เทศกาลแห่งดวงดาว';
     if (state.mode === 'dance') {
       stageTheme = 'dance';
       themeIcon = '🎵';
-      themeText = 'เวทีเต้นเวทมนตร์ • กดอัญมณีตามจังหวะ!';
+      themeText = 'เวทีเต้นเวทมนตร์ กดอัญมณีตามจังหวะ!';
     } else if (state.mode === 'relic_rush') {
       stageTheme = 'relic_rush';
       themeIcon = '💎';
-      themeText = 'ลานผลึกเกาะลอยฟ้า • เก็บและพุ่งชิงผลึก!';
+      themeText = 'ลานผลึกเกาะลอยฟ้า เก็บและพุ่งชิงผลึก!';
     } else if (state.mode === 'fair_judgment') {
       stageTheme = 'fair_judgment';
       themeIcon = '⚖️';
-      themeText = 'ศาลาสภาดาราจักร • แลกเปลี่ยนข้อมูลแล้วตัดสิน!';
+      themeText = 'ศาลาสภาดาราจักร แลกเปลี่ยนข้อมูลแล้วตัดสิน!';
     } else if (state.mode === 'aeiou') {
       if (state.aeiouPhase === 'red') {
         stageTheme = 'aeiou_red';
         themeIcon = '🔥';
-        themeText = 'บอสกำลังจ้อง! • ปล่อยนิ้วหยุดนิ่งทันที!';
+        themeText = 'บอสกำลังจ้อง! ปล่อยนิ้วหยุดนิ่งทันที!';
       } else if (state.aeiouPhase === 'warn') {
         stageTheme = 'aeiou_warn';
         themeIcon = '⚠️';
@@ -19070,16 +19488,16 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       } else {
         stageTheme = 'aeiou_green';
         themeIcon = '🌿';
-        themeText = 'ลานโบราณสถาน • กดค้างย่องเข้าเส้นชัย!';
+        themeText = 'ลานโบราณสถาน กดค้างย่องเข้าเส้นชัย!';
       }
     } else if (state.mode === 'dash') {
       const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
       stageTheme = 'dash_' + sid;
       const dashThemes = {
-        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ • ระวังแผ่นไม้พัง!'],
-        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า • ต้านลมหรือหลบหลังหิน!'],
-        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น • หลบผลึกน้ำแข็ง!'],
-        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา • หนีหินกลิ้งและระเบิด!']
+        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ ระวังแผ่นไม้พัง!'],
+        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า ต้านลมหรือหลบหลังหิน!'],
+        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น หลบผลึกน้ำแข็ง!'],
+        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา หนีหินกลิ้งและระเบิด!']
       };
       themeIcon = dashThemes[sid][0];
       themeText = dashThemes[sid][1];
@@ -19101,7 +19519,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       holdBtn.classList.toggle('is-red', state.alive && !state.finished && state.aeiouPhase === 'red');
       if (!state.alive) { pill.classList.add('aeiou-red'); pill.textContent = '💥 ตกรอบแล้ว! รอรอบถัดไปนะ'; }
       else if (state.finished) { pill.classList.add('aeiou-green'); pill.textContent = '🏁 เข้าเส้นชัยแล้ว! สุดยอด!'; }
-      else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🔴 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
+      else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🚨 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
       else if (state.aeiouPhase === 'warn') { pill.classList.add('aeiou-warn'); pill.textContent = '🟡 ระวัง! เตรียมปล่อยนิ้ว!'; }
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
@@ -19109,18 +19527,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
       q('#mDashTitle').textContent = state.finished ? '🏁 เข้าเส้นชัยด่านนี้แล้ว!' : ('🏃 ' + state.dashTitle);
       q('#mDashTip').textContent = state.finished ? 'รอเพื่อนๆ หรือเตรียมลุยด่านต่อไป!' : state.dashTip;
-      const runBtnEl = q('#mDashRun');
-      if (runBtnEl) {
-        runBtnEl.dataset.dashStage = String(sid);
-        const runMeta = {
-          1: ['🌉💨', 'วิ่งข้ามสะพาน!'],
-          2: ['⚡💨', 'พุ่งฝ่าพายุ!'],
-          3: ['❄️💨', 'สไลด์น้ำแข็ง!'],
-          4: ['🔥💨', 'ซิ่งหนีระเบิด!']
-        };
-        const pair = runMeta[sid] || ['🏃💨', 'กดรัวเดินหน้า!'];
-        runBtnEl.innerHTML = `<span style="font-size:2.1rem;">${pair[0]}</span><span>${pair[1]}</span>`;
-      }
+      const dJoyEl = q('#mDashJoyBase');
+      if (dJoyEl) dJoyEl.dataset.dashStage = String(sid);
     }
     if (state.mode === 'relic_rush') {
       const pill = q('#mRelicCarry');
@@ -19129,8 +19537,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         pill.classList.toggle('has-rare', (state.relicRare || 0) > 0);
         if (total >= 3) pill.textContent = `🎒 เต็มแล้ว! (${total}/3${state.relicRare ? ' มีผลึกทอง!' : ''}) รีบไปฝากที่แท่นซ้าย–ขวา!`;
         else if (state.relicRare > 0) pill.textContent = `🌟 ถือผลึกทองอยู่! (${total}/3) ระวังโดนชน รีบฝากเลย!`;
-        else if (total > 0) pill.textContent = `💎 ถืออยู่: ${total} / 3 ชิ้น • นำไปฝากที่แท่นเพื่อรับแต้ม`;
-        else pill.textContent = '💎 ถืออยู่: 0 / 3 • เก็บผลึกแล้วนำไปฝากที่แท่น!';
+        else if (total > 0) pill.textContent = `💎 ถืออยู่: ${total} / 3 ชิ้น นำไปฝากที่แท่นเพื่อรับแต้ม`;
+        else pill.textContent = '💎 ถืออยู่: 0 / 3 เก็บผลึกแล้วนำไปฝากที่แท่น!';
       }
     }
     if (state.mode === 'trivia') renderMobileTriviaUi();
@@ -19147,25 +19555,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function renderMiniScoreDash() {
-    const el = q('#mScoreDash');
-    if (!el) return;
-    if (!state.joined || !Array.isArray(state.top3) || state.top3.length === 0) {
-      el.classList.add('hidden');
-      return;
-    }
-    const medals = ['🥇', '🥈', '🥉'];
-    const rows = state.top3.map((row, idx) => {
-      const isMe = row[0] === state.playerId;
-      return `<div class="msd-row ${isMe ? 'is-me' : ''}"><span>${medals[idx] || (idx + 1)} ${escapeHtml(row[1])}</span><strong class="tabular-num">${row[2]}</strong></div>`;
-    }).join('');
-    const myPts = (state.partyScore && state.partyState !== 'LOBBY') ? state.partyScore : (state.score || 0);
-    const myRankTxt = state.myRank > 0 ? ('#' + state.myRank) : '-';
-    el.innerHTML = `
-      <div class="msd-head">🏆 TOP 3</div>
-      ${rows}
-      <div class="msd-me"><span>คุณ (${myRankTxt})</span><strong class="tabular-num">${myPts}</strong></div>
-    `;
-    el.classList.remove('hidden');
+    // Removed per user request to keep player stage uncluttered
   }
 
   function renderMobileTriviaUi() {
@@ -19185,7 +19575,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       ? '<div class="m-trivia-elim">💥 ตกรอบแล้ว — ชมสดและเชียร์เพื่อนต่อได้เลย!</div>'
       : (isReveal
           ? `<div class="m-trivia-reveal">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</div>`
-          : `<div class="m-trivia-timer">⏱ เหลือ ${tr.timer || 0} วิ • กดเลือกคำตอบ (เปลี่ยนใจได้ก่อนหมดเวลา)</div>`);
+          : `<div class="m-trivia-timer">⏱ เหลือ ${tr.timer || 0} วิ กดเลือกคำตอบ (เปลี่ยนใจได้ก่อนหมดเวลา)</div>`);
 
     const btnsHtml = (qObj.choices || []).map((txt, idx) => {
       const picked = state.triviaPicked === idx;
@@ -19228,7 +19618,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="m-fj-locked-card">
           <div style="font-size:1.2rem;margin-bottom:4px;">${rv.isPractice ? '🧪 จบรอบทดลองแล้ว! (ไม่เก็บคะแนน)' : ('⚖️ เฉลยผลแล้ว! +' + (rv.gained || 0) + ' แต้ม')}</div>
           <div style="color:var(--warm-ivory);margin-bottom:6px;">มติทีม: ${escapeHtml(rv.verdictLabel || '')}</div>
-          <div style="font-size:0.78rem;color:var(--sun-gold-bright);">คะแนนทีม: ${rv.teamTotal || 0} • ${escapeHtml(rv.explanation || '')}</div>
+          <div style="font-size:0.78rem;color:var(--sun-gold-bright);">คะแนนทีม: ${rv.teamTotal || 0} ${escapeHtml(rv.explanation || '')}</div>
         </div>
       `;
       return;
@@ -19893,7 +20283,7 @@ const PrivacyGate = {
   config: Object.assign({}, PRIVACY_GATE_DEFAULTS),
   configLoaded: false,
   LOCK_STORAGE_KEY: 'ptd_host_lock_state_v1',
-  SESSION_STORAGE_KEY: 'ptd_host_auth_session_v1',
+  SESSION_STORAGE_KEY: 'ptd_host_auth_session_v2',
   _sessionToken: '', // Strictly in-memory session-only PAT (never persisted to localStorage)
   _onUnlockCb: null,
   _onCancelCb: null,

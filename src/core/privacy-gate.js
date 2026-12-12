@@ -26,7 +26,7 @@ const PrivacyGate = {
   config: Object.assign({}, PRIVACY_GATE_DEFAULTS),
   configLoaded: false,
   LOCK_STORAGE_KEY: 'ptd_host_lock_state_v1',
-  SESSION_STORAGE_KEY: 'ptd_host_auth_session_v1',
+  SESSION_STORAGE_KEY: 'ptd_host_auth_session_v2',
   _sessionToken: '', // Strictly in-memory session-only PAT (never persisted to localStorage)
   _onUnlockCb: null,
   _onCancelCb: null,

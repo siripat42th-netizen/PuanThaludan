@@ -1134,8 +1134,8 @@ function syncHostTouchPadMode() {
   const dashRunBtn = document.getElementById('hMobaDashRunBtn');
   const fairBtn = document.getElementById('hMobaFairVoteBtn');
 
-  if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush'));
-  if (dashUd) dashUd.classList.toggle('hidden', mode !== 'dash');
+  if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush' || mode === 'dash'));
+  if (dashUd) dashUd.classList.add('hidden');
   if (danceLr) danceLr.classList.add('hidden');
   if (danceUd) danceUd.classList.toggle('hidden', mode !== 'dance');
 
@@ -1143,7 +1143,7 @@ function syncHostTouchPadMode() {
   if (cheerBtn) cheerBtn.classList.toggle('hidden', mode !== 'stage');
   if (relicBtn) relicBtn.classList.toggle('hidden', mode !== 'relic_rush');
   if (aeiouBtn) aeiouBtn.classList.toggle('hidden', mode !== 'aeiou');
-  if (dashRunBtn) dashRunBtn.classList.toggle('hidden', mode !== 'dash');
+  if (dashRunBtn) dashRunBtn.classList.add('hidden');
   if (fairBtn) fairBtn.classList.toggle('hidden', mode !== 'fair_judgment');
 }
 
@@ -1191,6 +1191,7 @@ function initHostTouchController() {
     const ny = dy / maxR;
     if (typeof HostInputAdapter !== 'undefined') {
       if (HOST.mode === 'relic_rush') HostInputAdapter.dispatch({ type: 'relic_move', dx: nx, dy: ny });
+      else if (HOST.mode === 'dash') HostInputAdapter.dispatch({ type: 'dash_move', dx: nx, dy: ny });
       else HostInputAdapter.dispatch({ type: 'move', dx: nx, dy: ny });
     }
   };
@@ -1200,6 +1201,7 @@ function initHostTouchController() {
     if (joyKnob) joyKnob.style.transform = 'translate(-50%, -50%)';
     if (typeof HostInputAdapter !== 'undefined') {
       if (HOST.mode === 'relic_rush') HostInputAdapter.dispatch({ type: 'relic_move', dx: 0, dy: 0 });
+      else if (HOST.mode === 'dash') HostInputAdapter.dispatch({ type: 'dash_move', dx: 0, dy: 0 });
       else HostInputAdapter.dispatch({ type: 'move', dx: 0, dy: 0 });
     }
   };

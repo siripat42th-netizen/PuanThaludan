@@ -42,13 +42,13 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
   'move', 'jump', 'cheer',
-  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer',
+  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
 const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
-const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
+const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
 const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
@@ -250,6 +250,11 @@ function validateIncomingMessage(msg) {
   } else if (msg.type === 'dash_steer') {
     if (typeof msg.dirY !== 'number' || !Number.isFinite(msg.dirY)) return null;
     clean.dirY = Math.max(-1, Math.min(1, msg.dirY));
+  } else if (msg.type === 'dash_move') {
+    if (typeof msg.dx !== 'number' || typeof msg.dy !== 'number') return null;
+    if (!Number.isFinite(msg.dx) || !Number.isFinite(msg.dy)) return null;
+    clean.dx = Math.max(-1, Math.min(1, msg.dx));
+    clean.dy = Math.max(-1, Math.min(1, msg.dy));
   } else if (msg.type === 'relic_move') {
     if (typeof msg.dx !== 'number' || typeof msg.dy !== 'number') return null;
     if (!Number.isFinite(msg.dx) || !Number.isFinite(msg.dy)) return null;
@@ -263,9 +268,9 @@ function validateIncomingMessage(msg) {
     clean.choiceId = cid;
     clean.reasonId = rid;
   } else if (msg.type === 'trivia_answer') {
-    const ci = Number(rawMsg.choiceIdx);
+    const ci = Number(msg.choiceIdx);
     if (!Number.isInteger(ci) || ci < 0 || ci > 3) return null;
-    msg.choiceIdx = ci;
+    clean.choiceIdx = ci;
   } else if (msg.type === 'chat_msg') {
     if (typeof msg.text !== 'string') return null;
     const cleanTxt = sanitizeChatText(msg.text);
@@ -285,7 +290,7 @@ function isActionAllowedInCurrentPhase(msgType) {
   if (STAGE_MSG_TYPES.has(msgType)) return HOST.mode === 'stage';
   if (msgType === 'dance_input') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
   if (msgType === 'aeiou_hold') return HOST.mode === 'aeiou' && HOST.aeiou.active;
-  if (msgType === 'dash_tap' || msgType === 'dash_steer') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
+  if (msgType === 'dash_tap' || msgType === 'dash_steer' || msgType === 'dash_move') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
   if (msgType === 'relic_move' || msgType === 'relic_dash') return HOST.mode === 'relic_rush' && HOST.relic.active && HOST.relic.phase === 'play';
   if (msgType === 'trivia_answer') return HOST.mode === 'trivia' && HOST.trivia && HOST.trivia.active && HOST.trivia.phase === 'question';
   if (msgType === 'fj_vote' || msgType === 'fj_ping_topic') return HOST.mode === 'fair_judgment' && HOST.fair.active && HOST.fair.phase === 'deliberate';
@@ -369,7 +374,7 @@ const NetworkAdapter = {
         const lastSeen = p.lastSeenAt || 0;
         if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
           p.connected = false;
-          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
           Diagnostics.silentDropCount++;
           Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
           changedRoster = true;
@@ -557,7 +562,7 @@ const NetworkAdapter = {
       const p = HOST.players.get(pid);
       if (p) {
         p.connected = false;
-        p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+        p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
         Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (เก็บคะแนนไว้รอเชื่อมใหม่)');
         if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
       }
@@ -830,7 +835,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
 
   if (msg.type === 'leave') {
     p.connected = false;
-    p.vx = 0; p.vy = 0; p.holding = false; p.dashDirY = 0;
+    p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
     NetworkAdapter.unbindConnection(connPeer);
     Diagnostics.log('LEAVE', p.name + ' ออกจากห้อง');
     broadcastLiveFrameNow();

@@ -9,7 +9,7 @@ function layoutDashStart() {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
     p.x = 0.06 + (i % 3) * 0.022;
     p.y = 0.30 + rowFrac * 0.56;
-    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirY = 0;
+    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirX = 0; p.dashDirY = 0;
     p.alive = true; p.finished = false; p.finishRank = 0;
     p.stunTimer = 0; p.fallingTimer = 0; p.pose = 'idle'; p.flyAngle = 0;
   });
@@ -225,25 +225,20 @@ function updateDash(dt) {
       HOST.players.forEach(op => { if (!op.spectating && op.x > leadX) leadX = op.x; });
       const behindBoost = (pers.key === 'rival' && (leadX - p.x) > 0.14) ? 0.86 : 1.0;
 
-      p.botDashTapTimer -= dt;
-      if (p.botDashTapTimer <= 0) {
-        const shelteredNow = (sid === 2 && d.windPhase === 'gust') && d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.016));
-        if (!shelteredNow) {
-          handleDashTap(p);
-        }
-        const burstFactor = p.botBurstTimer > 0 ? 0.82 : (p.botStamina < 0.45 ? 1.24 : 1.0);
-        const clutchFactor = isFinalStretch ? (1 - pers.clutchBoost * 0.42) : 1.0;
-        const baseTap = bp.dashTapMin + Math.random() * (bp.dashTapMax - bp.dashTapMin);
-        p.botDashTapTimer = Math.max(0.085, baseTap * pers.tapBurstMult * burstFactor * clutchFactor * behindBoost);
-      }
-
+      const shelteredNow = (sid === 2 && d.windPhase === 'gust') && d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.016));
+      const burstBoost = p.botBurstTimer > 0 ? 1.08 : (p.botStamina < 0.45 ? 0.76 : 0.90);
+      const clutchBoost = isFinalStretch ? (1 + pers.clutchBoost * 0.18) : 1.0;
+      const rivalBoost = behindBoost < 1 ? 1.08 : 1.0;
+      let desiredDirX = shelteredNow ? 0 : Math.min(0.98, 0.78 * burstBoost * clutchBoost * rivalBoost);
       let desiredDirY = 0;
+
       const willDodge = Math.random() < Math.min(0.99, bp.dashDodgeChance + (isFinalStretch ? pers.clutchBoost * 0.15 : 0));
       if (willDodge) {
         if (sid === 1) {
           const ahead = d.tiles.find(t => (p.x + 0.05) >= t.x && (p.x + 0.05) <= t.x + t.w && p.y >= t.y && p.y <= t.y + t.h);
           if (ahead && ahead.state !== 'solid') {
             desiredDirY = p.y > 0.58 ? -1 : 1;
+            desiredDirX = 0.28;
             if (ahead.state === 'broken') botEmote(p, 'panics', '#fda4af', 0.12);
           }
         } else if (sid === 2 && (d.windPhase === 'warn' || d.windPhase === 'gust')) {
@@ -255,32 +250,43 @@ function updateDash(dt) {
           if (bestS && bestD < 0.26) desiredDirY = Math.abs(bestS.y - p.y) > 0.018 ? Math.sign(bestS.y - p.y) : 0;
         } else if (sid === 3) {
           const obs = d.iceBlocks.find(ob => ob.x > p.x - 0.01 && ob.x - p.x < 0.18 && Math.abs(ob.y - p.y) < 0.062);
-          if (obs) desiredDirY = p.y < obs.y ? -1 : 1;
+          if (obs) { desiredDirY = p.y < obs.y ? -1 : 1; desiredDirX = 0.45; }
         } else if (sid === 4) {
           const b = d.boulders.find(bl => bl.x > p.x && bl.x - p.x < 0.22 && Math.abs(bl.y - p.y) < 0.062);
-          if (b) desiredDirY = p.y < b.y ? -1 : 1;
+          if (b) { desiredDirY = p.y < b.y ? -1 : 1; desiredDirX = 0.45; }
           const bm = d.bombs.find(bm => !bm.exploded && Math.hypot(bm.x - p.x, bm.y - p.y) < bm.r + 0.055);
           if (bm) {
             desiredDirY = p.y < bm.y ? -1 : 1;
+            desiredDirX = p.x < bm.x ? -0.35 : 0.75;
             if (bm.fuse < 0.55) botEmote(p, 'panics', '#fb923c', 0.16);
           }
         }
       }
-      // Slight natural wandering micro-drift when no immediate hazard
       if (desiredDirY === 0 && pers.key === 'joker' && Math.random() < 0.06) {
         desiredDirY = Math.random() < 0.5 ? -0.5 : 0.5;
       }
+      p.dashDirX = desiredDirX;
       p.dashDirY = desiredDirY;
     }
 
+    const dirX = Math.max(-1, Math.min(1, Number(p.dashDirX) || 0));
+    const dirY = Math.max(-1, Math.min(1, Number(p.dashDirY) || 0));
+    if (Math.abs(dirX) > 0.08) p.facing = dirX > 0 ? 1 : -1;
+
     if (sid === 3) {
-      p.dashVx *= Math.pow(0.68, dt);
-      p.dashVy += p.dashDirY * 0.42 * dt;
-      p.dashVy *= Math.pow(0.32, dt);
+      p.dashVx += dirX * 0.44 * dt;
+      p.dashVx *= Math.pow(0.28, dt);
+      p.dashVx = Math.max(-0.22, Math.min(0.24, p.dashVx));
+      p.dashVy += dirY * 0.44 * dt;
+      p.dashVy *= Math.pow(0.28, dt);
       p.dashVy = Math.max(-0.24, Math.min(0.24, p.dashVy));
     } else {
-      p.dashVx *= Math.pow(0.06, dt);
-      p.dashVy = p.dashDirY * 0.21;
+      if (Math.abs(dirX) > 0.02) {
+        p.dashVx = dirX * 0.195;
+      } else {
+        p.dashVx *= Math.pow(0.06, dt);
+      }
+      p.dashVy = dirY * 0.21;
     }
 
     if (sid === 2 && d.windPhase === 'gust') {
@@ -384,7 +390,7 @@ function stopDashGame(silent = false) {
   const wasActive = HOST.dash.active;
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
-  HOST.players.forEach(p => { p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; });
+  HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
   if (wasActive && wasPractice) PracticeMode.end({ silent: Boolean(silent) });
@@ -397,8 +403,17 @@ GameRegistry.register('dash', {
   update(dt) { updateDash(dt); },
   handleInput(p, msg) {
     if (p.spectating) return;
-    if (msg.type === 'dash_tap') handleDashTap(p);
-    else if (msg.type === 'dash_steer') p.dashDirY = Math.max(-1, Math.min(1, Number(msg.dirY) || 0));
+    if (msg.type === 'dash_move') {
+      const dx = Math.max(-1, Math.min(1, Number(msg.dx) || 0));
+      const dy = Math.max(-1, Math.min(1, Number(msg.dy) || 0));
+      const len = Math.hypot(dx, dy);
+      p.dashDirX = len > 1 ? dx / len : dx;
+      p.dashDirY = len > 1 ? dy / len : dy;
+    } else if (msg.type === 'dash_tap') {
+      handleDashTap(p);
+    } else if (msg.type === 'dash_steer') {
+      p.dashDirY = Math.max(-1, Math.min(1, Number(msg.dirY) || 0));
+    }
   },
   stop(silent = false) { stopDashGame(silent); },
   reset() { stopDashGame(true); HOST.dash.finishOrder = []; },

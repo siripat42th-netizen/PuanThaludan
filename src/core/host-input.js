@@ -43,7 +43,7 @@ const HostInputAdapter = {
     const hp = this.getHostPlayer();
     if (!hp) return;
     if (PartyDirector.isInputLocked()) {
-      hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirY = 0;
+      hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirX = 0; hp.dashDirY = 0;
       return;
     }
 
@@ -61,8 +61,10 @@ const HostInputAdapter = {
     } else if (HOST.mode === 'aeiou') {
       this.dispatch({ type: 'aeiou_hold', holding: action });
     } else if (HOST.mode === 'dash') {
-      const dirY = (down ? 1 : 0) - (up ? 1 : 0);
-      this.dispatch({ type: 'dash_steer', dirY });
+      const dx = (right ? 1 : 0) - (left ? 1 : 0);
+      const dy = (down ? 1 : 0) - (up ? 1 : 0);
+      const len = Math.hypot(dx, dy);
+      this.dispatch({ type: 'dash_move', dx: len > 0 ? dx / len : 0, dy: len > 0 ? dy / len : 0 });
     } else if (HOST.mode === 'relic_rush') {
       const dx = (right ? 1 : 0) - (left ? 1 : 0);
       const dy = (down ? 1 : 0) - (up ? 1 : 0);
@@ -75,7 +77,7 @@ const HostInputAdapter = {
     this.heldKeys.clear();
     const hp = this.getHostPlayer();
     if (!hp) return;
-    hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirY = 0;
+    hp.vx = 0; hp.vy = 0; hp.holding = false; hp.dashDirX = 0; hp.dashDirY = 0;
   },
 
   onKeyDown(e) {
@@ -185,12 +187,12 @@ const HostInputAdapter = {
         prev.aeiouHold = hold;
       }
     } else if (HOST.mode === 'dash') {
-      const dirY = (dDown ? 1 : 0) - (dUp ? 1 : 0);
-      if (dirY !== (prev.dashDirY || 0)) {
-        this.dispatch({ type: 'dash_steer', dirY });
-        prev.dashDirY = dirY;
+      const gdx = ax !== 0 ? ax : ((dRight ? 1 : 0) - (dLeft ? 1 : 0));
+      const gdy = ay !== 0 ? ay : ((dDown ? 1 : 0) - (dUp ? 1 : 0));
+      if (gdx !== 0 || gdy !== 0 || prev.hadDashAxis) {
+        this.dispatch({ type: 'dash_move', dx: gdx, dy: gdy });
+        prev.hadDashAxis = (gdx !== 0 || gdy !== 0);
       }
-      if (btnA && !prev.btnA) this.dispatch({ type: 'dash_tap' });
     } else if (HOST.mode === 'relic_rush') {
       if (ax !== 0 || ay !== 0 || prev.hadAxis) {
         this.dispatch({ type: 'relic_move', dx: ax, dy: ay });
