@@ -367,21 +367,55 @@ const NetworkAdapter = {
         Diagnostics.lastHeartbeatAt = now;
       }
 
-      // Host-side silent-drop detection for remote players
+      // Host-side silent-drop detection & 10-minute offline auto-purge for remote players
       let changedRoster = false;
+      const expireMs = NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS || (10 * 60 * 1000);
+      const expiredIds = [];
       HOST.players.forEach(p => {
-        if (p.isBot || p.isHost || !p.connected) return;
-        const lastSeen = p.lastSeenAt || 0;
-        if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
-          p.connected = false;
-          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
-          Diagnostics.silentDropCount++;
-          Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
-          changedRoster = true;
+        if (p.isBot || p.isHost) return;
+        if (p.connected) {
+          const lastSeen = p.lastSeenAt || 0;
+          if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
+            p.connected = false;
+            if (!p.disconnectedAt) p.disconnectedAt = now;
+            p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
+            Diagnostics.silentDropCount++;
+            Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
+            changedRoster = true;
+          }
+        } else {
+          if (!p.disconnectedAt) p.disconnectedAt = p.lastSeenAt || now;
+          if ((now - p.disconnectedAt) >= expireMs) {
+            expiredIds.push(p.id);
+          }
         }
       });
+      if (expiredIds.length > 0) {
+        this.purgeExpiredOfflinePlayers(expiredIds);
+        changedRoster = true;
+      }
       if (changedRoster && typeof renderHostRosterRail === 'function') renderHostRosterRail();
     }, NETWORK_LIMITS.HOST_HEARTBEAT_INTERVAL_MS);
+  },
+
+  purgeExpiredOfflinePlayers(expiredIds) {
+    if (!Array.isArray(expiredIds) || !expiredIds.length) return;
+    expiredIds.forEach(pid => {
+      const ep = HOST.players.get(pid);
+      if (!ep) return;
+      if (ep.sessionToken) {
+        HOST.sessionTokens.delete(ep.sessionToken);
+        HOST.sessionMeta.delete(ep.sessionToken);
+      }
+      if (typeof RateLimiter !== 'undefined' && RateLimiter.playerBuckets) {
+        RateLimiter.playerBuckets.delete(pid);
+      }
+      HOST.players.delete(pid);
+      Diagnostics.log('OFFLINE_EXPIRE', ep.name + ' ออฟไลน์เกิน 10 นาที — เคลียร์ออกจากระบบแล้ว (ต้องเข้าห้องใหม่)');
+    });
+    if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+    if (typeof broadcastHostState === 'function') broadcastHostState();
+    if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
   },
 
   handleHostPeerConflict(roomCode) {
@@ -562,8 +596,10 @@ const NetworkAdapter = {
       const p = HOST.players.get(pid);
       if (p) {
         p.connected = false;
+        if (!p.disconnectedAt) p.disconnectedAt = Date.now();
         p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
-        Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (เก็บคะแนนไว้รอเชื่อมใหม่)');
+        Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (รอเชื่อมใหม่ไม่เกิน 10 นาที)');
+        if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
         if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
       }
     }
@@ -674,6 +710,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
           activeToken = msg.sessionToken;
           reconnected = true;
           p.connected = true;
+          p.disconnectedAt = 0;
           p.lastSeenAt = now;
           p.name = sanitizePlayerName(msg.name, p.name);
           p.avatarId = normalizeAvatarId(msg.avatarId);
@@ -703,6 +740,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
       p = createPlayer(newPid, msg.name, msg.avatarId, false);
       p.sessionToken = activeToken;
       p.connected = true;
+      p.disconnectedAt = 0;
       p.lastSeenAt = now;
       HOST.sessionTokens.set(activeToken, p.id);
       HOST.sessionMeta.set(activeToken, {
@@ -814,6 +852,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
     const wasOffline = !p.connected;
     p.lastSeenAt = Date.now();
     p.connected = true;
+    p.disconnectedAt = 0;
     Diagnostics.heartbeatsIn++;
     sendPrivateToConnection(conn, {
       type: 'pong',
@@ -829,12 +868,14 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
   if (msg.type === 'chat_msg') {
     p.lastSeenAt = Date.now();
     p.connected = true;
+    p.disconnectedAt = 0;
     showPlayerChatBubble(p, msg.text);
     return;
   }
 
   if (msg.type === 'leave') {
     p.connected = false;
+    if (!p.disconnectedAt) p.disconnectedAt = Date.now();
     p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
     NetworkAdapter.unbindConnection(connPeer);
     Diagnostics.log('LEAVE', p.name + ' ออกจากห้อง');
@@ -864,6 +905,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
 
   p.lastSeenAt = Date.now();
   p.connected = true;
+  p.disconnectedAt = 0;
 
   const adapter = GameRegistry.get(HOST.mode);
   if (adapter && typeof adapter.handleInput === 'function') adapter.handleInput(p, msg);

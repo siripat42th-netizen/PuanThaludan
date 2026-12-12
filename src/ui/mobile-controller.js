@@ -9,10 +9,19 @@
 
 function mountMobileController(container, targetRoom, isEmbedded = false) {
   const storageKey = 'ptd_session_' + targetRoom + (isEmbedded ? '_sim' : '');
+  const offlineExpireMs = (typeof NETWORK_LIMITS !== 'undefined' && NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS) || (10 * 60 * 1000);
   let savedSession = null;
   try {
     const raw = localStorage.getItem(storageKey);
-    if (raw) savedSession = JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const savedAt = Number(parsed && parsed.savedAt) || 0;
+      if (savedAt > 0 && (Date.now() - savedAt) >= offlineExpireMs) {
+        localStorage.removeItem(storageKey);
+      } else {
+        savedSession = parsed;
+      }
+    }
   } catch (e) {}
 
   const playerId = (savedSession && savedSession.playerId)
@@ -48,7 +57,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 4, danceProg: 0, danceLocked: false,
+    danceSeqLen: 4, danceProg: 0, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -125,9 +134,27 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         playerId: state.playerId,
         sessionToken: state.sessionToken,
         name: state.name,
-        avatarId: state.avatarId
+        avatarId: state.avatarId,
+        savedAt: Date.now()
       }));
     } catch (e) {}
+  }
+
+  function clearExpiredSessionToJoin(msgText) {
+    try { localStorage.removeItem(storageKey); } catch (e) {}
+    state.playerId = '';
+    state.sessionToken = '';
+    state.joined = false;
+    state.joinPending = false;
+    state.offlineSinceAt = 0;
+    stopClientHeartbeatAndWatchdog();
+    clearReconnectTimer();
+    if (state.mobaMode) setMobaMode(false, true);
+    const jScr = q('#mJoinScreen');
+    const cScr = q('#mCtrlScreen');
+    if (jScr) jScr.classList.remove('hidden');
+    if (cScr) cScr.classList.add('hidden');
+    setMobileNetState('failed', msgText || 'ออฟไลน์เกิน 10 นาที ระบบเคลียร์ตัวละครออกแล้ว กรุณาเข้าห้องใหม่');
   }
 
   function clearReconnectTimer() {
@@ -155,10 +182,17 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     state.heartbeatTimer = setInterval(() => {
       if (state.destroyed || state.roomClosed) { stopClientHeartbeatAndWatchdog(); return; }
       if (state.conn && state.conn.open) {
+        state.offlineSinceAt = 0;
         if (state.joined && state.sessionToken) {
           sendToHost({ type: 'client_heartbeat', clientTs: Date.now() });
+          persistSession();
         } else {
           sendToHost({ type: 'ping', clientTs: Date.now() });
+        }
+      } else if (state.joined && !state.loungeMode) {
+        if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
+        if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
+          clearExpiredSessionToJoin();
         }
       }
     }, NETWORK_LIMITS.CLIENT_HEARTBEAT_INTERVAL_MS);
@@ -178,6 +212,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function scheduleReconnect(reasonPrefix = 'สัญญาณหลุด') {
     if (isEmbedded || state.destroyed || state.roomClosed) return;
+    if (state.joined && !state.loungeMode) {
+      if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
+      if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
+        clearExpiredSessionToJoin();
+        return;
+      }
+    }
     stopClientHeartbeatAndWatchdog();
     clearReconnectTimer();
     state.reconnectAttempts++;
@@ -507,7 +548,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
-            <div class="dance-progress" id="mDanceProg"></div>
+            <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
               <button type="button" class="dance-btn dance-orb-btn arrow-left" data-arrow="left" aria-label="ซ้าย"><img src="assets/ui/dance_orb_left.png" alt="ซ้าย" /></button>
@@ -1202,6 +1243,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             });
             state.liveWorld.time += dt;
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
+            state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
+            state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
+            state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
             renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld, {
               isMobileView: true,
               isMobaMode: Boolean(state.mobaMode),
@@ -1375,23 +1419,26 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (state.danceLocked || state.spectating) return;
+      state.lastDanceBtnEl = btn;
       pulseHaptic(12);
       playUserSfx('hit');
       sendToHost({ type: 'dance_input', arrow: btn.dataset.arrow });
     });
   });
 
-  function renderDanceProgress(status) {
+  function pulseDanceOrbButton(kind) {
+    const b = state.lastDanceBtnEl;
+    if (!b) return;
+    b.classList.remove('orb-hit-glow', 'orb-miss-dim');
+    void b.offsetWidth;
+    b.classList.add(kind === 'miss' ? 'orb-miss-dim' : 'orb-hit-glow');
+    setTimeout(() => { if (b) b.classList.remove('orb-hit-glow', 'orb-miss-dim'); }, 320);
+  }
+
+  function renderDanceProgress() {
+    // Removed 1-4 boxes & ✓/✕ checkmarks — arrow orbs light up warm or dim directly on stage
     const box = q('#mDanceProg');
-    box.innerHTML = '';
-    for (let i = 0; i < state.danceSeqLen; i++) {
-      const dot = document.createElement('div');
-      dot.className = 'prog-dot';
-      if (i < state.danceProg) { dot.classList.add('ok'); dot.textContent = '✓'; }
-      else if (status === 'fail' && i === state.danceProg) { dot.classList.add('bad'); dot.textContent = '✕'; }
-      else dot.textContent = i + 1;
-      box.appendChild(dot);
-    }
+    if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
   }
 
   const holdBtn = q('#mHoldBtn');
@@ -2264,7 +2311,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       updateLiveStageBadge(state.liveWorld);
       const chatToast = q('#mLoungeChatToast');
       if (chatToast) {
-        if (Array.isArray(frame.lastChat) && frame.lastChat[0] && frame.lastChat[1]) {
+        const hideChatInMode = (state.mode === 'dance' || state.mode === 'trivia');
+        if (!hideChatInMode && Array.isArray(frame.lastChat) && frame.lastChat[0] && frame.lastChat[1]) {
           const line = frame.lastChat[0] + ': ' + frame.lastChat[1];
           if (line !== state.lastChatTickerText) {
             state.lastChatTickerText = line;
@@ -2301,11 +2349,11 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 4; state.danceProg = 0; state.danceLocked = false; renderDanceProgress(); }
-      if (fb.danceResult === 'step') { state.danceProg = fb.danceProgress; renderDanceProgress(); pulseSoftDanceFlash('ok'); }
-      else if (fb.danceResult === 'ok') { state.danceProg = fb.danceProgress; state.danceLocked = true; renderDanceProgress(); pulseSoftDanceFlash('ok'); pulseHaptic([25, 20, 40]); playUserSfx('perfect'); q('#mDanceTitle').textContent = (fb.isPractice || state.practiceRound) ? '🧪 ทดลอง: เยี่ยมมาก! (ไม่เก็บคะแนน)' : `✨ เยี่ยมมาก! +${fb.gained} แต้ม`; }
-      else if (fb.danceResult === 'fail') { state.danceLocked = true; renderDanceProgress('fail'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss'); q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม'; }
-      else if (fb.danceResult === 'timeout') { state.danceLocked = true; q('#mDanceTitle').textContent = '⏰ หมดเวลา! รอบนี้ 0 แต้ม'; }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 4; state.danceProg = 0; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceResult === 'step') { state.danceProg = fb.danceProgress; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); }
+      else if (fb.danceResult === 'ok') { state.danceProg = fb.danceProgress; state.danceLocked = true; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); pulseHaptic([25, 20, 40]); playUserSfx('perfect'); q('#mDanceTitle').textContent = (fb.isPractice || state.practiceRound) ? '🧪 ทดลอง: เยี่ยมมาก! (ไม่เก็บคะแนน)' : `✨ เยี่ยมมาก! +${fb.gained} แต้ม`; }
+      else if (fb.danceResult === 'fail') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss'); q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม'; }
+      else if (fb.danceResult === 'timeout') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); q('#mDanceTitle').textContent = '⏰ หมดเวลา! รอบนี้ 0 แต้ม'; }
       syncControllerUi();
     },
     destroy() {

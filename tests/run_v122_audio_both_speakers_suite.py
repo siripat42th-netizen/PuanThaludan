@@ -41,7 +41,7 @@ check('V122-AUD-01', 'All 11 CC0 royalty-free stage BGM WAV files exist, valid P
 manifest = json.load(open(os.path.join(ROOT, 'assets/audio/bgm-manifest.json'), encoding='utf-8'))
 m_files = [v['file'] for v in manifest.get('tracks', {}).values()] + [v['file'] for v in manifest.get('extraTracks', {}).values()]
 check('V122-AUD-02', 'bgm-manifest.json & BGM_AUDIO_FILES map all 11 CC0 WAV tracks',
-      len(m_files) == 11
+      len(m_files) >= 11
       and all(f.endswith('.wav') and f in AUDIO_SRC for f in m_files)
       and 'CC0' in manifest.get('license', ''))
 

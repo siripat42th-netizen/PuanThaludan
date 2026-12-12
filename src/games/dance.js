@@ -94,6 +94,7 @@ function renderDanceBanner() {
     let stateCls = '';
     if (idx < prog) stateCls = ' is-done';
     else if (failed && idx === prog) stateCls = ' is-miss';
+    else if (failed && idx > prog) stateCls = ' is-dim';
     else if (idx === prog && !failed) stateCls = ' is-next';
     el.className = 'arrow-chip audition-orb ' + info.cls + stateCls;
     const imgSrc = DANCE_ORB_MAP[k] || '';

@@ -5518,6 +5518,101 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
   padding: 5px 7px !important;
 }
 
+/* ============================================================================
+   v2.2.4 — Dance Clean Layout: Keep 1-2-3-4 Progress Below Stage & Never Overlap
+            Characters or Dance Prompt Orbs
+   ============================================================================ */
+.mobile-shell.moba-mode #mDanceProg {
+  top: auto !important;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 34px) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+  transform: none !important;
+  z-index: 66 !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mDanceProg {
+  top: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 236px) !important;
+}
+
+/* ============================================================================
+   v2.2.6 — Dance Warm-Glow / Dimmed-Miss Orb Feedback (No Checkmarks, No 1-4 Bar)
+   ============================================================================ */
+#mDanceProg,
+.dance-progress {
+  display: none !important;
+}
+
+.arrow-chip.audition-orb {
+  opacity: 0.74;
+  filter: brightness(0.92);
+  transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+}
+
+/* Correct -> Warm Soft Glow (non-glare) */
+.arrow-chip.audition-orb.is-done {
+  opacity: 1 !important;
+  border-color: rgba(255, 230, 140, 0.92) !important;
+  box-shadow: 0 0 16px rgba(255, 212, 102, 0.62), 0 0 6px rgba(255, 242, 186, 0.55) !important;
+  filter: brightness(1.18) saturate(1.12) !important;
+  transform: scale(1.05);
+}
+
+/* Next Target -> Soft Target Ring */
+.arrow-chip.audition-orb.is-next {
+  opacity: 1 !important;
+  border-color: rgba(254, 240, 138, 0.92) !important;
+  box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.26), 0 0 12px rgba(254, 240, 138, 0.45) !important;
+  filter: brightness(1.06) !important;
+  transform: scale(1.08);
+}
+
+/* Wrong -> Dimmed / Light Off + Subtle Shake */
+.arrow-chip.audition-orb.is-miss {
+  opacity: 0.34 !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  box-shadow: none !important;
+  filter: brightness(0.42) grayscale(0.75) !important;
+  transform: scale(0.94);
+  animation: ptdDanceMissShake 0.28s ease-out;
+}
+
+.arrow-chip.audition-orb.is-dim {
+  opacity: 0.42 !important;
+  filter: brightness(0.60) grayscale(0.50) !important;
+  box-shadow: none !important;
+}
+
+@keyframes ptdDanceMissShake {
+  0%, 100% { transform: translateX(0) scale(0.94); }
+  25% { transform: translateX(-4px) scale(0.94); }
+  55% { transform: translateX(4px) scale(0.94); }
+  80% { transform: translateX(-2px) scale(0.94); }
+}
+
+/* Soft Warm Glow vs Dim Feedback on the D-Pad Orbs when pressed */
+.dance-orb-btn.orb-hit-glow img {
+  filter: brightness(1.20) drop-shadow(0 0 14px rgba(255, 218, 118, 0.78)) !important;
+}
+
+.dance-orb-btn.orb-miss-dim img {
+  opacity: 0.40 !important;
+  filter: brightness(0.45) grayscale(0.72) !important;
+}
+
+/* Make soft screen-edge flash even gentler (warm cream glow on ok, subtle dusk dim on miss) */
+.stage-wrap.dance-soft-ok::after,
+.mobile-shell.dance-soft-ok::after {
+  box-shadow: inset 0 0 34px rgba(255, 224, 130, 0.26), inset 0 0 14px rgba(255, 242, 186, 0.22) !important;
+}
+
+.stage-wrap.dance-soft-miss::after,
+.mobile-shell.dance-soft-miss::after {
+  box-shadow: inset 0 0 36px rgba(15, 23, 42, 0.46) !important;
+}
+
 </style>
 </head>
 <body>
@@ -8372,6 +8467,7 @@ const NETWORK_LIMITS = {
   CLIENT_HEARTBEAT_INTERVAL_MS: 4000,
   CLIENT_WATCHDOG_TIMEOUT_MS: 9000,
   HOST_PLAYER_SILENT_TIMEOUT_MS: 12000,
+  HOST_PLAYER_OFFLINE_EXPIRE_MS: 10 * 60 * 1000,
   HOST_ID_RETRY_MAX: 3,
   HOST_ID_RETRY_DELAY_MS: 1600,
   HOST_SESSION_PERSIST_TTL_MS: 1800000,
@@ -8716,7 +8812,7 @@ const MascotRegistry = {
 const Sound = {
   enabled: true,
   sfxVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_sfx_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.85; } catch(e){ return 0.85; } })(),
-  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.70; } catch(e){ return 0.70; } })(),
+  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.82; } catch(e){ return 0.82; } })(),
   ctx: null,
   _noiseBuf: null,
   _musicGain: null,
@@ -8758,7 +8854,7 @@ const Sound = {
     if (!ctx) return null;
     if (!this._musicGain || this._musicGain.context !== ctx) {
       this._musicGain = ctx.createGain();
-      this._musicGain.gain.setValueAtTime(Math.max(0, Math.min(1, this.musicVolume * 0.78)), ctx.currentTime);
+      this._musicGain.gain.setValueAtTime(Math.max(0, Math.min(1, this.musicVolume * 0.90)), ctx.currentTime);
       this._musicGain.connect(ctx.destination);
     }
     return this._musicGain;
@@ -8859,6 +8955,7 @@ const BGM_AUDIO_FILES = {
   dash_2: 'assets/audio/bgm_dash_2.wav',
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
+  trivia: 'assets/audio/bgm_trivia.wav',
   victory: 'assets/audio/bgm_victory.wav',
   relic_rush: 'assets/audio/bgm_relic_rush.wav',
   fair_judgment: 'assets/audio/bgm_fair_judgment.wav'
@@ -8966,6 +9063,15 @@ const BGM_TRACKS = {
     snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
     hat:   [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1]
   },
+  trivia: {
+    bpm: 120, vol: 0.085, leadType: 'triangle', bassType: 'sawtooth', arpType: 'sine',
+    lead: [440, 587, 698, 0, 659, 587, 440, 0, 587, 784, 932, 0, 880, 784, 587, 0],
+    arp:  [587, 0, 880, 0, 698, 0, 880, 0, 784, 0, 932, 0, 880, 0, 698, 0],
+    bass: [146, 0, 146, 220, 146, 0, 196, 220, 196, 0, 196, 293, 196, 0, 220, 174],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+    snare:[0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    hat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
   victory: {
     title: 'แฟนแฟร์ฉลองแชมป์ป่วนทะลุด่าน',
     bpm: 128, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', vol: 0.052,
@@ -9012,22 +9118,21 @@ const MusicEngine = {
   },
 
   _primeHtmlAudio() {
-    if (this._htmlPrimed) return;
-    const el = this._getSharedHtmlAudio();
-    if (!el) return;
+    if (this._htmlPrimed || typeof Audio !== 'function') return;
+    // Prepare shared element without overwriting/pausing active music playback!
+    this._getSharedHtmlAudio();
     try {
-      el.muted = true;
-      el.src = SILENT_WAV_DATA_URI;
-      const p = el.play();
+      const primer = new Audio(SILENT_WAV_DATA_URI);
+      primer.muted = true;
+      try { primer.setAttribute('playsinline', ''); primer.setAttribute('webkit-playsinline', ''); } catch (e) {}
+      const p = primer.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          try { el.pause(); el.muted = false; } catch (e) {}
+          try { primer.pause(); primer.src = ''; } catch (e) {}
           this._htmlPrimed = true;
-        }).catch(() => {
-          try { el.muted = false; } catch (e) {}
-        });
+        }).catch(() => {});
       } else {
-        try { el.pause(); el.muted = false; } catch (e) {}
+        try { primer.pause(); } catch (e) {}
         this._htmlPrimed = true;
       }
     } catch (e) {}
@@ -9120,6 +9225,9 @@ const MusicEngine = {
     this._stopAudioFile();
     this._stopSynthLoop();
     try {
+      if (ctx.state !== 'running') {
+        try { ctx.resume().catch(() => {}); } catch (e) {}
+      }
       const srcNode = ctx.createBufferSource();
       srcNode.buffer = audioBuf;
       srcNode.loop = true;
@@ -9278,7 +9386,7 @@ const MusicEngine = {
   resolveTrackKey(mode, aeiouPhase, dashStageId, partyState) {
     if (partyState === 'FINAL_RESULTS' || partyState === 'ROUND_RESULTS') return 'victory';
     if (mode === 'relic_rush') return 'relic_rush';
-    if (mode === 'trivia') return 'fair_judgment';
+    if (mode === 'trivia') return 'trivia';
     if (mode === 'fair_judgment') return 'fair_judgment';
     if (mode === 'dance') return 'dance';
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
@@ -9313,7 +9421,7 @@ const MusicEngine = {
   },
 
   syncVolume() {
-    const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.78));
+    const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.90));
     if (Sound._musicGain && Sound.ctx) {
       try { Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.04); } catch (e) {}
     }
@@ -9330,10 +9438,10 @@ const MusicEngine = {
 // Continuous gesture unlock for BOTH Host (Desktop/Tablet) and User (Android APK / iOS Safari / Mobile Chrome)
 (function bindAudioUnlock() {
   const onGesture = () => {
-    const wasUnlocked = MusicEngine.unlocked;
     MusicEngine.unlock();
-    if (!wasUnlocked && typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile) {
-      MusicEngine.syncForHost();
+    if (typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile && MusicEngine.enabled && Sound.enabled) {
+      const notPlaying = !MusicEngine.currentTrack || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || MusicEngine._pendingGestureRetry;
+      if (notPlaying) MusicEngine.syncForHost();
     }
   };
   window.addEventListener('pointerdown', onGesture, { passive: true });
@@ -9626,6 +9734,7 @@ const RoomService = {
       botSocialTargetId: null,
       isHost: Boolean(isHost),
       connected: true,
+      disconnectedAt: 0,
       spectating: false,
       sessionToken: null,
       lastSeenAt: Date.now(),
@@ -9764,6 +9873,7 @@ const HostPersistence = {
           wins: (HOST.practiceRound && HOST.practiceSnapshot && HOST.practiceSnapshot.has(p.id)) ? HOST.practiceSnapshot.get(p.id).wins : (p.wins || 0),
           bestGameScore: (HOST.practiceRound && HOST.practiceSnapshot && HOST.practiceSnapshot.has(p.id)) ? HOST.practiceSnapshot.get(p.id).bestGameScore : (p.bestGameScore || 0),
           sessionToken: p.sessionToken || '',
+          disconnectedAt: p.connected ? 0 : (p.disconnectedAt || now),
           gameRawScores: p.gameRawScores || {},
           gameNormScores: p.gameNormScores || {}
         });
@@ -9842,11 +9952,15 @@ const HostPersistence = {
 
     const now = Date.now();
     let restoredPlayers = 0;
+    const expireMs = (typeof NETWORK_LIMITS !== 'undefined' && NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS) || (10 * 60 * 1000);
     if (Array.isArray(snapshot.players)) {
       snapshot.players.forEach(sp => {
         if (!sp || !sp.id || sp.id === HOST_PLAYER_ID) return;
+        const discAt = Number(sp.disconnectedAt) || 0;
+        if (discAt > 0 && (now - discAt) >= expireMs) return;
         const p = RoomService.createPlayer(sp.id, sp.name, sp.avatarId, false, false);
         p.connected = false; // Truthful: offline until mobile reconnects
+        p.disconnectedAt = discAt || now;
         p.score = Number(sp.score) || 0;
         p.partyScore = Number(sp.partyScore) || 0;
         p.wins = Number(sp.wins) || 0;
@@ -11866,21 +11980,55 @@ const NetworkAdapter = {
         Diagnostics.lastHeartbeatAt = now;
       }
 
-      // Host-side silent-drop detection for remote players
+      // Host-side silent-drop detection & 10-minute offline auto-purge for remote players
       let changedRoster = false;
+      const expireMs = NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS || (10 * 60 * 1000);
+      const expiredIds = [];
       HOST.players.forEach(p => {
-        if (p.isBot || p.isHost || !p.connected) return;
-        const lastSeen = p.lastSeenAt || 0;
-        if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
-          p.connected = false;
-          p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
-          Diagnostics.silentDropCount++;
-          Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
-          changedRoster = true;
+        if (p.isBot || p.isHost) return;
+        if (p.connected) {
+          const lastSeen = p.lastSeenAt || 0;
+          if (lastSeen > 0 && (now - lastSeen) > NETWORK_LIMITS.HOST_PLAYER_SILENT_TIMEOUT_MS) {
+            p.connected = false;
+            if (!p.disconnectedAt) p.disconnectedAt = now;
+            p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
+            Diagnostics.silentDropCount++;
+            Diagnostics.log('SILENT_DROP', p.name + ' ขาดการตอบสนองเกิน 12 วิ (รอเชื่อมใหม่)');
+            changedRoster = true;
+          }
+        } else {
+          if (!p.disconnectedAt) p.disconnectedAt = p.lastSeenAt || now;
+          if ((now - p.disconnectedAt) >= expireMs) {
+            expiredIds.push(p.id);
+          }
         }
       });
+      if (expiredIds.length > 0) {
+        this.purgeExpiredOfflinePlayers(expiredIds);
+        changedRoster = true;
+      }
       if (changedRoster && typeof renderHostRosterRail === 'function') renderHostRosterRail();
     }, NETWORK_LIMITS.HOST_HEARTBEAT_INTERVAL_MS);
+  },
+
+  purgeExpiredOfflinePlayers(expiredIds) {
+    if (!Array.isArray(expiredIds) || !expiredIds.length) return;
+    expiredIds.forEach(pid => {
+      const ep = HOST.players.get(pid);
+      if (!ep) return;
+      if (ep.sessionToken) {
+        HOST.sessionTokens.delete(ep.sessionToken);
+        HOST.sessionMeta.delete(ep.sessionToken);
+      }
+      if (typeof RateLimiter !== 'undefined' && RateLimiter.playerBuckets) {
+        RateLimiter.playerBuckets.delete(pid);
+      }
+      HOST.players.delete(pid);
+      Diagnostics.log('OFFLINE_EXPIRE', ep.name + ' ออฟไลน์เกิน 10 นาที — เคลียร์ออกจากระบบแล้ว (ต้องเข้าห้องใหม่)');
+    });
+    if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+    if (typeof broadcastHostState === 'function') broadcastHostState();
+    if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
   },
 
   handleHostPeerConflict(roomCode) {
@@ -12061,8 +12209,10 @@ const NetworkAdapter = {
       const p = HOST.players.get(pid);
       if (p) {
         p.connected = false;
+        if (!p.disconnectedAt) p.disconnectedAt = Date.now();
         p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
-        Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (เก็บคะแนนไว้รอเชื่อมใหม่)');
+        Diagnostics.log('LEAVE', p.name + ' หลุดการเชื่อมต่อ (รอเชื่อมใหม่ไม่เกิน 10 นาที)');
+        if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
         if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
       }
     }
@@ -12173,6 +12323,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
           activeToken = msg.sessionToken;
           reconnected = true;
           p.connected = true;
+          p.disconnectedAt = 0;
           p.lastSeenAt = now;
           p.name = sanitizePlayerName(msg.name, p.name);
           p.avatarId = normalizeAvatarId(msg.avatarId);
@@ -12202,6 +12353,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
       p = createPlayer(newPid, msg.name, msg.avatarId, false);
       p.sessionToken = activeToken;
       p.connected = true;
+      p.disconnectedAt = 0;
       p.lastSeenAt = now;
       HOST.sessionTokens.set(activeToken, p.id);
       HOST.sessionMeta.set(activeToken, {
@@ -12313,6 +12465,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
     const wasOffline = !p.connected;
     p.lastSeenAt = Date.now();
     p.connected = true;
+    p.disconnectedAt = 0;
     Diagnostics.heartbeatsIn++;
     sendPrivateToConnection(conn, {
       type: 'pong',
@@ -12328,12 +12481,14 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
   if (msg.type === 'chat_msg') {
     p.lastSeenAt = Date.now();
     p.connected = true;
+    p.disconnectedAt = 0;
     showPlayerChatBubble(p, msg.text);
     return;
   }
 
   if (msg.type === 'leave') {
     p.connected = false;
+    if (!p.disconnectedAt) p.disconnectedAt = Date.now();
     p.vx = 0; p.vy = 0; p.holding = false; p.dashDirX = 0; p.dashDirY = 0;
     NetworkAdapter.unbindConnection(connPeer);
     Diagnostics.log('LEAVE', p.name + ' ออกจากห้อง');
@@ -12363,6 +12518,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
 
   p.lastSeenAt = Date.now();
   p.connected = true;
+  p.disconnectedAt = 0;
 
   const adapter = GameRegistry.get(HOST.mode);
   if (adapter && typeof adapter.handleInput === 'function') adapter.handleInput(p, msg);
@@ -12795,6 +12951,7 @@ function renderDanceBanner() {
     let stateCls = '';
     if (idx < prog) stateCls = ' is-done';
     else if (failed && idx === prog) stateCls = ' is-miss';
+    else if (failed && idx > prog) stateCls = ' is-dim';
     else if (idx === prog && !failed) stateCls = ' is-next';
     el.className = 'arrow-chip audition-orb ' + info.cls + stateCls;
     const imgSrc = DANCE_ORB_MAP[k] || '';
@@ -15542,7 +15699,7 @@ function drawScene() {
 }
 
 const LEFT_FACING_AVATAR_IDS = new Set([
-  'char_005', 'char_010', 'char_022', 'char_031', 'char_032', 'char_033', 'char_037', 'char_038', 'char_039', 'char_041', 'char_042', 'char_045', 'char_046', 'char_057', 'char_066', 'char_067', 'char_069', 'char_076', 'char_084', 'char_089', 'char_100', 'char_109', 'char_111', 'char_112', 'char_113', 'char_115', 'char_116'
+  'char_005', 'char_006', 'char_010', 'char_028', 'char_031', 'char_032', 'char_033', 'char_038', 'char_041', 'char_042', 'char_057', 'char_066', 'char_089', 'char_100', 'char_111', 'char_112', 'char_113', 'char_115', 'char_116'
 ]);
 
 function computePlayfieldViewport(w, h, mode) {
@@ -16125,7 +16282,8 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
     const sprW = 68 * scale * modelScale;
     const sprH = 76 * scale * modelScale;
     c.save();
-    const baseFacing = LEFT_FACING_AVATAR_IDS.has(av.id) ? -1 : 1;
+    const mascotKey = (av && av.mascotId) ? av.mascotId : (p.mascotId || '');
+    const baseFacing = LEFT_FACING_AVATAR_IDS.has(mascotKey) ? -1 : 1;
     const wantFacing = (mode === 'aeiou' || mode === 'dance')
       ? 1
       : ((p.facing || 1) < 0 ? -1 : 1);
@@ -16233,59 +16391,118 @@ function drawChatBubbleTo(c, px, topY, text, isMobile) {
 function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
   if (world.mode === 'dance' && world.dance && world.dance.active && Array.isArray(world.dance.seq) && world.dance.seq.length) {
     const seq = world.dance.seq;
-    const chipSz = Math.min(30, Math.max(20, (w - 48) / (seq.length + 1.6)));
-    const gap = 6;
+    const chipSz = Math.min(38, Math.max(24, (w - 56) / (seq.length + 1.45)));
+    const gap = Math.max(7, Math.round(chipSz * 0.24));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.max(totalW + 24, 150);
-    const boxH = chipSz + 24;
-    const bx = (w - boxW) / 2, by = isMobaMode ? 54 : 38;
+    const boxW = Math.max(totalW + 28, 176);
+    const boxH = chipSz + 26;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 52 : 34;
 
     c.save();
-    c.fillStyle = 'rgba(12, 14, 34, 0.88)';
-    c.strokeStyle = 'rgba(255, 212, 59, 0.65)';
+    c.fillStyle = 'rgba(10, 15, 34, 0.84)';
+    c.strokeStyle = 'rgba(255, 224, 130, 0.45)';
     c.lineWidth = 1.5;
-    c.beginPath(); safeRoundRect(c, bx, by, boxW, boxH, 10); c.fill(); c.stroke();
+    c.beginPath(); safeRoundRect(c, bx, by, boxW, boxH, 14); c.fill(); c.stroke();
 
     const startX = (w - totalW) / 2;
     const colors = { up: '#a855f7', down: '#ef4444', left: '#38bdf8', right: '#f59e0b' };
     const syms = { up: '▲', down: '▼', left: '◄', right: '►' };
     const prog = typeof world.localDanceProg === 'number' ? world.localDanceProg : -1;
+    const isFailed = Boolean(world.localDanceFailed);
+    const failIdx = typeof world.localDanceFailIdx === 'number' ? world.localDanceFailIdx : prog;
+    const failAgeMs = world.localDanceFailAt ? Math.max(0, performance.now() - world.localDanceFailAt) : 999;
+    const nowT = Number(world.time) || 0;
+
     seq.forEach((k, idx) => {
-      const cx = startX + idx * (chipSz + gap);
-      const cy = by + 5;
-      const orbImg = AssetLoader.getReady('dance_orb_' + k);
-      c.save();
-      if (prog >= 0 && idx < prog) {
-        c.shadowColor = 'rgba(186, 230, 253, 0.72)';
-        c.shadowBlur = 10;
-      } else if (prog >= 0 && idx === prog) {
-        c.strokeStyle = 'rgba(254, 240, 138, 0.85)';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2 + 2, 0, Math.PI * 2); c.stroke();
+      const isDone = prog >= 0 && idx < prog;
+      const isMiss = isFailed && idx === failIdx;
+      const isDimAfterMiss = isFailed && idx > failIdx;
+      const isNext = !isFailed && prog >= 0 && idx === prog;
+      const isUpcoming = !isFailed && prog >= 0 && idx > prog;
+
+      let shakeX = 0;
+      if (isMiss && !HOST.reducedMotion && failAgeMs < 280) {
+        const decay = 1 - (failAgeMs / 280);
+        shakeX = Math.sin(failAgeMs * 0.055) * 3.5 * decay;
       }
+
+      const cx = startX + idx * (chipSz + gap) + shakeX;
+      const cy = by + 6;
+      const midX = cx + chipSz / 2;
+      const midY = cy + chipSz / 2;
+      const rad = chipSz / 2;
+      const orbImg = AssetLoader.getReady('dance_orb_' + k);
+
+      c.save();
+
+      // 1) Pressed Correct -> Warm Soft Glow (non-glare)
+      if (isDone) {
+        const rg = c.createRadialGradient(midX, midY, rad * 0.2, midX, midY, rad * 1.48);
+        rg.addColorStop(0, 'rgba(255, 228, 138, 0.56)');
+        rg.addColorStop(0.65, 'rgba(255, 200, 88, 0.24)');
+        rg.addColorStop(1, 'rgba(255, 200, 88, 0)');
+        c.fillStyle = rg;
+        c.beginPath(); c.arc(midX, midY, rad * 1.48, 0, Math.PI * 2); c.fill();
+        c.shadowColor = 'rgba(255, 214, 102, 0.65)';
+        c.shadowBlur = 11;
+        c.globalAlpha = 1.0;
+      } else if (isMiss) {
+        // 2) Pressed Wrong -> Dimmed / Light Off
+        c.globalAlpha = 0.34;
+      } else if (isDimAfterMiss) {
+        c.globalAlpha = 0.42;
+      } else if (isNext) {
+        // 3) Next Target -> Soft Target Ring
+        const pulse = HOST.reducedMotion ? 1 : (1 + Math.sin(nowT * 7.5) * 0.05);
+        c.save();
+        c.strokeStyle = 'rgba(254, 240, 138, 0.88)';
+        c.lineWidth = 2.2;
+        c.shadowColor = 'rgba(254, 240, 138, 0.55)';
+        c.shadowBlur = 8;
+        c.beginPath(); c.arc(midX, midY, (rad + 2.5) * pulse, 0, Math.PI * 2); c.stroke();
+        c.restore();
+        c.globalAlpha = 1.0;
+      } else if (isUpcoming) {
+        c.globalAlpha = 0.72;
+      }
+
       if (orbImg) {
-        c.drawImage(orbImg, cx, cy, chipSz, chipSz);
+        const sc = isNext ? 1.05 : 1.0;
+        const dw = chipSz * sc;
+        c.drawImage(orbImg, midX - dw / 2, midY - dw / 2, dw, dw);
       } else {
         c.fillStyle = colors[k] || '#64748b';
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#ffffff';
         c.font = `800 ${Math.round(chipSz * 0.56)}px sans-serif`;
         c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(syms[k] || '?', cx + chipSz / 2, cy + chipSz / 2 + 1);
+        c.fillText(syms[k] || '?', midX, midY + 1);
       }
-      if (prog >= 0 && idx < prog) {
-        c.fillStyle = 'rgba(186, 230, 253, 0.25)';
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2, 0, Math.PI * 2); c.fill();
+
+      // Warm soft veil on lit-up correct orb vs dark smoky veil on dimmed wrong orb
+      if (isDone) {
+        c.fillStyle = 'rgba(255, 242, 186, 0.22)';
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(255, 232, 148, 0.90)';
+        c.lineWidth = 1.8;
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.stroke();
+      } else if (isMiss) {
+        c.globalAlpha = 1.0;
+        c.fillStyle = 'rgba(8, 12, 26, 0.58)';
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(148, 163, 184, 0.26)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.stroke();
       }
       c.restore();
     });
 
     // Timer bar
     const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
-    c.fillStyle = 'rgba(255,255,255,0.16)';
-    c.fillRect(bx + 10, by + boxH - 9, boxW - 20, 4);
-    c.fillStyle = '#ffd43b';
-    c.fillRect(bx + 10, by + boxH - 9, (boxW - 20) * frac, 4);
+    c.fillStyle = 'rgba(255,255,255,0.14)';
+    c.fillRect(bx + 12, by + boxH - 8, boxW - 24, 4);
+    c.fillStyle = isFailed ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
+    c.fillRect(bx + 12, by + boxH - 8, (boxW - 24) * frac, 4);
     c.restore();
   }
 
@@ -17370,14 +17587,42 @@ function joinRoomFromLauncher() {
   window.MOBILE_STANDALONE = mountMobileController(mRoot, code, false);
 }
 
+function applyHostLauncherSelection() {
+  const pick = window._ptdHostLauncherPick;
+  if (!pick) return;
+  if (Number.isFinite(Number(pick.avatarId))) {
+    HOST.hostProfile.avatarId = normalizeAvatarId(pick.avatarId);
+  }
+  if (pick.name) {
+    HOST.hostProfile.name = sanitizePlayerName(pick.name, HOST.hostProfile.name || 'พิธีกร');
+  }
+  const nameInp = document.getElementById('hostNameInput');
+  if (nameInp && HOST.hostProfile.name) nameInp.value = HOST.hostProfile.name;
+  RoomService.ensureHostPlayer();
+  syncHostProfilePill();
+  renderHostRosterRail();
+  if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+  if (typeof broadcastHostState === 'function') broadcastHostState();
+}
+
 function openHostFromLauncher() {
   if (typeof MusicEngine !== 'undefined') MusicEngine.unlock();
+  const nameInp = document.getElementById('launcherNameInput');
+  const typedName = sanitizePlayerName(nameInp ? nameInp.value : '', '');
+  window._ptdHostLauncherPick = {
+    avatarId: normalizeAvatarId(_launcherPickedAvatarId),
+    name: typedName
+  };
+  HOST.hostProfile.avatarId = window._ptdHostLauncherPick.avatarId;
+  if (typedName) HOST.hostProfile.name = typedName;
+
   const hub = document.getElementById('mobileEntryHub');
   if (hub) hub.classList.add('hidden');
   const startFn = () => {
     document.getElementById('hostApp').classList.remove('hidden');
     if (!HOST.initialized) initHost();
     else resizeStage();
+    applyHostLauncherSelection();
   };
   if (typeof PrivacyGate !== 'undefined') {
     PrivacyGate.loadConfig().then(() => {
@@ -17579,12 +17824,25 @@ function initStartMascotStage(stageId, bubbleId) {
       <img src="${escapeHtml(m.sprite)}" alt="${escapeHtml(m.label)}" class="start-mascot-img" />
       <span class="start-mascot-name">${m.emoji} ${escapeHtml(m.label)}</span>
     `;
+    if ((stageId === 'launcherMascotStage' && m.id === _launcherPickedAvatarId) || (stageId === 'hostStartMascotStage' && HOST && HOST.hostProfile && m.id === HOST.hostProfile.avatarId)) {
+      btn.classList.add('selected-mascot');
+    }
     btn.onclick = () => {
       if (stageId === 'launcherMascotStage') {
         _launcherPickedAvatarId = m.id;
         syncLauncherPickedPreview();
         stage.querySelectorAll('.start-mascot-actor').forEach(el => el.classList.remove('selected-mascot'));
         btn.classList.add('selected-mascot');
+      } else if (stageId === 'hostStartMascotStage') {
+        HOST.hostProfile.avatarId = normalizeAvatarId(m.id);
+        window._ptdHostLauncherPick = Object.assign({}, window._ptdHostLauncherPick || {}, { avatarId: HOST.hostProfile.avatarId });
+        stage.querySelectorAll('.start-mascot-actor').forEach(el => el.classList.remove('selected-mascot'));
+        btn.classList.add('selected-mascot');
+        RoomService.ensureHostPlayer();
+        syncHostProfilePill();
+        renderHostRosterRail();
+        if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+        if (typeof broadcastHostState === 'function') broadcastHostState();
       }
       if (typeof Sound !== 'undefined' && Sound.enabled) {
         try { Sound.ensure(); Sound.tone(440 + idx * 55, 0.09, 'triangle', 0.12); } catch (e) {}
@@ -17606,7 +17864,10 @@ function initStartMascotStage(stageId, bubbleId) {
 function dismissHostStartOverlay() {
   const ov = document.getElementById('hostStartOverlay');
   if (ov) ov.classList.add('hidden');
-  if (typeof MusicEngine !== 'undefined') MusicEngine.unlock();
+  if (typeof MusicEngine !== 'undefined') {
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+  }
   if (typeof resizeStage === 'function') resizeStage();
 }
 
@@ -18061,10 +18322,19 @@ function buildHeroPreviewHtml(av) {
 
 function mountMobileController(container, targetRoom, isEmbedded = false) {
   const storageKey = 'ptd_session_' + targetRoom + (isEmbedded ? '_sim' : '');
+  const offlineExpireMs = (typeof NETWORK_LIMITS !== 'undefined' && NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS) || (10 * 60 * 1000);
   let savedSession = null;
   try {
     const raw = localStorage.getItem(storageKey);
-    if (raw) savedSession = JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const savedAt = Number(parsed && parsed.savedAt) || 0;
+      if (savedAt > 0 && (Date.now() - savedAt) >= offlineExpireMs) {
+        localStorage.removeItem(storageKey);
+      } else {
+        savedSession = parsed;
+      }
+    }
   } catch (e) {}
 
   const playerId = (savedSession && savedSession.playerId)
@@ -18100,7 +18370,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 4, danceProg: 0, danceLocked: false,
+    danceSeqLen: 4, danceProg: 0, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -18177,9 +18447,27 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         playerId: state.playerId,
         sessionToken: state.sessionToken,
         name: state.name,
-        avatarId: state.avatarId
+        avatarId: state.avatarId,
+        savedAt: Date.now()
       }));
     } catch (e) {}
+  }
+
+  function clearExpiredSessionToJoin(msgText) {
+    try { localStorage.removeItem(storageKey); } catch (e) {}
+    state.playerId = '';
+    state.sessionToken = '';
+    state.joined = false;
+    state.joinPending = false;
+    state.offlineSinceAt = 0;
+    stopClientHeartbeatAndWatchdog();
+    clearReconnectTimer();
+    if (state.mobaMode) setMobaMode(false, true);
+    const jScr = q('#mJoinScreen');
+    const cScr = q('#mCtrlScreen');
+    if (jScr) jScr.classList.remove('hidden');
+    if (cScr) cScr.classList.add('hidden');
+    setMobileNetState('failed', msgText || 'ออฟไลน์เกิน 10 นาที ระบบเคลียร์ตัวละครออกแล้ว กรุณาเข้าห้องใหม่');
   }
 
   function clearReconnectTimer() {
@@ -18207,10 +18495,17 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     state.heartbeatTimer = setInterval(() => {
       if (state.destroyed || state.roomClosed) { stopClientHeartbeatAndWatchdog(); return; }
       if (state.conn && state.conn.open) {
+        state.offlineSinceAt = 0;
         if (state.joined && state.sessionToken) {
           sendToHost({ type: 'client_heartbeat', clientTs: Date.now() });
+          persistSession();
         } else {
           sendToHost({ type: 'ping', clientTs: Date.now() });
+        }
+      } else if (state.joined && !state.loungeMode) {
+        if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
+        if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
+          clearExpiredSessionToJoin();
         }
       }
     }, NETWORK_LIMITS.CLIENT_HEARTBEAT_INTERVAL_MS);
@@ -18230,6 +18525,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function scheduleReconnect(reasonPrefix = 'สัญญาณหลุด') {
     if (isEmbedded || state.destroyed || state.roomClosed) return;
+    if (state.joined && !state.loungeMode) {
+      if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
+      if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
+        clearExpiredSessionToJoin();
+        return;
+      }
+    }
     stopClientHeartbeatAndWatchdog();
     clearReconnectTimer();
     state.reconnectAttempts++;
@@ -18559,7 +18861,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
-            <div class="dance-progress" id="mDanceProg"></div>
+            <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
               <button type="button" class="dance-btn dance-orb-btn arrow-left" data-arrow="left" aria-label="ซ้าย"><img src="assets/ui/dance_orb_left.png" alt="ซ้าย" /></button>
@@ -19254,6 +19556,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             });
             state.liveWorld.time += dt;
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
+            state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
+            state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
+            state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
             renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld, {
               isMobileView: true,
               isMobaMode: Boolean(state.mobaMode),
@@ -19427,23 +19732,26 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (state.danceLocked || state.spectating) return;
+      state.lastDanceBtnEl = btn;
       pulseHaptic(12);
       playUserSfx('hit');
       sendToHost({ type: 'dance_input', arrow: btn.dataset.arrow });
     });
   });
 
-  function renderDanceProgress(status) {
+  function pulseDanceOrbButton(kind) {
+    const b = state.lastDanceBtnEl;
+    if (!b) return;
+    b.classList.remove('orb-hit-glow', 'orb-miss-dim');
+    void b.offsetWidth;
+    b.classList.add(kind === 'miss' ? 'orb-miss-dim' : 'orb-hit-glow');
+    setTimeout(() => { if (b) b.classList.remove('orb-hit-glow', 'orb-miss-dim'); }, 320);
+  }
+
+  function renderDanceProgress() {
+    // Removed 1-4 boxes & ✓/✕ checkmarks — arrow orbs light up warm or dim directly on stage
     const box = q('#mDanceProg');
-    box.innerHTML = '';
-    for (let i = 0; i < state.danceSeqLen; i++) {
-      const dot = document.createElement('div');
-      dot.className = 'prog-dot';
-      if (i < state.danceProg) { dot.classList.add('ok'); dot.textContent = '✓'; }
-      else if (status === 'fail' && i === state.danceProg) { dot.classList.add('bad'); dot.textContent = '✕'; }
-      else dot.textContent = i + 1;
-      box.appendChild(dot);
-    }
+    if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
   }
 
   const holdBtn = q('#mHoldBtn');
@@ -20316,7 +20624,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       updateLiveStageBadge(state.liveWorld);
       const chatToast = q('#mLoungeChatToast');
       if (chatToast) {
-        if (Array.isArray(frame.lastChat) && frame.lastChat[0] && frame.lastChat[1]) {
+        const hideChatInMode = (state.mode === 'dance' || state.mode === 'trivia');
+        if (!hideChatInMode && Array.isArray(frame.lastChat) && frame.lastChat[0] && frame.lastChat[1]) {
           const line = frame.lastChat[0] + ': ' + frame.lastChat[1];
           if (line !== state.lastChatTickerText) {
             state.lastChatTickerText = line;
@@ -20353,11 +20662,11 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 4; state.danceProg = 0; state.danceLocked = false; renderDanceProgress(); }
-      if (fb.danceResult === 'step') { state.danceProg = fb.danceProgress; renderDanceProgress(); pulseSoftDanceFlash('ok'); }
-      else if (fb.danceResult === 'ok') { state.danceProg = fb.danceProgress; state.danceLocked = true; renderDanceProgress(); pulseSoftDanceFlash('ok'); pulseHaptic([25, 20, 40]); playUserSfx('perfect'); q('#mDanceTitle').textContent = (fb.isPractice || state.practiceRound) ? '🧪 ทดลอง: เยี่ยมมาก! (ไม่เก็บคะแนน)' : `✨ เยี่ยมมาก! +${fb.gained} แต้ม`; }
-      else if (fb.danceResult === 'fail') { state.danceLocked = true; renderDanceProgress('fail'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss'); q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม'; }
-      else if (fb.danceResult === 'timeout') { state.danceLocked = true; q('#mDanceTitle').textContent = '⏰ หมดเวลา! รอบนี้ 0 แต้ม'; }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 4; state.danceProg = 0; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceResult === 'step') { state.danceProg = fb.danceProgress; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); }
+      else if (fb.danceResult === 'ok') { state.danceProg = fb.danceProgress; state.danceLocked = true; state.danceFailed = false; pulseDanceOrbButton('ok'); pulseSoftDanceFlash('ok'); pulseHaptic([25, 20, 40]); playUserSfx('perfect'); q('#mDanceTitle').textContent = (fb.isPractice || state.practiceRound) ? '🧪 ทดลอง: เยี่ยมมาก! (ไม่เก็บคะแนน)' : `✨ เยี่ยมมาก! +${fb.gained} แต้ม`; }
+      else if (fb.danceResult === 'fail') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss'); q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม'; }
+      else if (fb.danceResult === 'timeout') { state.danceLocked = true; state.danceFailed = true; state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now(); q('#mDanceTitle').textContent = '⏰ หมดเวลา! รอบนี้ 0 แต้ม'; }
       syncControllerUi();
     },
     destroy() {
@@ -21016,6 +21325,14 @@ function initHost() {
   if (recoveredSnap) {
     didRecover = HostPersistence.restore(recoveredSnap);
   }
+  if (window._ptdHostLauncherPick) {
+    if (Number.isFinite(Number(window._ptdHostLauncherPick.avatarId))) {
+      HOST.hostProfile.avatarId = normalizeAvatarId(window._ptdHostLauncherPick.avatarId);
+    }
+    if (window._ptdHostLauncherPick.name) {
+      HOST.hostProfile.name = sanitizePlayerName(window._ptdHostLauncherPick.name, HOST.hostProfile.name || 'พิธีกร');
+    }
+  }
   if (!didRecover || !HOST.roomCode) {
     HOST.roomCode = genRoomCode();
   }
@@ -21054,6 +21371,7 @@ function initHost() {
     HostPersistence.save(true);
   }
 
+  if (typeof MusicEngine !== 'undefined') MusicEngine.syncForHost();
   resizeStage();
   window.addEventListener('resize', resizeStage);
   window.addEventListener('beforeunload', onHostBeforeUnload);

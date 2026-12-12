@@ -8,7 +8,7 @@
 const Sound = {
   enabled: true,
   sfxVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_sfx_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.85; } catch(e){ return 0.85; } })(),
-  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.70; } catch(e){ return 0.70; } })(),
+  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.82; } catch(e){ return 0.82; } })(),
   ctx: null,
   _noiseBuf: null,
   _musicGain: null,
@@ -50,7 +50,7 @@ const Sound = {
     if (!ctx) return null;
     if (!this._musicGain || this._musicGain.context !== ctx) {
       this._musicGain = ctx.createGain();
-      this._musicGain.gain.setValueAtTime(Math.max(0, Math.min(1, this.musicVolume * 0.78)), ctx.currentTime);
+      this._musicGain.gain.setValueAtTime(Math.max(0, Math.min(1, this.musicVolume * 0.90)), ctx.currentTime);
       this._musicGain.connect(ctx.destination);
     }
     return this._musicGain;
@@ -151,6 +151,7 @@ const BGM_AUDIO_FILES = {
   dash_2: 'assets/audio/bgm_dash_2.wav',
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
+  trivia: 'assets/audio/bgm_trivia.wav',
   victory: 'assets/audio/bgm_victory.wav',
   relic_rush: 'assets/audio/bgm_relic_rush.wav',
   fair_judgment: 'assets/audio/bgm_fair_judgment.wav'
@@ -258,6 +259,15 @@ const BGM_TRACKS = {
     snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
     hat:   [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1]
   },
+  trivia: {
+    bpm: 120, vol: 0.085, leadType: 'triangle', bassType: 'sawtooth', arpType: 'sine',
+    lead: [440, 587, 698, 0, 659, 587, 440, 0, 587, 784, 932, 0, 880, 784, 587, 0],
+    arp:  [587, 0, 880, 0, 698, 0, 880, 0, 784, 0, 932, 0, 880, 0, 698, 0],
+    bass: [146, 0, 146, 220, 146, 0, 196, 220, 196, 0, 196, 293, 196, 0, 220, 174],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+    snare:[0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    hat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
   victory: {
     title: 'แฟนแฟร์ฉลองแชมป์ป่วนทะลุด่าน',
     bpm: 128, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', vol: 0.052,
@@ -304,22 +314,21 @@ const MusicEngine = {
   },
 
   _primeHtmlAudio() {
-    if (this._htmlPrimed) return;
-    const el = this._getSharedHtmlAudio();
-    if (!el) return;
+    if (this._htmlPrimed || typeof Audio !== 'function') return;
+    // Prepare shared element without overwriting/pausing active music playback!
+    this._getSharedHtmlAudio();
     try {
-      el.muted = true;
-      el.src = SILENT_WAV_DATA_URI;
-      const p = el.play();
+      const primer = new Audio(SILENT_WAV_DATA_URI);
+      primer.muted = true;
+      try { primer.setAttribute('playsinline', ''); primer.setAttribute('webkit-playsinline', ''); } catch (e) {}
+      const p = primer.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          try { el.pause(); el.muted = false; } catch (e) {}
+          try { primer.pause(); primer.src = ''; } catch (e) {}
           this._htmlPrimed = true;
-        }).catch(() => {
-          try { el.muted = false; } catch (e) {}
-        });
+        }).catch(() => {});
       } else {
-        try { el.pause(); el.muted = false; } catch (e) {}
+        try { primer.pause(); } catch (e) {}
         this._htmlPrimed = true;
       }
     } catch (e) {}
@@ -412,6 +421,9 @@ const MusicEngine = {
     this._stopAudioFile();
     this._stopSynthLoop();
     try {
+      if (ctx.state !== 'running') {
+        try { ctx.resume().catch(() => {}); } catch (e) {}
+      }
       const srcNode = ctx.createBufferSource();
       srcNode.buffer = audioBuf;
       srcNode.loop = true;
@@ -570,7 +582,7 @@ const MusicEngine = {
   resolveTrackKey(mode, aeiouPhase, dashStageId, partyState) {
     if (partyState === 'FINAL_RESULTS' || partyState === 'ROUND_RESULTS') return 'victory';
     if (mode === 'relic_rush') return 'relic_rush';
-    if (mode === 'trivia') return 'fair_judgment';
+    if (mode === 'trivia') return 'trivia';
     if (mode === 'fair_judgment') return 'fair_judgment';
     if (mode === 'dance') return 'dance';
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
@@ -605,7 +617,7 @@ const MusicEngine = {
   },
 
   syncVolume() {
-    const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.78));
+    const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.90));
     if (Sound._musicGain && Sound.ctx) {
       try { Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.04); } catch (e) {}
     }
@@ -622,10 +634,10 @@ const MusicEngine = {
 // Continuous gesture unlock for BOTH Host (Desktop/Tablet) and User (Android APK / iOS Safari / Mobile Chrome)
 (function bindAudioUnlock() {
   const onGesture = () => {
-    const wasUnlocked = MusicEngine.unlocked;
     MusicEngine.unlock();
-    if (!wasUnlocked && typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile) {
-      MusicEngine.syncForHost();
+    if (typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile && MusicEngine.enabled && Sound.enabled) {
+      const notPlaying = !MusicEngine.currentTrack || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || MusicEngine._pendingGestureRetry;
+      if (notPlaying) MusicEngine.syncForHost();
     }
   };
   window.addEventListener('pointerdown', onGesture, { passive: true });

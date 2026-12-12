@@ -232,6 +232,7 @@ const RoomService = {
       botSocialTargetId: null,
       isHost: Boolean(isHost),
       connected: true,
+      disconnectedAt: 0,
       spectating: false,
       sessionToken: null,
       lastSeenAt: Date.now(),
@@ -370,6 +371,7 @@ const HostPersistence = {
           wins: (HOST.practiceRound && HOST.practiceSnapshot && HOST.practiceSnapshot.has(p.id)) ? HOST.practiceSnapshot.get(p.id).wins : (p.wins || 0),
           bestGameScore: (HOST.practiceRound && HOST.practiceSnapshot && HOST.practiceSnapshot.has(p.id)) ? HOST.practiceSnapshot.get(p.id).bestGameScore : (p.bestGameScore || 0),
           sessionToken: p.sessionToken || '',
+          disconnectedAt: p.connected ? 0 : (p.disconnectedAt || now),
           gameRawScores: p.gameRawScores || {},
           gameNormScores: p.gameNormScores || {}
         });
@@ -448,11 +450,15 @@ const HostPersistence = {
 
     const now = Date.now();
     let restoredPlayers = 0;
+    const expireMs = (typeof NETWORK_LIMITS !== 'undefined' && NETWORK_LIMITS.HOST_PLAYER_OFFLINE_EXPIRE_MS) || (10 * 60 * 1000);
     if (Array.isArray(snapshot.players)) {
       snapshot.players.forEach(sp => {
         if (!sp || !sp.id || sp.id === HOST_PLAYER_ID) return;
+        const discAt = Number(sp.disconnectedAt) || 0;
+        if (discAt > 0 && (now - discAt) >= expireMs) return;
         const p = RoomService.createPlayer(sp.id, sp.name, sp.avatarId, false, false);
         p.connected = false; // Truthful: offline until mobile reconnects
+        p.disconnectedAt = discAt || now;
         p.score = Number(sp.score) || 0;
         p.partyScore = Number(sp.partyScore) || 0;
         p.wins = Number(sp.wins) || 0;

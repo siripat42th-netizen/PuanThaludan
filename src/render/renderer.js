@@ -101,7 +101,7 @@ function drawScene() {
 }
 
 const LEFT_FACING_AVATAR_IDS = new Set([
-  'char_005', 'char_010', 'char_022', 'char_031', 'char_032', 'char_033', 'char_037', 'char_038', 'char_039', 'char_041', 'char_042', 'char_045', 'char_046', 'char_057', 'char_066', 'char_067', 'char_069', 'char_076', 'char_084', 'char_089', 'char_100', 'char_109', 'char_111', 'char_112', 'char_113', 'char_115', 'char_116'
+  'char_005', 'char_006', 'char_010', 'char_028', 'char_031', 'char_032', 'char_033', 'char_038', 'char_041', 'char_042', 'char_057', 'char_066', 'char_089', 'char_100', 'char_111', 'char_112', 'char_113', 'char_115', 'char_116'
 ]);
 
 function computePlayfieldViewport(w, h, mode) {
@@ -684,7 +684,8 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
     const sprW = 68 * scale * modelScale;
     const sprH = 76 * scale * modelScale;
     c.save();
-    const baseFacing = LEFT_FACING_AVATAR_IDS.has(av.id) ? -1 : 1;
+    const mascotKey = (av && av.mascotId) ? av.mascotId : (p.mascotId || '');
+    const baseFacing = LEFT_FACING_AVATAR_IDS.has(mascotKey) ? -1 : 1;
     const wantFacing = (mode === 'aeiou' || mode === 'dance')
       ? 1
       : ((p.facing || 1) < 0 ? -1 : 1);
@@ -792,59 +793,118 @@ function drawChatBubbleTo(c, px, topY, text, isMobile) {
 function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
   if (world.mode === 'dance' && world.dance && world.dance.active && Array.isArray(world.dance.seq) && world.dance.seq.length) {
     const seq = world.dance.seq;
-    const chipSz = Math.min(30, Math.max(20, (w - 48) / (seq.length + 1.6)));
-    const gap = 6;
+    const chipSz = Math.min(38, Math.max(24, (w - 56) / (seq.length + 1.45)));
+    const gap = Math.max(7, Math.round(chipSz * 0.24));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.max(totalW + 24, 150);
-    const boxH = chipSz + 24;
-    const bx = (w - boxW) / 2, by = isMobaMode ? 54 : 38;
+    const boxW = Math.max(totalW + 28, 176);
+    const boxH = chipSz + 26;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 52 : 34;
 
     c.save();
-    c.fillStyle = 'rgba(12, 14, 34, 0.88)';
-    c.strokeStyle = 'rgba(255, 212, 59, 0.65)';
+    c.fillStyle = 'rgba(10, 15, 34, 0.84)';
+    c.strokeStyle = 'rgba(255, 224, 130, 0.45)';
     c.lineWidth = 1.5;
-    c.beginPath(); safeRoundRect(c, bx, by, boxW, boxH, 10); c.fill(); c.stroke();
+    c.beginPath(); safeRoundRect(c, bx, by, boxW, boxH, 14); c.fill(); c.stroke();
 
     const startX = (w - totalW) / 2;
     const colors = { up: '#a855f7', down: '#ef4444', left: '#38bdf8', right: '#f59e0b' };
     const syms = { up: '▲', down: '▼', left: '◄', right: '►' };
     const prog = typeof world.localDanceProg === 'number' ? world.localDanceProg : -1;
+    const isFailed = Boolean(world.localDanceFailed);
+    const failIdx = typeof world.localDanceFailIdx === 'number' ? world.localDanceFailIdx : prog;
+    const failAgeMs = world.localDanceFailAt ? Math.max(0, performance.now() - world.localDanceFailAt) : 999;
+    const nowT = Number(world.time) || 0;
+
     seq.forEach((k, idx) => {
-      const cx = startX + idx * (chipSz + gap);
-      const cy = by + 5;
-      const orbImg = AssetLoader.getReady('dance_orb_' + k);
-      c.save();
-      if (prog >= 0 && idx < prog) {
-        c.shadowColor = 'rgba(186, 230, 253, 0.72)';
-        c.shadowBlur = 10;
-      } else if (prog >= 0 && idx === prog) {
-        c.strokeStyle = 'rgba(254, 240, 138, 0.85)';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2 + 2, 0, Math.PI * 2); c.stroke();
+      const isDone = prog >= 0 && idx < prog;
+      const isMiss = isFailed && idx === failIdx;
+      const isDimAfterMiss = isFailed && idx > failIdx;
+      const isNext = !isFailed && prog >= 0 && idx === prog;
+      const isUpcoming = !isFailed && prog >= 0 && idx > prog;
+
+      let shakeX = 0;
+      if (isMiss && !HOST.reducedMotion && failAgeMs < 280) {
+        const decay = 1 - (failAgeMs / 280);
+        shakeX = Math.sin(failAgeMs * 0.055) * 3.5 * decay;
       }
+
+      const cx = startX + idx * (chipSz + gap) + shakeX;
+      const cy = by + 6;
+      const midX = cx + chipSz / 2;
+      const midY = cy + chipSz / 2;
+      const rad = chipSz / 2;
+      const orbImg = AssetLoader.getReady('dance_orb_' + k);
+
+      c.save();
+
+      // 1) Pressed Correct -> Warm Soft Glow (non-glare)
+      if (isDone) {
+        const rg = c.createRadialGradient(midX, midY, rad * 0.2, midX, midY, rad * 1.48);
+        rg.addColorStop(0, 'rgba(255, 228, 138, 0.56)');
+        rg.addColorStop(0.65, 'rgba(255, 200, 88, 0.24)');
+        rg.addColorStop(1, 'rgba(255, 200, 88, 0)');
+        c.fillStyle = rg;
+        c.beginPath(); c.arc(midX, midY, rad * 1.48, 0, Math.PI * 2); c.fill();
+        c.shadowColor = 'rgba(255, 214, 102, 0.65)';
+        c.shadowBlur = 11;
+        c.globalAlpha = 1.0;
+      } else if (isMiss) {
+        // 2) Pressed Wrong -> Dimmed / Light Off
+        c.globalAlpha = 0.34;
+      } else if (isDimAfterMiss) {
+        c.globalAlpha = 0.42;
+      } else if (isNext) {
+        // 3) Next Target -> Soft Target Ring
+        const pulse = HOST.reducedMotion ? 1 : (1 + Math.sin(nowT * 7.5) * 0.05);
+        c.save();
+        c.strokeStyle = 'rgba(254, 240, 138, 0.88)';
+        c.lineWidth = 2.2;
+        c.shadowColor = 'rgba(254, 240, 138, 0.55)';
+        c.shadowBlur = 8;
+        c.beginPath(); c.arc(midX, midY, (rad + 2.5) * pulse, 0, Math.PI * 2); c.stroke();
+        c.restore();
+        c.globalAlpha = 1.0;
+      } else if (isUpcoming) {
+        c.globalAlpha = 0.72;
+      }
+
       if (orbImg) {
-        c.drawImage(orbImg, cx, cy, chipSz, chipSz);
+        const sc = isNext ? 1.05 : 1.0;
+        const dw = chipSz * sc;
+        c.drawImage(orbImg, midX - dw / 2, midY - dw / 2, dw, dw);
       } else {
         c.fillStyle = colors[k] || '#64748b';
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#ffffff';
         c.font = `800 ${Math.round(chipSz * 0.56)}px sans-serif`;
         c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(syms[k] || '?', cx + chipSz / 2, cy + chipSz / 2 + 1);
+        c.fillText(syms[k] || '?', midX, midY + 1);
       }
-      if (prog >= 0 && idx < prog) {
-        c.fillStyle = 'rgba(186, 230, 253, 0.25)';
-        c.beginPath(); c.arc(cx + chipSz / 2, cy + chipSz / 2, chipSz / 2, 0, Math.PI * 2); c.fill();
+
+      // Warm soft veil on lit-up correct orb vs dark smoky veil on dimmed wrong orb
+      if (isDone) {
+        c.fillStyle = 'rgba(255, 242, 186, 0.22)';
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(255, 232, 148, 0.90)';
+        c.lineWidth = 1.8;
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.stroke();
+      } else if (isMiss) {
+        c.globalAlpha = 1.0;
+        c.fillStyle = 'rgba(8, 12, 26, 0.58)';
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(148, 163, 184, 0.26)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.arc(midX, midY, rad, 0, Math.PI * 2); c.stroke();
       }
       c.restore();
     });
 
     // Timer bar
     const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
-    c.fillStyle = 'rgba(255,255,255,0.16)';
-    c.fillRect(bx + 10, by + boxH - 9, boxW - 20, 4);
-    c.fillStyle = '#ffd43b';
-    c.fillRect(bx + 10, by + boxH - 9, (boxW - 20) * frac, 4);
+    c.fillStyle = 'rgba(255,255,255,0.14)';
+    c.fillRect(bx + 12, by + boxH - 8, boxW - 24, 4);
+    c.fillStyle = isFailed ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
+    c.fillRect(bx + 12, by + boxH - 8, (boxW - 24) * frac, 4);
     c.restore();
   }
 

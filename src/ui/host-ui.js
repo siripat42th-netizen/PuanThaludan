@@ -857,14 +857,42 @@ function joinRoomFromLauncher() {
   window.MOBILE_STANDALONE = mountMobileController(mRoot, code, false);
 }
 
+function applyHostLauncherSelection() {
+  const pick = window._ptdHostLauncherPick;
+  if (!pick) return;
+  if (Number.isFinite(Number(pick.avatarId))) {
+    HOST.hostProfile.avatarId = normalizeAvatarId(pick.avatarId);
+  }
+  if (pick.name) {
+    HOST.hostProfile.name = sanitizePlayerName(pick.name, HOST.hostProfile.name || 'พิธีกร');
+  }
+  const nameInp = document.getElementById('hostNameInput');
+  if (nameInp && HOST.hostProfile.name) nameInp.value = HOST.hostProfile.name;
+  RoomService.ensureHostPlayer();
+  syncHostProfilePill();
+  renderHostRosterRail();
+  if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+  if (typeof broadcastHostState === 'function') broadcastHostState();
+}
+
 function openHostFromLauncher() {
   if (typeof MusicEngine !== 'undefined') MusicEngine.unlock();
+  const nameInp = document.getElementById('launcherNameInput');
+  const typedName = sanitizePlayerName(nameInp ? nameInp.value : '', '');
+  window._ptdHostLauncherPick = {
+    avatarId: normalizeAvatarId(_launcherPickedAvatarId),
+    name: typedName
+  };
+  HOST.hostProfile.avatarId = window._ptdHostLauncherPick.avatarId;
+  if (typedName) HOST.hostProfile.name = typedName;
+
   const hub = document.getElementById('mobileEntryHub');
   if (hub) hub.classList.add('hidden');
   const startFn = () => {
     document.getElementById('hostApp').classList.remove('hidden');
     if (!HOST.initialized) initHost();
     else resizeStage();
+    applyHostLauncherSelection();
   };
   if (typeof PrivacyGate !== 'undefined') {
     PrivacyGate.loadConfig().then(() => {
@@ -1066,12 +1094,25 @@ function initStartMascotStage(stageId, bubbleId) {
       <img src="${escapeHtml(m.sprite)}" alt="${escapeHtml(m.label)}" class="start-mascot-img" />
       <span class="start-mascot-name">${m.emoji} ${escapeHtml(m.label)}</span>
     `;
+    if ((stageId === 'launcherMascotStage' && m.id === _launcherPickedAvatarId) || (stageId === 'hostStartMascotStage' && HOST && HOST.hostProfile && m.id === HOST.hostProfile.avatarId)) {
+      btn.classList.add('selected-mascot');
+    }
     btn.onclick = () => {
       if (stageId === 'launcherMascotStage') {
         _launcherPickedAvatarId = m.id;
         syncLauncherPickedPreview();
         stage.querySelectorAll('.start-mascot-actor').forEach(el => el.classList.remove('selected-mascot'));
         btn.classList.add('selected-mascot');
+      } else if (stageId === 'hostStartMascotStage') {
+        HOST.hostProfile.avatarId = normalizeAvatarId(m.id);
+        window._ptdHostLauncherPick = Object.assign({}, window._ptdHostLauncherPick || {}, { avatarId: HOST.hostProfile.avatarId });
+        stage.querySelectorAll('.start-mascot-actor').forEach(el => el.classList.remove('selected-mascot'));
+        btn.classList.add('selected-mascot');
+        RoomService.ensureHostPlayer();
+        syncHostProfilePill();
+        renderHostRosterRail();
+        if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+        if (typeof broadcastHostState === 'function') broadcastHostState();
       }
       if (typeof Sound !== 'undefined' && Sound.enabled) {
         try { Sound.ensure(); Sound.tone(440 + idx * 55, 0.09, 'triangle', 0.12); } catch (e) {}
@@ -1093,7 +1134,10 @@ function initStartMascotStage(stageId, bubbleId) {
 function dismissHostStartOverlay() {
   const ov = document.getElementById('hostStartOverlay');
   if (ov) ov.classList.add('hidden');
-  if (typeof MusicEngine !== 'undefined') MusicEngine.unlock();
+  if (typeof MusicEngine !== 'undefined') {
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+  }
   if (typeof resizeStage === 'function') resizeStage();
 }
 

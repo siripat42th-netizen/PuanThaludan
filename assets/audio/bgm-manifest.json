@@ -1,5 +1,5 @@
 {
-  "version": "1.2.4-fix-apk-pages",
+  "version": "2.2.5-12-stage-cc0-bgm",
   "playbackEngine": "web_audio_buffer_gapless_loop_with_synth_fallback",
   "license": "CC0 1.0 Universal (Original Royalty-Free Compositions Included)",
   "tracks": {
@@ -10,7 +10,7 @@
     },
     "dance": {
       "file": "assets/audio/bgm_dance.wav",
-      "mood": "ดิสโก้แดนซ์เร่งจังหวะ ฟั้งกี้สนุกมันส์ (132 BPM)",
+      "mood": "ดิสโก้แดนซ์ Audition EDM สุดมันส์เร่งจังหวะ (132 BPM)",
       "license": "CC0 / Original Royalty-Free"
     },
     "aeiou": {
@@ -58,6 +58,11 @@
     "fair_judgment": {
       "file": "assets/audio/bgm_fair_judgment.wav",
       "mood": "ศาลาตราชั่งดาราจักร ชวนคิด ลุ้น 15 วิสุดท้าย (108 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "trivia": {
+      "file": "assets/audio/bgm_trivia.wav",
+      "mood": "ควิซโชว์รู้มั้ย? จังหวะตื่นเต้นชวนคิด (120 BPM)",
       "license": "CC0 / Original Royalty-Free"
     }
   }

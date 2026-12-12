@@ -41,6 +41,14 @@ function initHost() {
   if (recoveredSnap) {
     didRecover = HostPersistence.restore(recoveredSnap);
   }
+  if (window._ptdHostLauncherPick) {
+    if (Number.isFinite(Number(window._ptdHostLauncherPick.avatarId))) {
+      HOST.hostProfile.avatarId = normalizeAvatarId(window._ptdHostLauncherPick.avatarId);
+    }
+    if (window._ptdHostLauncherPick.name) {
+      HOST.hostProfile.name = sanitizePlayerName(window._ptdHostLauncherPick.name, HOST.hostProfile.name || 'พิธีกร');
+    }
+  }
   if (!didRecover || !HOST.roomCode) {
     HOST.roomCode = genRoomCode();
   }
@@ -79,6 +87,7 @@ function initHost() {
     HostPersistence.save(true);
   }
 
+  if (typeof MusicEngine !== 'undefined') MusicEngine.syncForHost();
   resizeStage();
   window.addEventListener('resize', resizeStage);
   window.addEventListener('beforeunload', onHostBeforeUnload);
