@@ -100,6 +100,10 @@ function drawScene() {
   });
 }
 
+const LEFT_FACING_AVATAR_IDS = new Set([
+  'char_005', 'char_010', 'char_022', 'char_031', 'char_032', 'char_033', 'char_037', 'char_038', 'char_039', 'char_041', 'char_042', 'char_045', 'char_046', 'char_057', 'char_066', 'char_067', 'char_069', 'char_076', 'char_084', 'char_089', 'char_100', 'char_109', 'char_111', 'char_112', 'char_113', 'char_115', 'char_116'
+]);
+
 function computePlayfieldViewport(w, h, mode) {
   const safeW = Math.max(1, w);
   const safeH = Math.max(1, h);
@@ -111,10 +115,10 @@ function computePlayfieldViewport(w, h, mode) {
   if (ar < 1.25) {
     const targetAr = (mode === 'stage' || mode === 'dance') ? 1.15 : 1.42;
     const isTallPortrait = safeH > safeW * 1.22;
-    const maxH = isTallPortrait ? Math.round(safeH * 0.58) : safeH;
+    const maxH = isTallPortrait ? Math.round(safeH * (mode === 'trivia' ? 0.44 : 0.58)) : safeH;
     const vh = Math.max(150, Math.round(Math.min(maxH, safeW / targetAr)));
     const vy = isTallPortrait
-      ? Math.max(54, Math.round((safeH - vh) * 0.36))
+      ? (mode === 'trivia' ? Math.max(56, Math.round(safeH * 0.11)) : Math.max(54, Math.round((safeH - vh) * 0.36)))
       : Math.round((safeH - vh) / 2);
     return { x: 0, y: vy, w: safeW, h: vh };
   }
@@ -680,7 +684,11 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
     const sprW = 68 * scale * modelScale;
     const sprH = 76 * scale * modelScale;
     c.save();
-    if ((p.facing || 1) < 0 && (mode === 'stage' || mode === 'dash' || mode === 'relic_rush')) c.scale(-1, 1);
+    const baseFacing = LEFT_FACING_AVATAR_IDS.has(av.id) ? -1 : 1;
+    const wantFacing = (mode === 'aeiou' || mode === 'dance')
+      ? 1
+      : ((p.facing || 1) < 0 ? -1 : 1);
+    if (baseFacing !== wantFacing) c.scale(-1, 1);
     c.drawImage(bodyImg, -sprW / 2, -sprH + 14 * scale, sprW, sprH);
     c.restore();
   } else {

@@ -9,7 +9,7 @@ function layoutDashStart() {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
     p.x = 0.06 + (i % 3) * 0.022;
     p.y = 0.30 + rowFrac * 0.56;
-    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirX = 0; p.dashDirY = 0;
+    p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirX = 0; p.dashDirY = 0; p.facing = 1;
     p.alive = true; p.finished = false; p.finishRank = 0;
     p.stunTimer = 0; p.fallingTimer = 0; p.pose = 'idle'; p.flyAngle = 0;
   });
@@ -295,13 +295,21 @@ function updateDash(dt) {
     }
 
     p.x = Math.max(0.04, Math.min(0.95, p.x + p.dashVx * dt));
-    p.y = Math.max(0.28, Math.min(0.88, p.y + p.dashVy * dt));
+    const minY = sid === 1 ? 0.295 : 0.28;
+    const maxY = sid === 1 ? 0.865 : 0.88;
+    p.y = Math.max(minY, Math.min(maxY, p.y + p.dashVy * dt));
     if (Math.abs(p.dashVx) > 0.02 || Math.abs(p.dashVy) > 0.02) p.animPhase += dt * 16;
 
-    if (sid === 1) {
-      const hole = d.tiles.find(t => t.state === 'broken' && p.x > t.x + 0.01 && p.x < t.x + t.w - 0.01 && p.y > t.y + 0.01 && p.y < t.y + t.h - 0.01);
-      if (hole) {
-        p.fallingTimer = 0.95; p.dashVx = 0; p.pose = 'fall'; p.poseTimer = 1.0;
+    if (sid === 1 && p.x > 0.184 && p.x < 0.816) {
+      // Anti-exploit check: feet must be supported by an intact plank (blocks bottom/top edge & seam exploits)
+      const footPad = 0.006;
+      const onSolidPlank = d.tiles.some(t =>
+        t.state !== 'broken' &&
+        p.x >= t.x - footPad && p.x <= t.x + t.w + footPad &&
+        p.y >= t.y - footPad && p.y <= t.y + t.h + footPad
+      );
+      if (!onSolidPlank) {
+        p.fallingTimer = 0.95; p.dashVx = 0; p.dashVy = 0; p.pose = 'fall'; p.poseTimer = 1.0;
         spawnPopup(p.x, p.y - 0.06, 'ตกหลุม! อ๊าก!', '#ff3b5c');
         Sound.playFall();
         return;

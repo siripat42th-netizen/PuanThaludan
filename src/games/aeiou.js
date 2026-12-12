@@ -8,7 +8,7 @@ function layoutAeiouStart() {
   arr.forEach((p, i) => {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
     p.x = 0.07 + (i % 3) * 0.028; p.y = 0.28 + rowFrac * 0.58;
-    p.vx = 0; p.vy = 0; p.holding = false; p.alive = true; p.finished = false;
+    p.vx = 0; p.vy = 0; p.holding = false; p.alive = true; p.finished = false; p.facing = 1;
     p.finishRank = 0; p.pose = 'idle'; p.flyVx = 0; p.flyVy = 0; p.flyAngle = 0; p.flySpin = 0;
     p.stunTimer = 0; p.fallingTimer = 0;
   });

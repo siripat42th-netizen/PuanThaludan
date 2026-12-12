@@ -1175,7 +1175,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
                   // v2.0 Client-Side Prediction + Soft Reconciliation for 0ms local feel
                   if (hasLocalMove) {
                     sp.x = Math.max(0.05, Math.min(0.95, sp.x + state.localMoveX * predSpeed * dt));
-                    sp.y = Math.max(0.24, Math.min(0.90, sp.y + state.localMoveY * predSpeed * dt));
+                    const pMinY = state.liveWorld.mode === 'dash' ? 0.295 : 0.24;
+                    const pMaxY = state.liveWorld.mode === 'dash' ? 0.865 : 0.90;
+                    sp.y = Math.max(pMinY, Math.min(pMaxY, sp.y + state.localMoveY * predSpeed * dt));
                     if (Math.abs(state.localMoveX) > 0.08) p.facing = state.localMoveX > 0 ? 1 : -1;
                     p.animPhase = (p.animPhase || 0) + dt * 13;
                   }
@@ -1644,13 +1646,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const qObj = tr.question;
     const isReveal = tr.phase === 'reveal';
     const letters = ['A', 'B', 'C', 'D'];
-    const diffLbl = qObj.diff === 'easy' ? '🟢 ง่าย' : (qObj.diff === 'medium' ? '🟡 ปานกลาง' : '🔴 ยาก');
+    const diffLbl = qObj.diff === 'easy' ? 'ง่าย' : (qObj.diff === 'medium' ? 'ปานกลาง' : 'ยาก');
 
-    const statusBadge = !state.alive
-      ? '<div class="m-trivia-elim">💥 ตกรอบแล้ว — ชมสดและเชียร์เพื่อนต่อได้เลย!</div>'
+    const statusInline = !state.alive
+      ? '<span class="m-trivia-elim-inline">💥 ตกรอบแล้ว (ชมสด)</span>'
       : (isReveal
-          ? `<div class="m-trivia-reveal">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</div>`
-          : `<div class="m-trivia-timer">⏱ เหลือ ${tr.timer || 0} วิ กดเลือกคำตอบ (เปลี่ยนใจได้ก่อนหมดเวลา)</div>`);
+          ? `<span class="m-trivia-reveal-inline">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</span>`
+          : `<span class="m-trivia-timer-inline">⏱ ${tr.timer || 0} วิ</span>`);
 
     const btnsHtml = (qObj.choices || []).map((txt, idx) => {
       const picked = state.triviaPicked === idx;
@@ -1664,10 +1666,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     box.innerHTML = `
       <div class="m-trivia-head">
         <span>❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10}</span>
+        ${statusInline}
         <span>${diffLbl}</span>
       </div>
       <div class="m-trivia-q">${escapeHtml(qObj.q)}</div>
-      ${statusBadge}
       <div class="m-trivia-grid">${btnsHtml}</div>
     `;
 
