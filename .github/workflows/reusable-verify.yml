@@ -23,7 +23,12 @@ jobs:
       - name: Install Python verification dependencies
         run: python3 -m pip install --upgrade pip pillow numpy scipy
 
-      - name: Build deterministic app & run all automated suites + JS syntax check
+      - name: Check every source JavaScript module before bundling
+        run: |
+          test -d src
+          find src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+      - name: Build deterministic app & run all automated suites + built bundle syntax check
         run: |
           test -d assets
           test ! -d Assets

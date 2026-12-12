@@ -1,3 +1,5 @@
+> **SUPERSEDED:** This is the historical v1.2.10 report. Current v2.2.0 hotfix QA is in `QA/PIPELINE_FIX_AUDIT_2026-12-12_TH.md` and `docs/TEST_REPORT.md`.
+
 # QA REPORT — ป่วนทะลุด่าน (MAD DASH) v1.2.10 (2026-12-11)
 
 - **Release Status:** **NOT RELEASE READY YET** (Automated gates 100% PASS; Real-device E2E, Runtime Screenshots & Android APK install/upgrade pending physical devices)

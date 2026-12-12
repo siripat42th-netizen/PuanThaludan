@@ -1,4 +1,4 @@
-# รายการไลบรารีภายนอก ลิขสิทธิ์ และระบบสำรอง (v1.2.10)
+# รายการไลบรารีภายนอก ลิขสิทธิ์ และระบบสำรอง (v2.2.0)
 
 เกม **ป่วนทะลุด่าน (MAD DASH)** พัฒนาด้วย HTML/CSS/Vanilla JavaScript/Canvas 2D และ Web Audio มาตรฐานเบราว์เซอร์โดยไม่ใช้ Game Engine หรือ UI Framework ภายนอก
 
@@ -9,4 +9,4 @@
 | **Google Fonts (Kanit + Sarabun + Noto Sans Thai)** | CSS2 Webfont | SIL OFL 1.1 | `https://fonts.googleapis.com/...` | ฟอนต์ไทยมาตรฐานในเครื่อง (`system-ui, -apple-system, sans-serif`) | ใช้ฟอนต์ระบบของเครื่องอัตโนมัติ อ่านภาษาไทยได้ครบถ้วน |
 
 - **GitHub Pages** เป็นพื้นที่ฝากไฟล์เว็บแบบ Static (HTTPS) ไม่ใช่เซิร์ฟเวอร์เกมสด
-- **Android APK** ใน `.github/workflows/build-apk.yml` สร้าง **Debug APK** (`PuanThaluDan_v1.2.10_QA-debug.apk` สำหรับทดสอบภายใน) และรองรับ **Release-signed APK** (`PuanThaluDan_v1.2.10_Release-signed.apk`) เมื่อตั้งค่า Keystore Secrets บน GitHub
+- **Android APK** ใน `.github/workflows/build-apk.yml` สร้าง **Debug APK** (`PuanThaluDan_v2.2.0_QA-debug.apk` สำหรับทดสอบภายใน) และรองรับ **Release-signed APK** (`PuanThaluDan_v2.2.0_Release-signed.apk`) เมื่อตั้งค่า Keystore Secrets บน GitHub

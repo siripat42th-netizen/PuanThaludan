@@ -64,7 +64,8 @@ check('V123-CI-01', 'Push triggers ONLY 2 clean workflows (Pages + APK) & Pages 
 check('V123-UX-01', 'Player screen centered on wide viewports (no clipped header) & FORCE_UP_GITHUB.bat enforces lowercase assets/',
       '#mobileStandalone .mobile-shell' in DIST
       and 'max-width: 560px' in DIST
-      and 'core.ignorecase false' in BAT)
+      and 'assets\\mascots\\char_001.png' in BAT
+      and 'core.ignorecase false' not in BAT)
 
 passed = sum(1 for r in results if r[2] == 'PASS')
 failed = sum(1 for r in results if r[2] == 'FAIL')

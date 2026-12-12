@@ -1,13 +1,12 @@
-# Screenshots & Visual E2E Verification Log — v1.2.1
+# ภาพอ้างอิง UI/UX — v2.2.0 Hotfix (12 ธันวาคม 2026)
 
-- **Browser Visual E2E Status in Sandbox:** `BLOCKED` (sandbox has no Chromium/Playwright/headless browser installed).
-- **Android APK Build & Real-Device Trial Status:** `NOT VERIFIED` (sandbox has no Gradle/Android SDK or physical Android/iOS devices).
+ไฟล์ภาพตัวอย่างที่แนบไว้สำหรับตรวจองค์ประกอบ UI บน viewport หลัก:
 
-## Required Viewport Capture Checklist (on real browser / GitHub Pages)
-- `host_desktop_1440x900.png`, `host_desktop_1366x768.png`, `host_compact_1280x720.png`
-- `host_tablet_1024x768.png`, `host_tablet_960x600.png`
-- `host_mobile_390x844.png` (`?host=1`), `host_landscape_844x390.png` (`?host=1`)
-- `launcher_360x800.png`, `launcher_390x844.png`, `launcher_430x932.png`
-- `player_join_390x844.png`, `player_stage_390x844.png`, `player_dance_844x390.png`
-- `player_aeiou_390x844.png`, `player_dash_844x390.png`, `player_relic_390x844.png`, `player_fair_390x844.png`
-- `apk_tablet_landscape.png` (`?apk=1` at width > 680px)
+- `launcher_portrait_360x800_reference.png` — หน้า Entry/Launcher มือถือ Portrait ขนาดเล็ก
+- `launcher_tablet_820x1180_reference.png` — หน้า Entry/Launcher บน Tablet
+- `host_phone_360x800_reference.png` — เวที Host บนมือถือจอเล็ก
+- `host_gate_landscape_932x430_reference.png` — modal ยืนยันสิทธิ์ Host ในจอ Landscape ความสูงสั้น
+
+**ข้อจำกัด:** ภาพเหล่านี้เป็น reference captures จากรอบตรวจ visual ใน workspace ไม่ใช่หลักฐาน E2E ว่าทุก interaction ทำงานหลัง hotfix ล่าสุด การเปิด local page ผ่าน Chromium/Playwright ในรอบยืนยันนี้ถูก environment บล็อกด้วย `ERR_BLOCKED_BY_ADMINISTRATOR` จึงยังต้องตรวจซ้ำบน GitHub Pages และ Android/iOS จริง
+
+รายการ viewport ที่ควรยืนยันต่อ: 360×800, 390×844, 430×932, 844×390, 932×430 และ 820×1180; ให้ตรวจหน้า Launcher, Host drawer, Host gameplay, Player join, modal/keyboard และ safe-area.

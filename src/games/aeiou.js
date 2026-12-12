@@ -160,10 +160,8 @@ function updateAeiou(dt) {
           p.holding = (Math.abs(p.x - a.beamX) >= safeMargin) && Math.random() < bp.aeiouStopChance;
         } else {
           // v2.0: bots capped at easy-medium
-          else {
-            const greedyMs = (pers.key === 'rusher' || nearFinish) ? 140 : 0;
-            p.holding = (now - a.redStartedAt < p.botReactionDelay * (bp.key === 'easy' ? 1620 : 1180) + greedyMs);
-          }
+          const greedyMs = (pers.key === 'rusher' || nearFinish) ? 140 : 0;
+          p.holding = (now - a.redStartedAt < p.botReactionDelay * (bp.key === 'easy' ? 1620 : 1180) + greedyMs);
         }
         // Slight realistic start-up delay when green returns
         p.botHesitateTimer = Math.max(p.botHesitateTimer, 0.12 + Math.random() * 0.16);

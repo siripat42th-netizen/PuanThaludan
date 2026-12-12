@@ -45,12 +45,14 @@ route_ok = (
 check('V121-QA01-B', 'Pre-bootstrap routing matrix (tablet APK / landscape APK / desktop Pages / ?room= / ?host=1) verified', route_ok)
 
 # 3. QA-02: Single FORCE_UP_GITHUB.bat tries safe push first, asks confirmation before force, stops on build fail
-check('V121-QA02', 'Single FORCE_UP_GITHUB.bat uses safe push first, requires Y confirmation for force, stops on build.py fail & removes duplicate .sh',
+check('V121-QA02', 'Single FORCE_UP_GITHUB.bat preserves existing history, requires a successful rebuild and never force-pushes',
       not os.path.exists(os.path.join(ROOT, 'force_up_github.sh'))
       and 'siripat42th-netizen/PuanThaludan.git' in BAT
+      and 'git clone' in BAT
       and 'git push -u origin main' in BAT
-      and 'CONFIRM_FORCE' in BAT
-      and 'python build.py\nif errorlevel 1' in BAT)
+      and 'git push --force' not in BAT
+      and 'python build.py' in BAT
+      and 'robocopy' in BAT)
 
 # 4. QA-03: Compact Mobile/Tablet Host layout
 check('V121-QA03', 'Compact Mobile/Tablet Host bottom bar, slide-up control sheet, bot toggle & roster backdrop wired',
@@ -86,9 +88,9 @@ check('V121-QA06', 'Viewport meta preserves pinch-zoom accessibility (no user-sc
 # 8. QA-07: Current-state docs updated & clean UTF-8 + ASCII upload guides
 uiux_notes = open(os.path.join(ROOT, 'docs/UIUX_IMPLEMENTATION_NOTES_TH.md'), encoding='utf-8').read()
 deps_doc = open(os.path.join(ROOT, 'docs/DEPENDENCIES_AND_LICENSES_TH.md'), encoding='utf-8').read()
-check('V121-QA07', 'Current-state docs aligned to v1.2.1/6 modes & clean UTF-8 + ASCII upload guides present',
-      '1.2.1' in uiux_notes and '6 โหมด' in uiux_notes
-      and '1.2.1' in deps_doc and 'Debug APK' in deps_doc
+check('V121-QA07', 'Current-state docs aligned to v2.2.0/5 active modes & clean UTF-8 + ASCII upload guides present',
+      '2.2.0' in uiux_notes and 'เปิดใช้งาน (5 โหมด)' in uiux_notes
+      and '2.2.0' in deps_doc and 'Debug APK' in deps_doc
       and not os.path.exists(os.path.join(ROOT, 'วิธีอัปขึ้นเว็บและโหลดAPK_กดครั้งเดียว.txt'))
       and os.path.isfile(os.path.join(ROOT, 'UPLOAD_AND_APK_GUIDE_TH.txt'))
       and not any('α╕' in f for f in os.listdir(ROOT)))

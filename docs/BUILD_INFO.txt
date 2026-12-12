@@ -6,9 +6,13 @@ Date: 2026-12-12
 Target Repo: https://github.com/siripat42th-netizen/PuanThaludan.git
 Pages URL: https://siripat42th-netizen.github.io/PuanThaludan/
 Built App: index.html
-Built SHA-256: 290e4bf8924e56739862d904289323a21c417d225e441468bd6917c0e2b3a21c
+Built SHA-256: 6d007a847e5e1918e6fbacb76d74dcb5e7e6f862db21f8c5af3eb137bd26cfd5
 Baseline Source: Source/index.html
 Baseline SHA-256: 353d482e079849b4cd55158c48671622ebb4a63a55db6649517826e492787fc1
 Roster: 116 characters (6 Repaired Troublemakers: Oat, Mai, Praew, Ryu, Milk, Tee + 10 BEAST + 50 ANIME + 50 HERO)
-Active Modes: Stage, Dance (Audition Circular Orbs + Soft Flash), รู้มั้ย? (Trivia Elimination 6 Categories / 15s / 3E-3M-4H), AEIOU, Dash
+Active Modes: Stage, Dance (Audition Circular Orbs + Soft Flash), AEIOU, Dash, Trivia Elimination
+Hotfix 2026-12-12: repaired duplicate else in src/games/aeiou.js; compacted short-landscape launcher; added per-module CI syntax validation; safe Git sync without force-push; prunes obsolete workflow YAML files not present in this package.
+Verification: 26 automated suites / 189 assertions PASS / 0 FAIL; all 25 source JavaScript modules and the generated inline bundle pass Node syntax check.
+Android APK Compile / Device Install: NOT VERIFIED locally (Android SDK/Gradle unavailable in this environment); GitHub Actions assembleDebug and physical-device install remain required release gates.
+Browser Runtime E2E: BLOCKED in this environment by browser navigation policy (ERR_BLOCKED_BY_ADMINISTRATOR); visual reference screenshots are included under QA/screenshots/.
 Build Command: python3 build.py

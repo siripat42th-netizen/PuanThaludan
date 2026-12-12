@@ -1,4 +1,4 @@
-# KNOWN ISSUES & PENDING VERIFICATION — v1.2.10
+# KNOWN ISSUES & PENDING VERIFICATION — v2.2.0
 
 1. **Real-Device Runtime & Visual Acceptance (`NOT VERIFIED` in sandbox):** ยังต้องทดสอบบนมือถือจริง Android Chrome + iOS Safari ผ่าน HTTPS และเก็บภาพหน้าจอจาก runtime จริงตาม `QA/DEVICE_TEST_MATRIX.md`
 2. **Android APK Compile & Upgrade Install (`NOT VERIFIED` in sandbox):** ไม่มีไฟล์ `.apk` ที่คอมไพล์แล้วใน ZIP นี้ ต้องส่งขึ้น GitHub เพื่อให้ `.github/workflows/build-apk.yml` สร้างและทดสอบติดตั้งอัปเกรดทับเวอร์ชันเก่าบนเครื่อง Android จริง

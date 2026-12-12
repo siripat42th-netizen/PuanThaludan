@@ -1,3 +1,11 @@
+## 2026-12-12 — v2.2.0 GitHub/CI & UI Hotfix
+
+- Fixed duplicate `else` in `src/games/aeiou.js` that caused the generated inline JavaScript bundle to fail Node parsing.
+- Added source-module JavaScript syntax checking to the reusable verification workflow before bundling.
+- Added compact launcher rules for short landscape phones (height ≤ 500px) to keep the primary entry action in the visible composition.
+- Hardened `FORCE_UP_GITHUB.bat`: clone remote history, support an empty repository, remove only obsolete workflow YAML files not included in this package, commit and push normally without force-push.
+- Added current QA audit and regression evidence: 26 suites / 189 assertions PASS / 0 FAIL. Android APK build, real-device verification and remote GitHub Actions remain external acceptance gates.
+
 ## v1.2.10-release-hardening + 6 New Heroes (2026-12-11)
 - **เพิ่ม 6 ตัวละครผู้กล้าใหม่ (`char_111`..`char_116`):** แยกจากภาพกลุ่มผู้กล้า 6 คนเป็นภาพเต็มตัว `200×224` และภาพโปรไฟล์ `128×128` ใส่ในหมวดผู้กล้า (`HERO`) รวมทั้งเกมเป็น **116 ตัวละคร**
 - **ปิด Release Blockers (Sprint 0, 1, 3):**

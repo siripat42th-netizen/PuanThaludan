@@ -13,8 +13,13 @@
 ขั้นตอนอัปเดตทุกครั้ง:
 1. แตกไฟล์ ZIP นี้ออกเป็นโฟลเดอร์
 2. ดับเบิลคลิกไฟล์เดียวชื่อ "FORCE_UP_GITHUB.bat"
-   - หากมีไฟล์เดิมอยู่บน GitHub หน้าจอจะถามยืนยันก่อน ให้พิมพ์ Y แล้วกด Enter
+   - สคริปต์เป็น ASCII + CRLF เพื่อให้ Windows CMD อ่านคำสั่งได้ถูกต้อง และค้นหา Python ผ่าน `py -3` ก่อน จากนั้นจึง fallback เป็น `python`
+   - ZIP นี้มีโฟลเดอร์ `assets` ตัวพิมพ์เล็กชื่อเดียว ไม่ต้องเปิดหรือรันสคริปต์ช่วยอื่น
+   - สคริปต์จะ Clone ประวัติ Repository เดิมลง working copy ชั่วคราว แล้วคัดลอกไฟล์ชุดนี้เข้าไปและ Push แบบปกติ
+   - สคริปต์ไม่ใช้ `git push --force` และจะหยุดหาก GitHub ปฏิเสธ Push เพื่อรักษาประวัติเดิม
 3. รอระบบทำงานอัตโนมัติ:
-   - หน้าเว็บเล่นเกมจะอัปเดตภายใน 1-2 นาที ที่: https://siripat42th-netizen.github.io/PuanThaludan/
-   - ไฟล์แอป Android (.apk) จะสร้างและวางให้โหลดตรงๆ ภายใน 3-5 นาที ที่: https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
+   - เมื่อ Push ผ่าน GitHub จะเริ่ม Workflow ตรวจสอบก่อนเผยแพร่ หน้าเว็บจะอัปเดตเมื่อ Deploy ผ่าน ที่: https://siripat42th-netizen.github.io/PuanThaludan/
+   - ไฟล์แอป Android (.apk) จะสร้างหลัง Verification และ Gradle Build ผ่าน แล้วจึงเผยแพร่ที่: https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
    (หรือโหลดสำรองได้จากแท็บ Actions -> Build Android APK -> Artifacts)
+
+ข้อควรทราบ: การ Push สำเร็จหมายถึงส่ง commit ถึง GitHub แล้วเท่านั้น ไม่ได้รับประกันว่า Workflow จะผ่าน หากงานสีแดง ให้เปิดงานนั้นและอ่าน step แรกที่ล้มเหลว

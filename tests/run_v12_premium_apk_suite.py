@@ -88,10 +88,12 @@ check('V12-APK-02', 'GitHub Actions build-apk.yml builds & uploads downloadable 
 
 # 8. Single unified FORCE_UP_GITHUB.bat wired to target repo (no duplicate .sh) + single guide
 bat_txt = open(os.path.join(ROOT, 'FORCE_UP_GITHUB.bat'), encoding='utf-8').read()
-check('V12-UP-01', 'Single unified FORCE_UP_GITHUB.bat wired to target repo with safe-first push & confirmation + single guide',
+check('V12-UP-01', 'Single unified FORCE_UP_GITHUB.bat clones the target repo and pushes without rewriting history',
       'siripat42th-netizen/PuanThaludan.git' in bat_txt
+      and 'git clone' in bat_txt
       and 'git push -u origin main' in bat_txt
-      and 'CONFIRM_FORCE' in bat_txt
+      and 'git push --force' not in bat_txt
+      and 'robocopy' in bat_txt
       and not os.path.exists(os.path.join(ROOT, 'force_up_github.sh'))
       and os.path.isfile(os.path.join(ROOT, '.gitignore'))
       and os.path.isfile(os.path.join(ROOT, 'UPLOAD_AND_APK_GUIDE_TH.txt')))

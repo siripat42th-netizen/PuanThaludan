@@ -4623,6 +4623,69 @@ body.ptd-moba-active {
   }
 }
 
+/* Short landscape phones: compress the entry composition so the main CTA is visible without scrolling. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #mobileEntryHub.mmorpg-entry {
+    padding-top: max(4px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
+    gap: 2px;
+  }
+  .mmorpg-entry-topbar { gap: 6px; }
+  .mmorpg-brand-mini .launcher-crest {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .mmorpg-tool-btn {
+    min-height: 30px !important;
+    padding: 3px 7px !important;
+    font-size: 0.68rem !important;
+  }
+  .mmorpg-hero-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 4px;
+    margin: 0 auto;
+    justify-content: flex-start;
+    padding: 0 4px;
+  }
+  .mmorpg-logo-text { font-size: clamp(1.35rem, 3.3vw, 1.9rem) !important; }
+  .mmorpg-lineup { gap: 5px !important; padding: 2px 6px !important; }
+  .mmorpg-lineup .start-mascot-actor {
+    padding: 2px 2px 3px !important;
+    border-radius: 10px !important;
+  }
+  .mmorpg-lineup .start-mascot-img {
+    max-width: 58px !important;
+    max-height: 66px !important;
+  }
+  .mmorpg-bubble { font-size: 0.68rem !important; padding: 3px 10px !important; }
+  .mmorpg-entry-console {
+    flex: 0 0 auto;
+    padding: 5px 10px 6px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .mmorpg-inputs-row { gap: 6px; }
+  .mmorpg-field label { font-size: 0.65rem; }
+  .mmorpg-input {
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+    font-size: 0.78rem !important;
+  }
+  .mmorpg-char-toggle {
+    min-height: 32px !important;
+    padding: 3px 7px !important;
+    font-size: 0.68rem !important;
+  }
+  .mmorpg-cta-center { padding-top: 0; }
+  .mmorpg-play-btn {
+    min-width: 195px;
+    height: 46px;
+    padding: 0 28px;
+    font-size: 1.05rem;
+  }
+}
+
 /* --- 3. User Mini Top-3 + Self Score Dashboard --- */
 .m-score-dash {
   position: fixed !important;

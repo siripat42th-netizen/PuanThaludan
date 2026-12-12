@@ -1,0 +1,41 @@
+# TEST RUN LOG — v2.2.0 Hotfix (2026-12-12)
+
+- Deterministic build: PASS (SHA-256 `6d007a847e5e1918e6fbacb76d74dcb5e7e6f862db21f8c5af3eb137bd26cfd5`)
+- JavaScript syntax: PASS (25/25 source modules + 1 generated inline bundle)
+- Workflow YAML syntax: PASS (4/4)
+- Windows uploader: PASS (ASCII-only + CRLF-only; `py -3`/`python` fallback; Robocopy source uses a dot suffix to prevent quoted trailing-backslash parsing failure; safe clone/overlay/commit/push; no force-push)
+- ZIP integrity: PASS; case-insensitive path collisions: 0
+- Regression: PASS (26 suites / 190 assertions / 0 FAIL)
+
+- **run_m03_suite.py:** 23 PASS / 0 FAIL
+- **run_m04_suite.py:** 10 PASS / 0 FAIL
+- **run_mb_security_suite.py:** 10 PASS / 0 FAIL
+- **run_mc_reconnect_suite.py:** 10 PASS / 0 FAIL
+- **run_md_ci_deploy_suite.py:** 8 PASS / 0 FAIL
+- **run_v04_suite.py:** 6 PASS / 0 FAIL
+- **run_v06_guide_suite.py:** 6 PASS / 0 FAIL
+- **run_v07_roster_bot_bgm_suite.py:** 6 PASS / 0 FAIL
+- **run_v08_astral_ui_suite.py:** 5 PASS / 0 FAIL
+- **run_v09_relic_rush_suite.py:** 7 PASS / 0 FAIL
+- **run_v10_fair_judgment_suite.py:** 7 PASS / 0 FAIL
+- **run_v1210_practice_mode_suite.py:** 4 PASS / 0 FAIL
+- **run_v1210_release_blockers_suite.py:** 7 PASS / 0 FAIL
+- **run_v121_uiux_qa_suite.py:** 10 PASS / 0 FAIL
+- **run_v122_audio_both_speakers_suite.py:** 6 PASS / 0 FAIL
+- **run_v123_hotfix_suite.py:** 6 PASS / 0 FAIL
+- **run_v125_fantasy_ui_fix_suite.py:** 4 PASS / 0 FAIL
+- **run_v126_fantasy_art_chat_suite.py:** 4 PASS / 0 FAIL
+- **run_v127_moba_audio_suite.py:** 4 PASS / 0 FAIL
+- **run_v128_privacy_hardening_suite.py:** 7 PASS / 0 FAIL
+- **run_v129_web_switch_app_suite.py:** 4 PASS / 0 FAIL
+- **run_v12_premium_apk_suite.py:** 8 PASS / 0 FAIL
+- **run_v200_rebuild_suite.py:** 8 PASS / 0 FAIL
+- **run_v210_living_lounge_suite.py:** 4 PASS / 0 FAIL
+- **run_v220_ruumai_redesign_suite.py:** 7 PASS / 0 FAIL
+- **run_v221_pipeline_ui_hotfix_suite.py:** 9 PASS / 0 FAIL
+
+## Environment limits
+
+- Browser visual E2E: BLOCKED; Chromium/Playwright navigation to local `file://` and `http://127.0.0.1` returns `ERR_BLOCKED_BY_ADMINISTRATOR`.
+- Android Gradle assemble / APK install: NOT VERIFIED; no Android SDK or Gradle executable is installed in this environment.
+- GitHub remote push / Actions log inspection: NOT VERIFIED; the included Windows uploader must be run by the repository owner and the resulting remote Actions run must be checked.
