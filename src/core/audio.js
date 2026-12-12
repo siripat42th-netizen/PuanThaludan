@@ -466,7 +466,10 @@ const MusicEngine = {
     const ctx = Sound.ensure();
     const mGain = Sound.getMusicGain();
     if (!ctx || !mGain) {
-      this._startSynthLoop();
+      // Keep a real-media escape hatch even on Android WebView. The synth loop
+      // also depends on AudioContext, so it cannot recover a missing/suspended
+      // context by itself.
+      this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
       return;
     }
     this._stopAudioFile();
@@ -487,21 +490,35 @@ const MusicEngine = {
         this._pendingGestureRetry = (ctx.state !== 'running');
         this.syncVolume();
       } catch (e) {
-        this._startSynthLoop();
+        // Try the platform media decoder before falling back to synthesized
+        // Web Audio; the latter is silent when this AudioContext is unusable.
+        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
       }
     };
     if (ctx.state !== 'running') {
       try {
         const rp = ctx.resume();
         if (rp && typeof rp.then === 'function') {
-          rp.then(launchNode).catch(() => {
+          rp.then(() => {
+            if (ctx.state === 'running') launchNode();
+            else {
+              this._pendingGestureRetry = true;
+              this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            }
+          }).catch(() => {
             this._pendingGestureRetry = true;
-            if (!this._isApkEnv()) this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
-            else this._startSynthLoop();
+            // Do not make APKs skip HTMLMediaElement: MainActivity explicitly
+            // permits media playback without a second gesture. If media also
+            // fails, _playHtmlAudioFallback() falls back to the synth loop.
+            this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
           });
           return;
         }
-      } catch (e) {}
+      } catch (e) {
+        this._pendingGestureRetry = true;
+        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+        return;
+      }
     }
     launchNode();
   },
@@ -735,6 +752,39 @@ const MusicEngine = {
     }
   });
 })();
+
+// Runtime-only audio probe. It does not change playback or expose user data.
+// On a real device, run PTD_AUDIO_DIAGNOSTICS() in the WebView/Chrome console.
+if (typeof window !== 'undefined') {
+  window.PTD_AUDIO_DIAGNOSTICS = function () {
+    const ctx = Sound.ctx;
+    const el = MusicEngine.audioEl || MusicEngine._sharedAudioEl;
+    return {
+      audioContextSupported: Boolean(window.AudioContext || window.webkitAudioContext),
+      audioContextState: ctx ? ctx.state : 'not-created',
+      audioContextSampleRate: ctx ? ctx.sampleRate : null,
+      soundEnabled: Boolean(Sound.enabled),
+      musicEnabled: Boolean(MusicEngine.enabled),
+      unlocked: Boolean(MusicEngine.unlocked),
+      musicVolume: Sound.musicVolume,
+      sfxVolume: Sound.sfxVolume,
+      track: MusicEngine.currentTrack,
+      usingRealAudio: Boolean(MusicEngine.usingRealAudio),
+      usingBufferSource: Boolean(MusicEngine.activeBufferSource),
+      synthLoopActive: MusicEngine.timerId !== null,
+      pendingGestureRetry: Boolean(MusicEngine._pendingGestureRetry),
+      htmlAudio: el ? {
+        paused: Boolean(el.paused),
+        readyState: Number(el.readyState),
+        networkState: Number(el.networkState),
+        currentSrc: String(el.currentSrc || el.src || ''),
+        errorCode: el.error ? Number(el.error.code) : null
+      } : null,
+      cachedTracks: MusicEngine.bufferCache.size,
+      unavailableTracks: Array.from(MusicEngine.audioUnavailable)
+    };
+  };
+}
 
 function syncHostMiniSoundBtn() {
   const b = document.getElementById('btnHostMiniSound');

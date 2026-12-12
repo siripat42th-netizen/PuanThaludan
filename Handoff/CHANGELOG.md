@@ -159,3 +159,9 @@
 - Added Host Profile & Configurable Playlist Settings modal (toggle/reorder Dance, Aeiou, Dash; select host hero/name; configure ready timer & bot exclusion).
 - Implemented `ScoringService` with 0–1000 per-game normalization, `roundId` duplicate-score lock, and deterministic tie-breaking.
 - Bundled remaining Handoff documentation & prompts (`Month_04`, `Month_05`, `Handoff/01..12`, `QA/Templates`) for seamless continuation.
+
+## v2.2.9-audio-recovery-hotfix (2026-12-12) — เสริมทางสำรองเมื่อ Web Audio เริ่มทำงานไม่ได้
+- แก้เส้นทาง BGM ที่เมื่อ `AudioContext` / `AudioContext.resume()` / `AudioBufferSourceNode` ล้มเหลว อาจกลับไปใช้ Synth ที่ยังพึ่ง AudioContext เดิม ทำให้ไม่มีเสียง โดยให้ลอง HTMLMediaElement ก่อนทั้ง APK และ GitHub Pages
+- เพิ่ม `PTD_AUDIO_DIAGNOSTICS()` สำหรับตรวจสถานะการปลดล็อกเสียง ระดับเสียง แทร็กที่เล่น สถานะ HTML Audio และ error บนอุปกรณ์จริง
+- ไม่เปลี่ยน UI/UX และไม่เปลี่ยนระบบเครือข่ายหรือกติกาเกม
+- เพิ่ม regression suite `tests/run_v229_audio_recovery_suite.py`
