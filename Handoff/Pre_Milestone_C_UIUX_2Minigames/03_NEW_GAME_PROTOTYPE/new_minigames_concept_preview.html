@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ป่วนทะลุด่าน — ต้นแบบแนวคิด 2 มินิเกมใหม่</title>
+<style>
+  :root { --bg:#0d1026; --card:#171c40; --gold:#ffd43b; --cyan:#38bdf8; --muted:#a5b4fc; --text:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top,#1c1646,var(--bg)); color:var(--text); padding:20px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { margin:0 0 6px; color:var(--gold); font-size:1.6rem; }
+  .sub { color:var(--muted); margin-bottom:16px; font-size:0.95rem; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .tab { background:#23295c; color:#fff; border:2px solid rgba(255,255,255,0.15); border-radius:12px; padding:10px 16px; font-weight:700; cursor:pointer; }
+  .tab.active { background:linear-gradient(135deg,#6366f1,#ec4899); border-color:var(--gold); }
+  .panel { background:var(--card); border:2px solid rgba(255,255,255,0.14); border-radius:18px; padding:20px; display:none; }
+  .panel.active { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  @media (max-width:720px){ .grid { grid-template-columns:1fr; } }
+  .box { background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; }
+  .box h3 { margin:0 0 8px; color:var(--cyan); font-size:1rem; }
+  .badge { display:inline-block; background:rgba(255,212,59,0.16); color:var(--gold); border:1px solid rgba(255,212,59,0.4); border-radius:999px; padding:3px 10px; font-size:0.8rem; font-weight:700; margin-right:6px; }
+  .clue { background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:10px; margin:8px 0; font-size:0.9rem; }
+  .choice { display:block; width:100%; text-align:left; background:#232a5c; color:#fff; border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:10px 12px; margin:6px 0; cursor:pointer; font-size:0.9rem; }
+  .choice:hover, .choice.sel { background:#312e81; border-color:var(--gold); }
+  ul { margin:6px 0 0; padding-left:18px; line-height:1.55; font-size:0.92rem; }
+  .note { margin-top:14px; font-size:0.82rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✨ ป่วนทะลุด่าน — ต้นแบบแนวคิด 2 มินิเกมใหม่ (Pre-Milestone C)</h1>
+  <div class="sub">หน้าจำลองแนวคิดเพื่อตรวจสอบกติกาและประสบการณ์ก่อนลงโค้ดจริง (ยังไม่ได้เชื่อมต่อเครือข่าย)</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('relic', this)">💎 1. Relic Rush — ชิงผลึกข้ามมิติ</button>
+    <button class="tab" onclick="showTab('fair', this)">⚖️ 2. Fair Judgment — ตัดสินอย่างเป็นธรรม</button>
+  </div>
+
+  <div id="tab-relic" class="panel active">
+    <span class="badge">⏱ 60 วินาที</span><span class="badge">👥 2–8 คน</span><span class="badge">⚡ แอ็กชันสนามอิสระ</span>
+    <div class="grid">
+      <div class="box">
+        <h3>🖥️ จอใหญ่ (Host)</h3>
+        <ul>
+          <li>สนามลอยฟ้ามุมสูง เห็นผู้เล่นทุกคน จุดเกิดผลึก และแท่นฝากมิติ</li>
+          <li>ผลึกทั่วไป +100 แต้ม • ผลึกหายาก +250 แต้ม (มีแสงบอกตำแหน่ง เสี่ยงโดนชนตก)</li>
+          <li>ช่วง 10 วินาทีสุดท้ายเปิดโหมดเข้มข้น เพิ่มผลึกพิเศษ</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>📱 มือถือผู้เล่น</h3>
+        <ul>
+          <li>วงกลมบังคับเดิน + ปุ่ม Dash พุ่งตัว 1 ปุ่ม (มีคูลดาวน์)</li>
+          <li>เก็บและฝากผลึกอัตโนมัติเมื่อเดินเข้าใกล้แท่น</li>
+          <li>แสดงจำนวนผลึกที่ถืออยู่และสถานะฝากสำเร็จแบบทันที</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-fair" class="panel">
+    <span class="badge">⏱ 1 นาที (60 วิ)</span><span class="badge">👥 3–10 คน</span><span class="badge">⚖️ แลกเปลี่ยนข้อมูล + ตัดสินร่วมกัน</span>
+    <div class="grid">
+      <div class="box">
+        <h3>🖥️ จอใหญ่ (สถานการณ์จำลองเดียวกันทุกคน)</h3>
+        <p style="margin:6px 0;font-size:0.92rem;"><strong>เคสตัวอย่าง:</strong> ผลึกพลังงานสำรองของเมืองเหลือเพียง 1 กล่องก่อนพายุเข้า ต้องตัดสินว่าจะจัดสรรอย่างไรให้เป็นธรรมที่สุดภายใน 1 นาที!</p>
+        <ul>
+          <li>ไม่เผยข้อมูลลับของแต่ละคนบนจอใหญ่ก่อนหมดเวลา</li>
+          <li>แสดงตัวเลือกการตัดสิน 3–4 ทางเลือก และจำนวนคนที่ลงมติแล้ว</li>
+          <li>หมดเวลาเปิดข้อเท็จจริงครบทุกด้าน + คะแนนความเป็นธรรมและเหตุผลของทีม</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>📱 มือถือผู้เล่น (ข้อมูลที่แต่ละคนเห็นไม่เหมือนกัน)</h3>
+        <div style="margin-bottom:8px;">
+          <button class="tab" style="padding:5px 10px;font-size:0.78rem;" onclick="switchClue(0)">ผู้เล่น A</button>
+          <button class="tab" style="padding:5px 10px;font-size:0.78rem;" onclick="switchClue(1)">ผู้เล่น B</button>
+          <button class="tab" style="padding:5px 10px;font-size:0.78rem;" onclick="switchClue(2)">ผู้เล่น C</button>
+        </div>
+        <div id="clueBox" class="clue">🔍 ข้อมูลเฉพาะผู้เล่น A: โรงพยาบาลมีเครื่องปั่นไฟสำรองใช้ได้อีกแค่ 20 นาที มีผู้ป่วยฉุกเฉินอยู่ 3 ราย</div>
+        <button class="choice" onclick="pickChoice(this)">1) ส่งให้โรงพยาบาลทั้งหมดทันที</button>
+        <button class="choice" onclick="pickChoice(this)">2) แบ่งให้โรงพยาบาลก่อน แล้วซ่อมแหล่งสำรองที่สองส่งให้โรงงานน้ำดื่มต่อ</button>
+        <button class="choice" onclick="pickChoice(this)">3) แบ่งครึ่งเท่าๆ กันให้โรงเรียนกับงานเทศกาล</button>
+        <div id="pickMsg" style="font-size:0.84rem;color:var(--gold);margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">คะแนนทั้ง 2 เกมจะเชื่อมต่อกับระบบปรับฐาน 1,000 แต้มต่อเกมของเกมหลัก (ScoringService) และใช้ระบบส่งข้อมูลส่วนตัวแบบปลอดภัยจาก Milestone B</div>
+</div>
+<script>
+const CLUES = [
+  '🔍 ข้อมูลเฉพาะผู้เล่น A: โรงพยาบาลมีเครื่องปั่นไฟสำรองใช้ได้อีกแค่ 20 นาที มีผู้ป่วยฉุกเฉินอยู่ 3 ราย',
+  '🔍 ข้อมูลเฉพาะผู้เล่น B: โรงงานน้ำดื่มจะหยุดผลิตใน 90 นาที แต่ช่างแจ้งว่าสถานีสำรองจุดที่ 2 ซ่อมเสร็จได้ใน 40 นาที',
+  '🔍 ข้อมูลเฉพาะผู้เล่น C: งานเทศกาลและโรงเรียนเลื่อนกำหนดการออกไปพรุ่งนี้ได้โดยไม่มีอันตรายต่อใคร'
+];
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tabs .tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function switchClue(i) { document.getElementById('clueBox').textContent = CLUES[i]; }
+function pickChoice(btn) {
+  btn.parentElement.querySelectorAll('.choice').forEach(c => c.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('pickMsg').textContent = '✓ เลือกทางตัดสินจำลองแล้ว (ในเกมจริงต้องเลือกเหตุผลประกอบและกดยืนยันก่อนหมด 1 นาที)';
+}
+</script>
+</body>
+</html>

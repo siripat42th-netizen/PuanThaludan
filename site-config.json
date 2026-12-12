@@ -1,0 +1,8 @@
+{
+  "siteEnabled": true,
+  "maintenanceMessage": "ขออภัย ระบบปิดปรับปรุงชั่วคราว กรุณาติดต่อผู้จัดกิจกรรม",
+  "hostLockEnabled": true,
+  "hostPassHashSha256": "55a19820a615595063e5208583e8a6a3793d80b2a14c1d1820b3e3db94ce2123",
+  "maxFailedAttempts": 10,
+  "lockoutHours": 48
+}

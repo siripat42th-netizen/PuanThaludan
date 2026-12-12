@@ -1,0 +1,64 @@
+{
+  "version": "1.2.4-fix-apk-pages",
+  "playbackEngine": "web_audio_buffer_gapless_loop_with_synth_fallback",
+  "license": "CC0 1.0 Universal (Original Royalty-Free Compositions Included)",
+  "tracks": {
+    "stage": {
+      "file": "assets/audio/bgm_stage.wav",
+      "mood": "คาร์นิวัลเวทีปาร์ตี้ สนุกสนาน คึกคัก (122 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dance": {
+      "file": "assets/audio/bgm_dance.wav",
+      "mood": "ดิสโก้แดนซ์เร่งจังหวะ ฟั้งกี้สนุกมันส์ (132 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "aeiou": {
+      "file": "assets/audio/bgm_aeiou.wav",
+      "mood": "ย่องเงียบขี้เล่น ลุ้นระทึก ชวนตื่นเต้น (114 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "aeiou_red": {
+      "file": "assets/audio/bgm_aeiou_red.wav",
+      "mood": "หัวใจเต้นรัว สัตว์ประหลาดจ้องจับผิด! (158 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_1": {
+      "file": "assets/audio/bgm_dash_1.wav",
+      "mood": "ผจญภัยข้ามสะพานไม้ผุ สนุกตื่นเต้น (140 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_2": {
+      "file": "assets/audio/bgm_dash_2.wav",
+      "mood": "ฝ่าพายุลมคลั่ง จังหวะดุดันเร่งสปีด (148 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_3": {
+      "file": "assets/audio/bgm_dash_3.wav",
+      "mood": "ลานน้ำแข็งคริสตัล ระฆังใสพริ้วไหว (134 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_4": {
+      "file": "assets/audio/bgm_dash_4.wav",
+      "mood": "ภูเขาไฟหินกลิ้งและระเบิด บอสไฟต์สุดเดือด (154 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "victory": {
+      "file": "assets/audio/bgm_victory.wav",
+      "mood": "ฉลองแชมป์ แฟนแฟร์แห่งชัยชนะ (128 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    }
+  },
+  "extraTracks": {
+    "relic_rush": {
+      "file": "assets/audio/bgm_relic_rush.wav",
+      "mood": "ลานผลึกข้ามมิติ รวดเร็ว เร้าใจ (142 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "fair_judgment": {
+      "file": "assets/audio/bgm_fair_judgment.wav",
+      "mood": "ศาลาตราชั่งดาราจักร ชวนคิด ลุ้น 15 วิสุดท้าย (108 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    }
+  }
+}

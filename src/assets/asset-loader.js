@@ -1,0 +1,93 @@
+// ============================================================================
+// Module: src/assets/asset-loader.js
+// Smart Preloader (7 HD BGs + 4 Monsters + 8 Obstacles + On-Demand 110 Characters)
+// ============================================================================
+
+const AssetLoader = {
+  cache: new Map(),
+  failed: new Set(),
+  loadImage(key, src) {
+    if (!src) return null;
+    if (this.cache.has(key)) return this.cache.get(key);
+    if (this.failed.has(key)) return null;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => { img._ready = true; };
+    img.onerror = () => {
+      img._ready = false;
+      this.failed.add(key);
+      this.cache.delete(key);
+    };
+    img.src = src;
+    this.cache.set(key, img);
+    return img;
+  },
+  getReady(key) {
+    const img = this.cache.get(key);
+    return (img && img._ready && img.naturalWidth > 0) ? img : null;
+  },
+  ensureCharacterLoaded(avatarId) {
+    const av = MascotRegistry.getByAvatarId(avatarId);
+    if (!av) return null;
+    if (av.sprite) this.loadImage('mascot_body_' + av.mascotId, av.sprite);
+    return this.getReady('mascot_body_' + av.mascotId);
+  },
+  preloadAll() {
+    // Preload core stage assets immediately; load character bodies on-demand + warm up first 12
+    for (let i = 0; i < Math.min(12, AVATARS.length); i++) {
+      const av = AVATARS[i];
+      if (av.sprite) this.loadImage('mascot_body_' + av.mascotId, av.sprite);
+    }
+    AVATARS.forEach(av => { if (av.featuredHero && av.sprite) this.loadImage('mascot_body_' + av.mascotId, av.sprite); });
+    Object.values(MONSTERS).forEach(m => {
+      if (m.sprite) this.loadImage('monster_' + m.id, m.sprite);
+    });
+    this.loadImage('bg_stage_dance', 'assets/backgrounds/stage_dance_arena.jpg');
+    this.loadImage('bg_aeiou', 'assets/backgrounds/aeiou_courtyard.jpg');
+    this.loadImage('bg_dash_1', 'assets/backgrounds/dash_stage_1_bridge.jpg');
+    this.loadImage('bg_dash_2', 'assets/backgrounds/dash_stage_2_storm.jpg');
+    this.loadImage('bg_dash_3', 'assets/backgrounds/dash_stage_3_ice.jpg');
+    this.loadImage('bg_dash_4', 'assets/backgrounds/dash_stage_4_volcano.jpg');
+    this.loadImage('bg_victory', 'assets/backgrounds/victory_arena.jpg');
+    this.loadImage('bg_relic_rush', 'assets/backgrounds/relic_rush_arena.jpg');
+    this.loadImage('bg_fair_judgment', 'assets/backgrounds/fair_judgment_hall.jpg');
+    this.loadImage('bg_trivia', 'assets/backgrounds/trivia_arena.jpg');
+    this.loadImage('bg_login_mmorpg', 'assets/backgrounds/mmorpg_login_bg.jpg');
+    this.loadImage('trivia_choice_a', 'assets/ui/trivia_choice_a.png');
+    this.loadImage('trivia_choice_b', 'assets/ui/trivia_choice_b.png');
+    this.loadImage('trivia_choice_c', 'assets/ui/trivia_choice_c.png');
+    this.loadImage('trivia_choice_d', 'assets/ui/trivia_choice_d.png');
+    this.loadImage('trivia_question_scroll', 'assets/ui/trivia_question_scroll.png');
+    this.loadImage('trivia_crest', 'assets/ui/trivia_crest.png');
+    this.loadImage('dance_orb_up', 'assets/ui/dance_orb_up.png');
+    this.loadImage('dance_orb_down', 'assets/ui/dance_orb_down.png');
+    this.loadImage('dance_orb_left', 'assets/ui/dance_orb_left.png');
+    this.loadImage('dance_orb_right', 'assets/ui/dance_orb_right.png');
+    this.loadImage('relic_crystal_normal', 'assets/obstacles/relic_crystal_normal.png');
+    this.loadImage('relic_crystal_rare', 'assets/obstacles/relic_crystal_rare.png');
+    this.loadImage('relic_guardian_orb', 'assets/obstacles/relic_guardian_orb.png');
+    if (typeof OBSTACLE_SPRITES === 'object') {
+      Object.entries(OBSTACLE_SPRITES).forEach(([k, src]) => this.loadImage('obs_' + k, src));
+    }
+  }
+};
+
+const MascotRegistry = {
+  mode: 'custom_116_roster',
+  totalCharacters: AVATARS.length,
+  getByAvatarId(avatarId) {
+    const idx = normalizeAvatarId(avatarId);
+    return AVATARS[idx] || AVATARS[0];
+  },
+  getScale(avatarId) {
+    const av = this.getByAvatarId(avatarId);
+    return (av && Number.isFinite(av.scale)) ? av.scale : 1.0;
+  },
+  getBodyImage(avatarId) {
+    return AssetLoader.ensureCharacterLoaded(avatarId);
+  },
+  getPortraitUrl(avatarId) {
+    const av = this.getByAvatarId(avatarId);
+    return av.portrait || av.sprite;
+  }
+};

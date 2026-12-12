@@ -1,0 +1,42 @@
+name: CI Build & Regression Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/reusable-verify.yml
+
+  package-web-artifact:
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build & record SHA-256 + honest CI scope note
+        run: |
+          python3 build.py
+          sha256sum index.html > build-sha256.txt
+          cat build-sha256.txt
+          echo "NOTE: CI verifies deterministic build, syntax, and automated unit/security/lifecycle suites only. Real multi-device phone testing over HTTPS is performed separately in Milestone E." >> build-sha256.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: puanthaludan-web-build
+          path: |
+            index.html
+            build-sha256.txt
+            docs/BUILD_INFO.txt
+            docs/TEST_REPORT.md
+          retention-days: 30

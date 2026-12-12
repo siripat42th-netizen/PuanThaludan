@@ -1,0 +1,16 @@
+# Bug Report
+- Bug ID:
+- Build/version + commit:
+- Severity (S0/S1/S2/S3):
+- Environment (OS/browser/device/viewport/network):
+- Preconditions:
+- Reproduction steps:
+- Expected result:
+- Actual result:
+- Reproducibility (% / frequency):
+- Console/network logs:
+- Screenshot/video evidence:
+- Root cause:
+- Fix summary:
+- Regression test ID:
+- Retest result:

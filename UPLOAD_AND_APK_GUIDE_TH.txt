@@ -1,0 +1,20 @@
+วิธีอัปเกมขึ้น GitHub (เว็บ + แอป Android APK อัตโนมัติ) — กดไฟล์เดียวจบ
+==========================================================================
+
+คลังปลายทางที่ผูกไว้ให้แล้ว:
+- GitHub Repo : https://github.com/siripat42th-netizen/PuanThaludan.git
+- หน้าเว็บเกม : https://siripat42th-netizen.github.io/PuanThaludan/
+- โหลดแอป APK : https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
+
+ขั้นตอนทำครั้งแรก (ครั้งเดียว):
+1. เข้าหน้าคลัง GitHub ของคุณ -> Settings -> Pages -> เลือก Source เป็น "GitHub Actions"
+2. เข้าหน้า Settings -> Actions -> General -> หัวข้อ Workflow permissions เลือก "Read and write permissions" แล้วกด Save
+
+ขั้นตอนอัปเดตทุกครั้ง:
+1. แตกไฟล์ ZIP นี้ออกเป็นโฟลเดอร์
+2. ดับเบิลคลิกไฟล์เดียวชื่อ "FORCE_UP_GITHUB.bat"
+   - หากมีไฟล์เดิมอยู่บน GitHub หน้าจอจะถามยืนยันก่อน ให้พิมพ์ Y แล้วกด Enter
+3. รอระบบทำงานอัตโนมัติ:
+   - หน้าเว็บเล่นเกมจะอัปเดตภายใน 1-2 นาที ที่: https://siripat42th-netizen.github.io/PuanThaludan/
+   - ไฟล์แอป Android (.apk) จะสร้างและวางให้โหลดตรงๆ ภายใน 3-5 นาที ที่: https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
+   (หรือโหลดสำรองได้จากแท็บ Actions -> Build Android APK -> Artifacts)
