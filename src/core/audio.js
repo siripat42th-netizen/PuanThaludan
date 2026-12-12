@@ -145,6 +145,8 @@ const Sound = {
 const BGM_AUDIO_FILES = {
   stage: 'assets/audio/bgm_stage.wav',
   dance: 'assets/audio/bgm_dance.wav',
+  dance_2: 'assets/audio/bgm_dance_2.wav',
+  dance_3: 'assets/audio/bgm_dance_3.wav',
   aeiou: 'assets/audio/bgm_aeiou.wav',
   aeiou_red: 'assets/audio/bgm_aeiou_red.wav',
   dash_1: 'assets/audio/bgm_dash_1.wav',
@@ -152,6 +154,7 @@ const BGM_AUDIO_FILES = {
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
   trivia: 'assets/audio/bgm_trivia.wav',
+  trivia_hard: 'assets/audio/bgm_trivia_hard.wav',
   victory: 'assets/audio/bgm_victory.wav',
   relic_rush: 'assets/audio/bgm_relic_rush.wav',
   fair_judgment: 'assets/audio/bgm_fair_judgment.wav'
@@ -259,6 +262,36 @@ const BGM_TRACKS = {
     snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
     hat:   [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1]
   },
+  dance_2: {
+    title: 'ยูโรแดนซ์คลับสปีด',
+    bpm: 138, leadType: 'sawtooth', arpType: 'triangle', bassType: 'sawtooth', vol: 0.056,
+    lead:  [587, 698, 880, 784, 698, 659, 587, 0, 587, 698, 932, 880, 784, 698, 587, 0],
+    arp:   [294, 440, 587, 440, 349, 466, 587, 466, 349, 523, 698, 523, 330, 494, 659, 494],
+    bass:  [147, 294, 147, 294, 117, 233, 117, 233, 175, 349, 175, 349, 131, 262, 131, 262],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+  },
+  dance_3: {
+    title: 'ไฮเปอร์ดิสโก้เฟสติวัล',
+    bpm: 144, leadType: 'square', arpType: 'sine', bassType: 'sawtooth', vol: 0.056,
+    lead:  [784, 988, 1175, 1568, 1319, 1175, 988, 0, 740, 880, 1175, 1480, 1175, 988, 880, 0],
+    arp:   [392, 494, 587, 784, 294, 370, 440, 587, 330, 392, 494, 659, 262, 330, 392, 523],
+    bass:  [196, 392, 196, 392, 147, 294, 147, 294, 165, 330, 165, 330, 131, 262, 147, 294],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  trivia_hard: {
+    title: 'รู้มั้ย? โค้งสุดท้ายสุดระทึก',
+    bpm: 134, leadType: 'sawtooth', arpType: 'triangle', bassType: 'sawtooth', vol: 0.068,
+    lead:  [659, 784, 988, 0, 932, 784, 659, 0, 659, 784, 1175, 1319, 988, 784, 659, 0],
+    arp:   [330, 0, 494, 0, 392, 0, 494, 0, 262, 0, 392, 0, 247, 0, 370, 0],
+    bass:  [165, 0, 165, 247, 165, 0, 196, 247, 131, 0, 131, 196, 123, 0, 185, 247],
+    kick:  [1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
   trivia: {
     bpm: 120, vol: 0.085, leadType: 'triangle', bassType: 'sawtooth', arpType: 'sine',
     lead: [440, 587, 698, 0, 659, 587, 440, 0, 587, 784, 932, 0, 880, 784, 587, 0],
@@ -334,24 +367,42 @@ const MusicEngine = {
     } catch (e) {}
   },
 
+  _isApkEnv() {
+    try {
+      return Boolean(window.PTD_ANDROID_APK) || (window.location && window.location.hostname === 'appassets.androidplatform.net');
+    } catch (e) { return false; }
+  },
+
+  _isMobileUserActive() {
+    return (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) || Boolean(typeof window !== 'undefined' && window.MOBILE_STANDALONE);
+  },
+
   unlock() {
     this.unlocked = true;
     const ctx = Sound.ensure();
-    if (ctx && ctx.state !== 'running') {
-      try { ctx.resume().catch(() => {}); } catch (e) {}
-    }
-    this._primeHtmlAudio();
-    if (this.enabled && Sound.enabled && this.currentTrack) {
-      if (this._pendingGestureRetry || (!this.timerId && !this.usingRealAudio)) {
-        this._pendingGestureRetry = false;
-        this._startPlayback();
-      } else if (this.audioEl && this.audioEl.paused) {
-        try {
-          const rp = this.audioEl.play();
-          if (rp && typeof rp.catch === 'function') rp.catch(() => { this._pendingGestureRetry = true; });
-        } catch (e) {}
+    const resumeAndPlay = () => {
+      if (!this.enabled || !Sound.enabled) return;
+      if (this.currentTrack) {
+        const ctxStopped = Boolean(this.activeBufferSource && Sound.ctx && Sound.ctx.state !== 'running');
+        if (this._pendingGestureRetry || ctxStopped || (!this.timerId && !this.usingRealAudio)) {
+          this._pendingGestureRetry = false;
+          this._startPlayback();
+        } else if (this.audioEl && this.audioEl.paused) {
+          try {
+            const rp = this.audioEl.play();
+            if (rp && typeof rp.catch === 'function') rp.catch(() => { this._pendingGestureRetry = true; });
+          } catch (e) {}
+        }
       }
+    };
+    if (ctx && ctx.state !== 'running') {
+      try {
+        const rp = ctx.resume();
+        if (rp && typeof rp.then === 'function') rp.then(resumeAndPlay).catch(() => {});
+      } catch (e) {}
     }
+    if (!this._isApkEnv()) this._primeHtmlAudio();
+    resumeAndPlay();
     if (typeof this.onMobileUnlock === 'function') {
       try { this.onMobileUnlock(); } catch (e) {}
     }
@@ -420,22 +471,39 @@ const MusicEngine = {
     }
     this._stopAudioFile();
     this._stopSynthLoop();
-    try {
-      if (ctx.state !== 'running') {
-        try { ctx.resume().catch(() => {}); } catch (e) {}
+    const launchNode = () => {
+      if (gen !== this._playGen || this.currentTrack !== key || !this.enabled || !Sound.enabled) return;
+      try {
+        this._stopAudioFile();
+        this._stopSynthLoop();
+        const srcNode = ctx.createBufferSource();
+        srcNode.buffer = audioBuf;
+        srcNode.loop = true;
+        srcNode.playbackRate.setValueAtTime(this.climaxMode ? 1.09 : 1.0, ctx.currentTime);
+        srcNode.connect(mGain);
+        srcNode.start(0);
+        this.activeBufferSource = srcNode;
+        this.usingRealAudio = true;
+        this._pendingGestureRetry = (ctx.state !== 'running');
+        this.syncVolume();
+      } catch (e) {
+        this._startSynthLoop();
       }
-      const srcNode = ctx.createBufferSource();
-      srcNode.buffer = audioBuf;
-      srcNode.loop = true;
-      srcNode.playbackRate.setValueAtTime(this.climaxMode ? 1.09 : 1.0, ctx.currentTime);
-      srcNode.connect(mGain);
-      srcNode.start(0);
-      this.activeBufferSource = srcNode;
-      this.usingRealAudio = true;
-      this.syncVolume();
-    } catch (e) {
-      this._startSynthLoop();
+    };
+    if (ctx.state !== 'running') {
+      try {
+        const rp = ctx.resume();
+        if (rp && typeof rp.then === 'function') {
+          rp.then(launchNode).catch(() => {
+            this._pendingGestureRetry = true;
+            if (!this._isApkEnv()) this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            else this._startSynthLoop();
+          });
+          return;
+        }
+      } catch (e) {}
     }
+    launchNode();
   },
 
   _playHtmlAudioFallback(key, src, gen) {
@@ -503,9 +571,10 @@ const MusicEngine = {
     const src = BGM_AUDIO_FILES[key];
     const gen = ++this._playGen;
 
-    // On standalone mobile (iPhone Safari / Android Chrome / LINE / APK), pre-unlocked HTML5 <audio> plays
-    // cleanly through the media speaker channel (bypassing iOS Silent Switch where Web Audio can be muted).
-    const preferHtmlMedia = (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) && this._htmlPrimed;
+    // Inside Android APK, WebViewAssetLoader lacks Range headers so always use Web Audio fetch+decode.
+    // On mobile web browsers, use pre-unlocked HTML5 <audio> for the media speaker channel.
+    const isApk = this._isApkEnv();
+    const preferHtmlMedia = !isApk && this._isMobileUserActive() && this._htmlPrimed;
     if (preferHtmlMedia && src && !this.audioUnavailable.has(key)) {
       this._playHtmlAudioFallback(key, src, gen);
       return;
@@ -579,12 +648,19 @@ const MusicEngine = {
     this.stepIdx = (this.stepIdx + 1) % tr.lead.length;
   },
 
-  resolveTrackKey(mode, aeiouPhase, dashStageId, partyState) {
+  resolveTrackKey(mode, aeiouPhase, dashStageId, partyState, danceRound = 1, triviaQIdx = 0) {
     if (partyState === 'FINAL_RESULTS' || partyState === 'ROUND_RESULTS') return 'victory';
     if (mode === 'relic_rush') return 'relic_rush';
-    if (mode === 'trivia') return 'trivia';
+    if (mode === 'trivia') {
+      return Number(triviaQIdx) >= 6 ? 'trivia_hard' : 'trivia';
+    }
     if (mode === 'fair_judgment') return 'fair_judgment';
-    if (mode === 'dance') return 'dance';
+    if (mode === 'dance') {
+      const r = Number(danceRound) || 1;
+      if (r >= 5) return 'dance_3';
+      if (r >= 3) return 'dance_2';
+      return 'dance';
+    }
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
     if (mode === 'dash') {
       const sid = Math.max(1, Math.min(4, Number(dashStageId) || 1));
@@ -611,9 +687,12 @@ const MusicEngine = {
       return;
     }
     const pState = (typeof PartyDirector !== 'undefined') ? PartyDirector.state : 'LOBBY';
-    const key = this.resolveTrackKey(HOST.mode, HOST.aeiou.phase, HOST.dash.stageId, pState);
+    const dRound = (HOST.dance && HOST.dance.active) ? (HOST.dance.round || 1) : 1;
+    const tQIdx = (HOST.trivia && HOST.trivia.active) ? (HOST.trivia.qIndex || 0) : 0;
+    const key = this.resolveTrackKey(HOST.mode, HOST.aeiou.phase, HOST.dash.stageId, pState, dRound, tQIdx);
     const climax = this.resolveClimaxForHost();
     this.setTrack(key, climax);
+    if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
   },
 
   syncVolume() {
@@ -657,6 +736,14 @@ const MusicEngine = {
   });
 })();
 
+function syncHostMiniSoundBtn() {
+  const b = document.getElementById('btnHostMiniSound');
+  if (!b) return;
+  const on = Boolean(MusicEngine.enabled && Sound.enabled);
+  b.textContent = on ? '🔊' : '🔇';
+  b.classList.toggle('sound-off', !on);
+}
+
 function toggleSound() {
   Sound.enabled = !Sound.enabled;
   if (!Sound.enabled) MusicEngine.stop();
@@ -666,6 +753,7 @@ function toggleSound() {
   }
   const btn = document.getElementById('btnSound');
   if (btn) btn.textContent = Sound.enabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+  syncHostMiniSoundBtn();
 }
 
 function toggleMusic() {
@@ -677,6 +765,7 @@ function toggleMusic() {
   }
   const btn = document.getElementById('btnMusic');
   if (btn) btn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
+  syncHostMiniSoundBtn();
 }
 
 function setSfxVolume(val) {

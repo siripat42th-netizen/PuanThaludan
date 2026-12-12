@@ -58,7 +58,7 @@ check('V225-BGM-01', 'All 12 distinct CC0 royalty-free scene BGM WAV tracks exis
 # 3. Audio playback reliability: trivia dedicated track, disposable primer (no sharedAudioEl pause race), Host auto-sync
 check('V225-BGM-02', 'Dedicated trivia track, race-free _primeHtmlAudio & Host init/splash BGM auto-start wired',
       "trivia: 'assets/audio/bgm_trivia.wav'" in AUDIO
-      and "if (mode === 'trivia') return 'trivia';" in AUDIO
+      and ("if (mode === 'trivia') return 'trivia';" in AUDIO or "Number(triviaQIdx) >= 6 ? 'trivia_hard' : 'trivia'" in AUDIO)
       and 'const primer = new Audio(SILENT_WAV_DATA_URI);' in AUDIO
       and 'MusicEngine.syncForHost()' in MAIN
       and 'dismissHostStartOverlay' in HOST_UI and 'MusicEngine.syncForHost()' in HOST_UI)

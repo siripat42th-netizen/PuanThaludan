@@ -232,10 +232,13 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   const players = (Array.isArray(world.players) ? world.players : []).filter(p => !p.spectating);
   const sorted = players.slice().sort((a, b) => (a.y || 0) - (b.y || 0));
   const lowFx = Boolean(opts.lowFx);
-  const compact = sorted.length > 26 || isMobile;
+  const isCompactHost = !isMobile && (Boolean(window.PTD_ANDROID_APK) || vh < 520 || sorted.length > 26);
+  const compact = isCompactHost || isMobile;
   const baseScale = isMobile
     ? Math.max(0.50, Math.min(0.92, playRefUnit * 1.12))
-    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02)));
+    : (sorted.length > 26
+        ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86))
+        : (isCompactHost ? Math.max(0.56, Math.min(0.84, playRefUnit * 0.96)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02))));
 
   if (!(mode === 'fair_judgment' && world.fair && world.fair.active)) {
     sorted.forEach(p => drawCharacterTo(c, vw, vh, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
@@ -259,14 +262,26 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   c.globalAlpha = 1;
 
   const popups = Array.isArray(world.popups) ? world.popups : [];
+  const placedPops = [];
+  const popFontPx = isMobile ? 11 : (isCompactHost ? 12 : 16);
   c.textAlign = 'center';
+  c.font = `800 ${popFontPx}px Kanit, sans-serif`;
+  c.strokeStyle = 'rgba(0,0,0,0.88)';
+  c.lineWidth = isMobile || isCompactHost ? 3 : 4;
   popups.forEach(pop => {
+    let px = pop.x * vw;
+    let py = pop.y * vh;
+    for (let k = 0; k < placedPops.length; k++) {
+      if (Math.abs(placedPops[k].x - px) < 76 && Math.abs(placedPops[k].y - py) < (popFontPx + 6)) {
+        py = placedPops[k].y - (popFontPx + 7);
+      }
+    }
+    py = Math.max(22, py);
+    placedPops.push({ x: px, y: py });
     c.globalAlpha = Math.min(1, (pop.life || 0.5) / 0.4);
-    c.font = isMobile ? '800 11px Kanit, sans-serif' : '800 17px Kanit, sans-serif';
-    c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = isMobile ? 3 : 4;
-    c.strokeText(pop.text, pop.x * vw, pop.y * vh);
+    c.strokeText(pop.text, px, py);
     c.fillStyle = pop.color || '#ffd43b';
-    c.fillText(pop.text, pop.x * vw, pop.y * vh);
+    c.fillText(pop.text, px, py);
   });
   c.globalAlpha = 1;
 
@@ -708,28 +723,32 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
   c.restore();
 
   if (p.alive || (px > -40 && px < w + 40 && py > -40 && py < h + 40)) {
-    const labelY = py - jumpPx - 70 * scale;
+    const modelScaleForLbl = bodyImg ? MascotRegistry.getScale(p.avatarId) : 1.0;
+    const labelOffset = Math.max(42, (62 * modelScaleForLbl) * scale);
+    const labelY = py - jumpPx - labelOffset;
     // v2.2: Clean character nameplate — show player name only (no accumulated score or coin/dot icon!)
     const labelText = String(p.name || '');
-    c.font = isMobile ? '700 9.5px Kanit, sans-serif' : (compact ? '700 11px Kanit, sans-serif' : '700 13px Kanit, sans-serif');
+    const fontPx = isMobile ? 9.5 : (compact ? 10.5 : 12.5);
+    c.font = `700 ${fontPx}px Kanit, sans-serif`;
     const tw = c.measureText(labelText).width;
-    const padX = isMobile ? 5 : 8, bh = isMobile ? 15 : (compact ? 19 : 22);
+    const padX = isMobile ? 5 : (compact ? 6 : 8);
+    const bh = isMobile ? 15 : (compact ? 17 : 21);
 
     c.fillStyle = isMe && isMobile
-      ? 'rgba(8, 145, 178, 0.96)'
-      : (p.isHost ? 'rgba(180, 83, 9, 0.94)' : (p.isBot ? 'rgba(15, 18, 45, 0.84)' : 'rgba(124, 58, 237, 0.94)'));
+      ? 'rgba(8, 145, 178, 0.94)'
+      : (p.isHost ? 'rgba(180, 83, 9, 0.92)' : (p.isBot ? 'rgba(15, 18, 45, 0.80)' : 'rgba(124, 58, 237, 0.92)'));
     c.strokeStyle = isMe && isMobile
       ? '#67e8f9'
-      : (p.isHost ? '#ffd43b' : (p.isBot ? 'rgba(255,255,255,0.28)' : '#00e5ff'));
-    c.lineWidth = (p.isHost || (isMe && isMobile)) ? 1.8 : 1.2;
+      : (p.isHost ? '#ffd43b' : (p.isBot ? 'rgba(255,255,255,0.26)' : '#00e5ff'));
+    c.lineWidth = (p.isHost || (isMe && isMobile)) ? 1.5 : 1.1;
     c.beginPath();
     safeRoundRect(c, px - tw / 2 - padX, labelY - bh / 2, tw + padX * 2, bh, 999);
     c.fill(); c.stroke();
 
     c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(labelText, px, labelY + 0.5);
-    if (p.chatText) {
-      drawChatBubbleTo(c, px, labelY - bh / 2, p.chatText, isMobile);
+    if (p.chatText && mode === 'stage') {
+      drawChatBubbleTo(c, px, labelY - bh / 2, p.chatText, isMobile || compact);
     }
   }
 }
@@ -1095,41 +1114,27 @@ function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile, fitNarrow = false) {
     }
   }
 
-  const letters = ['A', 'B', 'C', 'D'];
-  const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'];
   const q = tr && tr.question ? tr.question : null;
   const isReveal = Boolean(tr && tr.active && tr.phase === 'reveal' && q && q.answerIdx >= 0);
 
-  for (let i = 0; i < 4; i++) {
-    const qx = w * (0.04 + i * 0.23);
-    const qw = w * 0.215;
-    const qy = h * 0.50;
-    const qh = h * 0.42;
-    if (isReveal) {
+  if (isReveal) {
+    for (let i = 0; i < 4; i++) {
+      const qx = w * (0.04 + i * 0.23);
+      const qw = w * 0.215;
+      const qy = h * 0.52;
+      const qh = h * 0.40;
       c.save();
       if (i === q.answerIdx) {
         c.fillStyle = 'rgba(34, 197, 94, 0.22)';
         c.strokeStyle = '#fde047';
-        c.lineWidth = 4;
+        c.lineWidth = 3.5;
       } else {
-        c.fillStyle = 'rgba(15, 23, 42, 0.55)';
-        c.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+        c.fillStyle = 'rgba(15, 23, 42, 0.50)';
+        c.strokeStyle = 'rgba(239, 68, 68, 0.42)';
         c.lineWidth = 2;
       }
       c.beginPath(); safeRoundRect(c, qx, qy, qw, qh, 16); c.fill(); c.stroke();
       c.restore();
     }
-    c.save();
-    const bx = qx + qw / 2;
-    const by = h * 0.90;
-    const br = isMobile ? 13 : 17;
-    c.fillStyle = colors[i];
-    c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#fef08a'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = '#ffffff';
-    c.font = `800 ${isMobile ? 13 : 16}px Kanit, sans-serif`;
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(letters[i], bx, by + 1);
-    c.restore();
   }
 }

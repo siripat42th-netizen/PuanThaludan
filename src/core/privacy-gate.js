@@ -230,6 +230,7 @@ const PrivacyGate = {
   },
 
   isHostAuthenticated() {
+    if (this.isApkContext()) return true;
     if (!this.config.hostLockEnabled) return true;
     try {
       const sRaw = sessionStorage.getItem(this.SESSION_STORAGE_KEY);

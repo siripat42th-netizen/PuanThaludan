@@ -5619,3 +5619,179 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
   animation: ptdDanceMissShake 0.28s ease-out !important;
 }
 
+/* ============================================================================
+   v2.2.8 — APK Clean Navigator Drawer (Zero Flex Collapse), Minimal Frosted
+            Glass Cheer/Jump/Action Orbs & Clean Mini-Bar Audio Toggle
+   ============================================================================ */
+.host-nav-drawer {
+  width: min(360px, 84vw) !important;
+  background: rgba(9, 14, 32, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.host-nav-scroll {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 10px 12px 64px !important;
+}
+
+.host-nav-drawer .host-header-shell,
+.host-nav-drawer .nav-section-block,
+.host-nav-drawer .host-controls-sheet {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 0 10px 0 !important;
+  padding: 10px !important;
+  background: rgba(20, 30, 62, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.host-nav-drawer .host-controls.astral-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.host-nav-drawer .bot-toolbar,
+.host-nav-drawer .bot-toolbar.expanded {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 6px 0 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.host-nav-drawer .bot-panel-toggle,
+.host-nav-drawer .utility-toggle-btn {
+  display: none !important;
+}
+
+.host-nav-drawer .btn,
+.host-nav-drawer .mode-pill,
+.host-nav-drawer .host-card-pill {
+  background-image: none !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #f1f5f9 !important;
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+.host-nav-drawer .mode-pill.active,
+.host-nav-drawer .btn.party-start,
+.host-nav-drawer .btn.gold {
+  background: rgba(245, 197, 86, 0.22) !important;
+  border-color: rgba(253, 224, 71, 0.75) !important;
+  color: #fef08a !important;
+}
+
+.host-nav-drawer .btn.green {
+  background: rgba(34, 197, 94, 0.22) !important;
+  border-color: rgba(74, 222, 128, 0.7) !important;
+  color: #bbf7d0 !important;
+}
+
+.host-nav-drawer .btn.cyan {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(103, 232, 249, 0.65) !important;
+  color: #e0f2fe !important;
+}
+
+.host-nav-drawer .btn.red {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.7) !important;
+  color: #fecaca !important;
+}
+
+.host-nav-drawer select.styled {
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  font-size: 0.76rem !important;
+  border-radius: 9px !important;
+  background: rgba(10, 16, 36, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+/* Minimal Translucent Frosted-Glass Style for Cheer, Jump & Action Buttons */
+.moba-skill-orb,
+.moba-skill-orb.cyan,
+.moba-skill-orb.gold,
+.moba-skill-orb.violet,
+.moba-skill-orb.emerald,
+.moba-skill-orb.ruby {
+  background: rgba(12, 18, 38, 0.54) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+.moba-skill-orb.cyan   { border-color: rgba(125, 211, 252, 0.62) !important; }
+.moba-skill-orb.gold   { border-color: rgba(253, 224, 130, 0.65) !important; color: #fef3c7 !important; }
+.moba-skill-orb.violet { border-color: rgba(196, 181, 253, 0.55) !important; }
+.moba-skill-orb.emerald{ border-color: rgba(110, 231, 183, 0.62) !important; }
+
+.moba-skill-orb:active,
+.moba-skill-orb.holding {
+  background: rgba(255, 255, 255, 0.18) !important;
+  transform: scale(0.93) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mJumpBtn,
+#mModeStage #mCheerBtn {
+  background-image: none !important;
+  background: rgba(12, 18, 38, 0.54) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+#mModeStage #mJumpBtn {
+  border-color: rgba(125, 211, 252, 0.65) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mCheerBtn {
+  border-color: rgba(253, 224, 130, 0.65) !important;
+  color: #fef3c7 !important;
+}
+
+.host-mini-ico.sound-off {
+  opacity: 0.6;
+  border-color: rgba(248, 113, 113, 0.55) !important;
+}
+

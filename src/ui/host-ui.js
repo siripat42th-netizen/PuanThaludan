@@ -395,6 +395,7 @@ function switchMode(newMode, fromParty = false) {
   if (adapter && typeof adapter.setup === 'function') adapter.setup();
   if (typeof resizeStage === 'function') resizeStage();
   if (typeof drawScene === 'function') drawScene();
+  if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
   MusicEngine.syncForHost();
   renderHostRosterRail();
   if (typeof syncHostQuickStartBtn === 'function') syncHostQuickStartBtn();
@@ -1038,12 +1039,41 @@ function renderHostChatBanner() {
   const el = document.getElementById('hostChatBanner');
   if (!el) return;
   const b = HOST.lastChatBanner;
-  if (!b || !b.text || b.timer <= 0) {
+  if (!b || !b.text || b.timer <= 0 || HOST.mode !== 'stage') {
     el.classList.add('hidden');
     return;
   }
   el.textContent = b.sender + ': ' + b.text;
   el.classList.remove('hidden');
+}
+
+function toggleHostQuickAudio() {
+  if (typeof MusicEngine === 'undefined' || typeof Sound === 'undefined') return;
+  const currentlyOn = Boolean(MusicEngine.enabled && Sound.enabled);
+  const needsResumeOnly = currentlyOn && (MusicEngine._pendingGestureRetry || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || (Sound.ctx && Sound.ctx.state !== 'running'));
+  if (needsResumeOnly) {
+    Sound.enabled = true;
+    MusicEngine.enabled = true;
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+    if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
+    showAstralToast('🔊 เปิดเสียงและเพลงประกอบแล้ว', 1800);
+    return;
+  }
+  const next = !currentlyOn;
+  Sound.enabled = next;
+  MusicEngine.enabled = next;
+  if (!next) {
+    MusicEngine.stop();
+  } else {
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+  }
+  const mBtn = document.getElementById('btnMusic');
+  if (mBtn) mBtn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
+  const sBtn = document.getElementById('btnSound');
+  if (sBtn) sBtn.textContent = Sound.enabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+  if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
 }
 
 
@@ -1173,6 +1203,9 @@ function syncHostTouchPadMode() {
 
   const jumpBtn = document.getElementById('hMobaJumpBtn');
   const cheerBtn = document.getElementById('hMobaCheerBtn');
+  const emojiBtn = document.getElementById('hMobaEmojiBtn');
+  const chatBtn = document.getElementById('hMobaChatQuickBtn');
+  const emojiTray = document.getElementById('hQuickEmojiTray');
   const relicBtn = document.getElementById('hMobaRelicDashBtn');
   const aeiouBtn = document.getElementById('hMobaAeiouHoldBtn');
   const dashRunBtn = document.getElementById('hMobaDashRunBtn');
@@ -1185,6 +1218,9 @@ function syncHostTouchPadMode() {
 
   if (jumpBtn) jumpBtn.classList.toggle('hidden', mode !== 'stage');
   if (cheerBtn) cheerBtn.classList.toggle('hidden', mode !== 'stage');
+  if (emojiBtn) emojiBtn.classList.toggle('hidden', mode !== 'stage');
+  if (chatBtn) chatBtn.classList.toggle('hidden', mode !== 'stage');
+  if (emojiTray && mode !== 'stage') emojiTray.classList.add('hidden');
   if (relicBtn) relicBtn.classList.toggle('hidden', mode !== 'relic_rush');
   if (aeiouBtn) aeiouBtn.classList.toggle('hidden', mode !== 'aeiou');
   if (dashRunBtn) dashRunBtn.classList.add('hidden');

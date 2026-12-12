@@ -57,7 +57,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -818,7 +818,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
     Sound.enabled = true;
     MusicEngine.enabled = true;
-    const key = MusicEngine.resolveTrackKey(state.mode, state.aeiouPhase, state.dashStageId, state.partyState);
+    const key = MusicEngine.resolveTrackKey(state.mode, state.aeiouPhase, state.dashStageId, state.partyState, state.danceRound, state.triviaQIdx);
     MusicEngine.setTrack(key, Boolean(state.climaxMode));
   }
 
@@ -2211,7 +2211,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.partyPaused = Boolean(data.party.paused);
       }
       if (data.dance) {
-        state.danceSeqLen = data.dance.seqLen || 4;
+        state.danceSeqLen = data.dance.seqLen || 5;
+        state.danceRound = data.dance.round || 1;
         q('#mDanceTitle').textContent = (data.dance.active && data.dance.phase === 'play')
           ? `🎵 รอบ ${data.dance.round}/${data.dance.totalRounds} — กดลูกศรตามจอด้านบนเลย!`
           : '🎵 รอเริ่มรอบเต้น...';
@@ -2233,6 +2234,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.relicNormal = 0; state.relicRare = 0; state.spectating = false;
       }
       if (data.trivia) {
+        state.triviaQIdx = Number(data.trivia.qIndex) || 0;
         const prevKey = state.triviaLastQKey;
         const qKey = data.trivia.active ? (data.trivia.qIndex + '_' + data.trivia.phase) : 'idle';
         state.triviaData = data.trivia;
@@ -2287,7 +2289,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.practiceRound = frame.practice;
         uiDirty = true;
       }
+      if (frame.dance && frame.dance.round && frame.dance.round !== state.danceRound) {
+        state.danceRound = frame.dance.round;
+        audioDirty = true;
+      }
       if (frame.trivia) {
+        const tqi = Number(frame.trivia.qIndex) || 0;
+        if (tqi !== state.triviaQIdx) { state.triviaQIdx = tqi; audioDirty = true; }
         const qKey = frame.trivia.active ? (frame.trivia.qIndex + '_' + frame.trivia.phase) : 'idle';
         if (qKey !== state.triviaLastQKey) {
           if (frame.trivia.phase === 'question') state.triviaPicked = -1;

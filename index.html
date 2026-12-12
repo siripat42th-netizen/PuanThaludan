@@ -5637,6 +5637,182 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
   animation: ptdDanceMissShake 0.28s ease-out !important;
 }
 
+/* ============================================================================
+   v2.2.8 — APK Clean Navigator Drawer (Zero Flex Collapse), Minimal Frosted
+            Glass Cheer/Jump/Action Orbs & Clean Mini-Bar Audio Toggle
+   ============================================================================ */
+.host-nav-drawer {
+  width: min(360px, 84vw) !important;
+  background: rgba(9, 14, 32, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.host-nav-scroll {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 10px 12px 64px !important;
+}
+
+.host-nav-drawer .host-header-shell,
+.host-nav-drawer .nav-section-block,
+.host-nav-drawer .host-controls-sheet {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 0 10px 0 !important;
+  padding: 10px !important;
+  background: rgba(20, 30, 62, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.host-nav-drawer .host-controls.astral-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.host-nav-drawer .bot-toolbar,
+.host-nav-drawer .bot-toolbar.expanded {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 6px 0 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.host-nav-drawer .bot-panel-toggle,
+.host-nav-drawer .utility-toggle-btn {
+  display: none !important;
+}
+
+.host-nav-drawer .btn,
+.host-nav-drawer .mode-pill,
+.host-nav-drawer .host-card-pill {
+  background-image: none !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #f1f5f9 !important;
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+.host-nav-drawer .mode-pill.active,
+.host-nav-drawer .btn.party-start,
+.host-nav-drawer .btn.gold {
+  background: rgba(245, 197, 86, 0.22) !important;
+  border-color: rgba(253, 224, 71, 0.75) !important;
+  color: #fef08a !important;
+}
+
+.host-nav-drawer .btn.green {
+  background: rgba(34, 197, 94, 0.22) !important;
+  border-color: rgba(74, 222, 128, 0.7) !important;
+  color: #bbf7d0 !important;
+}
+
+.host-nav-drawer .btn.cyan {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(103, 232, 249, 0.65) !important;
+  color: #e0f2fe !important;
+}
+
+.host-nav-drawer .btn.red {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.7) !important;
+  color: #fecaca !important;
+}
+
+.host-nav-drawer select.styled {
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  font-size: 0.76rem !important;
+  border-radius: 9px !important;
+  background: rgba(10, 16, 36, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+/* Minimal Translucent Frosted-Glass Style for Cheer, Jump & Action Buttons */
+.moba-skill-orb,
+.moba-skill-orb.cyan,
+.moba-skill-orb.gold,
+.moba-skill-orb.violet,
+.moba-skill-orb.emerald,
+.moba-skill-orb.ruby {
+  background: rgba(12, 18, 38, 0.54) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+.moba-skill-orb.cyan   { border-color: rgba(125, 211, 252, 0.62) !important; }
+.moba-skill-orb.gold   { border-color: rgba(253, 224, 130, 0.65) !important; color: #fef3c7 !important; }
+.moba-skill-orb.violet { border-color: rgba(196, 181, 253, 0.55) !important; }
+.moba-skill-orb.emerald{ border-color: rgba(110, 231, 183, 0.62) !important; }
+
+.moba-skill-orb:active,
+.moba-skill-orb.holding {
+  background: rgba(255, 255, 255, 0.18) !important;
+  transform: scale(0.93) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mJumpBtn,
+#mModeStage #mCheerBtn {
+  background-image: none !important;
+  background: rgba(12, 18, 38, 0.54) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+#mModeStage #mJumpBtn {
+  border-color: rgba(125, 211, 252, 0.65) !important;
+}
+
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mCheerBtn {
+  border-color: rgba(253, 224, 130, 0.65) !important;
+  color: #fef3c7 !important;
+}
+
+.host-mini-ico.sound-off {
+  opacity: 0.6;
+  border-color: rgba(248, 113, 113, 0.55) !important;
+}
+
 </style>
 </head>
 <body>
@@ -5663,6 +5839,7 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
       <button type="button" class="btn sm gold host-mini-cta" id="btnHostMiniStart" onclick="triggerHostQuickStart()">🚀 เริ่มปาร์ตี้</button>
       <button type="button" class="btn sm cyan host-mini-prac hidden" id="btnHostMiniPractice" onclick="triggerHostQuickPractice()" title="ทดลองเล่นไม่เก็บคะแนน">🧪 ทดลอง</button>
       <button type="button" class="btn sm host-mini-ico" id="btnHostTouchToggle" onclick="toggleHostTouchPad()" title="เปิด/ซ่อนจอยควบคุมพิธีกร" aria-label="เปิดหรือซ่อนจอยควบคุมพิธีกร">🎮</button>
+      <button type="button" class="btn sm host-mini-ico" id="btnHostMiniSound" onclick="toggleHostQuickAudio()" title="เปิด/ปิดเพลงและเสียง" aria-label="เปิดหรือปิดเพลงและเสียง">🔊</button>
       <button type="button" class="btn sm host-mini-ico" id="btnHostChat" onclick="toggleHostChatBar()" title="แชทและอีโมจิ" aria-label="เปิดปิดแชทและอีโมจิ">💬</button>
       <button type="button" class="btn sm host-mini-ico" id="btnHostMiniQr" onclick="openQrModal()" title="เปิดคิวอาร์" aria-label="เปิดคิวอาร์โค้ด">📲</button>
     </div>
@@ -8973,6 +9150,8 @@ const Sound = {
 const BGM_AUDIO_FILES = {
   stage: 'assets/audio/bgm_stage.wav',
   dance: 'assets/audio/bgm_dance.wav',
+  dance_2: 'assets/audio/bgm_dance_2.wav',
+  dance_3: 'assets/audio/bgm_dance_3.wav',
   aeiou: 'assets/audio/bgm_aeiou.wav',
   aeiou_red: 'assets/audio/bgm_aeiou_red.wav',
   dash_1: 'assets/audio/bgm_dash_1.wav',
@@ -8980,6 +9159,7 @@ const BGM_AUDIO_FILES = {
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
   trivia: 'assets/audio/bgm_trivia.wav',
+  trivia_hard: 'assets/audio/bgm_trivia_hard.wav',
   victory: 'assets/audio/bgm_victory.wav',
   relic_rush: 'assets/audio/bgm_relic_rush.wav',
   fair_judgment: 'assets/audio/bgm_fair_judgment.wav'
@@ -9087,6 +9267,36 @@ const BGM_TRACKS = {
     snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
     hat:   [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1]
   },
+  dance_2: {
+    title: 'ยูโรแดนซ์คลับสปีด',
+    bpm: 138, leadType: 'sawtooth', arpType: 'triangle', bassType: 'sawtooth', vol: 0.056,
+    lead:  [587, 698, 880, 784, 698, 659, 587, 0, 587, 698, 932, 880, 784, 698, 587, 0],
+    arp:   [294, 440, 587, 440, 349, 466, 587, 466, 349, 523, 698, 523, 330, 494, 659, 494],
+    bass:  [147, 294, 147, 294, 117, 233, 117, 233, 175, 349, 175, 349, 131, 262, 131, 262],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+  },
+  dance_3: {
+    title: 'ไฮเปอร์ดิสโก้เฟสติวัล',
+    bpm: 144, leadType: 'square', arpType: 'sine', bassType: 'sawtooth', vol: 0.056,
+    lead:  [784, 988, 1175, 1568, 1319, 1175, 988, 0, 740, 880, 1175, 1480, 1175, 988, 880, 0],
+    arp:   [392, 494, 587, 784, 294, 370, 440, 587, 330, 392, 494, 659, 262, 330, 392, 523],
+    bass:  [196, 392, 196, 392, 147, 294, 147, 294, 165, 330, 165, 330, 131, 262, 147, 294],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  trivia_hard: {
+    title: 'รู้มั้ย? โค้งสุดท้ายสุดระทึก',
+    bpm: 134, leadType: 'sawtooth', arpType: 'triangle', bassType: 'sawtooth', vol: 0.068,
+    lead:  [659, 784, 988, 0, 932, 784, 659, 0, 659, 784, 1175, 1319, 988, 784, 659, 0],
+    arp:   [330, 0, 494, 0, 392, 0, 494, 0, 262, 0, 392, 0, 247, 0, 370, 0],
+    bass:  [165, 0, 165, 247, 165, 0, 196, 247, 131, 0, 131, 196, 123, 0, 185, 247],
+    kick:  [1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
   trivia: {
     bpm: 120, vol: 0.085, leadType: 'triangle', bassType: 'sawtooth', arpType: 'sine',
     lead: [440, 587, 698, 0, 659, 587, 440, 0, 587, 784, 932, 0, 880, 784, 587, 0],
@@ -9162,24 +9372,42 @@ const MusicEngine = {
     } catch (e) {}
   },
 
+  _isApkEnv() {
+    try {
+      return Boolean(window.PTD_ANDROID_APK) || (window.location && window.location.hostname === 'appassets.androidplatform.net');
+    } catch (e) { return false; }
+  },
+
+  _isMobileUserActive() {
+    return (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) || Boolean(typeof window !== 'undefined' && window.MOBILE_STANDALONE);
+  },
+
   unlock() {
     this.unlocked = true;
     const ctx = Sound.ensure();
-    if (ctx && ctx.state !== 'running') {
-      try { ctx.resume().catch(() => {}); } catch (e) {}
-    }
-    this._primeHtmlAudio();
-    if (this.enabled && Sound.enabled && this.currentTrack) {
-      if (this._pendingGestureRetry || (!this.timerId && !this.usingRealAudio)) {
-        this._pendingGestureRetry = false;
-        this._startPlayback();
-      } else if (this.audioEl && this.audioEl.paused) {
-        try {
-          const rp = this.audioEl.play();
-          if (rp && typeof rp.catch === 'function') rp.catch(() => { this._pendingGestureRetry = true; });
-        } catch (e) {}
+    const resumeAndPlay = () => {
+      if (!this.enabled || !Sound.enabled) return;
+      if (this.currentTrack) {
+        const ctxStopped = Boolean(this.activeBufferSource && Sound.ctx && Sound.ctx.state !== 'running');
+        if (this._pendingGestureRetry || ctxStopped || (!this.timerId && !this.usingRealAudio)) {
+          this._pendingGestureRetry = false;
+          this._startPlayback();
+        } else if (this.audioEl && this.audioEl.paused) {
+          try {
+            const rp = this.audioEl.play();
+            if (rp && typeof rp.catch === 'function') rp.catch(() => { this._pendingGestureRetry = true; });
+          } catch (e) {}
+        }
       }
+    };
+    if (ctx && ctx.state !== 'running') {
+      try {
+        const rp = ctx.resume();
+        if (rp && typeof rp.then === 'function') rp.then(resumeAndPlay).catch(() => {});
+      } catch (e) {}
     }
+    if (!this._isApkEnv()) this._primeHtmlAudio();
+    resumeAndPlay();
     if (typeof this.onMobileUnlock === 'function') {
       try { this.onMobileUnlock(); } catch (e) {}
     }
@@ -9248,22 +9476,39 @@ const MusicEngine = {
     }
     this._stopAudioFile();
     this._stopSynthLoop();
-    try {
-      if (ctx.state !== 'running') {
-        try { ctx.resume().catch(() => {}); } catch (e) {}
+    const launchNode = () => {
+      if (gen !== this._playGen || this.currentTrack !== key || !this.enabled || !Sound.enabled) return;
+      try {
+        this._stopAudioFile();
+        this._stopSynthLoop();
+        const srcNode = ctx.createBufferSource();
+        srcNode.buffer = audioBuf;
+        srcNode.loop = true;
+        srcNode.playbackRate.setValueAtTime(this.climaxMode ? 1.09 : 1.0, ctx.currentTime);
+        srcNode.connect(mGain);
+        srcNode.start(0);
+        this.activeBufferSource = srcNode;
+        this.usingRealAudio = true;
+        this._pendingGestureRetry = (ctx.state !== 'running');
+        this.syncVolume();
+      } catch (e) {
+        this._startSynthLoop();
       }
-      const srcNode = ctx.createBufferSource();
-      srcNode.buffer = audioBuf;
-      srcNode.loop = true;
-      srcNode.playbackRate.setValueAtTime(this.climaxMode ? 1.09 : 1.0, ctx.currentTime);
-      srcNode.connect(mGain);
-      srcNode.start(0);
-      this.activeBufferSource = srcNode;
-      this.usingRealAudio = true;
-      this.syncVolume();
-    } catch (e) {
-      this._startSynthLoop();
+    };
+    if (ctx.state !== 'running') {
+      try {
+        const rp = ctx.resume();
+        if (rp && typeof rp.then === 'function') {
+          rp.then(launchNode).catch(() => {
+            this._pendingGestureRetry = true;
+            if (!this._isApkEnv()) this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            else this._startSynthLoop();
+          });
+          return;
+        }
+      } catch (e) {}
     }
+    launchNode();
   },
 
   _playHtmlAudioFallback(key, src, gen) {
@@ -9331,9 +9576,10 @@ const MusicEngine = {
     const src = BGM_AUDIO_FILES[key];
     const gen = ++this._playGen;
 
-    // On standalone mobile (iPhone Safari / Android Chrome / LINE / APK), pre-unlocked HTML5 <audio> plays
-    // cleanly through the media speaker channel (bypassing iOS Silent Switch where Web Audio can be muted).
-    const preferHtmlMedia = (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) && this._htmlPrimed;
+    // Inside Android APK, WebViewAssetLoader lacks Range headers so always use Web Audio fetch+decode.
+    // On mobile web browsers, use pre-unlocked HTML5 <audio> for the media speaker channel.
+    const isApk = this._isApkEnv();
+    const preferHtmlMedia = !isApk && this._isMobileUserActive() && this._htmlPrimed;
     if (preferHtmlMedia && src && !this.audioUnavailable.has(key)) {
       this._playHtmlAudioFallback(key, src, gen);
       return;
@@ -9407,12 +9653,19 @@ const MusicEngine = {
     this.stepIdx = (this.stepIdx + 1) % tr.lead.length;
   },
 
-  resolveTrackKey(mode, aeiouPhase, dashStageId, partyState) {
+  resolveTrackKey(mode, aeiouPhase, dashStageId, partyState, danceRound = 1, triviaQIdx = 0) {
     if (partyState === 'FINAL_RESULTS' || partyState === 'ROUND_RESULTS') return 'victory';
     if (mode === 'relic_rush') return 'relic_rush';
-    if (mode === 'trivia') return 'trivia';
+    if (mode === 'trivia') {
+      return Number(triviaQIdx) >= 6 ? 'trivia_hard' : 'trivia';
+    }
     if (mode === 'fair_judgment') return 'fair_judgment';
-    if (mode === 'dance') return 'dance';
+    if (mode === 'dance') {
+      const r = Number(danceRound) || 1;
+      if (r >= 5) return 'dance_3';
+      if (r >= 3) return 'dance_2';
+      return 'dance';
+    }
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
     if (mode === 'dash') {
       const sid = Math.max(1, Math.min(4, Number(dashStageId) || 1));
@@ -9439,9 +9692,12 @@ const MusicEngine = {
       return;
     }
     const pState = (typeof PartyDirector !== 'undefined') ? PartyDirector.state : 'LOBBY';
-    const key = this.resolveTrackKey(HOST.mode, HOST.aeiou.phase, HOST.dash.stageId, pState);
+    const dRound = (HOST.dance && HOST.dance.active) ? (HOST.dance.round || 1) : 1;
+    const tQIdx = (HOST.trivia && HOST.trivia.active) ? (HOST.trivia.qIndex || 0) : 0;
+    const key = this.resolveTrackKey(HOST.mode, HOST.aeiou.phase, HOST.dash.stageId, pState, dRound, tQIdx);
     const climax = this.resolveClimaxForHost();
     this.setTrack(key, climax);
+    if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
   },
 
   syncVolume() {
@@ -9485,6 +9741,14 @@ const MusicEngine = {
   });
 })();
 
+function syncHostMiniSoundBtn() {
+  const b = document.getElementById('btnHostMiniSound');
+  if (!b) return;
+  const on = Boolean(MusicEngine.enabled && Sound.enabled);
+  b.textContent = on ? '🔊' : '🔇';
+  b.classList.toggle('sound-off', !on);
+}
+
 function toggleSound() {
   Sound.enabled = !Sound.enabled;
   if (!Sound.enabled) MusicEngine.stop();
@@ -9494,6 +9758,7 @@ function toggleSound() {
   }
   const btn = document.getElementById('btnSound');
   if (btn) btn.textContent = Sound.enabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+  syncHostMiniSoundBtn();
 }
 
 function toggleMusic() {
@@ -9505,6 +9770,7 @@ function toggleMusic() {
   }
   const btn = document.getElementById('btnMusic');
   if (btn) btn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
+  syncHostMiniSoundBtn();
 }
 
 function setSfxVolume(val) {
@@ -10317,10 +10583,8 @@ const BOT_DIALOGUE_SEED = {
     ],
 
     race_dash_a: [
-      'กดรัวจนนิ้วจะเป็นตะคริวแล้ว 555!', 'เฮ้ย! แผ่นไม้สะพานมันสั่น หลบเร็ว!', 'ลมแรงมากก หลบหลังหินด่วนพวกเรา!',
-      'ลานน้ำแข็งลื่นปรื๊ด เบรคไม่อยู่แล้วจ้า!', 'ระวังระเบิดดด!! วิ่งหนีเร็วทุกคน!', 'หินกลิ้งมาทางนั้นแล้ว หลบขึ้นบนเร็ว!',
-      'แซงโค้งสุดท้ายแล้ว ขอที่ 1 นะจ๊ะ!', 'โอ๊ย โดนหินชนกระเด็นเฉย 555', 'วิ่งสู้ฟัด! เห็นเส้นชัยอยู่ข้างหน้าแล้ว!',
-      'ด่านนี้โหดแต่มันส์สุดๆ ไปเลย!'
+      'เฮ้ย! แผ่นไม้สะพานมันสั่น หลบเร็ว!', 'ระวังช่องขาดตรงหน้า อย่าให้ร่วงนะ!', 'แซงโค้งสุดท้ายแล้ว ขอที่ 1 นะจ๊ะ!',
+      'วิ่งสู้ฟัด! เห็นเส้นชัยอยู่ข้างหน้าแล้ว!', 'ด่านนี้โหดแต่มันส์สุดๆ ไปเลย!', 'โยกจอยหลบสวยๆ ลุยต่อ!'
     ],
     race_dash_b: [
       'วิ่งเร็ว!!', 'หลบหน่อย!', 'อ๊ากก!', 'แซงแล้วนะ!', '💨', '🔥', 'ฮึบๆ!', 'อย่าเพิ่งพังนะสะพาน!', '555 ลื่น!', 'ใกล้ถึงแล้ว!'
@@ -14063,9 +14327,9 @@ function layoutTriviaPlayers(resetChoice = false) {
     if (p.triviaChoice >= 0 && p.triviaChoice <= 3) {
       const baseX = TRIVIA_QUADRANT_X[p.triviaChoice];
       const jitterX = ((i % 5) - 2) * 0.026;
-      const jitterY = 0.58 + (Math.floor(i / 5) % 4) * 0.068;
+      const jitterY = 0.67 + (Math.floor(i / 5) % 3) * 0.072;
       p.botTargetX = Math.max(0.06, Math.min(0.94, baseX + jitterX));
-      p.botTargetY = Math.max(0.52, Math.min(0.86, jitterY));
+      p.botTargetY = Math.max(0.65, Math.min(0.88, jitterY));
     } else {
       const col = i % Math.min(8, total);
       const row = Math.floor(i / 8);
@@ -14404,6 +14668,7 @@ function updateTriviaMode(dt) {
         finishTriviaGame();
       } else {
         tr.qIndex++;
+        if (typeof MusicEngine !== 'undefined') MusicEngine.syncForHost();
         if (tr.qIndex >= tr.deck.length) {
           finishTriviaGame();
         } else {
@@ -15950,10 +16215,13 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   const players = (Array.isArray(world.players) ? world.players : []).filter(p => !p.spectating);
   const sorted = players.slice().sort((a, b) => (a.y || 0) - (b.y || 0));
   const lowFx = Boolean(opts.lowFx);
-  const compact = sorted.length > 26 || isMobile;
+  const isCompactHost = !isMobile && (Boolean(window.PTD_ANDROID_APK) || vh < 520 || sorted.length > 26);
+  const compact = isCompactHost || isMobile;
   const baseScale = isMobile
     ? Math.max(0.50, Math.min(0.92, playRefUnit * 1.12))
-    : (sorted.length > 26 ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02)));
+    : (sorted.length > 26
+        ? Math.max(0.55, Math.min(0.82, playRefUnit * 0.86))
+        : (isCompactHost ? Math.max(0.56, Math.min(0.84, playRefUnit * 0.96)) : Math.max(0.62, Math.min(1.02, playRefUnit * 1.02))));
 
   if (!(mode === 'fair_judgment' && world.fair && world.fair.active)) {
     sorted.forEach(p => drawCharacterTo(c, vw, vh, p, baseScale, compact, mode, t, world.partyActive, highlightId, isMobile));
@@ -15977,14 +16245,26 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   c.globalAlpha = 1;
 
   const popups = Array.isArray(world.popups) ? world.popups : [];
+  const placedPops = [];
+  const popFontPx = isMobile ? 11 : (isCompactHost ? 12 : 16);
   c.textAlign = 'center';
+  c.font = `800 ${popFontPx}px Kanit, sans-serif`;
+  c.strokeStyle = 'rgba(0,0,0,0.88)';
+  c.lineWidth = isMobile || isCompactHost ? 3 : 4;
   popups.forEach(pop => {
+    let px = pop.x * vw;
+    let py = pop.y * vh;
+    for (let k = 0; k < placedPops.length; k++) {
+      if (Math.abs(placedPops[k].x - px) < 76 && Math.abs(placedPops[k].y - py) < (popFontPx + 6)) {
+        py = placedPops[k].y - (popFontPx + 7);
+      }
+    }
+    py = Math.max(22, py);
+    placedPops.push({ x: px, y: py });
     c.globalAlpha = Math.min(1, (pop.life || 0.5) / 0.4);
-    c.font = isMobile ? '800 11px Kanit, sans-serif' : '800 17px Kanit, sans-serif';
-    c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = isMobile ? 3 : 4;
-    c.strokeText(pop.text, pop.x * vw, pop.y * vh);
+    c.strokeText(pop.text, px, py);
     c.fillStyle = pop.color || '#ffd43b';
-    c.fillText(pop.text, pop.x * vw, pop.y * vh);
+    c.fillText(pop.text, px, py);
   });
   c.globalAlpha = 1;
 
@@ -16426,28 +16706,32 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
   c.restore();
 
   if (p.alive || (px > -40 && px < w + 40 && py > -40 && py < h + 40)) {
-    const labelY = py - jumpPx - 70 * scale;
+    const modelScaleForLbl = bodyImg ? MascotRegistry.getScale(p.avatarId) : 1.0;
+    const labelOffset = Math.max(42, (62 * modelScaleForLbl) * scale);
+    const labelY = py - jumpPx - labelOffset;
     // v2.2: Clean character nameplate — show player name only (no accumulated score or coin/dot icon!)
     const labelText = String(p.name || '');
-    c.font = isMobile ? '700 9.5px Kanit, sans-serif' : (compact ? '700 11px Kanit, sans-serif' : '700 13px Kanit, sans-serif');
+    const fontPx = isMobile ? 9.5 : (compact ? 10.5 : 12.5);
+    c.font = `700 ${fontPx}px Kanit, sans-serif`;
     const tw = c.measureText(labelText).width;
-    const padX = isMobile ? 5 : 8, bh = isMobile ? 15 : (compact ? 19 : 22);
+    const padX = isMobile ? 5 : (compact ? 6 : 8);
+    const bh = isMobile ? 15 : (compact ? 17 : 21);
 
     c.fillStyle = isMe && isMobile
-      ? 'rgba(8, 145, 178, 0.96)'
-      : (p.isHost ? 'rgba(180, 83, 9, 0.94)' : (p.isBot ? 'rgba(15, 18, 45, 0.84)' : 'rgba(124, 58, 237, 0.94)'));
+      ? 'rgba(8, 145, 178, 0.94)'
+      : (p.isHost ? 'rgba(180, 83, 9, 0.92)' : (p.isBot ? 'rgba(15, 18, 45, 0.80)' : 'rgba(124, 58, 237, 0.92)'));
     c.strokeStyle = isMe && isMobile
       ? '#67e8f9'
-      : (p.isHost ? '#ffd43b' : (p.isBot ? 'rgba(255,255,255,0.28)' : '#00e5ff'));
-    c.lineWidth = (p.isHost || (isMe && isMobile)) ? 1.8 : 1.2;
+      : (p.isHost ? '#ffd43b' : (p.isBot ? 'rgba(255,255,255,0.26)' : '#00e5ff'));
+    c.lineWidth = (p.isHost || (isMe && isMobile)) ? 1.5 : 1.1;
     c.beginPath();
     safeRoundRect(c, px - tw / 2 - padX, labelY - bh / 2, tw + padX * 2, bh, 999);
     c.fill(); c.stroke();
 
     c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(labelText, px, labelY + 0.5);
-    if (p.chatText) {
-      drawChatBubbleTo(c, px, labelY - bh / 2, p.chatText, isMobile);
+    if (p.chatText && mode === 'stage') {
+      drawChatBubbleTo(c, px, labelY - bh / 2, p.chatText, isMobile || compact);
     }
   }
 }
@@ -16813,42 +17097,28 @@ function drawTriviaArenaBgTo(c, w, h, tr, t, isMobile, fitNarrow = false) {
     }
   }
 
-  const letters = ['A', 'B', 'C', 'D'];
-  const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'];
   const q = tr && tr.question ? tr.question : null;
   const isReveal = Boolean(tr && tr.active && tr.phase === 'reveal' && q && q.answerIdx >= 0);
 
-  for (let i = 0; i < 4; i++) {
-    const qx = w * (0.04 + i * 0.23);
-    const qw = w * 0.215;
-    const qy = h * 0.50;
-    const qh = h * 0.42;
-    if (isReveal) {
+  if (isReveal) {
+    for (let i = 0; i < 4; i++) {
+      const qx = w * (0.04 + i * 0.23);
+      const qw = w * 0.215;
+      const qy = h * 0.52;
+      const qh = h * 0.40;
       c.save();
       if (i === q.answerIdx) {
         c.fillStyle = 'rgba(34, 197, 94, 0.22)';
         c.strokeStyle = '#fde047';
-        c.lineWidth = 4;
+        c.lineWidth = 3.5;
       } else {
-        c.fillStyle = 'rgba(15, 23, 42, 0.55)';
-        c.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+        c.fillStyle = 'rgba(15, 23, 42, 0.50)';
+        c.strokeStyle = 'rgba(239, 68, 68, 0.42)';
         c.lineWidth = 2;
       }
       c.beginPath(); safeRoundRect(c, qx, qy, qw, qh, 16); c.fill(); c.stroke();
       c.restore();
     }
-    c.save();
-    const bx = qx + qw / 2;
-    const by = h * 0.90;
-    const br = isMobile ? 13 : 17;
-    c.fillStyle = colors[i];
-    c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#fef08a'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = '#ffffff';
-    c.font = `800 ${isMobile ? 13 : 16}px Kanit, sans-serif`;
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(letters[i], bx, by + 1);
-    c.restore();
   }
 }
 
@@ -17249,6 +17519,7 @@ function switchMode(newMode, fromParty = false) {
   if (adapter && typeof adapter.setup === 'function') adapter.setup();
   if (typeof resizeStage === 'function') resizeStage();
   if (typeof drawScene === 'function') drawScene();
+  if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
   MusicEngine.syncForHost();
   renderHostRosterRail();
   if (typeof syncHostQuickStartBtn === 'function') syncHostQuickStartBtn();
@@ -17892,12 +18163,41 @@ function renderHostChatBanner() {
   const el = document.getElementById('hostChatBanner');
   if (!el) return;
   const b = HOST.lastChatBanner;
-  if (!b || !b.text || b.timer <= 0) {
+  if (!b || !b.text || b.timer <= 0 || HOST.mode !== 'stage') {
     el.classList.add('hidden');
     return;
   }
   el.textContent = b.sender + ': ' + b.text;
   el.classList.remove('hidden');
+}
+
+function toggleHostQuickAudio() {
+  if (typeof MusicEngine === 'undefined' || typeof Sound === 'undefined') return;
+  const currentlyOn = Boolean(MusicEngine.enabled && Sound.enabled);
+  const needsResumeOnly = currentlyOn && (MusicEngine._pendingGestureRetry || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || (Sound.ctx && Sound.ctx.state !== 'running'));
+  if (needsResumeOnly) {
+    Sound.enabled = true;
+    MusicEngine.enabled = true;
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+    if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
+    showAstralToast('🔊 เปิดเสียงและเพลงประกอบแล้ว', 1800);
+    return;
+  }
+  const next = !currentlyOn;
+  Sound.enabled = next;
+  MusicEngine.enabled = next;
+  if (!next) {
+    MusicEngine.stop();
+  } else {
+    MusicEngine.unlock();
+    MusicEngine.syncForHost();
+  }
+  const mBtn = document.getElementById('btnMusic');
+  if (mBtn) mBtn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
+  const sBtn = document.getElementById('btnSound');
+  if (sBtn) sBtn.textContent = Sound.enabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+  if (typeof syncHostMiniSoundBtn === 'function') syncHostMiniSoundBtn();
 }
 
 
@@ -18027,6 +18327,9 @@ function syncHostTouchPadMode() {
 
   const jumpBtn = document.getElementById('hMobaJumpBtn');
   const cheerBtn = document.getElementById('hMobaCheerBtn');
+  const emojiBtn = document.getElementById('hMobaEmojiBtn');
+  const chatBtn = document.getElementById('hMobaChatQuickBtn');
+  const emojiTray = document.getElementById('hQuickEmojiTray');
   const relicBtn = document.getElementById('hMobaRelicDashBtn');
   const aeiouBtn = document.getElementById('hMobaAeiouHoldBtn');
   const dashRunBtn = document.getElementById('hMobaDashRunBtn');
@@ -18039,6 +18342,9 @@ function syncHostTouchPadMode() {
 
   if (jumpBtn) jumpBtn.classList.toggle('hidden', mode !== 'stage');
   if (cheerBtn) cheerBtn.classList.toggle('hidden', mode !== 'stage');
+  if (emojiBtn) emojiBtn.classList.toggle('hidden', mode !== 'stage');
+  if (chatBtn) chatBtn.classList.toggle('hidden', mode !== 'stage');
+  if (emojiTray && mode !== 'stage') emojiTray.classList.add('hidden');
   if (relicBtn) relicBtn.classList.toggle('hidden', mode !== 'relic_rush');
   if (aeiouBtn) aeiouBtn.classList.toggle('hidden', mode !== 'aeiou');
   if (dashRunBtn) dashRunBtn.classList.add('hidden');
@@ -18494,7 +18800,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -19255,7 +19561,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
     Sound.enabled = true;
     MusicEngine.enabled = true;
-    const key = MusicEngine.resolveTrackKey(state.mode, state.aeiouPhase, state.dashStageId, state.partyState);
+    const key = MusicEngine.resolveTrackKey(state.mode, state.aeiouPhase, state.dashStageId, state.partyState, state.danceRound, state.triviaQIdx);
     MusicEngine.setTrack(key, Boolean(state.climaxMode));
   }
 
@@ -20648,7 +20954,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.partyPaused = Boolean(data.party.paused);
       }
       if (data.dance) {
-        state.danceSeqLen = data.dance.seqLen || 4;
+        state.danceSeqLen = data.dance.seqLen || 5;
+        state.danceRound = data.dance.round || 1;
         q('#mDanceTitle').textContent = (data.dance.active && data.dance.phase === 'play')
           ? `🎵 รอบ ${data.dance.round}/${data.dance.totalRounds} — กดลูกศรตามจอด้านบนเลย!`
           : '🎵 รอเริ่มรอบเต้น...';
@@ -20670,6 +20977,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.relicNormal = 0; state.relicRare = 0; state.spectating = false;
       }
       if (data.trivia) {
+        state.triviaQIdx = Number(data.trivia.qIndex) || 0;
         const prevKey = state.triviaLastQKey;
         const qKey = data.trivia.active ? (data.trivia.qIndex + '_' + data.trivia.phase) : 'idle';
         state.triviaData = data.trivia;
@@ -20724,7 +21032,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.practiceRound = frame.practice;
         uiDirty = true;
       }
+      if (frame.dance && frame.dance.round && frame.dance.round !== state.danceRound) {
+        state.danceRound = frame.dance.round;
+        audioDirty = true;
+      }
       if (frame.trivia) {
+        const tqi = Number(frame.trivia.qIndex) || 0;
+        if (tqi !== state.triviaQIdx) { state.triviaQIdx = tqi; audioDirty = true; }
         const qKey = frame.trivia.active ? (frame.trivia.qIndex + '_' + frame.trivia.phase) : 'idle';
         if (qKey !== state.triviaLastQKey) {
           if (frame.trivia.phase === 'question') state.triviaPicked = -1;
@@ -21098,6 +21412,7 @@ const PrivacyGate = {
   },
 
   isHostAuthenticated() {
+    if (this.isApkContext()) return true;
     if (!this.config.hostLockEnabled) return true;
     try {
       const sRaw = sessionStorage.getItem(this.SESSION_STORAGE_KEY);

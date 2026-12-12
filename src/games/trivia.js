@@ -162,9 +162,9 @@ function layoutTriviaPlayers(resetChoice = false) {
     if (p.triviaChoice >= 0 && p.triviaChoice <= 3) {
       const baseX = TRIVIA_QUADRANT_X[p.triviaChoice];
       const jitterX = ((i % 5) - 2) * 0.026;
-      const jitterY = 0.58 + (Math.floor(i / 5) % 4) * 0.068;
+      const jitterY = 0.67 + (Math.floor(i / 5) % 3) * 0.072;
       p.botTargetX = Math.max(0.06, Math.min(0.94, baseX + jitterX));
-      p.botTargetY = Math.max(0.52, Math.min(0.86, jitterY));
+      p.botTargetY = Math.max(0.65, Math.min(0.88, jitterY));
     } else {
       const col = i % Math.min(8, total);
       const row = Math.floor(i / 8);
@@ -503,6 +503,7 @@ function updateTriviaMode(dt) {
         finishTriviaGame();
       } else {
         tr.qIndex++;
+        if (typeof MusicEngine !== 'undefined') MusicEngine.syncForHost();
         if (tr.qIndex >= tr.deck.length) {
           finishTriviaGame();
         } else {

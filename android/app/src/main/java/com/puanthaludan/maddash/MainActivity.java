@@ -87,7 +87,11 @@ public class MainActivity extends AppCompatActivity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (uri != null && "appassets.androidplatform.net".equals(uri.getHost())) {
-                    return assetLoader.shouldInterceptRequest(uri);
+                    WebResourceResponse resp = assetLoader.shouldInterceptRequest(uri);
+                    if (resp != null && uri.getPath() != null && uri.getPath().toLowerCase().endsWith(".wav")) {
+                        resp.setMimeType("audio/wav");
+                    }
+                    return resp;
                 }
                 return super.shouldInterceptRequest(view, request);
             }
