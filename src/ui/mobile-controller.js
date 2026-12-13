@@ -57,7 +57,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, danceBeatPos: 0.08, danceBeatPeriod: 1.5, danceBeatLockedPos: -1, danceBeatGrade: '', danceLastRoundKey: '', lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -1380,13 +1380,16 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
               }
             });
             state.liveWorld.time += dt;
-            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
-              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15;
-              state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
+            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active && state.liveWorld.dance.phase === 'play' && state.danceBeatLockedPos < 0) {
+              const per = (state.danceBeatPeriod > 0.5) ? state.danceBeatPeriod : (Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15);
+              state.danceBeatPos = ((state.danceBeatPos || 0) + dt / per) % 1.0;
             }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             state.liveWorld.localDanceResults = state.mode === 'dance' ? state.danceResults : [];
-            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat) : false;
+            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat && !state.danceLocked) : false;
+            state.liveWorld.localDanceBeatPos = state.danceBeatLockedPos >= 0 ? state.danceBeatLockedPos : state.danceBeatPos;
+            state.liveWorld.localDanceBeatLocked = state.danceBeatLockedPos >= 0;
+            state.liveWorld.localDanceBeatGrade = state.danceBeatGrade || '';
             state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
             state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
             state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
@@ -1575,9 +1578,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     mBeatBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (state.danceLocked || !state.danceAwaitingBeat || state.spectating) return;
+      const tappedPos = Math.max(0, Math.min(1, Number(state.danceBeatPos) || 0));
+      // Instant local lock so the bar freezes cleanly right where the user tapped (zero lag/stuck jitter!)
+      state.danceBeatLockedPos = tappedPos;
+      state.danceAwaitingBeat = false;
+      state.danceLocked = true;
+      syncControllerUi();
       pulseHaptic(22);
-      playUserSfx('perfect');
-      sendToHost({ type: 'dance_beat' });
+      sendToHost({ type: 'dance_beat', beatPos: Number(tappedPos.toFixed(3)) });
     });
   }
 
@@ -2471,9 +2479,39 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.practiceRound = frame.practice;
         uiDirty = true;
       }
-      if (frame.dance && frame.dance.round && frame.dance.round !== state.danceRound) {
-        state.danceRound = frame.dance.round;
-        audioDirty = true;
+      if (frame.dance) {
+        if (frame.dance.beatPeriod && frame.dance.beatPeriod > 0.5) {
+          state.danceBeatPeriod = Number(frame.dance.beatPeriod);
+        }
+        if (frame.dance.round && frame.dance.round !== state.danceRound) {
+          state.danceRound = frame.dance.round;
+          audioDirty = true;
+        }
+        const rk = String(frame.dance.round || 0) + '_' + String(frame.dance.phase || 'idle');
+        if (frame.dance.phase === 'play') {
+          const hostPos = Number(frame.dance.beatPos);
+          if (rk !== state.danceLastRoundKey) {
+            state.danceLastRoundKey = rk;
+            if (Number.isFinite(hostPos)) state.danceBeatPos = hostPos;
+            state.danceBeatLockedPos = -1;
+            state.danceBeatGrade = '';
+            // Safety reset in case unicast danceReset arrived after first frame
+            if (state.danceLocked || state.danceFailed) {
+              state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false;
+              state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1;
+              uiDirty = true;
+            }
+          } else if (state.danceBeatLockedPos < 0 && Number.isFinite(hostPos)) {
+            // Smooth forward-friendly phase sync without backward snapping jitter
+            let diff = hostPos - state.danceBeatPos;
+            if (diff > 0.5) diff -= 1;
+            if (diff < -0.5) diff += 1;
+            if (Math.abs(diff) > 0.16) state.danceBeatPos = hostPos;
+            else if (Math.abs(diff) > 0.02) state.danceBeatPos = (state.danceBeatPos + diff * 0.22 + 1) % 1;
+          }
+        } else {
+          state.danceLastRoundKey = rk;
+        }
       }
       if (frame.trivia) {
         const tqi = Number(frame.trivia.qIndex) || 0;
@@ -2540,7 +2578,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; state.danceBeatLockedPos = -1; state.danceBeatGrade = ''; renderDanceProgress(); }
       if (Array.isArray(fb.danceResults)) state.danceResults = fb.danceResults.slice();
       if (fb.danceResult === 'step') {
         state.danceProg = fb.danceProgress;
@@ -2569,6 +2607,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.danceProg = fb.danceProgress;
         state.danceAwaitingBeat = false;
         state.danceLocked = true;
+        if (fb.beatGrade) state.danceBeatGrade = fb.beatGrade;
+        if (state.danceBeatLockedPos < 0) state.danceBeatLockedPos = state.danceBeatPos;
         const isLastMiss = Boolean(fb.lastWasMiss);
         if (isLastMiss) {
           state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);

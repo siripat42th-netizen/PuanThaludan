@@ -6158,35 +6158,25 @@ html.android-apk .trivia-choice-card {
 }
 
 .m-dance-beat-btn {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 92px;
-  height: 92px;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(64, 48, 16, 0.72), rgba(22, 16, 8, 0.86));
-  border: 2px solid rgba(253, 224, 118, 0.48);
-  color: #fef3c7;
-  font-family: 'Kanit', sans-serif;
-  font-weight: 800;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
   touch-action: manipulation;
-  opacity: 0.55;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
-  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
 }
-.m-dance-beat-btn .mdb-ico { font-size: 1.5rem; line-height: 1; }
-.m-dance-beat-btn .mdb-lbl { font-size: 0.72rem; line-height: 1.1; }
 .m-dance-beat-btn.beat-ready {
-  opacity: 1 !important;
-  background: linear-gradient(145deg, rgba(217, 145, 24, 0.94), rgba(146, 64, 14, 0.96)) !important;
-  border-color: #fef08a !important;
-  box-shadow: 0 0 24px rgba(253, 224, 71, 0.72), 0 8px 20px rgba(0, 0, 0, 0.48) !important;
-  transform: scale(1.06);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
-.m-dance-beat-btn:active { transform: scale(0.93) !important; }
 
 .mobile-shell.moba-mode #mModeDance #mDanceBeatBtn {
   position: fixed !important;
@@ -6246,8 +6236,8 @@ html.android-apk .trivia-choice-card {
 
 /* Beat button instant hit/miss feedback glow */
 .m-dance-beat-btn.beat-flash-ok {
-  box-shadow: 0 0 28px rgba(254, 240, 138, 0.95) !important;
-  filter: brightness(1.22);
+  box-shadow: none !important;
+  filter: saturate(1.35) brightness(1.25) drop-shadow(0 0 22px rgba(254, 240, 138, 0.98)) !important;
 }
 .m-dance-beat-btn.beat-flash-miss {
   opacity: 0.42 !important;

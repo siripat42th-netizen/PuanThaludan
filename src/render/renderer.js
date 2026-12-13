@@ -757,10 +757,13 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
   const bob = HOST.reducedMotion ? 0 : Math.sin(t * (watching ? 14 : 3.2)) * (isMobile ? 4 : 7);
   const shakeX = (!HOST.reducedMotion && warning) ? Math.sin(t * 45) * (isMobile ? 3 : 5) : 0;
 
-  c.save();
-  c.translate(mx + shakeX, my + bob);
-
   const sz = Math.min(w * 0.26, h * 0.62, isMobile ? 200 : 340);
+  const padRight = isMobile ? 5 : 9;
+  const safeMx = Math.min(mx, w - sz * 0.5 - padRight);
+  const safeMy = Math.max(sz * 0.5 + 8, Math.min(my, h - sz * 0.5 - (isMobile ? 16 : 22)));
+
+  c.save();
+  c.translate(safeMx + shakeX, safeMy + bob);
   const auraR = sz * (watching ? 0.68 : 0.54);
   const rad = c.createRadialGradient(0, 0, auraR * 0.12, 0, 0, auraR);
   rad.addColorStop(0, watching ? 'rgba(255,59,92,0.68)' : (warning ? 'rgba(250,204,21,0.52)' : 'rgba(56,189,248,0.24)'));
@@ -785,7 +788,7 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
     c.beginPath(); c.moveTo(-sz * 0.28, 0); c.lineTo(-w * 0.72, -h * 0.18); c.lineTo(-w * 0.72, h * 0.18); c.closePath(); c.fill();
   }
 
-  const nameY = Math.min(sz * 0.50 + 10, h - my - 14);
+  const nameY = Math.min(sz * 0.50 + 10, h - safeMy - 12);
   c.font = isMobile ? '800 10px Kanit, sans-serif' : '800 15px Kanit, sans-serif';
   c.textAlign = 'center';
   c.strokeStyle = 'rgba(0,0,0,0.92)'; c.lineWidth = isMobile ? 3 : 4;
@@ -997,9 +1000,9 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
     const chipSz = Math.min(maxChip, Math.max(21, (w - 44) / (seq.length + 1.45)));
     const gap = Math.max(5, Math.min(9, Math.round(chipSz * 0.22)));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.min(w - 16, Math.max(totalW + 28, 210));
-    const boxH = chipSz + 44;
-    const bx = (w - boxW) / 2, by = isMobaMode ? 50 : 32;
+    const boxW = Math.min(w - 16, Math.max(totalW + 30, 224));
+    const boxH = chipSz + 52;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 48 : 30;
 
     c.save();
     c.fillStyle = 'rgba(10, 15, 34, 0.84)';
@@ -1103,39 +1106,77 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
       c.restore();
     });
 
-    // Audition Beat Timing Bar right below arrows
-    const awaitBeat = Boolean(world.localDanceAwaitBeat);
-    const barX = bx + 14, barW = boxW - 28, barY = by + chipSz + 14, barH = 10;
-    const targetFrac = Math.max(0.2, Math.min(0.9, Number(world.dance.beatTarget) || 0.78));
-    const beatPos = Math.max(0, Math.min(1, Number(world.dance.beatPos) || 0));
+    // Audition Beat Timing Bar cleanly spaced below arrows (rounded clip, zero overflow!)
+    const isPlayPhase = (world.dance.phase === 'play');
+    const awaitBeat = Boolean(world.localDanceAwaitBeat) && isPlayPhase;
+    const beatLocked = Boolean(world.localDanceBeatLocked);
+    const beatGrade = String(world.localDanceBeatGrade || '');
+    const barX = bx + 16, barW = boxW - 32, barY = by + chipSz + 16, barH = 12;
+    const barRad = barH / 2;
+    const targetFrac = Math.max(0.2, Math.min(0.88, Number(world.dance.beatTarget) || 0.78));
+    const rawPos = (typeof world.localDanceBeatPos === 'number' && Number.isFinite(world.localDanceBeatPos))
+      ? world.localDanceBeatPos : (Number(world.dance.beatPos) || 0);
+    const beatPos = Math.max(0.02, Math.min(0.98, rawPos));
 
-    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.22)' : 'rgba(255, 255, 255, 0.12)';
-    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, 5); c.fill();
-
-    // Sweet-spot glowing target zone (GOOD -> GREAT -> PERFECT)
-    const tzCenter = barX + barW * targetFrac;
-    c.fillStyle = awaitBeat ? 'rgba(74, 222, 128, 0.45)' : 'rgba(56, 189, 248, 0.30)';
-    c.fillRect(tzCenter - barW * 0.12, barY, barW * 0.24, barH);
-    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.92)' : 'rgba(253, 224, 71, 0.65)';
-    c.fillRect(tzCenter - barW * 0.045, barY - 1, barW * 0.09, barH + 2);
-
-    // Gliding Beat Ball
-    const ballX = barX + barW * beatPos;
+    // Rounded pill track with clipped inner zones
     c.save();
-    c.shadowColor = awaitBeat ? '#fde047' : '#38bdf8';
-    c.shadowBlur = awaitBeat ? 12 : 6;
-    c.fillStyle = '#ffffff';
-    c.strokeStyle = awaitBeat ? '#fde047' : '#38bdf8';
-    c.lineWidth = 2.2;
-    c.beginPath(); c.arc(ballX, barY + barH / 2, awaitBeat ? 7 : 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, barRad);
+    c.fillStyle = awaitBeat ? 'rgba(34, 24, 8, 0.86)' : 'rgba(15, 23, 48, 0.82)';
+    c.fill();
+    c.save();
+    c.clip();
+    const tzCenter = barX + barW * targetFrac;
+    // GOOD/GREAT green zone
+    c.fillStyle = awaitBeat ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.28)';
+    c.fillRect(tzCenter - barW * 0.13, barY, barW * 0.26, barH);
+    // PERFECT golden sweet spot
+    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.94)' : 'rgba(253, 224, 71, 0.58)';
+    c.fillRect(tzCenter - barW * 0.055, barY, barW * 0.11, barH);
     c.restore();
 
-    // Round timer thin strip at bottom
-    const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
+    // Pill border
+    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, barRad);
+    c.strokeStyle = awaitBeat ? 'rgba(253, 224, 71, 0.92)' : 'rgba(148, 163, 184, 0.42)';
+    c.lineWidth = awaitBeat ? 1.8 : 1.2;
+    c.stroke();
+    c.restore();
+
+    // Gliding (or cleanly locked on tap) Beat Ball
+    const ballX = barX + barW * beatPos;
+    const ballStroke = beatLocked
+      ? (beatGrade === 'PERFECT!' ? '#fde047' : (beatGrade === 'GREAT!' ? '#38bdf8' : (beatGrade === 'GOOD' ? '#4ade80' : '#f87171')))
+      : (awaitBeat ? '#fde047' : '#38bdf8');
+    c.save();
+    c.shadowColor = ballStroke;
+    c.shadowBlur = (awaitBeat || beatLocked) ? 12 : 6;
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = ballStroke;
+    c.lineWidth = 2.4;
+    c.beginPath(); c.arc(ballX, barY + barH / 2, (awaitBeat || beatLocked) ? 7.2 : 5.6, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+
+    // Instant grade pill right inside/above bar after tap
+    if (beatLocked && beatGrade) {
+      c.save();
+      c.font = '800 11px Kanit, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = 3;
+      const gCol = beatGrade === 'PERFECT!' ? '#fde047' : (beatGrade === 'GREAT!' ? '#38bdf8' : (beatGrade === 'GOOD' ? '#4ade80' : '#f87171'));
+      c.strokeText(beatGrade, ballX, barY + barH / 2);
+      c.fillStyle = gCol;
+      c.fillText(beatGrade, ballX, barY + barH / 2);
+      c.restore();
+    }
+
+    // Round timer thin rounded strip at bottom (cleanly empty during result pause)
+    const timerY = by + boxH - 10;
+    const frac = isPlayPhase ? Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0)) : 0;
     c.fillStyle = 'rgba(255,255,255,0.14)';
-    c.fillRect(bx + 12, by + boxH - 7, boxW - 24, 3.5);
-    c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
-    c.fillRect(bx + 12, by + boxH - 7, (boxW - 24) * frac, 3.5);
+    c.beginPath(); safeRoundRect(c, barX, timerY, barW, 4, 2); c.fill();
+    if (frac > 0.005) {
+      c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
+      c.beginPath(); safeRoundRect(c, barX, timerY, Math.max(4, barW * frac), 4, 2); c.fill();
+    }
     c.restore();
   }
 

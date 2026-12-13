@@ -37,7 +37,7 @@
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.5.0</div>
+          <div class="brand-sub">MAD DASH • v2.5.1</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -748,15 +748,15 @@
     <div class="switch-feedback hidden" id="siteSwitchFeedback" role="status" aria-live="polite"></div>
 
     <details class="switch-token-box" id="siteSwitchTokenDetails">
-      <summary>🔑 วางกุญแจควบคุมสำหรับเซสชันนี้ (ไม่บันทึกลงเครื่อง)</summary>
+      <summary>🔑 ตั้งค่ากุญแจควบคุม (บันทึกไว้ในเครื่องนี้เลย)</summary>
       <div class="switch-token-body">
         <div class="switch-token-stat warn" id="siteSwitchTokenStatus">⚠️ ยังไม่ได้ใส่กุญแจควบคุมบนเครื่องนี้</div>
         <div class="switch-token-row">
-          <input class="input-box switch-token-input" id="siteSwitchTokenInput" type="password" maxlength="200" placeholder="วางรหัสกุญแจจาก GitHub ที่นี่..." autocomplete="off" />
+          <input class="input-box switch-token-input" id="siteSwitchTokenInput" type="password" maxlength="200" placeholder="วางรหัสกุญแจจาก GitHub ที่นี่..." autocomplete="off" oninput="PrivacyGate.onSwitchTokenInputAutoSave()" onkeydown="if(event.key==='Enter'){event.preventDefault();PrivacyGate.saveSwitchTokenFromInput();}" />
           <button type="button" class="btn sm gold" id="btnSaveSwitchToken" onclick="PrivacyGate.saveSwitchTokenFromInput()">💾 บันทึก</button>
         </div>
         <div class="switch-token-help">
-          เพื่อความปลอดภัย กุญแจจะถูกเก็บชั่วคราวในหน่วยความจำของหน้าต่างนี้เท่านั้น (ไม่บันทึกลง localStorage และหายทันทีเมื่อปิดหน้าต่าง) แนะนำใช้ Fine-grained PAT ที่จำกัดสิทธิ์เฉพาะ Contents: Read & Write ของคลังนี้เท่านั้น
+          เมื่อวางกุญแจแล้วระบบจะบันทึกไว้ในเครื่องนี้ให้อัตโนมัติ ไม่ต้องกรอกซ้ำทุกครั้ง และสามารถกดลบออกได้ตลอดเวลา แนะนำใช้กุญแจที่จำกัดสิทธิ์เฉพาะคลังเกมนี้เท่านั้น
         </div>
         <button type="button" class="btn sm red hidden" id="btnClearSwitchToken" onclick="PrivacyGate.clearSwitchToken()">🗑️ ลบกุญแจออกจากเครื่องนี้</button>
       </div>

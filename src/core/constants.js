@@ -3,7 +3,7 @@
 // Product: ป่วนทะลุด่าน (MAD DASH) — v0.7.0 (110 Custom Characters, Human Bots & Enhanced BGM)
 // ============================================================================
 
-const APP_VERSION = '2.5.0-cloudflare-8boss-roomless';
+const APP_VERSION = '2.5.1-token-save-dance-fix';
 const HOST_PLAYER_ID = 'host_local';
 const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 

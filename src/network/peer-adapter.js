@@ -244,6 +244,11 @@ function validateIncomingMessage(msg) {
     if (typeof msg.arrow !== 'string') return null;
     if (!ARROWS.some(a => a.key === msg.arrow)) return null;
     clean.arrow = msg.arrow;
+  } else if (msg.type === 'dance_beat') {
+    if (msg.beatPos !== undefined) {
+      if (typeof msg.beatPos !== 'number' || !Number.isFinite(msg.beatPos)) return null;
+      clean.beatPos = Math.max(0, Math.min(1, msg.beatPos));
+    }
   } else if (msg.type === 'aeiou_hold') {
     if (typeof msg.holding !== 'boolean') return null;
     clean.holding = msg.holding;
@@ -1046,8 +1051,9 @@ function buildLiveFramePayload() {
     frame.dance = {
       active: d.active, phase: d.phase, round: d.round, totalRounds: d.totalRounds,
       seq: d.seq.slice(),
-      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
+      timerFrac: (d.phase === 'play' && d.roundDuration > 0) ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
       beatPos: q3(d.beatPos || 0),
+      beatPeriod: q3(d.beatPeriod || 1.5),
       beatTarget: q3(d.beatTarget || 0.78)
     };
   } else if (mode === 'aeiou') {

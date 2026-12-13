@@ -86,11 +86,11 @@ jobs:
       - name: Package APK artifacts, metadata & SHA-256 checksums
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/PuanThaluDan_v2.5.0_QA-debug.apk
-          sha256sum release-apk/PuanThaluDan_v2.5.0_QA-debug.apk > release-apk/apk-sha256.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/PuanThaluDan_v2.5.1_QA-debug.apk
+          sha256sum release-apk/PuanThaluDan_v2.5.1_QA-debug.apk > release-apk/apk-sha256.txt
           if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk release-apk/PuanThaluDan_v2.5.0_Release-signed.apk
-            sha256sum release-apk/PuanThaluDan_v2.5.0_Release-signed.apk >> release-apk/apk-sha256.txt
+            cp android/app/build/outputs/apk/release/app-release.apk release-apk/PuanThaluDan_v2.5.1_Release-signed.apk
+            sha256sum release-apk/PuanThaluDan_v2.5.1_Release-signed.apk >> release-apk/apk-sha256.txt
           fi
           cp docs/BUILD_INFO.txt release-apk/BUILD_INFO.txt
           cat release-apk/apk-sha256.txt
@@ -100,8 +100,8 @@ jobs:
         with:
           name: PuanThaluDan-Android-APK
           path: |
-            release-apk/PuanThaluDan_v2.5.0_QA-debug.apk
-            release-apk/PuanThaluDan_v2.5.0_Release-signed.apk
+            release-apk/PuanThaluDan_v2.5.1_QA-debug.apk
+            release-apk/PuanThaluDan_v2.5.1_Release-signed.apk
             release-apk/apk-sha256.txt
             release-apk/BUILD_INFO.txt
           if-no-files-found: warn
@@ -112,13 +112,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          FILES="release-apk/PuanThaluDan_v2.5.0_QA-debug.apk release-apk/apk-sha256.txt release-apk/BUILD_INFO.txt"
-          if [ -f release-apk/PuanThaluDan_v2.5.0_Release-signed.apk ]; then
-            FILES="$FILES release-apk/PuanThaluDan_v2.5.0_Release-signed.apk"
+          FILES="release-apk/PuanThaluDan_v2.5.1_QA-debug.apk release-apk/apk-sha256.txt release-apk/BUILD_INFO.txt"
+          if [ -f release-apk/PuanThaluDan_v2.5.1_Release-signed.apk ]; then
+            FILES="$FILES release-apk/PuanThaluDan_v2.5.1_Release-signed.apk"
           fi
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest $FILES --clobber
-            gh release edit latest               --target "${{ github.sha }}"               --title "ป่วนทะลุด่าน (MAD DASH) v2.5.0 — Android APK"               --notes "เวอร์ชัน 2.5.0 (versionCode 28) • v2.5.0 Full Rebuild: แก๊งตัวป่วน 6 มาสคอต + หน้า Start + จอเต็มสไตล์ MOBA + Hide Navigator พิธีกร + ล้างบอทหลังทดลอง + บอทง่าย-กลาง + ลื่น 60 FPS • QA-debug สำหรับทดสอบภายใน (Release-signed เมื่อตั้งค่า Keystore Secrets)"               --latest
+            gh release edit latest               --target "${{ github.sha }}"               --title "ป่วนทะลุด่าน (MAD DASH) v2.5.1 — Android APK"               --notes "เวอร์ชัน 2.5.1 (versionCode 29) • v2.5.1 Full Rebuild: แก๊งตัวป่วน 6 มาสคอต + หน้า Start + จอเต็มสไตล์ MOBA + Hide Navigator พิธีกร + ล้างบอทหลังทดลอง + บอทง่าย-กลาง + ลื่น 60 FPS • QA-debug สำหรับทดสอบภายใน (Release-signed เมื่อตั้งค่า Keystore Secrets)"               --latest
           else
-            gh release create latest $FILES               --target "${{ github.sha }}"               --title "ป่วนทะลุด่าน (MAD DASH) v2.5.0 — Android APK"               --notes "เวอร์ชัน 2.5.0 (versionCode 28) • v2.5.0 Full Rebuild: แก๊งตัวป่วน 6 มาสคอต + หน้า Start + จอเต็มสไตล์ MOBA + Hide Navigator พิธีกร + ล้างบอทหลังทดลอง + บอทง่าย-กลาง + ลื่น 60 FPS • QA-debug สำหรับทดสอบภายใน (Release-signed เมื่อตั้งค่า Keystore Secrets)"               --latest
+            gh release create latest $FILES               --target "${{ github.sha }}"               --title "ป่วนทะลุด่าน (MAD DASH) v2.5.1 — Android APK"               --notes "เวอร์ชัน 2.5.1 (versionCode 29) • v2.5.1 Full Rebuild: แก๊งตัวป่วน 6 มาสคอต + หน้า Start + จอเต็มสไตล์ MOBA + Hide Navigator พิธีกร + ล้างบอทหลังทดลอง + บอทง่าย-กลาง + ลื่น 60 FPS • QA-debug สำหรับทดสอบภายใน (Release-signed เมื่อตั้งค่า Keystore Secrets)"               --latest
           fi

@@ -27,7 +27,8 @@ const PrivacyGate = {
   configLoaded: false,
   LOCK_STORAGE_KEY: 'ptd_host_lock_state_v1',
   SESSION_STORAGE_KEY: 'ptd_host_auth_session_v2',
-  _sessionToken: '', // Strictly in-memory session-only PAT (never persisted to localStorage)
+  TOKEN_STORAGE_KEY: 'ptd_gh_switch_token_v2',
+  _sessionToken: '',
   _onUnlockCb: null,
   _onCancelCb: null,
   _gateOptions: null,
@@ -111,13 +112,25 @@ const PrivacyGate = {
   },
 
   getSavedToken() {
-    this.purgeLegacyStoredToken();
-    return (this._sessionToken || '').trim();
+    if (this._sessionToken && this._sessionToken.trim()) return this._sessionToken.trim();
+    try {
+      const stored = localStorage.getItem(this.TOKEN_STORAGE_KEY);
+      if (stored && stored.trim()) {
+        this._sessionToken = stored.trim();
+        return this._sessionToken;
+      }
+    } catch (e) {}
+    return '';
   },
 
   saveToken(tok) {
     this.purgeLegacyStoredToken();
-    this._sessionToken = String(tok || '').trim();
+    const clean = String(tok || '').trim();
+    this._sessionToken = clean;
+    try {
+      if (clean) localStorage.setItem(this.TOKEN_STORAGE_KEY, clean);
+      else localStorage.removeItem(this.TOKEN_STORAGE_KEY);
+    } catch (e) {}
   },
 
   isApkContext() {
@@ -259,8 +272,6 @@ const PrivacyGate = {
   },
 
   logoutHost() {
-    this._sessionToken = '';
-    this.purgeLegacyStoredToken();
     try { sessionStorage.removeItem(this.SESSION_STORAGE_KEY); } catch (e) {}
     try { localStorage.removeItem(this.SESSION_STORAGE_KEY); } catch (e) {}
     if (typeof closeModal === 'function') closeModal('partySettingsModal');
@@ -399,8 +410,8 @@ const PrivacyGate = {
     const hasTok = Boolean(this.getSavedToken());
     if (tokStat) {
       tokStat.textContent = hasTok
-        ? '🔑 พร้อมใช้งานในเซสชันนี้ (เก็บชั่วคราวในหน่วยความจำเท่านั้น ไม่บันทึกลงเครื่อง)'
-        : '⚠️ ยังไม่ได้วางกุญแจสำหรับเซสชันนี้ (ต้องวางใหม่ทุกครั้งที่เปิดหน้าต่างเพื่อความปลอดภัย)';
+        ? '🔑 บันทึกกุญแจไว้ในเครื่องนี้แล้ว (เปิดครั้งหน้าใช้งานได้ทันที)'
+        : '⚠️ ยังไม่ได้ใส่กุญแจควบคุมบนเครื่องนี้ (วางครั้งเดียวระบบจะบันทึกให้อัตโนมัติ)';
       tokStat.className = 'switch-token-stat ' + (hasTok ? 'ok' : 'warn');
     }
     if (tokDelBtn) tokDelBtn.classList.toggle('hidden', !hasTok);
@@ -450,30 +461,50 @@ const PrivacyGate = {
     if (ov) ov.classList.add('hidden');
   },
 
-  saveSwitchTokenFromInput() {
+  saveSwitchTokenFromInput(silentAuto = false) {
     const inp = document.getElementById('siteSwitchTokenInput');
-    if (!inp) return;
+    if (!inp) return false;
     const val = inp.value.trim();
     if (!val || val.length < 15) {
-      this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ให้ครบก่อนกดบันทึก', 'err');
-      return;
+      if (!silentAuto) this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ให้ครบก่อนกดบันทึก', 'err');
+      return false;
     }
     this.saveToken(val);
     inp.value = '';
     this.renderSiteSwitchUi();
-    this.setSwitchFeedback('🔑 เตรียมกุญแจสำหรับเซสชันนี้แล้ว (ไม่บันทึกลงเครื่อง) กำลังตรวจการเชื่อมต่อ...', 'ok');
+    this.setSwitchFeedback('🔑 บันทึกกุญแจไว้ในเครื่องนี้เรียบร้อยแล้ว กำลังตรวจการเชื่อมต่อ...', 'ok');
     this.refreshLiveSwitchStatus(false);
+    return true;
+  },
+
+  onSwitchTokenInputAutoSave() {
+    const inp = document.getElementById('siteSwitchTokenInput');
+    if (!inp) return;
+    const val = inp.value.trim();
+    if (val.length >= 28 && /^[A-Za-z0-9_]+$/.test(val)) {
+      this.saveSwitchTokenFromInput(true);
+    }
   },
 
   clearSwitchToken() {
     this.saveToken('');
     this.renderSiteSwitchUi();
-    this.setSwitchFeedback('🗑️ ล้างกุญแจออกจากหน่วยความจำแล้ว', 'info');
+    this.setSwitchFeedback('🗑️ ลบกุญแจที่บันทึกไว้ออกจากเครื่องนี้แล้ว', 'info');
   },
 
   async setRemoteSiteEnabled(nextEnabled) {
     if (this._switchBusy) return;
-    const tok = this.getSavedToken();
+    let tok = this.getSavedToken();
+    if (!tok) {
+      const inp = document.getElementById('siteSwitchTokenInput');
+      const pasted = inp ? inp.value.trim() : '';
+      if (pasted && pasted.length >= 15) {
+        this.saveToken(pasted);
+        if (inp) inp.value = '';
+        this.renderSiteSwitchUi();
+        tok = pasted;
+      }
+    }
     if (!tok) {
       this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ในช่องด้านล่างก่อน (ตั้งค่าครั้งเดียว)', 'err');
       const det = document.getElementById('siteSwitchTokenDetails');

@@ -231,7 +231,7 @@ function handleDancePress(p, arrowKey) {
   }
 }
 
-function handleDanceBeat(p) {
+function handleDanceBeat(p, clientBeatPos = null) {
   const d = HOST.dance;
   if (!d.active || d.phase !== 'play' || p.spectating) return;
   const st = d.playerState.get(p.id);
@@ -244,7 +244,14 @@ function handleDanceBeat(p) {
   const hits = st.hits || 0;
   const allArrowsOk = (hits === total);
   const target = d.beatTarget || 0.78;
-  const rawDist = Math.abs((d.beatPos || 0) - target);
+  let evalPos = d.beatPos || 0;
+  if (!p.isHost && !p.isBot && typeof clientBeatPos === 'number' && Number.isFinite(clientBeatPos)) {
+    // Allow up to ~0.24 wrap-around lag compensation so mobile users are judged fairly on what they saw
+    const behind = (evalPos - clientBeatPos + 1) % 1;
+    const ahead = (clientBeatPos - evalPos + 1) % 1;
+    if (behind <= 0.24 || ahead <= 0.08) evalPos = clientBeatPos;
+  }
+  const rawDist = Math.abs(evalPos - target);
   const dist = Math.min(rawDist, 1 - rawDist);
 
   let grade = 'MISS';
@@ -406,8 +413,12 @@ function updateDance(dt) {
       });
       if (hostTimedOut) renderDanceBanner();
       d.phase = 'result'; d.timer = 1.8;
+      const tfEl = document.getElementById('danceTimerFill');
+      if (tfEl) tfEl.style.width = '0%';
+      syncHostDanceBeatUi();
       document.getElementById('danceRoundLabel').textContent =
         d.round < d.totalRounds ? '✨ จบรอบ! เตรียมรับจังหวะถัดไป...' : '🏆 จบครบทุกรอบแล้ว!';
+      if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
     }
   } else if (d.phase === 'result') {
     d.timer -= dt;
@@ -447,7 +458,7 @@ GameRegistry.register('dance', {
   update(dt) { updateDance(dt); },
   handleInput(p, msg) {
     if (msg.type === 'dance_input') handleDancePress(p, msg.arrow);
-    else if (msg.type === 'dance_beat') handleDanceBeat(p);
+    else if (msg.type === 'dance_beat') handleDanceBeat(p, msg.beatPos);
   },
   stop(silent = false) { stopDanceGame(silent); },
   reset() { stopDanceGame(true); HOST.dance.round = 0; HOST.dance.seq = []; },

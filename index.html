@@ -6176,35 +6176,25 @@ html.android-apk .trivia-choice-card {
 }
 
 .m-dance-beat-btn {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 92px;
-  height: 92px;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(64, 48, 16, 0.72), rgba(22, 16, 8, 0.86));
-  border: 2px solid rgba(253, 224, 118, 0.48);
-  color: #fef3c7;
-  font-family: 'Kanit', sans-serif;
-  font-weight: 800;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
   touch-action: manipulation;
-  opacity: 0.55;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
-  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
 }
-.m-dance-beat-btn .mdb-ico { font-size: 1.5rem; line-height: 1; }
-.m-dance-beat-btn .mdb-lbl { font-size: 0.72rem; line-height: 1.1; }
 .m-dance-beat-btn.beat-ready {
-  opacity: 1 !important;
-  background: linear-gradient(145deg, rgba(217, 145, 24, 0.94), rgba(146, 64, 14, 0.96)) !important;
-  border-color: #fef08a !important;
-  box-shadow: 0 0 24px rgba(253, 224, 71, 0.72), 0 8px 20px rgba(0, 0, 0, 0.48) !important;
-  transform: scale(1.06);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
-.m-dance-beat-btn:active { transform: scale(0.93) !important; }
 
 .mobile-shell.moba-mode #mModeDance #mDanceBeatBtn {
   position: fixed !important;
@@ -6264,8 +6254,8 @@ html.android-apk .trivia-choice-card {
 
 /* Beat button instant hit/miss feedback glow */
 .m-dance-beat-btn.beat-flash-ok {
-  box-shadow: 0 0 28px rgba(254, 240, 138, 0.95) !important;
-  filter: brightness(1.22);
+  box-shadow: none !important;
+  filter: saturate(1.35) brightness(1.25) drop-shadow(0 0 22px rgba(254, 240, 138, 0.98)) !important;
 }
 .m-dance-beat-btn.beat-flash-miss {
   opacity: 0.42 !important;
@@ -6465,7 +6455,7 @@ html.android-apk .dance-beat-bar-wrap {
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.5.0</div>
+          <div class="brand-sub">MAD DASH • v2.5.1</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -7176,15 +7166,15 @@ html.android-apk .dance-beat-bar-wrap {
     <div class="switch-feedback hidden" id="siteSwitchFeedback" role="status" aria-live="polite"></div>
 
     <details class="switch-token-box" id="siteSwitchTokenDetails">
-      <summary>🔑 วางกุญแจควบคุมสำหรับเซสชันนี้ (ไม่บันทึกลงเครื่อง)</summary>
+      <summary>🔑 ตั้งค่ากุญแจควบคุม (บันทึกไว้ในเครื่องนี้เลย)</summary>
       <div class="switch-token-body">
         <div class="switch-token-stat warn" id="siteSwitchTokenStatus">⚠️ ยังไม่ได้ใส่กุญแจควบคุมบนเครื่องนี้</div>
         <div class="switch-token-row">
-          <input class="input-box switch-token-input" id="siteSwitchTokenInput" type="password" maxlength="200" placeholder="วางรหัสกุญแจจาก GitHub ที่นี่..." autocomplete="off" />
+          <input class="input-box switch-token-input" id="siteSwitchTokenInput" type="password" maxlength="200" placeholder="วางรหัสกุญแจจาก GitHub ที่นี่..." autocomplete="off" oninput="PrivacyGate.onSwitchTokenInputAutoSave()" onkeydown="if(event.key==='Enter'){event.preventDefault();PrivacyGate.saveSwitchTokenFromInput();}" />
           <button type="button" class="btn sm gold" id="btnSaveSwitchToken" onclick="PrivacyGate.saveSwitchTokenFromInput()">💾 บันทึก</button>
         </div>
         <div class="switch-token-help">
-          เพื่อความปลอดภัย กุญแจจะถูกเก็บชั่วคราวในหน่วยความจำของหน้าต่างนี้เท่านั้น (ไม่บันทึกลง localStorage และหายทันทีเมื่อปิดหน้าต่าง) แนะนำใช้ Fine-grained PAT ที่จำกัดสิทธิ์เฉพาะ Contents: Read & Write ของคลังนี้เท่านั้น
+          เมื่อวางกุญแจแล้วระบบจะบันทึกไว้ในเครื่องนี้ให้อัตโนมัติ ไม่ต้องกรอกซ้ำทุกครั้ง และสามารถกดลบออกได้ตลอดเวลา แนะนำใช้กุญแจที่จำกัดสิทธิ์เฉพาะคลังเกมนี้เท่านั้น
         </div>
         <button type="button" class="btn sm red hidden" id="btnClearSwitchToken" onclick="PrivacyGate.clearSwitchToken()">🗑️ ลบกุญแจออกจากเครื่องนี้</button>
       </div>
@@ -7202,7 +7192,7 @@ html.android-apk .dance-beat-bar-wrap {
 // Product: ป่วนทะลุด่าน (MAD DASH) — v0.7.0 (110 Custom Characters, Human Bots & Enhanced BGM)
 // ============================================================================
 
-const APP_VERSION = '2.5.0-cloudflare-8boss-roomless';
+const APP_VERSION = '2.5.1-token-save-dance-fix';
 const HOST_PLAYER_ID = 'host_local';
 const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 
@@ -12934,6 +12924,11 @@ function validateIncomingMessage(msg) {
     if (typeof msg.arrow !== 'string') return null;
     if (!ARROWS.some(a => a.key === msg.arrow)) return null;
     clean.arrow = msg.arrow;
+  } else if (msg.type === 'dance_beat') {
+    if (msg.beatPos !== undefined) {
+      if (typeof msg.beatPos !== 'number' || !Number.isFinite(msg.beatPos)) return null;
+      clean.beatPos = Math.max(0, Math.min(1, msg.beatPos));
+    }
   } else if (msg.type === 'aeiou_hold') {
     if (typeof msg.holding !== 'boolean') return null;
     clean.holding = msg.holding;
@@ -13736,8 +13731,9 @@ function buildLiveFramePayload() {
     frame.dance = {
       active: d.active, phase: d.phase, round: d.round, totalRounds: d.totalRounds,
       seq: d.seq.slice(),
-      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
+      timerFrac: (d.phase === 'play' && d.roundDuration > 0) ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
       beatPos: q3(d.beatPos || 0),
+      beatPeriod: q3(d.beatPeriod || 1.5),
       beatTarget: q3(d.beatTarget || 0.78)
     };
   } else if (mode === 'aeiou') {
@@ -14200,7 +14196,7 @@ function handleDancePress(p, arrowKey) {
   }
 }
 
-function handleDanceBeat(p) {
+function handleDanceBeat(p, clientBeatPos = null) {
   const d = HOST.dance;
   if (!d.active || d.phase !== 'play' || p.spectating) return;
   const st = d.playerState.get(p.id);
@@ -14213,7 +14209,14 @@ function handleDanceBeat(p) {
   const hits = st.hits || 0;
   const allArrowsOk = (hits === total);
   const target = d.beatTarget || 0.78;
-  const rawDist = Math.abs((d.beatPos || 0) - target);
+  let evalPos = d.beatPos || 0;
+  if (!p.isHost && !p.isBot && typeof clientBeatPos === 'number' && Number.isFinite(clientBeatPos)) {
+    // Allow up to ~0.24 wrap-around lag compensation so mobile users are judged fairly on what they saw
+    const behind = (evalPos - clientBeatPos + 1) % 1;
+    const ahead = (clientBeatPos - evalPos + 1) % 1;
+    if (behind <= 0.24 || ahead <= 0.08) evalPos = clientBeatPos;
+  }
+  const rawDist = Math.abs(evalPos - target);
   const dist = Math.min(rawDist, 1 - rawDist);
 
   let grade = 'MISS';
@@ -14375,8 +14378,12 @@ function updateDance(dt) {
       });
       if (hostTimedOut) renderDanceBanner();
       d.phase = 'result'; d.timer = 1.8;
+      const tfEl = document.getElementById('danceTimerFill');
+      if (tfEl) tfEl.style.width = '0%';
+      syncHostDanceBeatUi();
       document.getElementById('danceRoundLabel').textContent =
         d.round < d.totalRounds ? '✨ จบรอบ! เตรียมรับจังหวะถัดไป...' : '🏆 จบครบทุกรอบแล้ว!';
+      if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
     }
   } else if (d.phase === 'result') {
     d.timer -= dt;
@@ -14416,7 +14423,7 @@ GameRegistry.register('dance', {
   update(dt) { updateDance(dt); },
   handleInput(p, msg) {
     if (msg.type === 'dance_input') handleDancePress(p, msg.arrow);
-    else if (msg.type === 'dance_beat') handleDanceBeat(p);
+    else if (msg.type === 'dance_beat') handleDanceBeat(p, msg.beatPos);
   },
   stop(silent = false) { stopDanceGame(silent); },
   reset() { stopDanceGame(true); HOST.dance.round = 0; HOST.dance.seq = []; },
@@ -17964,10 +17971,13 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
   const bob = HOST.reducedMotion ? 0 : Math.sin(t * (watching ? 14 : 3.2)) * (isMobile ? 4 : 7);
   const shakeX = (!HOST.reducedMotion && warning) ? Math.sin(t * 45) * (isMobile ? 3 : 5) : 0;
 
-  c.save();
-  c.translate(mx + shakeX, my + bob);
-
   const sz = Math.min(w * 0.26, h * 0.62, isMobile ? 200 : 340);
+  const padRight = isMobile ? 5 : 9;
+  const safeMx = Math.min(mx, w - sz * 0.5 - padRight);
+  const safeMy = Math.max(sz * 0.5 + 8, Math.min(my, h - sz * 0.5 - (isMobile ? 16 : 22)));
+
+  c.save();
+  c.translate(safeMx + shakeX, safeMy + bob);
   const auraR = sz * (watching ? 0.68 : 0.54);
   const rad = c.createRadialGradient(0, 0, auraR * 0.12, 0, 0, auraR);
   rad.addColorStop(0, watching ? 'rgba(255,59,92,0.68)' : (warning ? 'rgba(250,204,21,0.52)' : 'rgba(56,189,248,0.24)'));
@@ -17992,7 +18002,7 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
     c.beginPath(); c.moveTo(-sz * 0.28, 0); c.lineTo(-w * 0.72, -h * 0.18); c.lineTo(-w * 0.72, h * 0.18); c.closePath(); c.fill();
   }
 
-  const nameY = Math.min(sz * 0.50 + 10, h - my - 14);
+  const nameY = Math.min(sz * 0.50 + 10, h - safeMy - 12);
   c.font = isMobile ? '800 10px Kanit, sans-serif' : '800 15px Kanit, sans-serif';
   c.textAlign = 'center';
   c.strokeStyle = 'rgba(0,0,0,0.92)'; c.lineWidth = isMobile ? 3 : 4;
@@ -18204,9 +18214,9 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
     const chipSz = Math.min(maxChip, Math.max(21, (w - 44) / (seq.length + 1.45)));
     const gap = Math.max(5, Math.min(9, Math.round(chipSz * 0.22)));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.min(w - 16, Math.max(totalW + 28, 210));
-    const boxH = chipSz + 44;
-    const bx = (w - boxW) / 2, by = isMobaMode ? 50 : 32;
+    const boxW = Math.min(w - 16, Math.max(totalW + 30, 224));
+    const boxH = chipSz + 52;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 48 : 30;
 
     c.save();
     c.fillStyle = 'rgba(10, 15, 34, 0.84)';
@@ -18310,39 +18320,77 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
       c.restore();
     });
 
-    // Audition Beat Timing Bar right below arrows
-    const awaitBeat = Boolean(world.localDanceAwaitBeat);
-    const barX = bx + 14, barW = boxW - 28, barY = by + chipSz + 14, barH = 10;
-    const targetFrac = Math.max(0.2, Math.min(0.9, Number(world.dance.beatTarget) || 0.78));
-    const beatPos = Math.max(0, Math.min(1, Number(world.dance.beatPos) || 0));
+    // Audition Beat Timing Bar cleanly spaced below arrows (rounded clip, zero overflow!)
+    const isPlayPhase = (world.dance.phase === 'play');
+    const awaitBeat = Boolean(world.localDanceAwaitBeat) && isPlayPhase;
+    const beatLocked = Boolean(world.localDanceBeatLocked);
+    const beatGrade = String(world.localDanceBeatGrade || '');
+    const barX = bx + 16, barW = boxW - 32, barY = by + chipSz + 16, barH = 12;
+    const barRad = barH / 2;
+    const targetFrac = Math.max(0.2, Math.min(0.88, Number(world.dance.beatTarget) || 0.78));
+    const rawPos = (typeof world.localDanceBeatPos === 'number' && Number.isFinite(world.localDanceBeatPos))
+      ? world.localDanceBeatPos : (Number(world.dance.beatPos) || 0);
+    const beatPos = Math.max(0.02, Math.min(0.98, rawPos));
 
-    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.22)' : 'rgba(255, 255, 255, 0.12)';
-    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, 5); c.fill();
-
-    // Sweet-spot glowing target zone (GOOD -> GREAT -> PERFECT)
-    const tzCenter = barX + barW * targetFrac;
-    c.fillStyle = awaitBeat ? 'rgba(74, 222, 128, 0.45)' : 'rgba(56, 189, 248, 0.30)';
-    c.fillRect(tzCenter - barW * 0.12, barY, barW * 0.24, barH);
-    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.92)' : 'rgba(253, 224, 71, 0.65)';
-    c.fillRect(tzCenter - barW * 0.045, barY - 1, barW * 0.09, barH + 2);
-
-    // Gliding Beat Ball
-    const ballX = barX + barW * beatPos;
+    // Rounded pill track with clipped inner zones
     c.save();
-    c.shadowColor = awaitBeat ? '#fde047' : '#38bdf8';
-    c.shadowBlur = awaitBeat ? 12 : 6;
-    c.fillStyle = '#ffffff';
-    c.strokeStyle = awaitBeat ? '#fde047' : '#38bdf8';
-    c.lineWidth = 2.2;
-    c.beginPath(); c.arc(ballX, barY + barH / 2, awaitBeat ? 7 : 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, barRad);
+    c.fillStyle = awaitBeat ? 'rgba(34, 24, 8, 0.86)' : 'rgba(15, 23, 48, 0.82)';
+    c.fill();
+    c.save();
+    c.clip();
+    const tzCenter = barX + barW * targetFrac;
+    // GOOD/GREAT green zone
+    c.fillStyle = awaitBeat ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.28)';
+    c.fillRect(tzCenter - barW * 0.13, barY, barW * 0.26, barH);
+    // PERFECT golden sweet spot
+    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.94)' : 'rgba(253, 224, 71, 0.58)';
+    c.fillRect(tzCenter - barW * 0.055, barY, barW * 0.11, barH);
     c.restore();
 
-    // Round timer thin strip at bottom
-    const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
+    // Pill border
+    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, barRad);
+    c.strokeStyle = awaitBeat ? 'rgba(253, 224, 71, 0.92)' : 'rgba(148, 163, 184, 0.42)';
+    c.lineWidth = awaitBeat ? 1.8 : 1.2;
+    c.stroke();
+    c.restore();
+
+    // Gliding (or cleanly locked on tap) Beat Ball
+    const ballX = barX + barW * beatPos;
+    const ballStroke = beatLocked
+      ? (beatGrade === 'PERFECT!' ? '#fde047' : (beatGrade === 'GREAT!' ? '#38bdf8' : (beatGrade === 'GOOD' ? '#4ade80' : '#f87171')))
+      : (awaitBeat ? '#fde047' : '#38bdf8');
+    c.save();
+    c.shadowColor = ballStroke;
+    c.shadowBlur = (awaitBeat || beatLocked) ? 12 : 6;
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = ballStroke;
+    c.lineWidth = 2.4;
+    c.beginPath(); c.arc(ballX, barY + barH / 2, (awaitBeat || beatLocked) ? 7.2 : 5.6, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+
+    // Instant grade pill right inside/above bar after tap
+    if (beatLocked && beatGrade) {
+      c.save();
+      c.font = '800 11px Kanit, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.strokeStyle = 'rgba(0,0,0,0.88)'; c.lineWidth = 3;
+      const gCol = beatGrade === 'PERFECT!' ? '#fde047' : (beatGrade === 'GREAT!' ? '#38bdf8' : (beatGrade === 'GOOD' ? '#4ade80' : '#f87171'));
+      c.strokeText(beatGrade, ballX, barY + barH / 2);
+      c.fillStyle = gCol;
+      c.fillText(beatGrade, ballX, barY + barH / 2);
+      c.restore();
+    }
+
+    // Round timer thin rounded strip at bottom (cleanly empty during result pause)
+    const timerY = by + boxH - 10;
+    const frac = isPlayPhase ? Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0)) : 0;
     c.fillStyle = 'rgba(255,255,255,0.14)';
-    c.fillRect(bx + 12, by + boxH - 7, boxW - 24, 3.5);
-    c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
-    c.fillRect(bx + 12, by + boxH - 7, (boxW - 24) * frac, 3.5);
+    c.beginPath(); safeRoundRect(c, barX, timerY, barW, 4, 2); c.fill();
+    if (frac > 0.005) {
+      c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
+      c.beginPath(); safeRoundRect(c, barX, timerY, Math.max(4, barW * frac), 4, 2); c.fill();
+    }
     c.restore();
   }
 
@@ -20272,7 +20320,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, danceBeatPos: 0.08, danceBeatPeriod: 1.5, danceBeatLockedPos: -1, danceBeatGrade: '', danceLastRoundKey: '', lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -21595,13 +21643,16 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
               }
             });
             state.liveWorld.time += dt;
-            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
-              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15;
-              state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
+            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active && state.liveWorld.dance.phase === 'play' && state.danceBeatLockedPos < 0) {
+              const per = (state.danceBeatPeriod > 0.5) ? state.danceBeatPeriod : (Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15);
+              state.danceBeatPos = ((state.danceBeatPos || 0) + dt / per) % 1.0;
             }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             state.liveWorld.localDanceResults = state.mode === 'dance' ? state.danceResults : [];
-            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat) : false;
+            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat && !state.danceLocked) : false;
+            state.liveWorld.localDanceBeatPos = state.danceBeatLockedPos >= 0 ? state.danceBeatLockedPos : state.danceBeatPos;
+            state.liveWorld.localDanceBeatLocked = state.danceBeatLockedPos >= 0;
+            state.liveWorld.localDanceBeatGrade = state.danceBeatGrade || '';
             state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
             state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
             state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
@@ -21790,9 +21841,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     mBeatBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (state.danceLocked || !state.danceAwaitingBeat || state.spectating) return;
+      const tappedPos = Math.max(0, Math.min(1, Number(state.danceBeatPos) || 0));
+      // Instant local lock so the bar freezes cleanly right where the user tapped (zero lag/stuck jitter!)
+      state.danceBeatLockedPos = tappedPos;
+      state.danceAwaitingBeat = false;
+      state.danceLocked = true;
+      syncControllerUi();
       pulseHaptic(22);
-      playUserSfx('perfect');
-      sendToHost({ type: 'dance_beat' });
+      sendToHost({ type: 'dance_beat', beatPos: Number(tappedPos.toFixed(3)) });
     });
   }
 
@@ -22686,9 +22742,39 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.practiceRound = frame.practice;
         uiDirty = true;
       }
-      if (frame.dance && frame.dance.round && frame.dance.round !== state.danceRound) {
-        state.danceRound = frame.dance.round;
-        audioDirty = true;
+      if (frame.dance) {
+        if (frame.dance.beatPeriod && frame.dance.beatPeriod > 0.5) {
+          state.danceBeatPeriod = Number(frame.dance.beatPeriod);
+        }
+        if (frame.dance.round && frame.dance.round !== state.danceRound) {
+          state.danceRound = frame.dance.round;
+          audioDirty = true;
+        }
+        const rk = String(frame.dance.round || 0) + '_' + String(frame.dance.phase || 'idle');
+        if (frame.dance.phase === 'play') {
+          const hostPos = Number(frame.dance.beatPos);
+          if (rk !== state.danceLastRoundKey) {
+            state.danceLastRoundKey = rk;
+            if (Number.isFinite(hostPos)) state.danceBeatPos = hostPos;
+            state.danceBeatLockedPos = -1;
+            state.danceBeatGrade = '';
+            // Safety reset in case unicast danceReset arrived after first frame
+            if (state.danceLocked || state.danceFailed) {
+              state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false;
+              state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1;
+              uiDirty = true;
+            }
+          } else if (state.danceBeatLockedPos < 0 && Number.isFinite(hostPos)) {
+            // Smooth forward-friendly phase sync without backward snapping jitter
+            let diff = hostPos - state.danceBeatPos;
+            if (diff > 0.5) diff -= 1;
+            if (diff < -0.5) diff += 1;
+            if (Math.abs(diff) > 0.16) state.danceBeatPos = hostPos;
+            else if (Math.abs(diff) > 0.02) state.danceBeatPos = (state.danceBeatPos + diff * 0.22 + 1) % 1;
+          }
+        } else {
+          state.danceLastRoundKey = rk;
+        }
       }
       if (frame.trivia) {
         const tqi = Number(frame.trivia.qIndex) || 0;
@@ -22755,7 +22841,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; state.danceBeatLockedPos = -1; state.danceBeatGrade = ''; renderDanceProgress(); }
       if (Array.isArray(fb.danceResults)) state.danceResults = fb.danceResults.slice();
       if (fb.danceResult === 'step') {
         state.danceProg = fb.danceProgress;
@@ -22784,6 +22870,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.danceProg = fb.danceProgress;
         state.danceAwaitingBeat = false;
         state.danceLocked = true;
+        if (fb.beatGrade) state.danceBeatGrade = fb.beatGrade;
+        if (state.danceBeatLockedPos < 0) state.danceBeatLockedPos = state.danceBeatPos;
         const isLastMiss = Boolean(fb.lastWasMiss);
         if (isLastMiss) {
           state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
@@ -22880,7 +22968,8 @@ const PrivacyGate = {
   configLoaded: false,
   LOCK_STORAGE_KEY: 'ptd_host_lock_state_v1',
   SESSION_STORAGE_KEY: 'ptd_host_auth_session_v2',
-  _sessionToken: '', // Strictly in-memory session-only PAT (never persisted to localStorage)
+  TOKEN_STORAGE_KEY: 'ptd_gh_switch_token_v2',
+  _sessionToken: '',
   _onUnlockCb: null,
   _onCancelCb: null,
   _gateOptions: null,
@@ -22964,13 +23053,25 @@ const PrivacyGate = {
   },
 
   getSavedToken() {
-    this.purgeLegacyStoredToken();
-    return (this._sessionToken || '').trim();
+    if (this._sessionToken && this._sessionToken.trim()) return this._sessionToken.trim();
+    try {
+      const stored = localStorage.getItem(this.TOKEN_STORAGE_KEY);
+      if (stored && stored.trim()) {
+        this._sessionToken = stored.trim();
+        return this._sessionToken;
+      }
+    } catch (e) {}
+    return '';
   },
 
   saveToken(tok) {
     this.purgeLegacyStoredToken();
-    this._sessionToken = String(tok || '').trim();
+    const clean = String(tok || '').trim();
+    this._sessionToken = clean;
+    try {
+      if (clean) localStorage.setItem(this.TOKEN_STORAGE_KEY, clean);
+      else localStorage.removeItem(this.TOKEN_STORAGE_KEY);
+    } catch (e) {}
   },
 
   isApkContext() {
@@ -23112,8 +23213,6 @@ const PrivacyGate = {
   },
 
   logoutHost() {
-    this._sessionToken = '';
-    this.purgeLegacyStoredToken();
     try { sessionStorage.removeItem(this.SESSION_STORAGE_KEY); } catch (e) {}
     try { localStorage.removeItem(this.SESSION_STORAGE_KEY); } catch (e) {}
     if (typeof closeModal === 'function') closeModal('partySettingsModal');
@@ -23252,8 +23351,8 @@ const PrivacyGate = {
     const hasTok = Boolean(this.getSavedToken());
     if (tokStat) {
       tokStat.textContent = hasTok
-        ? '🔑 พร้อมใช้งานในเซสชันนี้ (เก็บชั่วคราวในหน่วยความจำเท่านั้น ไม่บันทึกลงเครื่อง)'
-        : '⚠️ ยังไม่ได้วางกุญแจสำหรับเซสชันนี้ (ต้องวางใหม่ทุกครั้งที่เปิดหน้าต่างเพื่อความปลอดภัย)';
+        ? '🔑 บันทึกกุญแจไว้ในเครื่องนี้แล้ว (เปิดครั้งหน้าใช้งานได้ทันที)'
+        : '⚠️ ยังไม่ได้ใส่กุญแจควบคุมบนเครื่องนี้ (วางครั้งเดียวระบบจะบันทึกให้อัตโนมัติ)';
       tokStat.className = 'switch-token-stat ' + (hasTok ? 'ok' : 'warn');
     }
     if (tokDelBtn) tokDelBtn.classList.toggle('hidden', !hasTok);
@@ -23303,30 +23402,50 @@ const PrivacyGate = {
     if (ov) ov.classList.add('hidden');
   },
 
-  saveSwitchTokenFromInput() {
+  saveSwitchTokenFromInput(silentAuto = false) {
     const inp = document.getElementById('siteSwitchTokenInput');
-    if (!inp) return;
+    if (!inp) return false;
     const val = inp.value.trim();
     if (!val || val.length < 15) {
-      this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ให้ครบก่อนกดบันทึก', 'err');
-      return;
+      if (!silentAuto) this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ให้ครบก่อนกดบันทึก', 'err');
+      return false;
     }
     this.saveToken(val);
     inp.value = '';
     this.renderSiteSwitchUi();
-    this.setSwitchFeedback('🔑 เตรียมกุญแจสำหรับเซสชันนี้แล้ว (ไม่บันทึกลงเครื่อง) กำลังตรวจการเชื่อมต่อ...', 'ok');
+    this.setSwitchFeedback('🔑 บันทึกกุญแจไว้ในเครื่องนี้เรียบร้อยแล้ว กำลังตรวจการเชื่อมต่อ...', 'ok');
     this.refreshLiveSwitchStatus(false);
+    return true;
+  },
+
+  onSwitchTokenInputAutoSave() {
+    const inp = document.getElementById('siteSwitchTokenInput');
+    if (!inp) return;
+    const val = inp.value.trim();
+    if (val.length >= 28 && /^[A-Za-z0-9_]+$/.test(val)) {
+      this.saveSwitchTokenFromInput(true);
+    }
   },
 
   clearSwitchToken() {
     this.saveToken('');
     this.renderSiteSwitchUi();
-    this.setSwitchFeedback('🗑️ ล้างกุญแจออกจากหน่วยความจำแล้ว', 'info');
+    this.setSwitchFeedback('🗑️ ลบกุญแจที่บันทึกไว้ออกจากเครื่องนี้แล้ว', 'info');
   },
 
   async setRemoteSiteEnabled(nextEnabled) {
     if (this._switchBusy) return;
-    const tok = this.getSavedToken();
+    let tok = this.getSavedToken();
+    if (!tok) {
+      const inp = document.getElementById('siteSwitchTokenInput');
+      const pasted = inp ? inp.value.trim() : '';
+      if (pasted && pasted.length >= 15) {
+        this.saveToken(pasted);
+        if (inp) inp.value = '';
+        this.renderSiteSwitchUi();
+        tok = pasted;
+      }
+    }
     if (!tok) {
       this.setSwitchFeedback('⚠️ กรุณาวางรหัสกุญแจ GitHub ในช่องด้านล่างก่อน (ตั้งค่าครั้งเดียว)', 'err');
       const det = document.getElementById('siteSwitchTokenDetails');
