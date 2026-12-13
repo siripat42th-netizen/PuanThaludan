@@ -98,9 +98,9 @@ function renderGameGuideModal() {
       <div class="hero-filter-row" style="margin:0 0 10px;">
         <button type="button" class="btn sm ${activeGuideCharFilter === 'ALL' ? 'active' : ''}" onclick="filterGuideCharacters('ALL')">ทั้งหมด (${AVATARS.length})</button>
         <button type="button" class="btn sm ${activeGuideCharFilter === 'TROUBLEMAKER' ? 'active' : ''}" onclick="filterGuideCharacters('TROUBLEMAKER')">🌟 ตัวป่วน (${AVATARS.filter(a => a.region === 'TROUBLEMAKER').length})</button>
-        <button type="button" class="btn sm ${activeGuideCharFilter === 'BEAST' ? 'active' : ''}" onclick="filterGuideCharacters('BEAST')">🐾 สัตว์วิเศษ (10)</button>
-        <button type="button" class="btn sm ${activeGuideCharFilter === 'ANIME' ? 'active' : ''}" onclick="filterGuideCharacters('ANIME')">✨ อนิเมะ (50)</button>
-        <button type="button" class="btn sm ${activeGuideCharFilter === 'HERO' ? 'active' : ''}" onclick="filterGuideCharacters('HERO')">🦸 ผู้กล้า (${AVATARS.filter(a => a.region === 'HERO').length})</button>
+        <button type="button" class="btn sm ${activeGuideCharFilter === 'BEAST' ? 'active' : ''}" onclick="filterGuideCharacters('BEAST')">🐾 สัตว์วิเศษ (${AVATARS.filter(a => a.region === 'BEAST').length})</button>
+        <button type="button" class="btn sm ${activeGuideCharFilter === 'ANIME' ? 'active' : ''}" onclick="filterGuideCharacters('ANIME')">🧭 นักผจญภัย (${AVATARS.filter(a => a.region === 'ANIME').length})</button>
+        <button type="button" class="btn sm ${activeGuideCharFilter === 'HERO' ? 'active' : ''}" onclick="filterGuideCharacters('HERO')">🎉 ปาร์ตี้&ไซไฟ (${AVATARS.filter(a => a.region === 'HERO').length})</button>
         <button type="button" class="btn sm ${activeGuideCharFilter === 'BOSS' ? 'active' : ''}" onclick="filterGuideCharacters('BOSS')">👾 สัตว์ประหลาด (4)</button>
       </div>
     `;
@@ -130,7 +130,7 @@ function renderGameGuideModal() {
           <div class="guide-char-info">
             <div class="guide-char-name">${av.emoji} ${escapeHtml(av.label)}</div>
             <div class="guide-char-meta">
-              <span class="guide-tag">${av.region === 'TROUBLEMAKER' ? '🌟 ตัวป่วน' : (av.region === 'BEAST' ? '🐾 สัตว์วิเศษ' : (av.region === 'ANIME' ? '✨ อนิเมะ' : '🦸 ผู้กล้า'))}</span>
+              <span class="guide-tag">${av.region === 'TROUBLEMAKER' ? '🌟 ตัวป่วน' : (av.region === 'BEAST' ? '🐾 สัตว์วิเศษ' : (av.region === 'ANIME' ? '🧭 นักผจญภัย' : '🎉 ปาร์ตี้&ไซไฟ'))}</span>
               <span class="guide-tag" style="border-color:${av.accent};color:${av.accent};">${escapeHtml(av.element || '')} • ${escapeHtml(av.title || '')}</span>
             </div>
             <div class="guide-char-bio">${escapeHtml(av.bio || '')}</div>
@@ -174,7 +174,7 @@ function renderGameGuideModal() {
 
 function buildHeroPreviewHtml(av) {
   if (!av) return '';
-  const regionLabel = av.region === 'TROUBLEMAKER' ? '🌟 แก๊งตัวป่วน (มาสคอต)' : (av.region === 'BEAST' ? '🐾 สัตว์วิเศษ' : (av.region === 'ANIME' ? '✨ อนิเมะนักผจญภัย' : '🦸 ผู้กล้า'));
+  const regionLabel = av.region === 'TROUBLEMAKER' ? '🌟 แก๊งตัวป่วน (มาสคอต)' : (av.region === 'BEAST' ? '🐾 สัตว์วิเศษ' : (av.region === 'ANIME' ? '🧭 นักผจญภัย' : '🎉 ปาร์ตี้&ไซไฟ'));
   return `
     <img class="hero-preview-img" src="${escapeHtml(av.portrait)}" alt="${escapeHtml(av.label)}" />
     <div class="hero-preview-meta">

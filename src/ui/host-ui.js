@@ -802,7 +802,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-let _launcherPickedAvatarId = 110; // Default Oat (นักธนูพนา)
+let _launcherPickedAvatarId = 46; // Default Oat (นักธนูเอลฟ์)
 let _launcherCharFilter = 'TROUBLEMAKER';
 
 function openQuickHostRename() {

@@ -49,7 +49,7 @@
         <div class="topbar astral-topbar tier-primary">
           <div class="brand">
             <button type="button" class="host-card-pill" id="btnHostProfile" onclick="closeHostNavDrawer(); openPartySettingsModal('profile')" title="ตั้งค่าพิธีกรและรายการเกม">
-              <img id="hostPillAvatar" src="assets/mascots/portraits/char_113.png" alt="พิธีกร" />
+              <img id="hostPillAvatar" src="assets/mascots/portraits/char_047.png" alt="พิธีกร" />
               <span id="hostPillName">👑 พิธีกร</span>
             </button>
             <button type="button" class="btn sm cyan" onclick="copyJoinUrl()" title="คัดลอกลิงก์ห้อง">📋 ลิงก์</button>
@@ -475,7 +475,7 @@
           <input id="launcherRoomInput" class="input-box launcher-code-input mmorpg-input" maxlength="6" value="" placeholder="PTD1" autocomplete="off" />
         </div>
         <button type="button" class="btn sm cyan mmorpg-char-toggle" id="btnLauncherPickChar" onclick="toggleLauncherCharDrawer()">
-          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_111.png" alt="" />
+          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_047.png" alt="" />
           <span id="launcherPickedAvatarName">Oat</span>
         </button>
       </div>
@@ -484,10 +484,10 @@
       <div class="mmorpg-char-drawer hidden" id="launcherCharDrawer">
         <div class="hero-filter-row" id="launcherCharFilterRow">
           <button type="button" class="btn sm active" data-lreg="TROUBLEMAKER" onclick="setLauncherCharFilter('TROUBLEMAKER')">🌟 ตัวป่วน (6)</button>
-          <button type="button" class="btn sm" data-lreg="ALL" onclick="setLauncherCharFilter('ALL')">ทั้งหมด (116)</button>
+          <button type="button" class="btn sm" data-lreg="ALL" onclick="setLauncherCharFilter('ALL')">ทั้งหมด (52)</button>
           <button type="button" class="btn sm" data-lreg="BEAST" onclick="setLauncherCharFilter('BEAST')">🐾 สัตว์วิเศษ</button>
-          <button type="button" class="btn sm" data-lreg="ANIME" onclick="setLauncherCharFilter('ANIME')">✨ อนิเมะ</button>
-          <button type="button" class="btn sm" data-lreg="HERO" onclick="setLauncherCharFilter('HERO')">🦸 ผู้กล้า</button>
+          <button type="button" class="btn sm" data-lreg="ANIME" onclick="setLauncherCharFilter('ANIME')">🧭 นักผจญภัย</button>
+          <button type="button" class="btn sm" data-lreg="HERO" onclick="setLauncherCharFilter('HERO')">🎉 ปาร์ตี้&ไซไฟ</button>
         </div>
         <div class="launcher-char-grid" id="launcherCharGrid"></div>
       </div>
@@ -552,7 +552,7 @@
     </div>
 
     <div class="settings-section" id="settingsTabProfile">
-      <h4>👑 ตัวละครพิธีกร (ครบ 116 ตัว: ตัวป่วน 6 + สัตว์วิเศษ 10 + อนิเมะ 50 + ผู้กล้า 50)</h4>
+      <h4>👑 ตัวละครพิธีกร (ครบ 52 ตัว: ตัวป่วน 6 เผ่าพันธุ์ + สำรองปลอดลิขสิทธิ์ 46 ตัว)</h4>
       <div class="settings-inline-row">
         <label class="chk-label">
           <input type="checkbox" id="chkHostParticipate" checked onchange="applyHostPlayerSettings()" />
@@ -561,11 +561,11 @@
         <input class="input-box input-compact" id="hostNameInput" maxlength="10" value="พิธีกร" oninput="applyHostPlayerSettings()" placeholder="ชื่อพิธีกร..." />
       </div>
       <div class="hero-filter-row" id="hostHeroFilterRow">
-        <button type="button" class="btn sm active" data-region="ALL" onclick="setHostHeroFilter('ALL')">ทั้งหมด (116)</button>
+        <button type="button" class="btn sm active" data-region="ALL" onclick="setHostHeroFilter('ALL')">ทั้งหมด (52)</button>
         <button type="button" class="btn sm" data-region="TROUBLEMAKER" onclick="setHostHeroFilter('TROUBLEMAKER')">🌟 ตัวป่วน (6)</button>
-        <button type="button" class="btn sm" data-region="BEAST" onclick="setHostHeroFilter('BEAST')">🐾 สัตว์วิเศษ (10)</button>
-        <button type="button" class="btn sm" data-region="ANIME" onclick="setHostHeroFilter('ANIME')">✨ อนิเมะ (50)</button>
-        <button type="button" class="btn sm" data-region="HERO" onclick="setHostHeroFilter('HERO')">🦸 ผู้กล้า (50)</button>
+        <button type="button" class="btn sm" data-region="BEAST" onclick="setHostHeroFilter('BEAST')">🐾 สัตว์วิเศษ (12)</button>
+        <button type="button" class="btn sm" data-region="ANIME" onclick="setHostHeroFilter('ANIME')">🧭 นักผจญภัย (12)</button>
+        <button type="button" class="btn sm" data-region="HERO" onclick="setHostHeroFilter('HERO')">🎉 ปาร์ตี้&ไซไฟ (22)</button>
       </div>
       <input class="input-box hero-search-input" id="hostHeroSearchInput" type="search" maxlength="24" placeholder="🔍 ค้นหาชื่อตัวละคร หรืออาชีพ..." oninput="renderHostHeroPicker()" />
       <div class="host-hero-picker" id="hostHeroPicker"></div>

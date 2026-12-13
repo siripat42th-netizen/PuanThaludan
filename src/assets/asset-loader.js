@@ -85,7 +85,7 @@ const AssetLoader = {
 };
 
 const MascotRegistry = {
-  mode: 'custom_116_roster',
+  mode: 'custom_52_copyright_free_roster',
   totalCharacters: AVATARS.length,
   getByAvatarId(avatarId) {
     const idx = normalizeAvatarId(avatarId);

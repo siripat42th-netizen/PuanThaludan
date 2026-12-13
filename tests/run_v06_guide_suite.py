@@ -21,7 +21,7 @@ check('V06-GUIDE-02', 'Guide entry buttons on both Host topbar and Mobile screen
 
 # 3. All 18 heroes have rich bio, title, element, signature in both JS & manifests
 mf = json.load(open(os.path.join(ROOT, 'assets/mascots/manifest.json'), 'r', encoding='utf-8'))
-all_18_bio = len(mf.get('mascots', [])) >= 110 and all(m.get('titleTh') and m.get('bioTh') and m.get('signatureTh') for m in mf['mascots'])
+all_18_bio = len(mf.get('mascots', [])) == 52 and all(m.get('titleTh') and m.get('bioTh') and m.get('signatureTh') for m in mf['mascots'])
 check('V06-CHAR-01', 'All 110 characters have complete title, bio & signature in manifest and runtime',
       all_18_bio and 'buildHeroPreviewHtml' in DIST and 'id="hostHeroInfoCard"' in DIST and 'id="mHeroInfoCard"' in DIST)
 

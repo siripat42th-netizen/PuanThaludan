@@ -22,7 +22,7 @@ check('V07-ROSTER-01', 'All 18 legacy hero sprites/portraits deleted & zero lega
 check('V07-ROSTER-02', '110 new characters wired with category filters (BEAST/ANIME/HERO), lazy loading & model scale',
       all(k in DIST for k in [
           'data-region="BEAST"', 'data-region="ANIME"', 'data-region="HERO"',
-          'ensureCharacterLoaded', 'MascotRegistry.getScale', 'loading="lazy"', 'char_110.png'
+          'ensureCharacterLoaded', 'MascotRegistry.getScale', 'loading="lazy"', 'char_052.png'
       ]))
 
 # 3. Human-like bot personas & gimmicks across all modes

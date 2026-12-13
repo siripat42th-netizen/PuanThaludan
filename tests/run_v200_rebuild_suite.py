@@ -30,7 +30,7 @@ for m in mf.get('mascots', []):
     r = m.get('region', '')
     counts[r] = counts.get(r, 0) + 1
 check('V200-MASCOT-01', '6 Troublemakers separated into TROUBLEMAKER (6) + BEAST (10) + ANIME (50) + HERO (50) = 116 + Interactive Start Scene',
-      counts == {'TROUBLEMAKER': 6, 'BEAST': 10, 'ANIME': 50, 'HERO': 50}
+      counts == {'TROUBLEMAKER': 6, 'BEAST': 12, 'ANIME': 12, 'HERO': 22}
       and 'data-region="TROUBLEMAKER"' in BODY
       and 'data-region="TROUBLEMAKER"' in MOB
       and 'id="launcherMascotStage"' in BODY

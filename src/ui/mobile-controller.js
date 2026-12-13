@@ -52,7 +52,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       : ((savedSession && savedSession.name) ? String(savedSession.name).slice(0, 10) : (isEmbedded ? 'คุณทดสอบ' : '')),
     avatarId: (window._ptdLauncherPrefill && Number.isFinite(Number(window._ptdLauncherPrefill.avatarId)))
       ? normalizeAvatarId(window._ptdLauncherPrefill.avatarId)
-      : ((savedSession && Number.isFinite(Number(savedSession.avatarId))) ? normalizeAvatarId(savedSession.avatarId) : 112),
+      : ((savedSession && Number.isFinite(Number(savedSession.avatarId))) ? normalizeAvatarId(savedSession.avatarId) : 48),
     heroFilter: 'ALL',
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
@@ -455,8 +455,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <button type="button" class="btn sm active" data-region="ALL">ทั้งหมด (${AVATARS.length})</button>
           <button type="button" class="btn sm" data-region="TROUBLEMAKER">🌟 ตัวป่วน (6)</button>
           <button type="button" class="btn sm" data-region="BEAST">🐾 สัตว์วิเศษ</button>
-          <button type="button" class="btn sm" data-region="ANIME">✨ อนิเมะ</button>
-          <button type="button" class="btn sm" data-region="HERO">🦸 ผู้กล้า</button>
+          <button type="button" class="btn sm" data-region="ANIME">🧭 นักผจญภัย</button>
+          <button type="button" class="btn sm" data-region="HERO">🎉 ปาร์ตี้&ไซไฟ</button>
         </div>
         <input class="input-box hero-search-input" id="mHeroSearchInput" type="search" maxlength="24" placeholder="🔍 ค้นหาชื่อตัวละคร..." />
         <div class="avatar-grid hero-grid m-hero-scroll" id="mAvatarGrid"></div>
@@ -520,8 +520,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
               <button type="button" class="btn sm active" data-lpreg="TROUBLEMAKER">🌟 ตัวป่วน</button>
               <button type="button" class="btn sm" data-lpreg="ALL">ทั้งหมด</button>
               <button type="button" class="btn sm" data-lpreg="BEAST">🐾 สัตว์</button>
-              <button type="button" class="btn sm" data-lpreg="ANIME">✨ อนิเมะ</button>
-              <button type="button" class="btn sm" data-lpreg="HERO">🦸 ผู้กล้า</button>
+              <button type="button" class="btn sm" data-lpreg="ANIME">🧭 ผจญภัย</button>
+              <button type="button" class="btn sm" data-lpreg="HERO">🎉 ปาร์ตี้</button>
             </div>
             <div class="m-lobby-avatar-grid" id="mLobbyAvatarGrid"></div>
           </div>
@@ -2093,7 +2093,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function spawnLivingLoungeBots(countNeeded = 8) {
-    const mascotPool = [110, 111, 112, 113, 114, 115, 0, 1, 2, 15, 22, 34];
+    const mascotPool = [46, 47, 48, 49, 50, 51, 0, 1, 2, 12, 24, 36];
     const startIdx = HOST.players.size;
     for (let i = 0; i < countNeeded; i++) {
       const idx = startIdx + i;

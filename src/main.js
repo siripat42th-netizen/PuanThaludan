@@ -52,13 +52,15 @@ function initHost() {
   if (!didRecover || !HOST.roomCode) {
     HOST.roomCode = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
   }
-  // v2.5.0: One-time default migration so Host starts with Oat (avatarId 110) instead of Little Dragon (0)
+  // v2.5.2: Default migration & safe range clamp so Host starts with Oat (avatarId 46)
   try {
-    if (!localStorage.getItem('ptd_host_oat_default_v25')) {
-      if (!window._ptdHostLauncherPick && HOST.hostProfile.avatarId === 0) {
-        HOST.hostProfile.avatarId = 110;
+    if (!localStorage.getItem('ptd_host_oat_default_v252')) {
+      if (!window._ptdHostLauncherPick && (HOST.hostProfile.avatarId === 0 || HOST.hostProfile.avatarId >= AVATARS.length)) {
+        HOST.hostProfile.avatarId = 46;
       }
-      localStorage.setItem('ptd_host_oat_default_v25', '1');
+      localStorage.setItem('ptd_host_oat_default_v252', '1');
+    } else if (HOST.hostProfile.avatarId < 0 || HOST.hostProfile.avatarId >= AVATARS.length) {
+      HOST.hostProfile.avatarId = 46;
     }
   } catch (e) {}
 

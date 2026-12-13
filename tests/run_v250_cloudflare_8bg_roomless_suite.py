@@ -72,7 +72,7 @@ check('V250-DASH-01', 'Dash defaults to all 8 stages (all8) in menu & party mode
 
 # 7. Host default character = Oat (avatarId 110 / char_111)
 check('V250-OAT-01', 'Host default character set to Oat (avatarId 110 / char_111)',
-      'avatarId: 110' in STATE and 'let _launcherPickedAvatarId = 110;' in HUI and 'char_111.png' in BODY)
+      'avatarId: 46' in STATE and 'let _launcherPickedAvatarId = 46;' in HUI and 'char_047.png' in BODY)
 
 # 8. Mobile orientation lock chain + dismissible portrait rotate hint
 check('V250-ORIENT-01', 'Fullscreen->landscape lock chained cleanly + dismissible portrait rotate hint wired',

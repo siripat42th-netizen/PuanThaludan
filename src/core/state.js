@@ -34,7 +34,7 @@ const HOST = {
   hostProfile: {
     participating: true,
     name: 'พิธีกร',
-    avatarId: 110
+    avatarId: 46
   },
   dance: {
     active: false, round: 0, totalRounds: 8, phase: 'idle',

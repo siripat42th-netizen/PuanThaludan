@@ -24,10 +24,10 @@ check('V225-FACE-01', 'renderer.js normalizes facing using av.mascotId (fixes ch
       'LEFT_FACING_AVATAR_IDS.has(mascotKey)' in REND
       and 'av.mascotId' in REND
       and 'LEFT_FACING_AVATAR_IDS.has(av.id)' not in REND
-      and "'char_005'" in REND
+      and "'char_002'" in REND
       and "'char_006'" in REND
-      and "'char_010'" in REND
-      and "'char_111'" in REND)
+      and "'char_004'" in REND
+      and "'char_047'" in REND)
 
 # 2. All 12 distinct CC0 BGM tracks exist, valid PCM, >=5s, loud RMS >= 0.18
 expected_12 = [

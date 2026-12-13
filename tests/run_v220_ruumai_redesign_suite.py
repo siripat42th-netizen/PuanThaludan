@@ -44,9 +44,9 @@ check('V220-MODES-01', 'Relic Rush & Fair Judgment retired from active mode tabs
       and "key: 'fair_judgment'" not in PD[PD.find('playlist:'):PD.find('isActive()')])
 
 # 3. 6 Repaired Troublemakers with exact nicknames (Oat, Mai, Praew, Ryu, Milk, Tee) + zero EXIF
-nicks_ok = all(n in CONST for n in ['"Oat (นักธนูพนา)"', '"Mai (จอมเวทม่วง)"', '"Praew (อัศวินโล่ดาว)"', '"Ryu (จอมเวทเงา)"', '"Milk (นักบวชแสง)"', '"Tee (อัศวินเพลิง)"'])
+nicks_ok = all(n in CONST for n in ['"Oat (นักธนูเอลฟ์)"', '"Mai (จิ้งจอกดารา)"', '"Praew (วิหคสวรรค์)"', '"Ryu (ปีศาจจิ๋วสายคูล)"', '"Milk (ภูตแสงสวรรค์)"', '"Tee (สายเลือดมังกร)"'])
 sprites_ok = True
-for idx in range(111, 117):
+for idx in range(47, 53):
     p = os.path.join(ROOT, f'assets/mascots/char_{idx:03d}.png')
     with Image.open(p) as im:
         if im.size != (200, 224) or im.mode != 'RGBA' or (im.getexif() and len(im.getexif()) > 0):

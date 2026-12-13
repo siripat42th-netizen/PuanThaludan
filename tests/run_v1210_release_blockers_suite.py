@@ -53,7 +53,7 @@ check('V1210-REL-04', 'Reusable CI test gate wired to Pages & APK workflows (no 
       and 'ANDROID_KEYSTORE_BASE64' in APK_YML)
 
 heroes_ok = True
-for idx in range(111, 117):
+for idx in range(47, 53):
     bp = os.path.join(ROOT, f'assets/mascots/char_{idx:03d}.png')
     pp = os.path.join(ROOT, f'assets/mascots/portraits/char_{idx:03d}.png')
     if not (os.path.isfile(bp) and os.path.isfile(pp)):
@@ -67,7 +67,7 @@ mf = json.load(open(os.path.join(ROOT, 'assets/mascots/manifest.json'), encoding
 hero_cnt = sum(1 for m in mf.get('mascots', []) if m.get('region') == 'HERO')
 tm_cnt = sum(1 for m in mf.get('mascots', []) if m.get('region') == 'TROUBLEMAKER')
 check('V1210-HERO-01', 'All 6 new HERO characters (char_111..char_116) valid RGBA (200x224 & 128x128), zero EXIF & registered (total 116: TROUBLEMAKER 6 + BEAST 10 + ANIME 50 + HERO 50)',
-      heroes_ok and len(mf.get('mascots', [])) == 116 and hero_cnt == 50 and tm_cnt == 6 and 'char_116.png' in DIST,
+      heroes_ok and len(mf.get('mascots', [])) == 52 and hero_cnt == 22 and tm_cnt == 6 and 'char_052.png' in DIST,
       f"total={len(mf.get('mascots', []))}, HERO={hero_cnt}")
 
 # 6. GitHub Actions YAML safety: never reference `secrets.` inside step/job `if:` expressions

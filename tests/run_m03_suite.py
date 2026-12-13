@@ -102,8 +102,8 @@ check('M01-GAME-02', 'All 8 Dash stages & multi-stage queue preserved', all(f"id
 check('M01-GAME-03', 'All 4 Aeiou monster variants preserved', all(f"{m}: {{" in js_code for m in ['cat', 'octopus', 'dragon', 'ghost']))
 
 # --- Month 02 Full Art Pack Gates ---
-char_bodies = [f'assets/mascots/char_{i:03d}.png' for i in range(1, 111)]
-char_ports = [f'assets/mascots/portraits/char_{i:03d}.png' for i in range(1, 111)]
+char_bodies = [f'assets/mascots/char_{i:03d}.png' for i in range(1, 53)]
+char_ports = [f'assets/mascots/portraits/char_{i:03d}.png' for i in range(1, 53)]
 monsters = [f'assets/monsters/monster_{m}.png' for m in ['cat', 'octopus', 'dragon', 'ghost']]
 bgs = [
     'assets/backgrounds/stage_dance_arena.jpg',
@@ -113,8 +113,8 @@ bgs = [
     'assets/backgrounds/dash_stage_3_ice.jpg',
     'assets/backgrounds/dash_stage_4_volcano.jpg',
 ]
-check('M02-ART-01', 'All 110 custom full-body character PNGs present', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 4000 for f in char_bodies))
-check('M02-ART-02', 'All 110 custom character portrait PNGs present', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 3000 for f in char_ports))
+check('M02-ART-01', 'All 52 custom full-body character PNGs present', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 4000 for f in char_bodies))
+check('M02-ART-02', 'All 52 custom character portrait PNGs present', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 3000 for f in char_ports))
 check('M02-ART-03', 'All 4 Aeiou Boss Monster transparent PNGs present', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 20000 for f in monsters))
 check('M02-ART-04', 'All 6 HD scene backgrounds present (Stage/Dance, Aeiou, Dash 1-4)', all(os.path.isfile(os.path.join(ROOT, f)) and os.path.getsize(os.path.join(ROOT, f)) > 50000 for f in bgs))
 

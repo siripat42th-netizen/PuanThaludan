@@ -14,7 +14,7 @@ def check(tid, desc, cond, detail=''):
 
 bodies_ok = True
 ports_ok = True
-for i in range(1, 111):
+for i in range(1, 53):
     bp = os.path.join(ROOT, f'assets/mascots/char_{i:03d}.png')
     pp = os.path.join(ROOT, f'assets/mascots/portraits/char_{i:03d}.png')
     if not os.path.isfile(bp): bodies_ok = False; break
@@ -29,10 +29,10 @@ check('V04-HERO-02', 'All 110 custom portrait RGBA PNGs (128x128) present', port
 
 manifest = json.load(open(os.path.join(ROOT, 'assets/mascots/manifest.json'), 'r', encoding='utf-8'))
 check('V04-HERO-03', 'Manifest registers all 110 characters (10 BEAST + 50 ANIME + 50 HERO)',
-      len(manifest.get('mascots', [])) >= 110
-      and sum(1 for m in manifest['mascots'] if m.get('region') == 'BEAST') == 10
-      and sum(1 for m in manifest['mascots'] if m.get('region') == 'ANIME') == 50
-      and sum(1 for m in manifest['mascots'] if m.get('region') == 'HERO') >= 50,
+      len(manifest.get('mascots', [])) == 52
+      and sum(1 for m in manifest['mascots'] if m.get('region') == 'BEAST') == 12
+      and sum(1 for m in manifest['mascots'] if m.get('region') == 'ANIME') == 12
+      and sum(1 for m in manifest['mascots'] if m.get('region') == 'HERO') == 22,
       f"total={len(manifest.get('mascots', []))}")
 
 check('V04-BOT-01', 'Bot difficulty catalog (easy/medium/hard) & controls present',
