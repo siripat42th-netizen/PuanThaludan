@@ -84,6 +84,8 @@ function startNextAeiouBoss(isPractice = false) {
   const mk = a.bossQueue[a.bossQueueIdx] || 'cat';
   a.monsterKey = mk;
   a.totalTime = (isPractice || HOST.practiceRound) ? 25 : (a.bossQueue.length > 1 ? 35 : 45);
+  a.elapsed = 0;
+  a.enraged = false;
   a.finishOrder = [];
   a.beamX = 0.74; a.beamDir = -1;
   a.beam2X = 0.20; a.beam2Dir = 1;
@@ -98,7 +100,8 @@ function setAeiouPhase(phase) {
   const a = HOST.aeiou;
   const mk = a.monsterKey || 'cat';
   const m = MONSTERS[mk] || MONSTERS.cat;
-  const catFrenzy = (mk === 'cat' && a.totalTime <= 15);
+  const isEnraged = Boolean(a.enraged || (a.elapsed || 0) >= 8);
+  const catFrenzy = (mk === 'cat' && isEnraged);
   const qTag = (a.bossQueue && a.bossQueue.length > 1) ? ` [${a.bossQueueIdx + 1}/${a.bossQueue.length}]` : '';
   a.phase = phase;
   const banner = document.getElementById('aeiouBanner');
@@ -106,19 +109,19 @@ function setAeiouPhase(phase) {
 
   if (phase === 'green') {
     if (catFrenzy) a.phaseTimer = 1.0 + Math.random() * 1.1;
-    else if (mk === 'ghost') a.phaseTimer = 1.3 + Math.random() * 2.2;
-    else if (mk === 'owl') a.phaseTimer = Math.random() < 0.5 ? (1.0 + Math.random() * 0.7) : (2.6 + Math.random() * 1.4);
-    else a.phaseTimer = 2.1 + Math.random() * 1.9;
-    a.windGust = (mk === 'ghost' && Math.random() < 0.55);
+    else if (mk === 'ghost') a.phaseTimer = (isEnraged ? 1.0 : 1.3) + Math.random() * (isEnraged ? 1.6 : 2.2);
+    else if (mk === 'owl') a.phaseTimer = Math.random() < 0.5 ? (0.9 + Math.random() * 0.6) : ((isEnraged ? 2.0 : 2.6) + Math.random() * 1.2);
+    else a.phaseTimer = (isEnraged ? 1.55 : 2.1) + Math.random() * (isEnraged ? 1.35 : 1.9);
+    a.windGust = (mk === 'ghost' && Math.random() < (isEnraged ? 0.72 : 0.55));
     banner.classList.add('aeiou-green');
-    const windTag = a.windGust ? ' (ลมเย็นต้าน!)' : (catFrenzy ? ' (แมวคลั่ง!)' : '');
+    const windTag = a.windGust ? ' (ลมเย็นต้าน!)' : (isEnraged ? ' (🔥 โหมดคลั่ง!)' : '');
     document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${qTag}${windTag}`;
   } else if (phase === 'warn') {
     a.windGust = false;
     if (catFrenzy) a.phaseTimer = 0.55;
-    else if (mk === 'ghost' || mk === 'owl') a.phaseTimer = 0.45;
+    else if (mk === 'ghost' || mk === 'owl') a.phaseTimer = isEnraged ? 0.38 : 0.45;
     else if (mk === 'cat') a.phaseTimer = 0.80;
-    else a.phaseTimer = 0.90;
+    else a.phaseTimer = isEnraged ? 0.68 : 0.90;
     banner.classList.add('aeiou-warn');
     const warnMap = {
       cat: catFrenzy ? '🟡 แมวคลั่งคำราม!! ระวัง!' : '🟡 เมี้ยวขู่!! แมวกำลังจะหัน!',
@@ -131,7 +134,7 @@ function setAeiouPhase(phase) {
       cyclops: '🟡 ยักษ์ตาเดียวเงื้อกระบอง!'
     };
     document.getElementById('aeiouBannerTitle').textContent = (warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!') + qTag;
-    if (mk === 'cat' || mk === 'cyclops') Sound.playGrowl(); else Sound.playWarn();
+    if (typeof Sound.playBossSfx === 'function') Sound.playBossSfx(mk); else Sound.playWarn();
   } else if (phase === 'fake') {
     a.phaseTimer = 0.85;
     banner.classList.add('aeiou-green');
@@ -209,6 +212,14 @@ function updateAeiou(dt) {
 
   const prevT = a.totalTime;
   a.totalTime -= dt; a.phaseTimer -= dt;
+  a.elapsed = (a.elapsed || 0) + dt;
+  if (!a.enraged && a.elapsed >= 8) {
+    a.enraged = true;
+    a.shockTimer = 0.55;
+    if (typeof Sound.playBossSfx === 'function') Sound.playBossSfx(a.monsterKey || 'cat');
+    else Sound.playGrowl();
+    if (typeof addPopup === 'function') addPopup(0.76, 0.28, '🔥 บอสเข้าสู่โหมดคลั่ง!!', '#ff3b5c');
+  }
   if (a.shockTimer > 0) a.shockTimer = Math.max(0, a.shockTimer - dt);
   if (prevT > 12 && a.totalTime <= 12) MusicEngine.syncForHost();
   if (a.phaseTimer <= 0) {
@@ -220,7 +231,7 @@ function updateAeiou(dt) {
   }
 
   if ((a.monsterKey === 'octopus' || a.monsterKey === 'robot') && a.phase === 'red') {
-    const spd = a.monsterKey === 'robot' ? 0.38 : 0.42;
+    const spd = (a.monsterKey === 'robot' ? 0.38 : 0.42) * (a.enraged ? 1.25 : 1.0);
     a.beamX += a.beamDir * spd * dt;
     if (a.beamX < 0.12) { a.beamX = 0.12; a.beamDir = 1; }
     if (a.beamX > 0.74) { a.beamX = 0.74; a.beamDir = -1; }
@@ -346,7 +357,7 @@ function finishAeiouGame() {
   document.getElementById('aeiouBanner').classList.add('hidden');
   if (wasPractice) PracticeMode.end({ completed: true, gameName: 'เออีไอโอยู' });
   MusicEngine.syncForHost();
-  Sound.playWin(); broadcastHostState();
+  Sound.playWin(); if (typeof Sound.playCrowdCheer === 'function') Sound.playCrowdCheer(); broadcastHostState();
   if (wasPractice) return;
   if (PartyDirector.isActive()) {
     PartyDirector.onMinigameCompleted('aeiou');

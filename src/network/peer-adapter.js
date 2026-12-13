@@ -1064,6 +1064,7 @@ function buildLiveFramePayload() {
       bossQueueLen: (a.bossQueue && a.bossQueue.length) ? a.bossQueue.length : 1,
       beamX: q3(a.beamX), beam2X: q3(a.beam2X || 0.25),
       windGust: Boolean(a.windGust), shock: (a.shockTimer || 0) > 0 ? 1 : 0,
+      enraged: Boolean(a.enraged),
       hazards: (a.hazards || []).map(hz => [q3(hz.x), q3(hz.y), q3(hz.r), hz.kind === 'frost' ? 1 : 0]),
       totalTime: Math.max(0, Math.ceil(a.totalTime))
     };

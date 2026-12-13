@@ -150,7 +150,21 @@ const Sound = {
   playGrowl() { this.tone(110, 0.26, 'sawtooth', 0.15); this.tone(82, 0.28, 'sawtooth', 0.15, 0.09); },
   playBlast() { this.tone(420, 0.11, 'sawtooth', 0.14); this.tone(180, 0.22, 'sawtooth', 0.13, 0.07); this.tone(90, 0.28, 'triangle', 0.13, 0.16); },
   playFall() { this.tone(440, 0.12, 'sine', 0.12); this.tone(260, 0.15, 'sine', 0.12, 0.09); this.tone(130, 0.2, 'triangle', 0.12, 0.18); },
-  playWin() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.2, 'triangle', 0.15, i * 0.1)); }
+  playWin() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.2, 'triangle', 0.15, i * 0.1)); },
+  playCrowdCheer() {
+    [523, 659, 784, 988, 1046].forEach((f, i) => this.tone(f, 0.16, 'triangle', 0.09, i * 0.045));
+    [659, 880, 1175].forEach((f, i) => this.tone(f, 0.22, 'sine', 0.07, 0.16 + i * 0.05));
+  },
+  playBossSfx(mk) {
+    if (mk === 'dragon') { this.tone(95, 0.32, 'sawtooth', 0.16); this.tone(68, 0.35, 'sawtooth', 0.14, 0.08); }
+    else if (mk === 'cat') { this.tone(620, 0.10, 'sawtooth', 0.12); this.tone(420, 0.18, 'sawtooth', 0.12, 0.09); }
+    else if (mk === 'owl') { this.tone(540, 0.12, 'sine', 0.14); this.tone(380, 0.16, 'sine', 0.13, 0.12); }
+    else if (mk === 'ghost') { this.tone(740, 0.18, 'sine', 0.10); this.tone(520, 0.22, 'sine', 0.10, 0.11); }
+    else if (mk === 'witch') { this.tone(880, 0.10, 'triangle', 0.11); this.tone(1175, 0.14, 'triangle', 0.10, 0.08); }
+    else if (mk === 'robot') { this.tone(920, 0.07, 'square', 0.09); this.tone(640, 0.09, 'square', 0.09, 0.07); }
+    else if (mk === 'octopus') { this.tone(240, 0.14, 'sine', 0.14); this.tone(180, 0.18, 'triangle', 0.13, 0.09); }
+    else { this.tone(110, 0.26, 'sawtooth', 0.15); this.tone(82, 0.28, 'sawtooth', 0.15, 0.09); }
+  }
 };
 
 // Bundled 100% Original CC0 Royalty-Free Music Tracks for Every Stage (gapless 8-bar loops)

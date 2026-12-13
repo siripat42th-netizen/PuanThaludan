@@ -101,7 +101,7 @@ function drawScene() {
 }
 
 const LEFT_FACING_AVATAR_IDS = new Set([
-  'char_002', 'char_004', 'char_006', 'char_007', 'char_015', 'char_020', 'char_024', 'char_025', 'char_037', 'char_043', 'char_047', 'char_048', 'char_052'
+  'char_001', 'char_002', 'char_003', 'char_004', 'char_006', 'char_007', 'char_010', 'char_015', 'char_020', 'char_024', 'char_025', 'char_033', 'char_035', 'char_037', 'char_038', 'char_040', 'char_043', 'char_046', 'char_047', 'char_048', 'char_051', 'char_052'
 ]);
 
 function computePlayfieldViewport(w, h, mode) {
@@ -160,6 +160,19 @@ function drawFullBleedBackdropTo(c, w, h, world, mode, t) {
       drawCoverImageTo(c, bg, 0, 0, w, h, 1);
       c.fillStyle = sid === 3 ? 'rgba(12, 34, 62, 0.14)' : 'rgba(8, 12, 26, 0.18)';
       c.fillRect(0, 0, w, h);
+      // Lightweight multi-layer parallax drift (distant atmospheric bands)
+      if (!(typeof HOST !== 'undefined' && HOST.reducedMotion)) {
+        c.save();
+        const drift = (t * 0.04) % 1;
+        c.fillStyle = sid === 4 ? 'rgba(251, 146, 60, 0.06)' : (sid === 8 ? 'rgba(129, 140, 248, 0.07)' : 'rgba(255, 255, 255, 0.045)');
+        for (let k = 0; k < 3; k++) {
+          const px = ((k * 0.42 - drift + 1) % 1.26 - 0.13) * w;
+          c.beginPath();
+          c.ellipse(px, h * (0.16 + k * 0.07), w * 0.18, h * 0.045, 0, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
     } else {
       const g = c.createLinearGradient(0, 0, 0, h);
       if (sid === 1) { g.addColorStop(0, '#1e293b'); g.addColorStop(0.25, '#0f172a'); g.addColorStop(1, '#082f49'); }
@@ -913,9 +926,21 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
   rad.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = rad; c.beginPath(); c.arc(0, 0, auraR, 0, Math.PI * 2); c.fill();
 
-  // Breathing & lunge-forward scale polish
-  const breathY = HOST.reducedMotion ? 1 : (1 + Math.sin(t * (watching ? 12 : 2.8)) * (watching ? 0.045 : 0.025));
-  const lungeScale = watching ? 1.06 : (warning ? 1.03 : 1.0);
+  // Phase 2 Enrage Form starts after 8 seconds elapsed
+  const isPhase2 = Boolean(a.active && (a.enraged || (a.elapsed || 0) >= 8));
+  const breathSpeed = watching ? (isPhase2 ? 16 : 12) : (isPhase2 ? 5.2 : 2.8);
+  const breathY = HOST.reducedMotion ? 1 : (1 + Math.sin(t * breathSpeed) * (watching ? 0.05 : (isPhase2 ? 0.04 : 0.025)));
+  const lungeScale = (watching ? 1.06 : (warning ? 1.03 : 1.0)) * (isPhase2 ? 1.06 : 1.0);
+
+  if (isPhase2 && !HOST.reducedMotion) {
+    const ep = 0.28 + Math.abs(Math.sin(t * 7.5)) * 0.25;
+    const eg = c.createRadialGradient(0, 0, sz * 0.22, 0, 0, sz * 0.72);
+    eg.addColorStop(0, `rgba(255, 59, 92, ${ep.toFixed(2)})`);
+    eg.addColorStop(0.6, `rgba(249, 115, 22, ${(ep * 0.6).toFixed(2)})`);
+    eg.addColorStop(1, 'rgba(249, 115, 22, 0)');
+    c.fillStyle = eg;
+    c.beginPath(); c.arc(0, 0, sz * 0.72, 0, Math.PI * 2); c.fill();
+  }
 
   // Subtle warning charge ring before turning
   if (warning && !HOST.reducedMotion) {
@@ -949,7 +974,7 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
   c.strokeStyle = 'rgba(0,0,0,0.92)'; c.lineWidth = isMobile ? 3 : 4;
   c.strokeText(m.name, 0, nameY);
   c.fillStyle = watching ? '#fecdd3' : '#ffffff';
-  c.fillText(m.name, 0, nameY);
+  c.fillText(isPhase2 ? ('🔥 ' + m.name + ' (คลั่ง!)') : m.name, 0, nameY);
   c.restore();
 }
 
@@ -1148,6 +1173,30 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
         c.ellipse(0, 12 * scale, (22 + rp * 20) * scale, (8 + rp * 8) * scale, 0, 0, Math.PI * 2);
         c.stroke();
       }
+      // 6 Troublemaker Racial Signature Trails (Oat/Mai/Praew/Ryu/Milk/Tee)
+      const mkId = (av && av.mascotId) ? av.mascotId : '';
+      if ((isMoving || p.pose === 'cheer' || mode === 'dance') && mkId >= 'char_047' && mkId <= 'char_052') {
+        const raceCols = {
+          char_047: 'rgba(74, 222, 128, 0.78)',  // Oat: emerald elf leaves
+          char_048: 'rgba(192, 132, 252, 0.80)', // Mai: star-fox arcane sparkles
+          char_049: 'rgba(224, 242, 254, 0.85)', // Praew: celestial feathers
+          char_050: 'rgba(168, 85, 247, 0.80)',  // Ryu: shadow demon wisps
+          char_051: 'rgba(254, 240, 138, 0.85)', // Milk: golden light motes
+          char_052: 'rgba(251, 146, 60, 0.85)'   // Tee: dragon fire embers
+        };
+        const rc = raceCols[mkId];
+        for (let k = 0; k < 2; k++) {
+          const rp = ((t * 3.8 + k * 0.5) % 1);
+          const rx = Math.sin(t * 6 + k * 3.1) * 18 * scale;
+          const ry = (-6 - rp * 34) * scale;
+          c.fillStyle = rc;
+          c.globalAlpha = (1 - rp) * 0.85;
+          c.beginPath();
+          c.arc(rx, ry, (2.6 + (1 - rp) * 2.2) * scale, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.globalAlpha = 1;
+      }
       // Subtle golden leader shimmer ring
       if (leaderId && p.id === leaderId && mode !== 'stage') {
         const lp = 1 + Math.sin(t * 6) * 0.08;
@@ -1162,6 +1211,16 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
 
   c.translate(0, -jumpPx - walkBob);
   c.scale(fallShrink, fallShrink);
+
+  // Dynamic squash-and-stretch for lively character motion
+  if (!lowFx && !(typeof HOST !== 'undefined' && HOST.reducedMotion) && p.alive && (p.fallingTimer || 0) <= 0) {
+    if ((p.jumpZ || 0) > 0.04) {
+      c.scale(0.92, 1.09);
+    } else if (isMoving) {
+      const sq = Math.sin(animPh * 2) * 0.05;
+      c.scale(1 + sq, 1 - sq);
+    }
+  }
 
   if (!p.alive || (p.fallingTimer || 0) > 0) c.rotate(p.flyAngle || 0);
   else if (p.pose === 'fall' || (p.stunTimer || 0) > 0) c.rotate(Math.PI * 0.42);

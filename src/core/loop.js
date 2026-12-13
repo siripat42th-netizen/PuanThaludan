@@ -66,7 +66,16 @@ function hostStep(dt, isBackground = false) {
   if (typeof Diagnostics !== 'undefined') Diagnostics.recordFrame(dt);
   if (!isBackground) HostInputAdapter.pollGamepad();
   if (PartyDirector.paused) {
-    if (!isBackground && !HOST.isLocalLounge) drawScene();
+    if (!isBackground && !HOST.isLocalLounge)   // v2.5.4: Automatic 10s climax BGM tempo boost across Dash, AEIOU & Trivia
+  if (typeof BGM !== 'undefined' && BGM.currentTrack && typeof BGM.setTrack === 'function') {
+    const isUrgent = (HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'running' && HOST.dash.timer > 0 && HOST.dash.timer <= 10)
+      || (HOST.mode === 'aeiou' && HOST.aeiou.active && HOST.aeiou.totalTime > 0 && HOST.aeiou.totalTime <= 10)
+      || (HOST.mode === 'trivia' && HOST.trivia.active && HOST.trivia.phase === 'question' && HOST.trivia.timer > 0 && HOST.trivia.timer <= 4);
+    if (Boolean(BGM.climaxMode) !== isUrgent) {
+      BGM.setTrack(BGM.currentTrack, isUrgent);
+    }
+  }
+  drawScene();
     broadcastLiveFrameTick(dt);
     return;
   }

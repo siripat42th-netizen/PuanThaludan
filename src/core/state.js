@@ -45,7 +45,7 @@ const HOST = {
   aeiou: {
     active: false, monsterKey: 'cat', phase: 'idle', phaseTimer: 0,
     bossQueue: ['cat'], bossQueueIdx: 0, interTimer: 0,
-    totalTime: 45, redStartedAt: 0, graceMs: 380,
+    totalTime: 45, elapsed: 0, enraged: false, redStartedAt: 0, graceMs: 380,
     beamX: 0.5, beamDir: -1, beam2X: 0.25, beam2Dir: 1,
     hazards: [], windGust: false, shockTimer: 0,
     finishOrder: []

@@ -139,7 +139,7 @@ const PartyDirector = {
       if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
       this.stateDuration = this.config.roundResultsDuration;
       this.stateTimer = this.config.roundResultsDuration;
-      Sound.playWin();
+      Sound.playWin(); if (typeof Sound.playCrowdCheer === "function") Sound.playCrowdCheer();
     } else if (nextState === 'INTERMISSION') {
       this.currentIndex++;
       if (this.currentIndex >= list.length) {
@@ -151,7 +151,7 @@ const PartyDirector = {
       Sound.playHit();
     } else if (nextState === 'FINAL_RESULTS') {
       GameRegistry.stopAll(true);
-      Sound.playWin();
+      Sound.playWin(); if (typeof Sound.playCrowdCheer === "function") Sound.playCrowdCheer();
     } else if (nextState === 'LOBBY' || nextState === 'ABORTED') {
       GameRegistry.stopAll(true);
       this.paused = false;
