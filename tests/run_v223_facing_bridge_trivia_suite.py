@@ -25,8 +25,8 @@ check('V223-FACE-01', 'Left-facing mascots normalized via LEFT_FACING_AVATAR_IDS
 
 check('V223-BRIDGE-01', 'Dash Stage 1 bridge clamps Y inside deck and checks solid plank support (blocks bottom/top edge & seam exploits)',
       'const onSolidPlank = d.tiles.some(' in DASH
-      and 'const minY = sid === 1 ? 0.295 : 0.28;' in DASH
-      and 'const maxY = sid === 1 ? 0.865 : 0.88;' in DASH
+      and 'DASH_TRACK_MIN_Y = 0.295' in DASH
+      and 'DASH_TRACK_MAX_Y = 0.865' in DASH
       and 'p.y < t.y + t.h - 0.01' not in DASH)
 
 check('V223-TRIVIA-01', 'Player fullscreen Trivia uses compact top-docked 4-column bar in landscape so lower arena & characters stay visible',

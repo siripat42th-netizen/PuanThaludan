@@ -113,13 +113,17 @@ const HostInputAdapter = {
         }
       }
     } else if (HOST.mode === 'dance' && isFreshPress) {
-      const map = {
-        ArrowUp: 'up', KeyW: 'up',
-        ArrowDown: 'down', KeyS: 'down',
-        ArrowLeft: 'left', KeyA: 'left',
-        ArrowRight: 'right', KeyD: 'right'
-      };
-      if (map[e.code]) this.dispatch({ type: 'dance_input', arrow: map[e.code] });
+      if (e.code === 'Space' || e.code === 'Enter') {
+        this.dispatch({ type: 'dance_beat' });
+      } else {
+        const map = {
+          ArrowUp: 'up', KeyW: 'up',
+          ArrowDown: 'down', KeyS: 'down',
+          ArrowLeft: 'left', KeyA: 'left',
+          ArrowRight: 'right', KeyD: 'right'
+        };
+        if (map[e.code]) this.dispatch({ type: 'dance_input', arrow: map[e.code] });
+      }
     } else if (HOST.mode === 'dash' && isFreshPress) {
       if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'KeyD') {
         this.dispatch({ type: 'dash_tap' });
@@ -176,6 +180,7 @@ const HostInputAdapter = {
       if (btnA && !prev.btnA) this.dispatch({ type: 'jump' });
       if (btnB && !prev.btnB) this.dispatch({ type: 'cheer' });
     } else if (HOST.mode === 'dance') {
+      if (btnA && !prev.btnA) this.dispatch({ type: 'dance_beat' });
       if (dUp && !prev.dUp) this.dispatch({ type: 'dance_input', arrow: 'up' });
       if (dDown && !prev.dDown) this.dispatch({ type: 'dance_input', arrow: 'down' });
       if (dLeft && !prev.dLeft) this.dispatch({ type: 'dance_input', arrow: 'left' });

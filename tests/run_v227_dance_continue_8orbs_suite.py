@@ -26,7 +26,7 @@ check('V227-DANCE-01', 'Wrong press dims orb and advances to next arrow without 
 
 check('V227-DANCE-02', 'Round duration cut 30% with 3.5s minimum floor & arrow count scales 5..8 orbs max',
       'Math.min(8, 4 + Math.ceil((r + 1) / 2))' in DANCE
-      and 'Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)))' in DANCE
+      and 'const baseDur = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));' in DANCE
       and '#danceArrowSeq.arrow-seq' in CSS)
 
 passed = sum(1 for r in results if r[2] == 'PASS')

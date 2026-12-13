@@ -63,8 +63,8 @@ check('V200-APK-01', 'Android APK locks sensorLandscape, immersive fullscreen, s
       and 'LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES' in JAVA
       and 'windowLayoutInDisplayCutoutMode' in STYLES
       and 'handleAndroidBackKey' in JAVA
-      and 'versionName "2.2.0"' in GRADLE
-      and 'versionCode 25' in GRADLE
+      and 'versionName "2.4.0"' in GRADLE
+      and 'versionCode 27' in GRADLE
       and 'kotlin-bom:1.8.22' in GRADLE)
 
 # 6. Host Canvas-First + Hide Navigator Drawer + MOBA Touch Controller (all 6 modes) + VisualViewport Chat

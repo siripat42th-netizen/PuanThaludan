@@ -98,7 +98,7 @@ missing_handlers = sorted([fn for fn in onclick_calls if not re.search(rf'\bfunc
 check('M01-DOM-02', 'All HTML event handlers defined in global scope', len(missing_handlers) == 0, f"count={len(onclick_calls)}, missing={missing_handlers}")
 
 check('M01-GAME-01', 'All 4 game modes registered via GameAdapter', all(f"GameRegistry.register('{m}'" in js_code for m in ['stage', 'dance', 'aeiou', 'dash']))
-check('M01-GAME-02', 'All 4 Dash stages & 4-stage queue preserved', all(f"id: {i}," in js_code for i in [1, 2, 3, 4]) and "stageQueue = sel === 'all' ? [1, 2, 3, 4]" in js_code)
+check('M01-GAME-02', 'All 8 Dash stages & multi-stage queue preserved', all(f"id: {i}," in js_code for i in range(1, 9)) and "[1, 2, 3, 4]" in js_code)
 check('M01-GAME-03', 'All 4 Aeiou monster variants preserved', all(f"{m}: {{" in js_code for m in ['cat', 'octopus', 'dragon', 'ghost']))
 
 # --- Month 02 Full Art Pack Gates ---

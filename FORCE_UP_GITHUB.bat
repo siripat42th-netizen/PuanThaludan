@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title Upload GitHub - MAD DASH v2.2.0
+title Upload GitHub - MAD DASH v2.4.0
 
 rem Keep this batch file ASCII-only and CRLF to avoid Windows CMD encoding issues.
 set "SOURCE_DIR=%~dp0"
@@ -14,7 +14,7 @@ set "PYTHON_CMD="
 cd /d "%SOURCE_DIR%" || goto :FAIL_SOURCE
 
 echo ========================================================================
-echo MAD DASH v2.2.0 - SAFE GITHUB UPLOAD
+echo MAD DASH v2.4.0 - CLEAN & SAFE GITHUB UPLOAD
 echo Repository: %REPO_URL%
 echo ========================================================================
 echo.
@@ -25,7 +25,6 @@ if errorlevel 1 (
     goto :FAIL
 )
 
-rem Prefer the Python Launcher, then fall back to python.exe.
 where py >nul 2>&1
 if not errorlevel 1 (
     py -3 --version >nul 2>&1
@@ -43,8 +42,6 @@ if not defined PYTHON_CMD (
     goto :FAIL
 )
 
-rem Windows Explorer merges ZIP entries named Assets and assets into one folder.
-rem This package contains one canonical lowercase assets folder only.
 if not exist "assets\mascots\char_001.png" (
     echo ERROR: Required file assets\mascots\char_001.png is missing.
     echo Extract the complete ZIP into a new folder before running this script.
@@ -56,7 +53,7 @@ if not exist "build.py" (
     goto :FAIL
 )
 
-echo [1/5] Building the web project...
+echo [1/5] Building the web project (v2.4.0)...
 rem Build command: python build.py (or py -3 build.py when the Python Launcher is installed).
 %PYTHON_CMD% build.py
 if errorlevel 1 (
@@ -64,7 +61,7 @@ if errorlevel 1 (
     goto :FAIL
 )
 
- echo [2/5] Cloning the existing GitHub repository...
+echo [2/5] Cloning the existing GitHub repository...
 git clone "%REPO_URL%" "%WORK_DIR%"
 if errorlevel 1 (
     echo ERROR: Could not clone the repository. Check network access and GitHub sign-in.
@@ -73,7 +70,6 @@ if errorlevel 1 (
 
 cd /d "%WORK_DIR%" || goto :FAIL
 
-rem Start from origin/main when it exists; support empty repositories too.
 git show-ref --verify --quiet refs/remotes/origin/main
 if not errorlevel 1 (
     git checkout -B main origin/main
@@ -100,14 +96,13 @@ if exist ".github\workflows" (
     )
 )
 
-echo [3/5] Copying project files into the cloned repository...
-rem Add dot after the source path so the quoted argument does not end in a backslash.
-rem A trailing backslash can swallow the closing quote in Robocopy argument parsing.
+echo [3/5] Cleaning old GitHub files and mirroring fresh v2.4.0 files...
 echo Copy source: "%SOURCE_DIR%."
 echo Copy destination: "%WORK_DIR%"
-robocopy "%SOURCE_DIR%." "%WORK_DIR%" /E /COPY:DAT /R:2 /W:2 /XD ".git" "node_modules" ".gradle" /XF "Thumbs.db" "desktop.ini"
+rem /MIR deletes ALL obsolete legacy files and folders in GitHub (except .git) before copying fresh files!
+robocopy "%SOURCE_DIR%." "%WORK_DIR%" /MIR /COPY:DAT /R:2 /W:2 /XD ".git" "node_modules" ".gradle" /XF "Thumbs.db" "desktop.ini"
 if errorlevel 8 (
-    echo ERROR: Robocopy could not copy all project files.
+    echo ERROR: Robocopy could not mirror project files.
     goto :FAIL
 )
 
@@ -125,15 +120,15 @@ if not exist "assets\mascots\char_001.png" (
 git config --local user.name "siripat42th-netizen"
 git config --local user.email "siripat42th-netizen@users.noreply.github.com"
 
-echo [4/5] Creating a commit...
+echo [4/5] Creating a clean v2.4.0 commit...
 git add -A
 if errorlevel 1 goto :FAIL
 git diff --cached --quiet
 if errorlevel 2 goto :FAIL
 if errorlevel 1 (
-    git commit -m "Fix v2.2.0 build verification and Windows upload"
+    git commit -m "Release v2.4.0: clean old GitHub files, Audition Dance Beat, 8 Dash Stages, 8 AEIOU Bosses"
 ) else (
-    git commit --allow-empty -m "Trigger v2.2.0 Pages and Android APK rebuild"
+    git commit --allow-empty -m "Trigger v2.4.0 Pages and Android APK rebuild"
 )
 if errorlevel 1 goto :FAIL
 
@@ -148,7 +143,7 @@ if errorlevel 1 (
 
 echo.
 echo ========================================================================
-echo PUSH COMPLETED SUCCESSFULLY
+echo PUSH COMPLETED SUCCESSFULLY (v2.4.0)
 echo GitHub Pages: %PAGES_URL%
 echo Latest APK:   %RELEASE_URL%
 echo Actions:      %ACTIONS_URL%

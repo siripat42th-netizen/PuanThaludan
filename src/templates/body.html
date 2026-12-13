@@ -37,7 +37,7 @@
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.0</div>
+          <div class="brand-sub">MAD DASH • v2.4.0</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -96,10 +96,10 @@
           <div class="ctrl-group hidden" id="ctrlDance">
             <label class="dock-label-sub" for="danceRoundsSelect">จำนวนรอบ:</label>
             <select id="danceRoundsSelect" class="styled">
-              <option value="5">5 รอบ</option>
-              <option value="6" selected>6 รอบ</option>
-              <option value="7">7 รอบ</option>
-              <option value="8">8 รอบ</option>
+              <option value="6">6 รอบ</option>
+              <option value="8" selected>8 รอบ</option>
+              <option value="10">10 รอบ</option>
+              <option value="12">12 รอบ</option>
             </select>
             <button type="button" class="btn green" id="btnStartDance" onclick="closeHostNavDrawer(); startDanceGame()">▶ เริ่มแข่งเต้น!</button>
             <button type="button" class="btn cyan practice-btn" id="btnPracticeDance" onclick="closeHostNavDrawer(); startDanceGame(false, true)" title="ทดลองเล่น 3 รอบ ไม่เก็บคะแนน และล้างบอทเมื่อจบ">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
@@ -109,11 +109,15 @@
           <div class="ctrl-group hidden" id="ctrlAeiou">
             <label class="dock-label-sub" for="monsterSelect">สัตว์ประหลาด:</label>
             <select id="monsterSelect" class="styled">
-              <option value="random">🎲 สุ่มสัตว์ประหลาด</option>
-              <option value="cat">🐱 แมวยักษ์ตาแดง (ตัวหลัก)</option>
-              <option value="octopus">🐙 ปลาหมึกยักษ์ (ส่องไฟฉาย)</option>
-              <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก)</option>
-              <option value="ghost">👻 ผีไทยสุดป่วน (โผล่สุ่ม)</option>
+              <option value="random">🎲 สุ่มบอสทั้ง 8 ตัว</option>
+              <option value="cat">🐱 แมวยักษ์ตาแดง (โหมดคลั่งท้ายเกม)</option>
+              <option value="octopus">🐙 ปลาหมึกยักษ์ (ไฟฉาย + พ่นหมึก)</option>
+              <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก + คลื่นไฟ)</option>
+              <option value="ghost">👻 ผีไทยสุดป่วน (โผล่สุ่ม + ลมเย็น)</option>
+              <option value="owl">🦉 นกฮูกตาไฟ (จ้องไวเดาทางยาก)</option>
+              <option value="robot">🤖 หุ่นยนต์สแกน (เลเซอร์คู่ 2 เส้น)</option>
+              <option value="witch">🧙‍♀️ แม่มดแช่แข็ง (วงน้ำแข็งสโลว์)</option>
+              <option value="cyclops">👁️ ยักษ์ตาเดียว (แกล้งหลอก + ทุบคลื่น)</option>
             </select>
             <button type="button" class="btn green" id="btnStartAeiou" onclick="closeHostNavDrawer(); startAeiouGame()">▶ เริ่มเออีไอโอยู!</button>
             <button type="button" class="btn cyan practice-btn" id="btnPracticeAeiou" onclick="closeHostNavDrawer(); startAeiouGame(false, true)" title="ทดลองเล่น 25 วินาที ไม่เก็บคะแนน และล้างบอทเมื่อจบ">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
@@ -139,11 +143,18 @@
           <div class="ctrl-group hidden" id="ctrlDash">
             <label class="dock-label-sub" for="dashStageSelect">รูปแบบด่าน:</label>
             <select id="dashStageSelect" class="styled">
-              <option value="all" selected>🔥 แข่งครบ 4 ด่านต่อเนื่อง</option>
+              <option value="random4" selected>🎲 สุ่ม 4 ด่าน (แนะนำ)</option>
+              <option value="all8">🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="all">🔥 ด่าน 1–4 คลาสสิก</option>
+              <option value="new4">⚡ ด่าน 5–8 ใหม่!</option>
               <option value="1">🌉 ด่าน 1: สะพานไม้ผุ</option>
               <option value="2">🌪️ ด่าน 2: พายุลมแรง</option>
               <option value="3">🧊 ด่าน 3: ลานน้ำแข็งลื่น</option>
               <option value="4">💣 ด่าน 4: ดงหินกลิ้งและระเบิด</option>
+              <option value="5">⚙️ ด่าน 5: โรงงานสายพานเลื่อน</option>
+              <option value="6">🏜️ ด่าน 6: ทะเลทรายทรายดูด</option>
+              <option value="7">⚡ ด่าน 7: ปราสาทเลเซอร์</option>
+              <option value="8">🌌 ด่าน 8: สะพานอวกาศไร้แรงโน้มถ่วง</option>
             </select>
             <select id="dashTimeSelect" class="styled">
               <option value="30">ด่านละ 30 วิ</option>
@@ -264,8 +275,15 @@
         </div>
 
         <div class="dance-banner hidden" id="danceBanner">
-          <div class="banner-kicker" id="danceRoundLabel">รอบที่ 1 / 6</div>
+          <div class="banner-kicker" id="danceRoundLabel">รอบที่ 1 / 8</div>
           <div class="arrow-seq" id="danceArrowSeq"></div>
+          <div class="dance-beat-bar-wrap" id="danceBeatBarWrap">
+            <div class="dance-beat-track">
+              <div class="dance-beat-zone" id="danceBeatZone"><span class="dance-beat-sweet"></span></div>
+              <div class="dance-beat-ball" id="danceBeatBall"></div>
+            </div>
+            <span class="dance-beat-hint">SPACE / ตบจังหวะ</span>
+          </div>
           <div class="timer-track"><div class="timer-fill" id="danceTimerFill" style="width:100%"></div></div>
         </div>
 
@@ -323,7 +341,7 @@
               <button type="button" class="moba-skill-orb sm cyan" id="hDashUpBtn" aria-label="หลบขึ้น">▲<span>ขึ้น</span></button>
               <button type="button" class="moba-skill-orb sm cyan" id="hDashDownBtn" aria-label="หลบลง">▼<span>ลง</span></button>
             </div>
-            <div class="moba-dance-lr hidden" id="hMobaDanceLr"></div>
+            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="moba-skill-orb lg gold dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ">⚡<span>ตบจังหวะ!</span></button></div>
           </div>
 
           <div class="moba-right-zone">

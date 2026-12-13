@@ -25,7 +25,7 @@ function resolveInitialRoute(searchStr, viewportWidth, globalApkFlag) {
   const isApk = detectApkBootstrapFlag(searchStr, globalApkFlag);
   if (room) return { route: 'player', roomCode: room.toUpperCase(), isApk };
   if (forceHost) return { route: 'host', roomCode: '', isApk };
-  if (isApk) return { route: 'launcher', roomCode: '', isApk: true };
+  if (isApk) return { route: 'host', roomCode: '', isApk: true };
   if (Number(viewportWidth) > 0 && Number(viewportWidth) <= 680) {
     return { route: 'launcher', roomCode: '', isApk: false };
   }

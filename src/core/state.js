@@ -37,13 +37,17 @@ const HOST = {
     avatarId: 0
   },
   dance: {
-    active: false, round: 0, totalRounds: 6, phase: 'idle',
-    seq: [], roundDuration: 6.0, timer: 0, beatAccum: 0, playerState: new Map()
+    active: false, round: 0, totalRounds: 8, phase: 'idle',
+    seq: [], roundDuration: 5.2, timer: 0, beatAccum: 0,
+    beatPos: 0, beatPeriod: 1.35, beatTarget: 0.78,
+    playerState: new Map()
   },
   aeiou: {
     active: false, monsterKey: 'cat', phase: 'idle', phaseTimer: 0,
     totalTime: 45, redStartedAt: 0, graceMs: 380,
-    beamX: 0.5, beamDir: -1, finishOrder: []
+    beamX: 0.5, beamDir: -1, beam2X: 0.25, beam2Dir: 1,
+    hazards: [], windGust: false, shockTimer: 0,
+    finishOrder: []
   },
   dash: {
     active: false,
@@ -63,8 +67,14 @@ const HOST = {
     iceBlocks: [],
     boulders: [],
     bombs: [],
+    conveyors: [],
+    gears: [],
+    quicksands: [],
+    lasers: [],
+    meteors: [],
     boulderTimer: 0.8,
-    bombTimer: 1.1
+    bombTimer: 1.1,
+    meteorTimer: 0.9
   },
   relic: {
     active: false,

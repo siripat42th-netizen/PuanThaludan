@@ -48,6 +48,10 @@ const AssetLoader = {
     this.loadImage('bg_dash_2', 'assets/backgrounds/dash_stage_2_storm.jpg');
     this.loadImage('bg_dash_3', 'assets/backgrounds/dash_stage_3_ice.jpg');
     this.loadImage('bg_dash_4', 'assets/backgrounds/dash_stage_4_volcano.jpg');
+    this.loadImage('bg_dash_5', 'assets/backgrounds/dash_stage_5_factory.jpg');
+    this.loadImage('bg_dash_6', 'assets/backgrounds/dash_stage_6_desert.jpg');
+    this.loadImage('bg_dash_7', 'assets/backgrounds/dash_stage_7_laser.jpg');
+    this.loadImage('bg_dash_8', 'assets/backgrounds/dash_stage_8_space.jpg');
     this.loadImage('bg_victory', 'assets/backgrounds/victory_arena.jpg');
     this.loadImage('bg_relic_rush', 'assets/backgrounds/relic_rush_arena.jpg');
     this.loadImage('bg_fair_judgment', 'assets/backgrounds/fair_judgment_hall.jpg');

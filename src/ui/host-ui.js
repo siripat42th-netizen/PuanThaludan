@@ -1066,8 +1066,11 @@ function toggleHostQuickAudio() {
   if (!next) {
     MusicEngine.stop();
   } else {
+    if (Sound.musicVolume < 0.1) setMusicVolume(85);
+    if (Sound.sfxVolume < 0.1) setSfxVolume(85);
     MusicEngine.unlock();
     MusicEngine.syncForHost();
+    Sound.playHit();
   }
   const mBtn = document.getElementById('btnMusic');
   if (mBtn) mBtn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
@@ -1213,7 +1216,7 @@ function syncHostTouchPadMode() {
 
   if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush' || mode === 'dash'));
   if (dashUd) dashUd.classList.add('hidden');
-  if (danceLr) danceLr.classList.add('hidden');
+  if (danceLr) danceLr.classList.toggle('hidden', mode !== 'dance');
   if (danceUd) danceUd.classList.toggle('hidden', mode !== 'dance');
 
   if (jumpBtn) jumpBtn.classList.toggle('hidden', mode !== 'stage');
@@ -1360,6 +1363,14 @@ function initHostTouchController() {
       if (typeof HostInputAdapter !== 'undefined') HostInputAdapter.dispatch({ type: 'dance_input', arrow: btn.getAttribute('data-hdance') });
     });
   });
+
+  const hBeatBtn = document.getElementById('hMobaDanceBeatBtn');
+  if (hBeatBtn) {
+    hBeatBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (typeof HostInputAdapter !== 'undefined') HostInputAdapter.dispatch({ type: 'dance_beat' });
+    });
+  }
 
   if (isTouchDeviceForHost()) toggleHostTouchPad(true);
   else syncHostTouchPadMode();

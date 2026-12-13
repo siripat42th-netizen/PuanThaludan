@@ -5,10 +5,22 @@
 // Multi-Layer Synth Fallback + Climax Tempo Boost
 // ============================================================================
 
+function readStoredVolume(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null || raw === undefined || String(raw).trim() === '') return fallback;
+    const v = Number(raw);
+    if (!Number.isFinite(v) || v < 0 || v > 1) return fallback;
+    return v;
+  } catch (e) {
+    return fallback;
+  }
+}
+
 const Sound = {
   enabled: true,
-  sfxVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_sfx_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.85; } catch(e){ return 0.85; } })(),
-  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.82; } catch(e){ return 0.82; } })(),
+  sfxVolume: readStoredVolume('ptd_sfx_vol_v2', 0.85),
+  musicVolume: readStoredVolume('ptd_bgm_vol_v2', 0.85),
   ctx: null,
   _noiseBuf: null,
   _musicGain: null,
@@ -153,6 +165,10 @@ const BGM_AUDIO_FILES = {
   dash_2: 'assets/audio/bgm_dash_2.wav',
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
+  dash_5: 'assets/audio/bgm_dash_5.wav',
+  dash_6: 'assets/audio/bgm_dash_6.wav',
+  dash_7: 'assets/audio/bgm_dash_7.wav',
+  dash_8: 'assets/audio/bgm_dash_8.wav',
   trivia: 'assets/audio/bgm_trivia.wav',
   trivia_hard: 'assets/audio/bgm_trivia_hard.wav',
   victory: 'assets/audio/bgm_victory.wav',
@@ -241,6 +257,46 @@ const BGM_TRACKS = {
     kick:  [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1],
     snare: [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1],
     hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_5: {
+    title: 'โรงงานสายพานจักรกล',
+    bpm: 136, leadType: 'triangle', arpType: 'square', bassType: 'sawtooth', vol: 0.048,
+    lead:  [523, 659, 784, 659, 1046, 784, 659, 587, 587, 740, 880, 740, 1175, 880, 740, 659],
+    arp:   [262, 330, 392, 523, 294, 349, 440, 587, 330, 392, 494, 659, 262, 330, 392, 523],
+    bass:  [131, 262, 131, 196, 147, 294, 147, 220, 165, 330, 165, 247, 131, 262, 196, 147],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_6: {
+    title: 'ทะเลทรายทรายดูดปริศนา',
+    bpm: 130, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', vol: 0.048,
+    lead:  [659, 698, 831, 698, 659, 587, 659, 0, 698, 831, 988, 831, 698, 659, 587, 0],
+    arp:   [330, 415, 494, 659, 349, 440, 523, 698, 330, 415, 494, 659, 294, 349, 440, 587],
+    bass:  [165, 0, 165, 247, 175, 0, 175, 262, 165, 0, 165, 247, 147, 0, 165, 196],
+    kick:  [1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+  },
+  dash_7: {
+    title: 'ปราสาทเลเซอร์ไซเบอร์',
+    bpm: 146, leadType: 'sawtooth', arpType: 'square', bassType: 'sawtooth', vol: 0.046,
+    lead:  [587, 880, 1175, 1046, 880, 698, 587, 0, 523, 784, 1046, 932, 784, 659, 523, 0],
+    arp:   [294, 349, 440, 587, 262, 311, 392, 523, 233, 294, 349, 466, 294, 349, 440, 587],
+    bass:  [147, 147, 220, 147, 131, 131, 196, 131, 117, 117, 175, 117, 147, 165, 196, 220],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_8: {
+    title: 'สะพานอวกาศไร้แรงโน้มถ่วง',
+    bpm: 140, leadType: 'sine', arpType: 'triangle', bassType: 'triangle', vol: 0.052,
+    lead:  [784, 988, 1175, 1568, 1319, 1175, 988, 784, 659, 784, 988, 1319, 1175, 988, 784, 659],
+    arp:   [392, 494, 587, 784, 330, 392, 494, 659, 262, 330, 392, 523, 294, 370, 440, 587],
+    bass:  [196, 0, 294, 196, 165, 0, 247, 165, 131, 0, 196, 131, 147, 0, 220, 147],
+    kick:  [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1]
   },
   relic_rush: {
     title: 'ลานผลึกข้ามมิติเร่งสปีด',
@@ -332,6 +388,8 @@ const MusicEngine = {
   activeBufferSource: null,
   audioUnavailable: new Set(),
   usingRealAudio: false,
+  _loadingKey: null,
+  _loadingGen: 0,
   _playGen: 0,
 
   _getSharedHtmlAudio() {
@@ -377,12 +435,18 @@ const MusicEngine = {
     return (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) || Boolean(typeof window !== 'undefined' && window.MOBILE_STANDALONE);
   },
 
+  isLoadingCurrentTrack() {
+    return Boolean(this._loadingKey && this._loadingKey === this.currentTrack && this._loadingGen === this._playGen);
+  },
+
   unlock() {
     this.unlocked = true;
     const ctx = Sound.ensure();
     const resumeAndPlay = () => {
       if (!this.enabled || !Sound.enabled) return;
       if (this.currentTrack) {
+        // Do NOT cancel an active in-flight fetch/decode for the same track on multi-event taps!
+        if (this.isLoadingCurrentTrack()) return;
         const ctxStopped = Boolean(this.activeBufferSource && Sound.ctx && Sound.ctx.state !== 'running');
         if (this._pendingGestureRetry || ctxStopped || (!this.timerId && !this.usingRealAudio)) {
           this._pendingGestureRetry = false;
@@ -413,7 +477,7 @@ const MusicEngine = {
     const changedTrack = this.currentTrack !== trackKey;
     const changedClimax = this.climaxMode !== Boolean(isClimax);
     if (!changedTrack && !changedClimax) {
-      if (this.enabled && Sound.enabled && this.unlocked && !this.timerId && !this.usingRealAudio) {
+      if (this.enabled && Sound.enabled && this.unlocked && !this.timerId && !this.usingRealAudio && !this.isLoadingCurrentTrack()) {
         this._startPlayback();
       }
       return;
@@ -457,6 +521,8 @@ const MusicEngine = {
 
   _stopAll() {
     this._playGen++;
+    this._loadingKey = null;
+    this._loadingGen = 0;
     this._stopAudioFile();
     this._stopSynthLoop();
   },
@@ -466,10 +532,7 @@ const MusicEngine = {
     const ctx = Sound.ensure();
     const mGain = Sound.getMusicGain();
     if (!ctx || !mGain) {
-      // Keep a real-media escape hatch even on Android WebView. The synth loop
-      // also depends on AudioContext, so it cannot recover a missing/suspended
-      // context by itself.
-      this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+      this._startSynthLoop();
       return;
     }
     this._stopAudioFile();
@@ -490,35 +553,21 @@ const MusicEngine = {
         this._pendingGestureRetry = (ctx.state !== 'running');
         this.syncVolume();
       } catch (e) {
-        // Try the platform media decoder before falling back to synthesized
-        // Web Audio; the latter is silent when this AudioContext is unusable.
-        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+        this._startSynthLoop();
       }
     };
     if (ctx.state !== 'running') {
       try {
         const rp = ctx.resume();
         if (rp && typeof rp.then === 'function') {
-          rp.then(() => {
-            if (ctx.state === 'running') launchNode();
-            else {
-              this._pendingGestureRetry = true;
-              this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
-            }
-          }).catch(() => {
+          rp.then(launchNode).catch(() => {
             this._pendingGestureRetry = true;
-            // Do not make APKs skip HTMLMediaElement: MainActivity explicitly
-            // permits media playback without a second gesture. If media also
-            // fails, _playHtmlAudioFallback() falls back to the synth loop.
-            this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            if (!this._isApkEnv()) this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            else this._startSynthLoop();
           });
           return;
         }
-      } catch (e) {
-        this._pendingGestureRetry = true;
-        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
-        return;
-      }
+      } catch (e) {}
     }
     launchNode();
   },
@@ -604,6 +653,8 @@ const MusicEngine = {
       }
       const ctx = Sound.ensure();
       if (ctx && typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        this._loadingKey = key;
+        this._loadingGen = gen;
         fetch(src)
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -616,10 +667,12 @@ const MusicEngine = {
             } catch (err) { reject(err); }
           }))
           .then(audioBuf => {
+            if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
             this.bufferCache.set(key, audioBuf);
             this._playDecodedBuffer(key, audioBuf, gen);
           })
           .catch(() => {
+            if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
             this._playHtmlAudioFallback(key, src, gen);
           });
         return;
@@ -680,7 +733,7 @@ const MusicEngine = {
     }
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
     if (mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(dashStageId) || 1));
+      const sid = Math.max(1, Math.min(8, Number(dashStageId) || 1));
       return 'dash_' + sid;
     }
     return 'stage';
@@ -715,7 +768,10 @@ const MusicEngine = {
   syncVolume() {
     const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.90));
     if (Sound._musicGain && Sound.ctx) {
-      try { Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.04); } catch (e) {}
+      try {
+        Sound._musicGain.gain.setValueAtTime(v, Sound.ctx.currentTime);
+        Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.03);
+      } catch (e) {}
     }
     if (this.audioEl) {
       try { this.audioEl.volume = v; } catch (e) {}
@@ -732,6 +788,7 @@ const MusicEngine = {
   const onGesture = () => {
     MusicEngine.unlock();
     if (typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile && MusicEngine.enabled && Sound.enabled) {
+      if (MusicEngine.isLoadingCurrentTrack()) return;
       const notPlaying = !MusicEngine.currentTrack || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || MusicEngine._pendingGestureRetry;
       if (notPlaying) MusicEngine.syncForHost();
     }
@@ -752,39 +809,6 @@ const MusicEngine = {
     }
   });
 })();
-
-// Runtime-only audio probe. It does not change playback or expose user data.
-// On a real device, run PTD_AUDIO_DIAGNOSTICS() in the WebView/Chrome console.
-if (typeof window !== 'undefined') {
-  window.PTD_AUDIO_DIAGNOSTICS = function () {
-    const ctx = Sound.ctx;
-    const el = MusicEngine.audioEl || MusicEngine._sharedAudioEl;
-    return {
-      audioContextSupported: Boolean(window.AudioContext || window.webkitAudioContext),
-      audioContextState: ctx ? ctx.state : 'not-created',
-      audioContextSampleRate: ctx ? ctx.sampleRate : null,
-      soundEnabled: Boolean(Sound.enabled),
-      musicEnabled: Boolean(MusicEngine.enabled),
-      unlocked: Boolean(MusicEngine.unlocked),
-      musicVolume: Sound.musicVolume,
-      sfxVolume: Sound.sfxVolume,
-      track: MusicEngine.currentTrack,
-      usingRealAudio: Boolean(MusicEngine.usingRealAudio),
-      usingBufferSource: Boolean(MusicEngine.activeBufferSource),
-      synthLoopActive: MusicEngine.timerId !== null,
-      pendingGestureRetry: Boolean(MusicEngine._pendingGestureRetry),
-      htmlAudio: el ? {
-        paused: Boolean(el.paused),
-        readyState: Number(el.readyState),
-        networkState: Number(el.networkState),
-        currentSrc: String(el.currentSrc || el.src || ''),
-        errorCode: el.error ? Number(el.error.code) : null
-      } : null,
-      cachedTracks: MusicEngine.bufferCache.size,
-      unavailableTracks: Array.from(MusicEngine.audioUnavailable)
-    };
-  };
-}
 
 function syncHostMiniSoundBtn() {
   const b = document.getElementById('btnHostMiniSound');
@@ -821,15 +845,15 @@ function toggleMusic() {
 function setSfxVolume(val) {
   const n = Math.max(0, Math.min(1, Number(val) / 100));
   Sound.sfxVolume = Number.isFinite(n) ? n : 0.85;
-  try { localStorage.setItem('ptd_sfx_vol', String(Sound.sfxVolume)); } catch (e) {}
+  try { localStorage.setItem('ptd_sfx_vol_v2', String(Sound.sfxVolume)); } catch (e) {}
   const lbl = document.getElementById('sfxVolLabel');
   if (lbl) lbl.textContent = Math.round(Sound.sfxVolume * 100) + '%';
 }
 
 function setMusicVolume(val) {
   const n = Math.max(0, Math.min(1, Number(val) / 100));
-  Sound.musicVolume = Number.isFinite(n) ? n : 0.70;
-  try { localStorage.setItem('ptd_bgm_vol', String(Sound.musicVolume)); } catch (e) {}
+  Sound.musicVolume = Number.isFinite(n) ? n : 0.85;
+  try { localStorage.setItem('ptd_bgm_vol_v2', String(Sound.musicVolume)); } catch (e) {}
   MusicEngine.syncVolume();
   const lbl = document.getElementById('musicVolLabel');
   if (lbl) lbl.textContent = Math.round(Sound.musicVolume * 100) + '%';

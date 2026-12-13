@@ -212,10 +212,6 @@ function renderHostTriviaBoard() {
   const secLeft = Math.max(0, Math.ceil(tr.timer));
   const pct = isReveal ? 0 : Math.max(0, Math.min(100, (tr.timer / TRIVIA_QUESTION_SECONDS) * 100));
 
-  const statusLine = isReveal
-    ? (tr.revealMsg || '✨ เฉลยคำตอบแล้ว!')
-    : `เหลือเวลา ${secLeft} วิ • ผู้รอดชีวิต ${aliveList.length} คน`;
-
   const choicesHtml = qObj.choices.map((txt, idx) => {
     const meta = TRIVIA_CHOICE_META[idx];
     const isCorrect = isReveal && idx === qObj.answerIdx;
@@ -232,22 +228,21 @@ function renderHostTriviaBoard() {
       <button type="button" class="${cls}" ${hostCanAnswer ? `onclick="pickHostTriviaChoice(${idx})"` : 'disabled'}>
         <span class="tc-badge">${meta.key}</span>
         <span class="tc-text">${escapeHtml(txt)}</span>
-        <span class="tc-count tabular-num">${counts[idx]} คน</span>
       </button>
     `;
   }).join('');
 
+  const revealLine = isReveal ? `<div class="trivia-status-line">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</div>` : '';
+
   board.innerHTML = `
     <div class="trivia-scroll-head">
       <div class="trivia-meta-row">
-        <span class="trivia-pill">❓ รู้มั้ย? ข้อ ${tr.qIndex + 1}/${tr.deck.length}</span>
-        <span class="trivia-pill diff-${qObj.diff}">${getTriviaDiffLabel(qObj.diff)}</span>
-        <span class="trivia-pill cat">${escapeHtml(getTriviaCatLabel(qObj.cat))}</span>
+        <span class="trivia-pill">ข้อ ${tr.qIndex + 1}/${tr.deck.length}</span>
         <span class="trivia-pill timer tabular-num ${secLeft <= 4 && !isReveal ? 'urgent' : ''}">${isReveal ? '✨ เฉลย' : ('⏱ ' + secLeft + ' วิ')}</span>
       </div>
       <div class="trivia-q-text">${escapeHtml(qObj.q)}</div>
       <div class="trivia-timer-bar"><div class="trivia-timer-fill" style="width:${pct}%"></div></div>
-      <div class="trivia-status-line">${escapeHtml(statusLine)}</div>
+      ${revealLine}
     </div>
     <div class="trivia-choices-grid">${choicesHtml}</div>
   `;

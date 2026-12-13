@@ -5795,3 +5795,486 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
   border-color: rgba(248, 113, 113, 0.55) !important;
 }
 
+/* ============================================================================
+   v2.2.9 — Remove All Top Hint Bars, Sleek Action Cluster Redesign,
+            Compact Proportionate Trivia Board, Slim Dash/AEIOU Top Pills
+   ============================================================================ */
+
+/* 1) Remove instructional hint bars across EVERY screen (Host + Mobile User) */
+#modeHintHud,
+.hud-hint,
+.m-ctrl-hint,
+#mDashTip {
+  display: none !important;
+}
+
+/* 2) Slim single-line Dash & AEIOU top status pills (never block stage or obstacles!) */
+#dashBanner.top-banner,
+#aeiouBanner.top-banner {
+  top: 6px !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  max-width: min(620px, calc(100% - 24px)) !important;
+  background: rgba(8, 13, 32, 0.78) !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42) !important;
+}
+#dashBanner.top-banner.hidden,
+#aeiouBanner.top-banner.hidden {
+  display: none !important;
+}
+#dashBanner .banner-title-md,
+#aeiouBanner .banner-title-lg {
+  font-size: 0.84rem !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+#dashBanner .banner-sub-txt,
+#aeiouBanner .banner-sub-txt {
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  color: #fde047 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* 3) Compact, Proportionate Trivia Question & Answer Cards (Host, APK & User) */
+.trivia-board-wrap {
+  top: 6px !important;
+  width: min(680px, calc(100% - 24px)) !important;
+  gap: 6px !important;
+}
+
+.trivia-scroll-head {
+  padding: 6px 14px 7px !important;
+  border-radius: 14px !important;
+  background: rgba(10, 16, 40, 0.86) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.trivia-meta-row {
+  justify-content: space-between !important;
+  margin-bottom: 3px !important;
+  gap: 6px !important;
+}
+
+.trivia-pill {
+  padding: 1px 8px !important;
+  font-size: 0.72rem !important;
+}
+
+.trivia-q-text {
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem) !important;
+  line-height: 1.26 !important;
+  margin-bottom: 5px !important;
+}
+
+.trivia-timer-bar {
+  height: 5px !important;
+  margin-bottom: 2px !important;
+}
+
+.trivia-choices-grid {
+  gap: 7px !important;
+}
+
+.trivia-choice-card {
+  min-height: 46px !important;
+  padding: 6px 10px !important;
+  border-radius: 12px !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  border-width: 1.5px !important;
+}
+
+.trivia-choice-card .tc-badge {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 0.76rem !important;
+  flex-shrink: 0;
+}
+
+.trivia-choice-card .tc-text {
+  font-size: clamp(0.84rem, 1.5vw, 1.02rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+}
+
+html.android-apk .trivia-board-wrap {
+  width: min(620px, calc(100% - 20px)) !important;
+  top: 4px !important;
+}
+html.android-apk .trivia-choice-card {
+  min-height: 42px !important;
+  padding: 5px 8px !important;
+}
+
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia:not(.hidden) {
+  width: min(640px, calc(100vw - 24px)) !important;
+  padding: 6px 10px !important;
+}
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia .m-trivia-btn {
+  min-height: 42px !important;
+  padding: 5px 8px !important;
+  justify-content: center !important;
+}
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia .tc-text {
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+}
+
+/* 4) Redesign Bottom-Right Action Button Cluster — Sleek Luxury-Minimal Glass RPG Style */
+.moba-skill-arc {
+  width: 176px !important;
+  height: 162px !important;
+}
+
+.moba-skill-orb,
+.moba-skill-orb.cyan,
+.moba-skill-orb.gold,
+.moba-skill-orb.violet,
+.moba-skill-orb.emerald,
+.moba-skill-orb.ruby {
+  background: linear-gradient(145deg, rgba(24, 34, 68, 0.72), rgba(9, 14, 32, 0.84)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -2px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #f8fafc !important;
+  gap: 2px !important;
+  letter-spacing: 0.01em;
+}
+
+.moba-skill-orb.lg {
+  width: 78px !important;
+  height: 78px !important;
+  font-size: 1.38rem !important;
+}
+.moba-skill-orb.lg span {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  opacity: 0.95;
+}
+.moba-skill-orb.sm {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.02rem !important;
+}
+.moba-skill-orb.sm span {
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  opacity: 0.92;
+}
+
+.moba-skill-orb.cyan {
+  background: linear-gradient(145deg, rgba(18, 62, 98, 0.78), rgba(8, 22, 46, 0.88)) !important;
+  border-color: rgba(103, 232, 249, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(186, 230, 253, 0.35) !important;
+}
+.moba-skill-orb.gold {
+  background: linear-gradient(145deg, rgba(96, 68, 20, 0.78), rgba(34, 22, 8, 0.88)) !important;
+  border-color: rgba(253, 224, 118, 0.78) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(251, 191, 36, 0.18), inset 0 1px 1px rgba(254, 240, 138, 0.3) !important;
+}
+.moba-skill-orb.violet {
+  background: linear-gradient(145deg, rgba(64, 34, 108, 0.78), rgba(22, 12, 46, 0.88)) !important;
+  border-color: rgba(196, 181, 253, 0.72) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(168, 85, 247, 0.18), inset 0 1px 1px rgba(233, 213, 255, 0.28) !important;
+}
+.moba-skill-orb.emerald {
+  background: linear-gradient(145deg, rgba(16, 84, 62, 0.80), rgba(6, 32, 24, 0.90)) !important;
+  border-color: rgba(110, 231, 183, 0.80) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(52, 211, 153, 0.25), inset 0 1px 1px rgba(167, 243, 208, 0.35) !important;
+}
+
+.moba-orb-main { right: 8px !important; bottom: 8px !important; }
+.moba-orb-s1   { right: 98px !important; bottom: 10px !important; }
+.moba-orb-s2   { right: 78px !important; bottom: 68px !important; }
+.moba-orb-s3   { right: 18px !important; bottom: 96px !important; }
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+#mModeStage #mJumpBtn {
+  background: linear-gradient(145deg, rgba(18, 62, 98, 0.78), rgba(8, 22, 46, 0.88)) !important;
+  border: 1.5px solid rgba(103, 232, 249, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(186, 230, 253, 0.35) !important;
+}
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mCheerBtn {
+  background: linear-gradient(145deg, rgba(96, 68, 20, 0.78), rgba(34, 22, 8, 0.88)) !important;
+  border: 1.5px solid rgba(253, 224, 118, 0.78) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(251, 191, 36, 0.18), inset 0 1px 1px rgba(254, 240, 138, 0.3) !important;
+}
+
+/* ============================================================================
+   v2.4.0 — Audition Beat Timing Bar, Left-Bottom Beat Button & Ultra-Slim
+            Top Banners (Zero Stage Obstruction)
+   ============================================================================ */
+
+/* 1) Ultra-slim single-line top status pills for Dash & AEIOU (never cover stage!) */
+#dashBanner.top-banner,
+#aeiouBanner.top-banner {
+  top: 4px !important;
+  padding: 4px 14px !important;
+  min-height: 28px !important;
+  max-height: 36px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  max-width: min(560px, calc(100% - 20px)) !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38) !important;
+}
+#dashBanner.top-banner.hidden,
+#aeiouBanner.top-banner.hidden {
+  display: none !important;
+}
+#dashBanner .banner-title-md,
+#aeiouBanner .banner-title-lg {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dashBanner .banner-sub-txt,
+#aeiouBanner .banner-sub-txt {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  flex-shrink: 0;
+}
+
+/* 2) Audition Beat Timing Bar inside Host Dance Banner */
+.dance-beat-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(360px, 88%);
+  margin: 4px auto 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 13, 32, 0.72);
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dance-beat-bar-wrap.beat-ready {
+  border-color: rgba(253, 224, 71, 0.92);
+  box-shadow: 0 0 16px rgba(253, 224, 71, 0.45);
+  background: rgba(34, 24, 8, 0.84);
+}
+
+.dance-beat-track {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: visible;
+}
+
+.dance-beat-zone {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 24%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.36);
+  border: 1px solid rgba(134, 239, 172, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dance-beat-sweet {
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(253, 224, 71, 0.92);
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+}
+
+.dance-beat-ball {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.dance-beat-bar-wrap.beat-ready .dance-beat-ball {
+  width: 18px;
+  height: 18px;
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(253, 224, 71, 0.95);
+}
+
+.dance-beat-hint {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.dance-beat-bar-wrap.beat-ready .dance-beat-hint {
+  color: #fef08a;
+}
+
+/* 3) Left-Bottom "⚡ ตบจังหวะ!" Button on Host Touch & Mobile User */
+.dance-beat-touch-btn {
+  opacity: 0.55;
+  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.dance-beat-touch-btn.beat-ready {
+  opacity: 1 !important;
+  border-color: #fde047 !important;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+  transform: scale(1.06);
+}
+
+.m-dance-beat-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(64, 48, 16, 0.72), rgba(22, 16, 8, 0.86));
+  border: 2px solid rgba(253, 224, 118, 0.48);
+  color: #fef3c7;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.55;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.m-dance-beat-btn .mdb-ico { font-size: 1.5rem; line-height: 1; }
+.m-dance-beat-btn .mdb-lbl { font-size: 0.72rem; line-height: 1.1; }
+.m-dance-beat-btn.beat-ready {
+  opacity: 1 !important;
+  background: linear-gradient(145deg, rgba(217, 145, 24, 0.94), rgba(146, 64, 14, 0.96)) !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 0 24px rgba(253, 224, 71, 0.72), 0 8px 20px rgba(0, 0, 0, 0.48) !important;
+  transform: scale(1.06);
+}
+.m-dance-beat-btn:active { transform: scale(0.93) !important; }
+
+.mobile-shell.moba-mode #mModeDance #mDanceBeatBtn {
+  position: fixed !important;
+  left: max(22px, env(safe-area-inset-left)) !important;
+  bottom: max(54px, env(safe-area-inset-bottom)) !important;
+  z-index: 72 !important;
+  pointer-events: auto !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance #mDanceBeatBtn {
+  left: max(14px, env(safe-area-inset-left)) !important;
+  bottom: max(76px, env(safe-area-inset-bottom)) !important;
+  width: 78px !important;
+  height: 78px !important;
+}
+
+/* ============================================================================
+   v2.4.0 QA Polish — Zero-Overlap Mobile Portrait/Landscape Beat & D-Pad,
+                      Compact APK Dance Banner & Beat Button Hit Feedback
+   ============================================================================ */
+
+/* Keep Dance Cross D-Pad on Bottom-Right in Portrait too so Left-Bottom Beat Button NEVER overlaps! */
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad {
+  left: auto !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+  transform: none !important;
+  width: 174px !important;
+  height: 174px !important;
+  max-width: 174px !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+}
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .dance-btn {
+  width: 60px !important;
+  height: 60px !important;
+  min-height: 60px !important;
+}
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-up    { top: 0 !important;    left: 57px !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-down  { bottom: 0 !important; left: 57px !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-left  { top: 57px !important; left: 0 !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-right { top: 57px !important; right: 0 !important; }
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance #mDanceBeatBtn {
+  left: max(14px, env(safe-area-inset-left)) !important;
+  bottom: max(56px, env(safe-area-inset-bottom)) !important;
+  width: 82px !important;
+  height: 82px !important;
+}
+
+/* Position #mDanceTitle cleanly at bottom-center in Landscape so it never collides with Left Beat Button */
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mDanceTitle {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  max-width: calc(100vw - 340px) !important;
+  text-align: center !important;
+}
+
+/* Beat button instant hit/miss feedback glow */
+.m-dance-beat-btn.beat-flash-ok {
+  box-shadow: 0 0 28px rgba(254, 240, 138, 0.95) !important;
+  filter: brightness(1.22);
+}
+.m-dance-beat-btn.beat-flash-miss {
+  opacity: 0.42 !important;
+  filter: grayscale(0.75) brightness(0.6);
+}
+
+/* Compact Host Dance Banner on Android APK & short landscape screens so dancers stay visible */
+@media (max-height: 520px) {
+  .dance-banner {
+    top: 4px !important;
+    padding: 5px 14px 6px !important;
+    border-radius: 14px !important;
+  }
+}
+html.android-apk .dance-banner {
+  top: 4px !important;
+  padding: 5px 14px 6px !important;
+  border-radius: 14px !important;
+}
+html.android-apk .dance-banner .banner-kicker {
+  font-size: 0.78rem !important;
+}
+html.android-apk .dance-banner .arrow-seq {
+  margin: 4px 0 !important;
+}
+html.android-apk .dance-beat-bar-wrap {
+  margin: 2px auto 4px !important;
+  padding: 3px 8px !important;
+}
+

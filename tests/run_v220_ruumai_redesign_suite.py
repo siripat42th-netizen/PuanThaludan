@@ -103,8 +103,8 @@ check('V220-APK-01', 'APK proportion fix (setTextZoom 100 + refUnit scale), new 
       art_ok
       and 'settings.setTextZoom(100);' in JAVA
       and 'const refUnit = Math.min(w / 960, h / 540);' in REND
-      and ('versionName "2.2.0"' in GRADLE or 'versionName "2.2.2"' in GRADLE)
-      and ('versionCode 25' in GRADLE or 'versionCode 26' in GRADLE))
+      and ('versionName "2.4.0"' in GRADLE)
+      and ('versionCode 27' in GRADLE))
 
 passed = sum(1 for r in results if r[2] == 'PASS')
 failed = sum(1 for r in results if r[2] == 'FAIL')

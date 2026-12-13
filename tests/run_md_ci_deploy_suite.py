@@ -95,7 +95,7 @@ deploy_doc = os.path.join(ROOT, 'docs/DEPLOY_GITHUB_PAGES_TH.md')
 readme_txt = open(os.path.join(ROOT, 'README.md'), 'r', encoding='utf-8').read()
 check('MD-DOC-01', 'Deployment guide present & README updated to v1.1.0 with all 6 modes',
       os.path.isfile(deploy_doc)
-      and any(v in readme_txt for v in ('2.2.0', '2.1.0', '2.0.0', '1.2.10', '1.2.1', '1.2.0', '1.1.0'))
+      and any(v in readme_txt for v in ('2.4.0', '2.3.0', '2.2.0', '2.1.0', '2.0.0', '1.2.10', '1.2.1', '1.2.0', '1.1.0'))
       and 'ชิงผลึกข้ามมิติ' in readme_txt
       and 'ตัดสินอย่างเป็นธรรม' in readme_txt
       and ('116 ตัวละคร' in readme_txt or '110 ตัวละคร' in readme_txt))

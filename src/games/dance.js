@@ -1,5 +1,6 @@
 // ============================================================================
-// Module: src/games/dance.js — Mini-game 1: Rhythm Dance (Skill-Aware Bots)
+// Module: src/games/dance.js — Mini-game 1: Audition Rhythm Dance (v2.4.0)
+// Arrows (continue on miss) -> Spacebar / Beat Tap Timing Bar (PERFECT/GREAT/GOOD/MISS)
 // ============================================================================
 
 function layoutDanceStage() {
@@ -31,7 +32,7 @@ function startDanceGame(fromParty = false, isPractice = false) {
   if (HOST.players.size === 0) addBots(12);
   layoutDanceStage();
   const selEl = document.getElementById('danceRoundsSelect');
-  const total = practice ? Math.min(3, Number(selEl ? selEl.value : 3) || 3) : (Number(selEl ? selEl.value : 6) || 6);
+  const total = practice ? Math.min(3, Number(selEl ? selEl.value : 3) || 3) : (Number(selEl ? selEl.value : 8) || 8);
   HOST.dance.active = true; HOST.dance.round = 0; HOST.dance.totalRounds = total;
   HOST.players.forEach(p => { p.combo = 0; p.pose = 'idle'; });
 
@@ -46,31 +47,42 @@ function nextDanceRound() {
   if (admitSpectatingPlayers() > 0) layoutDanceStage();
   if (HOST.dance.round > HOST.dance.totalRounds) { finishDanceGame(); return; }
   const r = HOST.dance.round;
-  // v2.2.7: +1 arrow up to max 8 arrows (R1:5, R2:6, R3:6, R4:7, R5:7, R6+:8)
+  // v2.2.7+ scale: 5..8 arrows per round
   const seqLen = Math.min(8, 4 + Math.ceil((r + 1) / 2));
   HOST.dance.seq = [];
   for (let i = 0; i < seqLen; i++) HOST.dance.seq.push(ARROWS[Math.floor(Math.random() * 4)].key);
-  // v2.2.7: 30% faster round timer with 3.5s minimum floor (4.48s -> 4.19s -> 3.89s -> 3.60s -> 3.50s)
-  HOST.dance.roundDuration = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
+  // v2.4.0: +15% round duration for Audition Spacebar/Beat timing finish (5.15s -> 4.03s floor)
+  const baseDur = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
+  HOST.dance.roundDuration = Number((baseDur * 1.15).toFixed(2));
   HOST.dance.timer = HOST.dance.roundDuration;
-  HOST.dance.phase = 'play'; HOST.dance.beatAccum = 0;
+  HOST.dance.phase = 'play';
+  HOST.dance.beatAccum = 0;
+  HOST.dance.beatPos = 0.08;
+  HOST.dance.beatTarget = 0.78;
+  HOST.dance.beatPeriod = Math.max(1.05, 1.48 - (r - 1) * 0.045);
   HOST.dance.playerState.clear();
 
   HOST.players.forEach(p => {
     const bp = getBotProfile(p);
     HOST.dance.playerState.set(p.id, {
-      progress: 0, hits: 0, results: [], failed: false, done: false, roundScore: 0, lastFailIdx: -1
+      progress: 0, hits: 0, results: [],
+      awaitingBeat: false, beatGrade: '',
+      failed: false, done: false, roundScore: 0, lastFailIdx: -1
     });
     p.pose = 'idle'; p.poseTimer = 0;
     p.botStepIdx = 0;
-    p.botNextPress = (0.26 + Math.random() * 0.34) * bp.danceDelayMult;
+    p.botNextPress = (0.26 + Math.random() * 0.32) * bp.danceDelayMult;
   });
 
   renderDanceBanner();
   MusicEngine.syncForHost();
   Sound.playPerfect();
   broadcastHostState();
-  HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { danceReset: true, seqLen }); });
+  HOST.players.forEach(p => {
+    if (!p.isBot && !p.isHost) {
+      sendPlayerPersonal(p, { danceReset: true, seqLen, beatTarget: HOST.dance.beatTarget });
+    }
+  });
 }
 
 const DANCE_ORB_MAP = {
@@ -80,19 +92,46 @@ const DANCE_ORB_MAP = {
   right: 'assets/ui/dance_orb_right.png'
 };
 
+function syncHostDanceBeatUi() {
+  const d = HOST.dance;
+  const ball = document.getElementById('danceBeatBall');
+  const zone = document.getElementById('danceBeatZone');
+  const barWrap = document.getElementById('danceBeatBarWrap');
+  const beatBtn = document.getElementById('hMobaDanceBeatBtn');
+  const hp = (typeof HostInputAdapter !== 'undefined') ? HostInputAdapter.getHostPlayer() : null;
+  const hst = (hp && d.playerState) ? d.playerState.get(hp.id) : null;
+  const ready = Boolean(d.active && d.phase === 'play' && hst && hst.awaitingBeat && !hst.done && !hst.failed);
+
+  if (ball) ball.style.left = Math.max(2, Math.min(98, (d.beatPos || 0) * 100)) + '%';
+  if (zone) zone.style.left = ((d.beatTarget || 0.78) * 100) + '%';
+  if (barWrap) barWrap.classList.toggle('beat-ready', ready);
+  if (beatBtn) beatBtn.classList.toggle('beat-ready', ready);
+}
+
 function renderDanceBanner() {
   const d = HOST.dance;
-  document.getElementById('danceRoundLabel').textContent = `🎵 รอบที่ ${d.round} / ${d.totalRounds} — กดลูกศรให้ครบ ${d.seq.length} ปุ่ม!`;
-  const box = document.getElementById('danceArrowSeq');
-  if (!box) return;
   const hp = (typeof HostInputAdapter !== 'undefined') ? HostInputAdapter.getHostPlayer() : null;
   const hst = (hp && d.playerState) ? d.playerState.get(hp.id) : null;
   const prog = hst ? (hst.progress || 0) : 0;
   const resArr = (hst && Array.isArray(hst.results)) ? hst.results : [];
   const timedOut = hst ? Boolean(hst.failed) : false;
   const done = hst ? Boolean(hst.done) : false;
+  const awaitingBeat = hst ? Boolean(hst.awaitingBeat) : false;
   const lastFailIdx = hst ? hst.lastFailIdx : -1;
 
+  const lbl = document.getElementById('danceRoundLabel');
+  if (lbl) {
+    if (awaitingBeat && !done && !timedOut) {
+      lbl.textContent = `⚡ รอบ ${d.round}/${d.totalRounds} — กด SPACE / ตบจังหวะให้ตรงจุดสว่าง!`;
+    } else if (done && hst && hst.beatGrade) {
+      lbl.textContent = `🎵 รอบ ${d.round}/${d.totalRounds} — ${hst.beatGrade}!`;
+    } else {
+      lbl.textContent = `🎵 รอบ ${d.round}/${d.totalRounds} — กดลูกศร ${d.seq.length} ปุ่ม แล้วตบจังหวะ!`;
+    }
+  }
+
+  const box = document.getElementById('danceArrowSeq');
+  if (!box) return;
   box.innerHTML = '';
   d.seq.forEach((k, idx) => {
     const info = ARROWS.find(a => a.key === k);
@@ -115,6 +154,7 @@ function renderDanceBanner() {
     el.innerHTML = imgSrc ? `<img src="${imgSrc}" alt="${info.label || k}" />` : info.symbol;
     box.appendChild(el);
   });
+  syncHostDanceBeatUi();
 }
 
 function pulseHostDanceFlash(kind) {
@@ -131,7 +171,7 @@ function handleDancePress(p, arrowKey) {
   if (!d.active || d.phase !== 'play' || p.spectating) return;
   if (!ARROWS.some(a => a.key === arrowKey)) return;
   const st = d.playerState.get(p.id);
-  if (!st || st.done || st.failed) return;
+  if (!st || st.done || st.failed || st.awaitingBeat) return;
 
   const idx = st.progress;
   const isCorrect = (arrowKey === d.seq[idx]);
@@ -141,67 +181,29 @@ function handleDancePress(p, arrowKey) {
     st.results[idx] = 'ok';
     st.hits = (st.hits || 0) + 1;
     st.progress++;
-    p.pose = arrowKey; p.poseTimer = 0.40; p.jumpV = 0.25;
+    p.pose = arrowKey; p.poseTimer = 0.38; p.jumpV = 0.24;
     spawnParticles(p.x, p.y - 0.04, '#fde047', 6);
   } else {
-    // v2.2.7: Wrong press dims this orb and advances immediately to the next arrow (no lockout!)
     st.results[idx] = 'miss';
     st.lastFailIdx = idx;
     st.progress++;
-    p.pose = 'fall'; p.poseTimer = 0.28;
+    p.pose = 'fall'; p.poseTimer = 0.25;
   }
 
   if (st.progress >= d.seq.length) {
-    st.done = true;
-    const total = d.seq.length;
-    const hits = st.hits || 0;
-    const allPerfect = (hits === total);
-    let rawPts = 0;
-    if (allPerfect) {
-      p.combo = (p.combo || 0) + 1;
-      const speedBonus = Math.round((Math.max(0, d.timer) / d.roundDuration) * 80);
-      rawPts = 100 + speedBonus + (p.combo - 1) * 25;
-      p.pose = 'cheer'; p.poseTimer = 1.6;
-      spawnParticles(p.x, p.y - 0.05, '#ffd43b', 18);
-    } else if (hits > 0) {
-      p.combo = 0;
-      const ratio = hits / total;
-      const speedBonus = Math.round((Math.max(0, d.timer) / d.roundDuration) * 35 * ratio);
-      rawPts = Math.round(ratio * 100) + speedBonus;
-      p.pose = 'cheer'; p.poseTimer = 1.0;
-      spawnParticles(p.x, p.y - 0.05, '#38bdf8', 10);
-    } else {
-      p.combo = 0;
-      p.pose = 'fall'; p.poseTimer = 1.2;
-    }
-
-    const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
-    st.roundScore = pts;
-    const praise = HOST.practiceRound
-      ? (allPerfect ? '🧪 ทดลอง: ครบทุกปุ่ม!' : `🧪 ทดลอง: ถูก ${hits}/${total}`)
-      : (allPerfect
-          ? (p.combo >= 3 ? `คอมโบ x${p.combo}! +${pts}` : `ครบทุกปุ่ม! +${pts}`)
-          : (hits > 0 ? `ถูก ${hits}/${total}! +${pts}` : 'พลาดหมด! 0'));
-    spawnPopup(p.x, p.y - 0.09, praise, allPerfect ? '#ffd43b' : (hits > 0 ? '#7dd3fc' : '#f87171'));
-
+    // Arrows finished -> enter Audition Beat-Timing phase (press Spacebar / ตบจังหวะ!)
+    st.awaitingBeat = true;
     if (!p.isBot) {
-      if (allPerfect) Sound.playPerfect();
-      else if (hits > 0) Sound.playHit();
-      else Sound.playMiss();
+      if (isCorrect) Sound.playHit(); else Sound.playMiss();
     }
     if (p.isHost) { renderDanceBanner(); pulseHostDanceFlash(isCorrect ? 'ok' : 'miss'); }
     if (!p.isHost) {
       sendPlayerPersonal(p, {
         danceProgress: st.progress,
         danceResults: st.results.slice(),
-        danceResult: 'ok',
-        gained: pts,
-        hits,
-        total,
-        allPerfect,
+        danceResult: 'beat_ready',
         lastWasMiss: !isCorrect,
-        failIdx: isCorrect ? -1 : idx,
-        isPractice: Boolean(HOST.practiceRound)
+        failIdx: isCorrect ? -1 : idx
       });
     }
   } else if (isCorrect) {
@@ -228,25 +230,128 @@ function handleDancePress(p, arrowKey) {
   }
 }
 
+function handleDanceBeat(p) {
+  const d = HOST.dance;
+  if (!d.active || d.phase !== 'play' || p.spectating) return;
+  const st = d.playerState.get(p.id);
+  if (!st || st.done || st.failed || !st.awaitingBeat) return;
+
+  st.awaitingBeat = false;
+  st.done = true;
+
+  const total = d.seq.length || 1;
+  const hits = st.hits || 0;
+  const allArrowsOk = (hits === total);
+  const target = d.beatTarget || 0.78;
+  const rawDist = Math.abs((d.beatPos || 0) - target);
+  const dist = Math.min(rawDist, 1 - rawDist);
+
+  let grade = 'MISS';
+  let gradeBonus = 0;
+  let gradeColor = '#f87171';
+  if (dist <= 0.065) {
+    grade = 'PERFECT!';
+    gradeBonus = 100;
+    gradeColor = '#fde047';
+  } else if (dist <= 0.13) {
+    grade = 'GREAT!';
+    gradeBonus = 60;
+    gradeColor = '#38bdf8';
+  } else if (dist <= 0.21) {
+    grade = 'GOOD';
+    gradeBonus = 30;
+    gradeColor = '#4ade80';
+  }
+
+  st.beatGrade = grade;
+  const arrowBase = Math.round((hits / total) * 100);
+  let rawPts = 0;
+  if (hits > 0 || gradeBonus > 0) {
+    if (grade === 'PERFECT!' && allArrowsOk) {
+      p.combo = (p.combo || 0) + 1;
+      rawPts = arrowBase + gradeBonus + (p.combo - 1) * 25;
+      p.pose = 'cheer'; p.poseTimer = 1.7;
+      spawnParticles(p.x, p.y - 0.05, '#fde047', 22);
+    } else if (gradeBonus > 0) {
+      p.combo = allArrowsOk ? (p.combo || 0) + 1 : 0;
+      rawPts = arrowBase + gradeBonus + (allArrowsOk ? (p.combo - 1) * 15 : 0);
+      p.pose = 'cheer'; p.poseTimer = 1.3;
+      spawnParticles(p.x, p.y - 0.05, gradeColor, 14);
+    } else {
+      p.combo = 0;
+      rawPts = Math.round(arrowBase * 0.7);
+      p.pose = 'fall'; p.poseTimer = 0.8;
+    }
+  } else {
+    p.combo = 0;
+    p.pose = 'fall'; p.poseTimer = 1.1;
+  }
+
+  const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
+  st.roundScore = pts;
+  const popupTxt = HOST.practiceRound
+    ? `🧪 ${grade} (${hits}/${total})`
+    : (p.combo >= 3 && grade === 'PERFECT!'
+        ? `PERFECT x${p.combo}! +${pts}`
+        : `${grade} +${pts}`);
+  spawnPopup(p.x, p.y - 0.09, popupTxt, gradeColor);
+
+  if (!p.isBot) {
+    if (grade === 'PERFECT!') Sound.playPerfect();
+    else if (gradeBonus > 0) Sound.playHit();
+    else Sound.playMiss();
+  }
+  if (p.isHost) { renderDanceBanner(); pulseHostDanceFlash(gradeBonus > 0 ? 'ok' : 'miss'); }
+  if (!p.isHost) {
+    sendPlayerPersonal(p, {
+      danceProgress: st.progress,
+      danceResults: st.results.slice(),
+      danceResult: 'ok',
+      beatGrade: grade,
+      gained: pts,
+      hits,
+      total,
+      allPerfect: (grade === 'PERFECT!' && allArrowsOk),
+      lastWasMiss: (grade === 'MISS'),
+      isPractice: Boolean(HOST.practiceRound)
+    });
+  }
+}
+
 function updateDance(dt) {
   const d = HOST.dance;
   if (!d.active) return;
 
   if (d.phase === 'play') {
-    d.timer -= dt; d.beatAccum += dt;
-    const beatInterval = Math.max(0.32, 0.56 - (d.round - 1) * 0.035);
+    d.timer -= dt;
+    d.beatAccum += dt;
+    const period = d.beatPeriod || 1.35;
+    d.beatPos = ((d.beatPos || 0) + dt / period) % 1.0;
+
+    const beatInterval = period * 0.5;
     if (d.beatAccum >= beatInterval) {
       d.beatAccum -= beatInterval;
-      Sound.playBeat(Math.floor(d.timer * 2) % 2 === 0);
+      Sound.playBeat(Math.abs(d.beatPos - (d.beatTarget || 0.78)) < 0.25);
     }
 
-    const isFinalStretch = d.round >= d.totalRounds || d.timer < 2.2;
+    const isFinalStretch = d.round >= d.totalRounds || d.timer < 2.0;
     HOST.players.forEach(p => {
       if (!p.isBot) return;
       const st = d.playerState.get(p.id);
       if (!st || st.done || st.failed) return;
       const bp = getBotProfile(p);
       const pers = getBotPersona(p);
+
+      if (st.awaitingBeat) {
+        const dist = Math.abs(d.beatPos - (d.beatTarget || 0.78));
+        const aimTol = bp.key === 'easy' ? 0.14 : 0.065;
+        if (dist <= aimTol || d.timer <= 0.35) {
+          handleDanceBeat(p);
+          if (st.done && p.combo >= 2) botEmote(p, 'taunts', '#fde047', 0.35);
+        }
+        return;
+      }
+
       p.botNextPress -= dt;
       if (p.botNextPress <= 0) {
         const clutchBonus = isFinalStretch ? pers.clutchBoost : 0;
@@ -258,15 +363,16 @@ function updateDance(dt) {
           botEmote(p, 'panics', '#fda4af', 0.45);
         }
         handleDancePress(p, key);
-        if (st.done && p.combo >= 2) botEmote(p, 'taunts', '#fde047', 0.35);
-        const baseInterval = Math.max(0.14, 0.48 - d.round * 0.032);
-        const flowSpeed = Math.max(0.74, 1.0 - st.progress * 0.045) * (1 - clutchBonus * 0.35);
-        const humanPause = Math.random() < pers.hesitateChance ? (0.11 + Math.random() * 0.16) : 0;
-        p.botNextPress = baseInterval * bp.danceDelayMult * pers.tapBurstMult * flowSpeed * (0.72 + Math.random() * 0.52) + humanPause;
+        const baseInterval = Math.max(0.14, 0.44 - d.round * 0.026);
+        const flowSpeed = Math.max(0.74, 1.0 - st.progress * 0.04) * (1 - clutchBonus * 0.35);
+        const humanPause = Math.random() < pers.hesitateChance ? (0.09 + Math.random() * 0.14) : 0;
+        p.botNextPress = baseInterval * bp.danceDelayMult * pers.tapBurstMult * flowSpeed * (0.72 + Math.random() * 0.50) + humanPause;
       }
     });
 
     document.getElementById('danceTimerFill').style.width = Math.max(0, (d.timer / d.roundDuration) * 100) + '%';
+    syncHostDanceBeatUi();
+
     let allDone = true;
     d.playerState.forEach(st => { if (!st.done && !st.failed) allDone = false; });
 
@@ -275,10 +381,10 @@ function updateDance(dt) {
       HOST.players.forEach(p => {
         const st = d.playerState.get(p.id);
         if (st && !st.done && !st.failed) {
-          st.failed = true; p.combo = 0;
+          st.failed = true; st.awaitingBeat = false; p.combo = 0;
           const total = d.seq.length || 1;
           const hits = st.hits || 0;
-          const rawPts = hits > 0 ? Math.round((hits / total) * 80) : 0;
+          const rawPts = hits > 0 ? Math.round((hits / total) * 65) : 0;
           const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
           st.roundScore = pts;
           p.pose = hits > 0 ? 'idle' : 'fall'; p.poseTimer = 1.2;
@@ -338,7 +444,10 @@ GameRegistry.register('dance', {
   setup() { layoutDanceStage(); },
   start(fromParty = false) { startDanceGame(fromParty); },
   update(dt) { updateDance(dt); },
-  handleInput(p, msg) { if (msg.type === 'dance_input') handleDancePress(p, msg.arrow); },
+  handleInput(p, msg) {
+    if (msg.type === 'dance_input') handleDancePress(p, msg.arrow);
+    else if (msg.type === 'dance_beat') handleDanceBeat(p);
+  },
   stop(silent = false) { stopDanceGame(silent); },
   reset() { stopDanceGame(true); HOST.dance.round = 0; HOST.dance.seq = []; },
   getScore(p) { return p ? p.score : 0; }

@@ -1,5 +1,5 @@
 {
-  "version": "2.2.8-15-stage-substage-cc0-bgm",
+  "version": "2.4.0-19-stage-substage-cc0-bgm",
   "playbackEngine": "web_audio_buffer_gapless_loop_with_synth_fallback",
   "license": "CC0 1.0 Universal (Original Royalty-Free Compositions Included)",
   "tracks": {
@@ -78,6 +78,26 @@
     "trivia_hard": {
       "file": "assets/audio/bgm_trivia_hard.wav",
       "mood": "รู้มั้ย? โค้งสุดท้ายข้อ 7–10 สุดระทึก (134 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_5": {
+      "file": "assets/audio/bgm_dash_5.wav",
+      "mood": "โรงงานสายพานจักรกล (136 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_6": {
+      "file": "assets/audio/bgm_dash_6.wav",
+      "mood": "ทะเลทรายทรายดูดปริศนา (130 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_7": {
+      "file": "assets/audio/bgm_dash_7.wav",
+      "mood": "ปราสาทเลเซอร์ไซเบอร์ (146 BPM)",
+      "license": "CC0 / Original Royalty-Free"
+    },
+    "dash_8": {
+      "file": "assets/audio/bgm_dash_8.wav",
+      "mood": "สะพานอวกาศไร้แรงโน้มถ่วง (140 BPM)",
       "license": "CC0 / Original Royalty-Free"
     }
   }

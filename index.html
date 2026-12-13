@@ -5813,6 +5813,489 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
   border-color: rgba(248, 113, 113, 0.55) !important;
 }
 
+/* ============================================================================
+   v2.2.9 — Remove All Top Hint Bars, Sleek Action Cluster Redesign,
+            Compact Proportionate Trivia Board, Slim Dash/AEIOU Top Pills
+   ============================================================================ */
+
+/* 1) Remove instructional hint bars across EVERY screen (Host + Mobile User) */
+#modeHintHud,
+.hud-hint,
+.m-ctrl-hint,
+#mDashTip {
+  display: none !important;
+}
+
+/* 2) Slim single-line Dash & AEIOU top status pills (never block stage or obstacles!) */
+#dashBanner.top-banner,
+#aeiouBanner.top-banner {
+  top: 6px !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  max-width: min(620px, calc(100% - 24px)) !important;
+  background: rgba(8, 13, 32, 0.78) !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42) !important;
+}
+#dashBanner.top-banner.hidden,
+#aeiouBanner.top-banner.hidden {
+  display: none !important;
+}
+#dashBanner .banner-title-md,
+#aeiouBanner .banner-title-lg {
+  font-size: 0.84rem !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+#dashBanner .banner-sub-txt,
+#aeiouBanner .banner-sub-txt {
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  color: #fde047 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* 3) Compact, Proportionate Trivia Question & Answer Cards (Host, APK & User) */
+.trivia-board-wrap {
+  top: 6px !important;
+  width: min(680px, calc(100% - 24px)) !important;
+  gap: 6px !important;
+}
+
+.trivia-scroll-head {
+  padding: 6px 14px 7px !important;
+  border-radius: 14px !important;
+  background: rgba(10, 16, 40, 0.86) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.trivia-meta-row {
+  justify-content: space-between !important;
+  margin-bottom: 3px !important;
+  gap: 6px !important;
+}
+
+.trivia-pill {
+  padding: 1px 8px !important;
+  font-size: 0.72rem !important;
+}
+
+.trivia-q-text {
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem) !important;
+  line-height: 1.26 !important;
+  margin-bottom: 5px !important;
+}
+
+.trivia-timer-bar {
+  height: 5px !important;
+  margin-bottom: 2px !important;
+}
+
+.trivia-choices-grid {
+  gap: 7px !important;
+}
+
+.trivia-choice-card {
+  min-height: 46px !important;
+  padding: 6px 10px !important;
+  border-radius: 12px !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  border-width: 1.5px !important;
+}
+
+.trivia-choice-card .tc-badge {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 0.76rem !important;
+  flex-shrink: 0;
+}
+
+.trivia-choice-card .tc-text {
+  font-size: clamp(0.84rem, 1.5vw, 1.02rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+}
+
+html.android-apk .trivia-board-wrap {
+  width: min(620px, calc(100% - 20px)) !important;
+  top: 4px !important;
+}
+html.android-apk .trivia-choice-card {
+  min-height: 42px !important;
+  padding: 5px 8px !important;
+}
+
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia:not(.hidden) {
+  width: min(640px, calc(100vw - 24px)) !important;
+  padding: 6px 10px !important;
+}
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia .m-trivia-btn {
+  min-height: 42px !important;
+  padding: 5px 8px !important;
+  justify-content: center !important;
+}
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mModeTrivia .tc-text {
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+}
+
+/* 4) Redesign Bottom-Right Action Button Cluster — Sleek Luxury-Minimal Glass RPG Style */
+.moba-skill-arc {
+  width: 176px !important;
+  height: 162px !important;
+}
+
+.moba-skill-orb,
+.moba-skill-orb.cyan,
+.moba-skill-orb.gold,
+.moba-skill-orb.violet,
+.moba-skill-orb.emerald,
+.moba-skill-orb.ruby {
+  background: linear-gradient(145deg, rgba(24, 34, 68, 0.72), rgba(9, 14, 32, 0.84)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -2px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #f8fafc !important;
+  gap: 2px !important;
+  letter-spacing: 0.01em;
+}
+
+.moba-skill-orb.lg {
+  width: 78px !important;
+  height: 78px !important;
+  font-size: 1.38rem !important;
+}
+.moba-skill-orb.lg span {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  opacity: 0.95;
+}
+.moba-skill-orb.sm {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.02rem !important;
+}
+.moba-skill-orb.sm span {
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  opacity: 0.92;
+}
+
+.moba-skill-orb.cyan {
+  background: linear-gradient(145deg, rgba(18, 62, 98, 0.78), rgba(8, 22, 46, 0.88)) !important;
+  border-color: rgba(103, 232, 249, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(186, 230, 253, 0.35) !important;
+}
+.moba-skill-orb.gold {
+  background: linear-gradient(145deg, rgba(96, 68, 20, 0.78), rgba(34, 22, 8, 0.88)) !important;
+  border-color: rgba(253, 224, 118, 0.78) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(251, 191, 36, 0.18), inset 0 1px 1px rgba(254, 240, 138, 0.3) !important;
+}
+.moba-skill-orb.violet {
+  background: linear-gradient(145deg, rgba(64, 34, 108, 0.78), rgba(22, 12, 46, 0.88)) !important;
+  border-color: rgba(196, 181, 253, 0.72) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(168, 85, 247, 0.18), inset 0 1px 1px rgba(233, 213, 255, 0.28) !important;
+}
+.moba-skill-orb.emerald {
+  background: linear-gradient(145deg, rgba(16, 84, 62, 0.80), rgba(6, 32, 24, 0.90)) !important;
+  border-color: rgba(110, 231, 183, 0.80) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(52, 211, 153, 0.25), inset 0 1px 1px rgba(167, 243, 208, 0.35) !important;
+}
+
+.moba-orb-main { right: 8px !important; bottom: 8px !important; }
+.moba-orb-s1   { right: 98px !important; bottom: 10px !important; }
+.moba-orb-s2   { right: 78px !important; bottom: 68px !important; }
+.moba-orb-s3   { right: 18px !important; bottom: 96px !important; }
+
+.mobile-shell.moba-mode #mModeStage #mJumpBtn,
+#mModeStage #mJumpBtn {
+  background: linear-gradient(145deg, rgba(18, 62, 98, 0.78), rgba(8, 22, 46, 0.88)) !important;
+  border: 1.5px solid rgba(103, 232, 249, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(186, 230, 253, 0.35) !important;
+}
+.mobile-shell.moba-mode #mModeStage #mCheerBtn,
+#mModeStage #mCheerBtn {
+  background: linear-gradient(145deg, rgba(96, 68, 20, 0.78), rgba(34, 22, 8, 0.88)) !important;
+  border: 1.5px solid rgba(253, 224, 118, 0.78) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(251, 191, 36, 0.18), inset 0 1px 1px rgba(254, 240, 138, 0.3) !important;
+}
+
+/* ============================================================================
+   v2.4.0 — Audition Beat Timing Bar, Left-Bottom Beat Button & Ultra-Slim
+            Top Banners (Zero Stage Obstruction)
+   ============================================================================ */
+
+/* 1) Ultra-slim single-line top status pills for Dash & AEIOU (never cover stage!) */
+#dashBanner.top-banner,
+#aeiouBanner.top-banner {
+  top: 4px !important;
+  padding: 4px 14px !important;
+  min-height: 28px !important;
+  max-height: 36px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  max-width: min(560px, calc(100% - 20px)) !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38) !important;
+}
+#dashBanner.top-banner.hidden,
+#aeiouBanner.top-banner.hidden {
+  display: none !important;
+}
+#dashBanner .banner-title-md,
+#aeiouBanner .banner-title-lg {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dashBanner .banner-sub-txt,
+#aeiouBanner .banner-sub-txt {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  flex-shrink: 0;
+}
+
+/* 2) Audition Beat Timing Bar inside Host Dance Banner */
+.dance-beat-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(360px, 88%);
+  margin: 4px auto 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 13, 32, 0.72);
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dance-beat-bar-wrap.beat-ready {
+  border-color: rgba(253, 224, 71, 0.92);
+  box-shadow: 0 0 16px rgba(253, 224, 71, 0.45);
+  background: rgba(34, 24, 8, 0.84);
+}
+
+.dance-beat-track {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: visible;
+}
+
+.dance-beat-zone {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 24%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.36);
+  border: 1px solid rgba(134, 239, 172, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dance-beat-sweet {
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(253, 224, 71, 0.92);
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+}
+
+.dance-beat-ball {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.dance-beat-bar-wrap.beat-ready .dance-beat-ball {
+  width: 18px;
+  height: 18px;
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(253, 224, 71, 0.95);
+}
+
+.dance-beat-hint {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.dance-beat-bar-wrap.beat-ready .dance-beat-hint {
+  color: #fef08a;
+}
+
+/* 3) Left-Bottom "⚡ ตบจังหวะ!" Button on Host Touch & Mobile User */
+.dance-beat-touch-btn {
+  opacity: 0.55;
+  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.dance-beat-touch-btn.beat-ready {
+  opacity: 1 !important;
+  border-color: #fde047 !important;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+  transform: scale(1.06);
+}
+
+.m-dance-beat-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(64, 48, 16, 0.72), rgba(22, 16, 8, 0.86));
+  border: 2px solid rgba(253, 224, 118, 0.48);
+  color: #fef3c7;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.55;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  transition: transform 0.1s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.m-dance-beat-btn .mdb-ico { font-size: 1.5rem; line-height: 1; }
+.m-dance-beat-btn .mdb-lbl { font-size: 0.72rem; line-height: 1.1; }
+.m-dance-beat-btn.beat-ready {
+  opacity: 1 !important;
+  background: linear-gradient(145deg, rgba(217, 145, 24, 0.94), rgba(146, 64, 14, 0.96)) !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 0 24px rgba(253, 224, 71, 0.72), 0 8px 20px rgba(0, 0, 0, 0.48) !important;
+  transform: scale(1.06);
+}
+.m-dance-beat-btn:active { transform: scale(0.93) !important; }
+
+.mobile-shell.moba-mode #mModeDance #mDanceBeatBtn {
+  position: fixed !important;
+  left: max(22px, env(safe-area-inset-left)) !important;
+  bottom: max(54px, env(safe-area-inset-bottom)) !important;
+  z-index: 72 !important;
+  pointer-events: auto !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance #mDanceBeatBtn {
+  left: max(14px, env(safe-area-inset-left)) !important;
+  bottom: max(76px, env(safe-area-inset-bottom)) !important;
+  width: 78px !important;
+  height: 78px !important;
+}
+
+/* ============================================================================
+   v2.4.0 QA Polish — Zero-Overlap Mobile Portrait/Landscape Beat & D-Pad,
+                      Compact APK Dance Banner & Beat Button Hit Feedback
+   ============================================================================ */
+
+/* Keep Dance Cross D-Pad on Bottom-Right in Portrait too so Left-Bottom Beat Button NEVER overlaps! */
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad {
+  left: auto !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+  transform: none !important;
+  width: 174px !important;
+  height: 174px !important;
+  max-width: 174px !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+}
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .dance-btn {
+  width: 60px !important;
+  height: 60px !important;
+  min-height: 60px !important;
+}
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-up    { top: 0 !important;    left: 57px !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-down  { bottom: 0 !important; left: 57px !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-left  { top: 57px !important; left: 0 !important; }
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance .dance-pad.dance-cross-pad .arrow-right { top: 57px !important; right: 0 !important; }
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance #mDanceBeatBtn {
+  left: max(14px, env(safe-area-inset-left)) !important;
+  bottom: max(56px, env(safe-area-inset-bottom)) !important;
+  width: 82px !important;
+  height: 82px !important;
+}
+
+/* Position #mDanceTitle cleanly at bottom-center in Landscape so it never collides with Left Beat Button */
+.mobile-shell.moba-mode:not(.moba-portrait-native) #mDanceTitle {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  max-width: calc(100vw - 340px) !important;
+  text-align: center !important;
+}
+
+/* Beat button instant hit/miss feedback glow */
+.m-dance-beat-btn.beat-flash-ok {
+  box-shadow: 0 0 28px rgba(254, 240, 138, 0.95) !important;
+  filter: brightness(1.22);
+}
+.m-dance-beat-btn.beat-flash-miss {
+  opacity: 0.42 !important;
+  filter: grayscale(0.75) brightness(0.6);
+}
+
+/* Compact Host Dance Banner on Android APK & short landscape screens so dancers stay visible */
+@media (max-height: 520px) {
+  .dance-banner {
+    top: 4px !important;
+    padding: 5px 14px 6px !important;
+    border-radius: 14px !important;
+  }
+}
+html.android-apk .dance-banner {
+  top: 4px !important;
+  padding: 5px 14px 6px !important;
+  border-radius: 14px !important;
+}
+html.android-apk .dance-banner .banner-kicker {
+  font-size: 0.78rem !important;
+}
+html.android-apk .dance-banner .arrow-seq {
+  margin: 4px 0 !important;
+}
+html.android-apk .dance-beat-bar-wrap {
+  margin: 2px auto 4px !important;
+  padding: 3px 8px !important;
+}
+
 </style>
 </head>
 <body>
@@ -5855,7 +6338,7 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.0</div>
+          <div class="brand-sub">MAD DASH • v2.4.0</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -5914,10 +6397,10 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
           <div class="ctrl-group hidden" id="ctrlDance">
             <label class="dock-label-sub" for="danceRoundsSelect">จำนวนรอบ:</label>
             <select id="danceRoundsSelect" class="styled">
-              <option value="5">5 รอบ</option>
-              <option value="6" selected>6 รอบ</option>
-              <option value="7">7 รอบ</option>
-              <option value="8">8 รอบ</option>
+              <option value="6">6 รอบ</option>
+              <option value="8" selected>8 รอบ</option>
+              <option value="10">10 รอบ</option>
+              <option value="12">12 รอบ</option>
             </select>
             <button type="button" class="btn green" id="btnStartDance" onclick="closeHostNavDrawer(); startDanceGame()">▶ เริ่มแข่งเต้น!</button>
             <button type="button" class="btn cyan practice-btn" id="btnPracticeDance" onclick="closeHostNavDrawer(); startDanceGame(false, true)" title="ทดลองเล่น 3 รอบ ไม่เก็บคะแนน และล้างบอทเมื่อจบ">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
@@ -5927,11 +6410,15 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
           <div class="ctrl-group hidden" id="ctrlAeiou">
             <label class="dock-label-sub" for="monsterSelect">สัตว์ประหลาด:</label>
             <select id="monsterSelect" class="styled">
-              <option value="random">🎲 สุ่มสัตว์ประหลาด</option>
-              <option value="cat">🐱 แมวยักษ์ตาแดง (ตัวหลัก)</option>
-              <option value="octopus">🐙 ปลาหมึกยักษ์ (ส่องไฟฉาย)</option>
-              <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก)</option>
-              <option value="ghost">👻 ผีไทยสุดป่วน (โผล่สุ่ม)</option>
+              <option value="random">🎲 สุ่มบอสทั้ง 8 ตัว</option>
+              <option value="cat">🐱 แมวยักษ์ตาแดง (โหมดคลั่งท้ายเกม)</option>
+              <option value="octopus">🐙 ปลาหมึกยักษ์ (ไฟฉาย + พ่นหมึก)</option>
+              <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก + คลื่นไฟ)</option>
+              <option value="ghost">👻 ผีไทยสุดป่วน (โผล่สุ่ม + ลมเย็น)</option>
+              <option value="owl">🦉 นกฮูกตาไฟ (จ้องไวเดาทางยาก)</option>
+              <option value="robot">🤖 หุ่นยนต์สแกน (เลเซอร์คู่ 2 เส้น)</option>
+              <option value="witch">🧙‍♀️ แม่มดแช่แข็ง (วงน้ำแข็งสโลว์)</option>
+              <option value="cyclops">👁️ ยักษ์ตาเดียว (แกล้งหลอก + ทุบคลื่น)</option>
             </select>
             <button type="button" class="btn green" id="btnStartAeiou" onclick="closeHostNavDrawer(); startAeiouGame()">▶ เริ่มเออีไอโอยู!</button>
             <button type="button" class="btn cyan practice-btn" id="btnPracticeAeiou" onclick="closeHostNavDrawer(); startAeiouGame(false, true)" title="ทดลองเล่น 25 วินาที ไม่เก็บคะแนน และล้างบอทเมื่อจบ">🧪 ทดลอง (ไม่เก็บคะแนน)</button>
@@ -5957,11 +6444,18 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
           <div class="ctrl-group hidden" id="ctrlDash">
             <label class="dock-label-sub" for="dashStageSelect">รูปแบบด่าน:</label>
             <select id="dashStageSelect" class="styled">
-              <option value="all" selected>🔥 แข่งครบ 4 ด่านต่อเนื่อง</option>
+              <option value="random4" selected>🎲 สุ่ม 4 ด่าน (แนะนำ)</option>
+              <option value="all8">🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="all">🔥 ด่าน 1–4 คลาสสิก</option>
+              <option value="new4">⚡ ด่าน 5–8 ใหม่!</option>
               <option value="1">🌉 ด่าน 1: สะพานไม้ผุ</option>
               <option value="2">🌪️ ด่าน 2: พายุลมแรง</option>
               <option value="3">🧊 ด่าน 3: ลานน้ำแข็งลื่น</option>
               <option value="4">💣 ด่าน 4: ดงหินกลิ้งและระเบิด</option>
+              <option value="5">⚙️ ด่าน 5: โรงงานสายพานเลื่อน</option>
+              <option value="6">🏜️ ด่าน 6: ทะเลทรายทรายดูด</option>
+              <option value="7">⚡ ด่าน 7: ปราสาทเลเซอร์</option>
+              <option value="8">🌌 ด่าน 8: สะพานอวกาศไร้แรงโน้มถ่วง</option>
             </select>
             <select id="dashTimeSelect" class="styled">
               <option value="30">ด่านละ 30 วิ</option>
@@ -6082,8 +6576,15 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
         </div>
 
         <div class="dance-banner hidden" id="danceBanner">
-          <div class="banner-kicker" id="danceRoundLabel">รอบที่ 1 / 6</div>
+          <div class="banner-kicker" id="danceRoundLabel">รอบที่ 1 / 8</div>
           <div class="arrow-seq" id="danceArrowSeq"></div>
+          <div class="dance-beat-bar-wrap" id="danceBeatBarWrap">
+            <div class="dance-beat-track">
+              <div class="dance-beat-zone" id="danceBeatZone"><span class="dance-beat-sweet"></span></div>
+              <div class="dance-beat-ball" id="danceBeatBall"></div>
+            </div>
+            <span class="dance-beat-hint">SPACE / ตบจังหวะ</span>
+          </div>
           <div class="timer-track"><div class="timer-fill" id="danceTimerFill" style="width:100%"></div></div>
         </div>
 
@@ -6141,7 +6642,7 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
               <button type="button" class="moba-skill-orb sm cyan" id="hDashUpBtn" aria-label="หลบขึ้น">▲<span>ขึ้น</span></button>
               <button type="button" class="moba-skill-orb sm cyan" id="hDashDownBtn" aria-label="หลบลง">▼<span>ลง</span></button>
             </div>
-            <div class="moba-dance-lr hidden" id="hMobaDanceLr"></div>
+            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="moba-skill-orb lg gold dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ">⚡<span>ตบจังหวะ!</span></button></div>
           </div>
 
           <div class="moba-right-zone">
@@ -6572,7 +7073,7 @@ html.android-apk .moba-dance-cross .orb-right { top: 58px; right: 0; }
 // Product: ป่วนทะลุด่าน (MAD DASH) — v0.7.0 (110 Custom Characters, Human Bots & Enhanced BGM)
 // ============================================================================
 
-const APP_VERSION = '2.2.0-ruumai-mmorpg';
+const APP_VERSION = '2.4.0-audition-8stages';
 const HOST_PLAYER_ID = 'host_local';
 
 const CHAT_EMOJIS = ['👍', '😂', '❤️', '🔥', '🎉', '⚔️', '💎', '👏', '😮', '🏃'];
@@ -8562,27 +9063,51 @@ const ARROWS = [
 const MONSTERS = {
   cat: {
     id: 'cat', name: 'แมวยักษ์ตาแดง', emoji: '🐱', hitText: 'โดนแมวเป่าปลิว!', color: '#ff3b5c',
-    ability: 'ส่งเสียงเมี้ยวขู่เตือนสั้นๆ ก่อนหันมาจ้องจับผิดทั้งสนาม ใครขยับโดนเป่าปลิวทันที',
-    tip: 'ได้ยินเสียงขู่หรือขึ้นไฟเหลือง ให้รีบปล่อยนิ้วรอเลย อย่าโลภก้าวสุดท้าย!',
+    ability: 'ส่งเสียงเมี้ยวขู่ก่อนหันจ้อง และช่วง 15 วิสุดท้ายจะเข้าสู่โหมดคลั่งหันเร็วพร้อมคลื่นขู่สั่นจอ!',
+    tip: 'ช่วง 15 วิสุดท้ายแมวจะหันเร็วมาก อย่าโลภก้าวสุดท้าย!',
     sprite: 'assets/monsters/monster_cat.png'
   },
   octopus: {
     id: 'octopus', name: 'ปลาหมึกยักษ์', emoji: '🐙', hitText: 'โดนหนวดปลาหมึกจับ!', color: '#a855f7',
-    ability: 'กวาดลำแสงไฟฉายไป–กลับทั่วสนาม จะจับเฉพาะคนที่กำลังขยับอยู่ในเขตลำแสงเท่านั้น',
-    tip: 'ถ้าอยู่นอกลำแสงยังแอบย่องต่อได้ แต่พอลำแสงใกล้ถึงตัวต้องหยุดนิ่งทันที!',
+    ability: 'กวาดลำแสงไฟฉายไป–กลับ พร้อมพ่นวงหมึกดำบนพื้น ใครเหยียบหมึกจะเดินหนืดช้าลงครึ่งหนึ่ง!',
+    tip: 'อยู่นอกลำแสงย่องต่อได้ แต่ระวังวงหมึกดำทำให้เดินช้า!',
     sprite: 'assets/monsters/monster_octopus.png'
   },
   dragon: {
-    id: 'dragon', name: 'มังกรพ่นไฟ', emoji: '🐉', hitText: 'โดนมังกรเป่าปลิว!', color: '#f97316',
-    ability: 'จอมแกล้งหลอก! บางครั้งทำท่าเตือนไฟเหลืองแล้วไม่หันจริง แต่ถ้าหันจริงจะพ่นไฟกวาดทั้งสนาม',
-    tip: 'ปลอดภัยไว้ก่อนคือหยุดตอนไฟเหลือง พอขึ้นข้อความว่าแกล้งหลอกค่อยรีบกดเดินต่อ',
+    id: 'dragon', name: 'มังกรพ่นไฟ', emoji: '🐉', hitText: 'โดนเพลิงมังกรเป่าปลิว!', color: '#f97316',
+    ability: 'จอมแกล้งหลอก! บางครั้งทำท่าเตือนแล้วไม่หันจริง แต่ถ้าหันจริงจะพ่นคลื่นไฟร้อนเป่าปลิวสุดแรง!',
+    tip: 'หยุดปลอดภัยตอนไฟเหลือง ถ้าแกล้งหลอกค่อยรีบย่องต่อ',
     sprite: 'assets/monsters/monster_dragon.png'
   },
   ghost: {
     id: 'ghost', name: 'ผีไทยสุดป่วน', emoji: '👻', hitText: 'โดนผีไทยหลอกปลิว!', color: '#38bdf8',
-    ability: 'จังหวะคาดเดายาก ไฟเขียวสั้นสลับยาว และไฟเหลืองเตือนสั้นมากเพียงไม่กี่เสี้ยววินาที',
-    tip: 'อย่ากดเดินค้างยาวเกินไป ให้ค่อยๆ ย่องเป็นจังหวะแล้วเตรียมปล่อยนิ้วตลอดเวลา',
+    ability: 'จังหวะวาร์ปหันเร็วสลับช้า พร้อมพัดลมเย็นสวนเป็นระยะตอนไฟเขียว ต้องกดค้างฝืนลมเข้าเส้นชัย!',
+    tip: 'อย่ากดค้างเพลิน เตรียมปล่อยนิ้วไวตลอดเวลา!',
     sprite: 'assets/monsters/monster_ghost.png'
+  },
+  owl: {
+    id: 'owl', name: 'นกฮูกตาไฟ', emoji: '🦉', hitText: 'โดนนกฮูกจ้องเผา!', color: '#f59e0b',
+    ability: 'สุ่มหันเร็วปานสายฟ้าสลับจ้องนิ่งยาว พร้อมคลื่นตาไฟเตือนสั้นมาก เดาทางยากสุดๆ!',
+    tip: 'ย่องเป็นจังหวะสั้นๆ อย่าวัดดวงกับสายตานกฮูก!',
+    sprite: 'assets/monsters/monster_owl.png'
+  },
+  robot: {
+    id: 'robot', name: 'หุ่นยนต์สแกน', emoji: '🤖', hitText: 'โดนเลเซอร์สแกนจับ!', color: '#06b6d4',
+    ability: 'ยิงลำแสงสแกนคู่ 2 เส้นกวาดสวนทางกันทั่วสนาม ใครขยับโดนเส้นใดเส้นหนึ่งตกรอบทันที!',
+    tip: 'มองจังหวะช่องว่างระหว่างลำแสงคู่แล้วค่อยแอบย่อง!',
+    sprite: 'assets/monsters/monster_robot.png'
+  },
+  witch: {
+    id: 'witch', name: 'แม่มดแช่แข็ง', emoji: '🧙‍♀️', hitText: 'โดนเวทน้ำแข็งซัดปลิว!', color: '#60a5fa',
+    ability: 'เสกวงน้ำแข็งบนพื้น ใครเหยียบจะถูกแช่แข็งเดินช้าลงมาก ต้องรีบหลุดพ้นก่อนหมดเวลา!',
+    tip: 'ช่วงโดนน้ำแข็งจะเดินช้า แต่ตอนไฟแดงยังปลอดภัยถ้านิ่งไว้!',
+    sprite: 'assets/monsters/monster_witch.png'
+  },
+  cyclops: {
+    id: 'cyclops', name: 'ยักษ์ตาเดียว', emoji: '👁️', hitText: 'โดนกระบองยักษ์ฟาดปลิว!', color: '#eab308',
+    ability: 'แกล้งหลอกหันได้ และเมื่อหันจริงจะทุบกระบองปล่อยคลื่นกระแทกผลักทุกคนถอยหลังเล็กน้อย!',
+    tip: 'แม้จะโดนคลื่นผลักตอนไฟแดง ขอแค่ไม่กดเดินก็รอด!',
+    sprite: 'assets/monsters/monster_cyclops.png'
   }
 };
 
@@ -8590,7 +9115,11 @@ const DASH_STAGES = [
   { id: 1, title: 'ด่าน 1: สะพานไม้ผุ', emoji: '🌉', bgKey: 'bg_dash_1', bgmKey: 'dash_1', tip: 'บังคับจอยสติ๊กหลบแผ่นไม้สั่นและช่องขาด อย่าให้ตกหลุม!' },
   { id: 2, title: 'ด่าน 2: พายุลมแรง', emoji: '🌪️', bgKey: 'bg_dash_2', bgmKey: 'dash_2', tip: 'พายุพัดถอยหลัง! บังคับจอยต้านลมหรือหลบหลังกำบังหิน' },
   { id: 3, title: 'ด่าน 3: ลานน้ำแข็งลื่น', emoji: '🧊', bgKey: 'bg_dash_3', bgmKey: 'dash_3', tip: 'พื้นน้ำแข็งลื่น! บังคับจอยกะจังหวะหลบแท่งน้ำแข็งล่วงหน้า' },
-  { id: 4, title: 'ด่าน 4: ดงหินกลิ้งและระเบิด', emoji: '💣', bgKey: 'bg_dash_4', bgmKey: 'dash_4', tip: 'บังคับจอยซิกแซกหลบหินกลิ้งสวนทางและวงระเบิดจากฟ้า!' }
+  { id: 4, title: 'ด่าน 4: ดงหินกลิ้งและระเบิด', emoji: '💣', bgKey: 'bg_dash_4', bgmKey: 'dash_4', tip: 'บังคับจอยซิกแซกหลบหินกลิ้งสวนทางและวงระเบิดจากฟ้า!' },
+  { id: 5, title: 'ด่าน 5: โรงงานสายพานเลื่อน', emoji: '⚙️', bgKey: 'bg_dash_5', bgmKey: 'dash_5', tip: 'สายพานเลื่อนไป–กลับสลับเลน! สลับเลนวิ่งตามสายพานส่งและหลบเฟืองเหล็ก' },
+  { id: 6, title: 'ด่าน 6: ทะเลทรายทรายดูด', emoji: '🏜️', bgKey: 'bg_dash_6', bgmKey: 'dash_6', tip: 'หลีกเลี่ยงหลุมทรายดูดที่ดึงเข้ากลางและทำให้เดินช้า!' },
+  { id: 7, title: 'ด่าน 7: ปราสาทเลเซอร์', emoji: '⚡', bgKey: 'bg_dash_7', bgmKey: 'dash_7', tip: 'รอจังหวะลำแสงเลเซอร์ดับแล้วค่อยพุ่งผ่าน โดนช็อตจะกระเด็นถอยหลัง!' },
+  { id: 8, title: 'ด่าน 8: สะพานอวกาศไร้แรงโน้มถ่วง', emoji: '🌌', bgKey: 'bg_dash_8', bgmKey: 'dash_8', tip: 'แรงโน้มถ่วงต่ำลื่นลอย! กะจังหวะหลบอุกกาบาตที่พุ่งข้ามทาง' }
 ];
 
 const GAME_CATALOG = {
@@ -8707,31 +9236,31 @@ const GAME_GUIDE_DATA = {
       ]
     },
     {
-      icon: '🎵', title: 'เกม 1: เต้นตามจังหวะ (5–8 รอบ)',
-      summary: 'กดปุ่มลูกศร 4 ทิศ (ขึ้น ลง ซ้าย ขวา) ตามลำดับบนหน้าจอให้ครบก่อนหมดเวลา',
+      icon: '🎵', title: 'เกม 1: เต้นตามจังหวะสไตล์ออดิชั่น (6–12 รอบ)',
+      summary: 'กดปุ่มลูกศร 4 ทิศตามลำดับ แล้วกด Spacebar หรือปุ่ม "⚡ ตบจังหวะ!" ให้ตรงจุดสว่าง!',
       bullets: [
-        'แต่ละรอบจะมีชุดลูกศร 4 ถึง 6 ปุ่ม และเวลาจะค่อยๆ กระชับขึ้นในรอบหลังๆ',
-        'กดครบไวจะได้โบนัสความเร็วเพิ่ม และถ้ากดถูกติดกันหลายรอบจะได้แต้มคอมโบสะสม',
-        'หากกดผิดแม้แต่ปุ่มเดียวหรือหมดเวลาก่อน ตัวละครจะล้มขำๆ ได้ 0 แต้มในรอบนั้น และคอมโบจะถูกรีเซ็ต'
+        'แต่ละรอบมีลูกศร 5 ถึง 8 ปุ่ม กดถูกปุ่มจะสว่างนวล กดผิดปุ่มจะหรี่มืดแล้วไปปุ่มถัดไปได้ทันที',
+        'พอกดลูกศรครบแถว ปุ่ม "⚡ ตบจังหวะ!" จะสว่างขึ้น ให้กดให้ตรงจุดสว่างบนแถบวิ่งเพื่อรับระดับ PERFECT / GREAT / GOOD',
+        'กดครบทุกปุ่มและตบจังหวะได้ PERFECT ติดกันหลายรอบจะสะสมโบนัสคอมโบพุ่งแรง!'
       ]
     },
     {
-      icon: '🐱', title: 'เกม 2: เออีไอโอยู (45 วินาที)',
-      summary: 'ย่องเดินเข้าเส้นชัยให้ไวที่สุด แต่ต้องหยุดนิ่งทันทีเมื่อสัตว์ประหลาดหันมาจ้อง!',
+      icon: '🐱', title: 'เกม 2: เออีไอโอยู (8 บอสสุดป่วน • 45 วินาที)',
+      summary: 'ย่องเดินเข้าเส้นชัยให้ไวที่สุด แต่ต้องหยุดนิ่งทันทีเมื่อบอสหันมาจ้อง!',
       bullets: [
-        'ไฟเขียว: กดค้างเพื่อเดินไปข้างหน้า • ไฟเหลือง: สัญญาณเตือนให้เตรียมหยุด • ไฟแดง: ปล่อยมือหยุดนิ่งทันที',
-        'ระบบมีช่วงเผื่อตอบสนองสั้นๆ หลังเปลี่ยนเป็นไฟแดง แต่หากยังขยับอยู่จะโดนสัตว์ประหลาดเป่าปลิวตกรอบทันที',
-        'มีสัตว์ประหลาด 4 แบบ (สุ่มหรือเลือกได้) ซึ่งแต่ละตัวมีลูกเล่นต่างกัน เช่น กวาดไฟฉาย หรือแกล้งหลอก'
+        'ไฟเขียว: กดค้างเพื่อเดิน • ไฟเหลือง: เตรียมหยุด • ไฟแดง: ปล่อยมือหยุดนิ่งทันที',
+        'มีบอส 8 ตัวพร้อมลูกเล่นเฉพาะตัว: แมวคลั่งท้ายเกม, ปลาหมึกไฟฉาย+หมึกหนืด, มังกรแกล้งหลอก+คลื่นไฟ, ผีลมเย็น, นกฮูกตาไฟ, หุ่นยนต์เลเซอร์คู่, แม่มดน้ำแข็ง และยักษ์ตาเดียวทุบคลื่น',
+        'ช่วง 12 วินาทีสุดท้ายเพลงจะเร่งจังหวะเพื่อลุ้นโค้งสุดท้าย!'
       ]
     },
     {
-      icon: '🏃', title: 'เกม 3: วิ่งฝ่าด่านข้ามฟาก (4 ด่านต่อเนื่อง)',
-      summary: 'กดรัวเพื่อเร่งความเร็วและบังคับหลบขึ้น–ลงเพื่อฝ่าอุปสรรคให้ถึงเส้นชัยทุกด่าน',
+      icon: '🏃', title: 'เกม 3: วิ่งฝ่าด่านข้ามฟาก (ครบ 8 ด่าน / สุ่ม 4 ด่าน)',
+      summary: 'บังคับจอยสติ๊กวิ่งฝ่าอุปสรรคสุดโหดทั้ง 8 ด่านให้ถึงเส้นชัยก่อนใคร',
       bullets: [
-        '🌉 ด่าน 1 สะพานไม้ผุ: แผ่นไม้จะสั่นเตือนก่อนพังเป็นหลุม หากวิ่งตกหลุมจะเสียจังหวะและถูกดึงถอยหลัง',
-        '🌪️ ด่าน 2 พายุลมแรง: ลมพายุจะพัดถอยหลังเป็นระยะ ต้องกดรัวต้านลมหรือเข้าไปหลบด้านหลังหินกำบังสีเขียว',
-        '🧊 ด่าน 3 ลานน้ำแข็งลื่น: พื้นลื่นและมีแรงไถล ต้องกะจังหวะเลี้ยวหลบผลึกน้ำแข็งและตุ๊กตาหิมะล่วงหน้า ไม่งั้นจะมึนและกระเด็น',
-        '💣 ด่าน 4 ดงหินกลิ้งและระเบิด: หลบหินยักษ์ที่กลิ้งสวนทางและรีบออกจากวงแดงก่อนระเบิดตกจากฟ้า'
+        '🌉 ด่าน 1–4 คลาสสิก: สะพานไม้ผุ, พายุลมแรง, ลานน้ำแข็งลื่น และดงหินกลิ้งกับระเบิด',
+        '⚙️ ด่าน 5 โรงงานสายพานเลื่อน: สลับเลนวิ่งตามสายพานส่งและหลบเฟืองเหล็กหมุน',
+        '🏜️ ด่าน 6 ทะเลทรายทรายดูด: อ้อมหลบหลุมทรายดูดที่ดึงเข้ากลางและทำให้เดินช้า',
+        '⚡ ด่าน 7–8 ปราสาทเลเซอร์ & สะพานอวกาศ: รอจังหวะลำแสงดับแล้วพุ่งผ่าน และหลบอุกกาบาตในแรงโน้มถ่วงต่ำ!'
       ]
     },
     {
@@ -8959,6 +9488,10 @@ const AssetLoader = {
     this.loadImage('bg_dash_2', 'assets/backgrounds/dash_stage_2_storm.jpg');
     this.loadImage('bg_dash_3', 'assets/backgrounds/dash_stage_3_ice.jpg');
     this.loadImage('bg_dash_4', 'assets/backgrounds/dash_stage_4_volcano.jpg');
+    this.loadImage('bg_dash_5', 'assets/backgrounds/dash_stage_5_factory.jpg');
+    this.loadImage('bg_dash_6', 'assets/backgrounds/dash_stage_6_desert.jpg');
+    this.loadImage('bg_dash_7', 'assets/backgrounds/dash_stage_7_laser.jpg');
+    this.loadImage('bg_dash_8', 'assets/backgrounds/dash_stage_8_space.jpg');
     this.loadImage('bg_victory', 'assets/backgrounds/victory_arena.jpg');
     this.loadImage('bg_relic_rush', 'assets/backgrounds/relic_rush_arena.jpg');
     this.loadImage('bg_fair_judgment', 'assets/backgrounds/fair_judgment_hall.jpg');
@@ -9010,10 +9543,22 @@ const MascotRegistry = {
 // Multi-Layer Synth Fallback + Climax Tempo Boost
 // ============================================================================
 
+function readStoredVolume(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null || raw === undefined || String(raw).trim() === '') return fallback;
+    const v = Number(raw);
+    if (!Number.isFinite(v) || v < 0 || v > 1) return fallback;
+    return v;
+  } catch (e) {
+    return fallback;
+  }
+}
+
 const Sound = {
   enabled: true,
-  sfxVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_sfx_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.85; } catch(e){ return 0.85; } })(),
-  musicVolume: (function(){ try { const v = Number(localStorage.getItem('ptd_bgm_vol')); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.82; } catch(e){ return 0.82; } })(),
+  sfxVolume: readStoredVolume('ptd_sfx_vol_v2', 0.85),
+  musicVolume: readStoredVolume('ptd_bgm_vol_v2', 0.85),
   ctx: null,
   _noiseBuf: null,
   _musicGain: null,
@@ -9158,6 +9703,10 @@ const BGM_AUDIO_FILES = {
   dash_2: 'assets/audio/bgm_dash_2.wav',
   dash_3: 'assets/audio/bgm_dash_3.wav',
   dash_4: 'assets/audio/bgm_dash_4.wav',
+  dash_5: 'assets/audio/bgm_dash_5.wav',
+  dash_6: 'assets/audio/bgm_dash_6.wav',
+  dash_7: 'assets/audio/bgm_dash_7.wav',
+  dash_8: 'assets/audio/bgm_dash_8.wav',
   trivia: 'assets/audio/bgm_trivia.wav',
   trivia_hard: 'assets/audio/bgm_trivia_hard.wav',
   victory: 'assets/audio/bgm_victory.wav',
@@ -9246,6 +9795,46 @@ const BGM_TRACKS = {
     kick:  [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1],
     snare: [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1],
     hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_5: {
+    title: 'โรงงานสายพานจักรกล',
+    bpm: 136, leadType: 'triangle', arpType: 'square', bassType: 'sawtooth', vol: 0.048,
+    lead:  [523, 659, 784, 659, 1046, 784, 659, 587, 587, 740, 880, 740, 1175, 880, 740, 659],
+    arp:   [262, 330, 392, 523, 294, 349, 440, 587, 330, 392, 494, 659, 262, 330, 392, 523],
+    bass:  [131, 262, 131, 196, 147, 294, 147, 220, 165, 330, 165, 247, 131, 262, 196, 147],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_6: {
+    title: 'ทะเลทรายทรายดูดปริศนา',
+    bpm: 130, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', vol: 0.048,
+    lead:  [659, 698, 831, 698, 659, 587, 659, 0, 698, 831, 988, 831, 698, 659, 587, 0],
+    arp:   [330, 415, 494, 659, 349, 440, 523, 698, 330, 415, 494, 659, 294, 349, 440, 587],
+    bass:  [165, 0, 165, 247, 175, 0, 175, 262, 165, 0, 165, 247, 147, 0, 165, 196],
+    kick:  [1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+  },
+  dash_7: {
+    title: 'ปราสาทเลเซอร์ไซเบอร์',
+    bpm: 146, leadType: 'sawtooth', arpType: 'square', bassType: 'sawtooth', vol: 0.046,
+    lead:  [587, 880, 1175, 1046, 880, 698, 587, 0, 523, 784, 1046, 932, 784, 659, 523, 0],
+    arp:   [294, 349, 440, 587, 262, 311, 392, 523, 233, 294, 349, 466, 294, 349, 440, 587],
+    bass:  [147, 147, 220, 147, 131, 131, 196, 131, 117, 117, 175, 117, 147, 165, 196, 220],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+    hat:   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  dash_8: {
+    title: 'สะพานอวกาศไร้แรงโน้มถ่วง',
+    bpm: 140, leadType: 'sine', arpType: 'triangle', bassType: 'triangle', vol: 0.052,
+    lead:  [784, 988, 1175, 1568, 1319, 1175, 988, 784, 659, 784, 988, 1319, 1175, 988, 784, 659],
+    arp:   [392, 494, 587, 784, 330, 392, 494, 659, 262, 330, 392, 523, 294, 370, 440, 587],
+    bass:  [196, 0, 294, 196, 165, 0, 247, 165, 131, 0, 196, 131, 147, 0, 220, 147],
+    kick:  [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    hat:   [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1]
   },
   relic_rush: {
     title: 'ลานผลึกข้ามมิติเร่งสปีด',
@@ -9337,6 +9926,8 @@ const MusicEngine = {
   activeBufferSource: null,
   audioUnavailable: new Set(),
   usingRealAudio: false,
+  _loadingKey: null,
+  _loadingGen: 0,
   _playGen: 0,
 
   _getSharedHtmlAudio() {
@@ -9382,12 +9973,18 @@ const MusicEngine = {
     return (typeof isStandaloneMobile !== 'undefined' && isStandaloneMobile) || Boolean(typeof window !== 'undefined' && window.MOBILE_STANDALONE);
   },
 
+  isLoadingCurrentTrack() {
+    return Boolean(this._loadingKey && this._loadingKey === this.currentTrack && this._loadingGen === this._playGen);
+  },
+
   unlock() {
     this.unlocked = true;
     const ctx = Sound.ensure();
     const resumeAndPlay = () => {
       if (!this.enabled || !Sound.enabled) return;
       if (this.currentTrack) {
+        // Do NOT cancel an active in-flight fetch/decode for the same track on multi-event taps!
+        if (this.isLoadingCurrentTrack()) return;
         const ctxStopped = Boolean(this.activeBufferSource && Sound.ctx && Sound.ctx.state !== 'running');
         if (this._pendingGestureRetry || ctxStopped || (!this.timerId && !this.usingRealAudio)) {
           this._pendingGestureRetry = false;
@@ -9418,7 +10015,7 @@ const MusicEngine = {
     const changedTrack = this.currentTrack !== trackKey;
     const changedClimax = this.climaxMode !== Boolean(isClimax);
     if (!changedTrack && !changedClimax) {
-      if (this.enabled && Sound.enabled && this.unlocked && !this.timerId && !this.usingRealAudio) {
+      if (this.enabled && Sound.enabled && this.unlocked && !this.timerId && !this.usingRealAudio && !this.isLoadingCurrentTrack()) {
         this._startPlayback();
       }
       return;
@@ -9462,6 +10059,8 @@ const MusicEngine = {
 
   _stopAll() {
     this._playGen++;
+    this._loadingKey = null;
+    this._loadingGen = 0;
     this._stopAudioFile();
     this._stopSynthLoop();
   },
@@ -9471,10 +10070,7 @@ const MusicEngine = {
     const ctx = Sound.ensure();
     const mGain = Sound.getMusicGain();
     if (!ctx || !mGain) {
-      // Keep a real-media escape hatch even on Android WebView. The synth loop
-      // also depends on AudioContext, so it cannot recover a missing/suspended
-      // context by itself.
-      this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+      this._startSynthLoop();
       return;
     }
     this._stopAudioFile();
@@ -9495,35 +10091,21 @@ const MusicEngine = {
         this._pendingGestureRetry = (ctx.state !== 'running');
         this.syncVolume();
       } catch (e) {
-        // Try the platform media decoder before falling back to synthesized
-        // Web Audio; the latter is silent when this AudioContext is unusable.
-        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+        this._startSynthLoop();
       }
     };
     if (ctx.state !== 'running') {
       try {
         const rp = ctx.resume();
         if (rp && typeof rp.then === 'function') {
-          rp.then(() => {
-            if (ctx.state === 'running') launchNode();
-            else {
-              this._pendingGestureRetry = true;
-              this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
-            }
-          }).catch(() => {
+          rp.then(launchNode).catch(() => {
             this._pendingGestureRetry = true;
-            // Do not make APKs skip HTMLMediaElement: MainActivity explicitly
-            // permits media playback without a second gesture. If media also
-            // fails, _playHtmlAudioFallback() falls back to the synth loop.
-            this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            if (!this._isApkEnv()) this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
+            else this._startSynthLoop();
           });
           return;
         }
-      } catch (e) {
-        this._pendingGestureRetry = true;
-        this._playHtmlAudioFallback(key, BGM_AUDIO_FILES[key], gen);
-        return;
-      }
+      } catch (e) {}
     }
     launchNode();
   },
@@ -9609,6 +10191,8 @@ const MusicEngine = {
       }
       const ctx = Sound.ensure();
       if (ctx && typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        this._loadingKey = key;
+        this._loadingGen = gen;
         fetch(src)
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -9621,10 +10205,12 @@ const MusicEngine = {
             } catch (err) { reject(err); }
           }))
           .then(audioBuf => {
+            if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
             this.bufferCache.set(key, audioBuf);
             this._playDecodedBuffer(key, audioBuf, gen);
           })
           .catch(() => {
+            if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
             this._playHtmlAudioFallback(key, src, gen);
           });
         return;
@@ -9685,7 +10271,7 @@ const MusicEngine = {
     }
     if (mode === 'aeiou') return (aeiouPhase === 'red' || aeiouPhase === 'warn') ? 'aeiou_red' : 'aeiou';
     if (mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(dashStageId) || 1));
+      const sid = Math.max(1, Math.min(8, Number(dashStageId) || 1));
       return 'dash_' + sid;
     }
     return 'stage';
@@ -9720,7 +10306,10 @@ const MusicEngine = {
   syncVolume() {
     const v = Math.max(0, Math.min(1, Sound.musicVolume * 0.90));
     if (Sound._musicGain && Sound.ctx) {
-      try { Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.04); } catch (e) {}
+      try {
+        Sound._musicGain.gain.setValueAtTime(v, Sound.ctx.currentTime);
+        Sound._musicGain.gain.setTargetAtTime(v, Sound.ctx.currentTime, 0.03);
+      } catch (e) {}
     }
     if (this.audioEl) {
       try { this.audioEl.volume = v; } catch (e) {}
@@ -9737,6 +10326,7 @@ const MusicEngine = {
   const onGesture = () => {
     MusicEngine.unlock();
     if (typeof HOST !== 'undefined' && HOST.initialized && !isStandaloneMobile && MusicEngine.enabled && Sound.enabled) {
+      if (MusicEngine.isLoadingCurrentTrack()) return;
       const notPlaying = !MusicEngine.currentTrack || (!MusicEngine.usingRealAudio && !MusicEngine.timerId) || MusicEngine._pendingGestureRetry;
       if (notPlaying) MusicEngine.syncForHost();
     }
@@ -9757,39 +10347,6 @@ const MusicEngine = {
     }
   });
 })();
-
-// Runtime-only audio probe. It does not change playback or expose user data.
-// On a real device, run PTD_AUDIO_DIAGNOSTICS() in the WebView/Chrome console.
-if (typeof window !== 'undefined') {
-  window.PTD_AUDIO_DIAGNOSTICS = function () {
-    const ctx = Sound.ctx;
-    const el = MusicEngine.audioEl || MusicEngine._sharedAudioEl;
-    return {
-      audioContextSupported: Boolean(window.AudioContext || window.webkitAudioContext),
-      audioContextState: ctx ? ctx.state : 'not-created',
-      audioContextSampleRate: ctx ? ctx.sampleRate : null,
-      soundEnabled: Boolean(Sound.enabled),
-      musicEnabled: Boolean(MusicEngine.enabled),
-      unlocked: Boolean(MusicEngine.unlocked),
-      musicVolume: Sound.musicVolume,
-      sfxVolume: Sound.sfxVolume,
-      track: MusicEngine.currentTrack,
-      usingRealAudio: Boolean(MusicEngine.usingRealAudio),
-      usingBufferSource: Boolean(MusicEngine.activeBufferSource),
-      synthLoopActive: MusicEngine.timerId !== null,
-      pendingGestureRetry: Boolean(MusicEngine._pendingGestureRetry),
-      htmlAudio: el ? {
-        paused: Boolean(el.paused),
-        readyState: Number(el.readyState),
-        networkState: Number(el.networkState),
-        currentSrc: String(el.currentSrc || el.src || ''),
-        errorCode: el.error ? Number(el.error.code) : null
-      } : null,
-      cachedTracks: MusicEngine.bufferCache.size,
-      unavailableTracks: Array.from(MusicEngine.audioUnavailable)
-    };
-  };
-}
 
 function syncHostMiniSoundBtn() {
   const b = document.getElementById('btnHostMiniSound');
@@ -9826,15 +10383,15 @@ function toggleMusic() {
 function setSfxVolume(val) {
   const n = Math.max(0, Math.min(1, Number(val) / 100));
   Sound.sfxVolume = Number.isFinite(n) ? n : 0.85;
-  try { localStorage.setItem('ptd_sfx_vol', String(Sound.sfxVolume)); } catch (e) {}
+  try { localStorage.setItem('ptd_sfx_vol_v2', String(Sound.sfxVolume)); } catch (e) {}
   const lbl = document.getElementById('sfxVolLabel');
   if (lbl) lbl.textContent = Math.round(Sound.sfxVolume * 100) + '%';
 }
 
 function setMusicVolume(val) {
   const n = Math.max(0, Math.min(1, Number(val) / 100));
-  Sound.musicVolume = Number.isFinite(n) ? n : 0.70;
-  try { localStorage.setItem('ptd_bgm_vol', String(Sound.musicVolume)); } catch (e) {}
+  Sound.musicVolume = Number.isFinite(n) ? n : 0.85;
+  try { localStorage.setItem('ptd_bgm_vol_v2', String(Sound.musicVolume)); } catch (e) {}
   MusicEngine.syncVolume();
   const lbl = document.getElementById('musicVolLabel');
   if (lbl) lbl.textContent = Math.round(Sound.musicVolume * 100) + '%';
@@ -9879,13 +10436,17 @@ const HOST = {
     avatarId: 0
   },
   dance: {
-    active: false, round: 0, totalRounds: 6, phase: 'idle',
-    seq: [], roundDuration: 6.0, timer: 0, beatAccum: 0, playerState: new Map()
+    active: false, round: 0, totalRounds: 8, phase: 'idle',
+    seq: [], roundDuration: 5.2, timer: 0, beatAccum: 0,
+    beatPos: 0, beatPeriod: 1.35, beatTarget: 0.78,
+    playerState: new Map()
   },
   aeiou: {
     active: false, monsterKey: 'cat', phase: 'idle', phaseTimer: 0,
     totalTime: 45, redStartedAt: 0, graceMs: 380,
-    beamX: 0.5, beamDir: -1, finishOrder: []
+    beamX: 0.5, beamDir: -1, beam2X: 0.25, beam2Dir: 1,
+    hazards: [], windGust: false, shockTimer: 0,
+    finishOrder: []
   },
   dash: {
     active: false,
@@ -9905,8 +10466,14 @@ const HOST = {
     iceBlocks: [],
     boulders: [],
     bombs: [],
+    conveyors: [],
+    gears: [],
+    quicksands: [],
+    lasers: [],
+    meteors: [],
     boulderTimer: 0.8,
-    bombTimer: 1.1
+    bombTimer: 1.1,
+    meteorTimer: 0.9
   },
   relic: {
     active: false,
@@ -11266,13 +11833,17 @@ const HostInputAdapter = {
         }
       }
     } else if (HOST.mode === 'dance' && isFreshPress) {
-      const map = {
-        ArrowUp: 'up', KeyW: 'up',
-        ArrowDown: 'down', KeyS: 'down',
-        ArrowLeft: 'left', KeyA: 'left',
-        ArrowRight: 'right', KeyD: 'right'
-      };
-      if (map[e.code]) this.dispatch({ type: 'dance_input', arrow: map[e.code] });
+      if (e.code === 'Space' || e.code === 'Enter') {
+        this.dispatch({ type: 'dance_beat' });
+      } else {
+        const map = {
+          ArrowUp: 'up', KeyW: 'up',
+          ArrowDown: 'down', KeyS: 'down',
+          ArrowLeft: 'left', KeyA: 'left',
+          ArrowRight: 'right', KeyD: 'right'
+        };
+        if (map[e.code]) this.dispatch({ type: 'dance_input', arrow: map[e.code] });
+      }
     } else if (HOST.mode === 'dash' && isFreshPress) {
       if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'KeyD') {
         this.dispatch({ type: 'dash_tap' });
@@ -11329,6 +11900,7 @@ const HostInputAdapter = {
       if (btnA && !prev.btnA) this.dispatch({ type: 'jump' });
       if (btnB && !prev.btnB) this.dispatch({ type: 'cheer' });
     } else if (HOST.mode === 'dance') {
+      if (btnA && !prev.btnA) this.dispatch({ type: 'dance_beat' });
       if (dUp && !prev.dUp) this.dispatch({ type: 'dance_input', arrow: 'up' });
       if (dDown && !prev.dDown) this.dispatch({ type: 'dance_input', arrow: 'down' });
       if (dLeft && !prev.dLeft) this.dispatch({ type: 'dance_input', arrow: 'left' });
@@ -11505,10 +12077,10 @@ const PartyDirector = {
         if (!adapter || typeof adapter.start !== 'function') {
           throw new Error('ไม่พบโหมดเกม ' + item.key);
         }
-        // In automated Dash, ensure full 4-stage queue by default
+        // In automated Dash, default to random 4 of all 8 stages
         if (item.key === 'dash') {
           const sel = document.getElementById('dashStageSelect');
-          if (sel) sel.value = 'all';
+          if (sel) sel.value = 'random4';
         }
         adapter.start(true);
       } catch (err) {
@@ -11993,14 +12565,14 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
   'move', 'jump', 'cheer',
-  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
+  'dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
 const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
-const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
-const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
+const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
+const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
 function generateSecureHex(byteLen) {
@@ -12239,7 +12811,7 @@ function validateIncomingMessage(msg) {
 
 function isActionAllowedInCurrentPhase(msgType) {
   if (STAGE_MSG_TYPES.has(msgType)) return HOST.mode === 'stage';
-  if (msgType === 'dance_input') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
+  if (msgType === 'dance_input' || msgType === 'dance_beat') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
   if (msgType === 'aeiou_hold') return HOST.mode === 'aeiou' && HOST.aeiou.active;
   if (msgType === 'dash_tap' || msgType === 'dash_steer' || msgType === 'dash_move') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
   if (msgType === 'relic_move' || msgType === 'relic_dash') return HOST.mode === 'relic_rush' && HOST.relic.active && HOST.relic.phase === 'play';
@@ -12744,7 +13316,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
         sendRelicCarryFeedback(p);
       } else if (HOST.mode === 'dance' && HOST.dance.active) {
         const dst = HOST.dance.playerState.get(p.id);
-        if (dst) sendPlayerPersonal(p, { danceProgress: dst.progress, danceResult: dst.done ? 'ok' : (dst.failed ? 'fail' : 'step') });
+        if (dst) sendPlayerPersonal(p, { danceProgress: dst.progress, danceResults: Array.isArray(dst.results) ? dst.results.slice() : [], danceResult: dst.done ? 'ok' : (dst.failed ? 'timeout' : (dst.awaitingBeat ? 'beat_ready' : 'step')) });
       }
     }
 
@@ -12980,13 +13552,18 @@ function buildLiveFramePayload() {
     frame.dance = {
       active: d.active, phase: d.phase, round: d.round, totalRounds: d.totalRounds,
       seq: d.seq.slice(),
-      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0
+      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
+      beatPos: q3(d.beatPos || 0),
+      beatTarget: q3(d.beatTarget || 0.78)
     };
   } else if (mode === 'aeiou') {
     const a = HOST.aeiou;
     frame.aeiou = {
       active: a.active, monsterKey: a.monsterKey, phase: a.phase,
-      beamX: q3(a.beamX), totalTime: Math.max(0, Math.ceil(a.totalTime))
+      beamX: q3(a.beamX), beam2X: q3(a.beam2X || 0.25),
+      windGust: Boolean(a.windGust), shock: (a.shockTimer || 0) > 0 ? 1 : 0,
+      hazards: (a.hazards || []).map(hz => [q3(hz.x), q3(hz.y), q3(hz.r), hz.kind === 'frost' ? 1 : 0]),
+      totalTime: Math.max(0, Math.ceil(a.totalTime))
     };
   } else if (mode === 'dash') {
     const d = HOST.dash;
@@ -13004,6 +13581,15 @@ function buildLiveFramePayload() {
     } else if (sid === 4) {
       dashData.boulders = d.boulders.map(b => [q3(b.x), q3(b.y), q3(b.r), q3(b.rot)]);
       dashData.bombs = d.bombs.map(bm => [q3(bm.x), q3(bm.y), q3(bm.r), q3(bm.fuse), bm.exploded ? 1 : 0, q3(bm.boomLife)]);
+    } else if (sid === 5) {
+      dashData.conveyors = (d.conveyors || []).map(cv => [q3(cv.y), q3(cv.h), q3(cv.vx)]);
+      dashData.gears = (d.gears || []).map(g => [q3(g.x), q3(g.y), q3(g.r), q3(g.rot)]);
+    } else if (sid === 6) {
+      dashData.quicksands = (d.quicksands || []).map(qs => [q3(qs.x), q3(qs.y), q3(qs.r)]);
+    } else if (sid === 7) {
+      dashData.lasers = (d.lasers || []).map(ls => [q3(ls.x), q3(ls.y1), q3(ls.y2), ls.state === 'on' ? 2 : (ls.state === 'warn' ? 1 : 0)]);
+    } else if (sid === 8) {
+      dashData.meteors = (d.meteors || []).map(mt => [q3(mt.x), q3(mt.y), q3(mt.r), q3(mt.vx), q3(mt.vy)]);
     }
     frame.dash = dashData;
   } else if (mode === 'relic_rush') {
@@ -13194,7 +13780,8 @@ GameRegistry.register('stage', {
 });
 
 // ============================================================================
-// Module: src/games/dance.js — Mini-game 1: Rhythm Dance (Skill-Aware Bots)
+// Module: src/games/dance.js — Mini-game 1: Audition Rhythm Dance (v2.4.0)
+// Arrows (continue on miss) -> Spacebar / Beat Tap Timing Bar (PERFECT/GREAT/GOOD/MISS)
 // ============================================================================
 
 function layoutDanceStage() {
@@ -13226,7 +13813,7 @@ function startDanceGame(fromParty = false, isPractice = false) {
   if (HOST.players.size === 0) addBots(12);
   layoutDanceStage();
   const selEl = document.getElementById('danceRoundsSelect');
-  const total = practice ? Math.min(3, Number(selEl ? selEl.value : 3) || 3) : (Number(selEl ? selEl.value : 6) || 6);
+  const total = practice ? Math.min(3, Number(selEl ? selEl.value : 3) || 3) : (Number(selEl ? selEl.value : 8) || 8);
   HOST.dance.active = true; HOST.dance.round = 0; HOST.dance.totalRounds = total;
   HOST.players.forEach(p => { p.combo = 0; p.pose = 'idle'; });
 
@@ -13241,31 +13828,42 @@ function nextDanceRound() {
   if (admitSpectatingPlayers() > 0) layoutDanceStage();
   if (HOST.dance.round > HOST.dance.totalRounds) { finishDanceGame(); return; }
   const r = HOST.dance.round;
-  // v2.2.7: +1 arrow up to max 8 arrows (R1:5, R2:6, R3:6, R4:7, R5:7, R6+:8)
+  // v2.2.7+ scale: 5..8 arrows per round
   const seqLen = Math.min(8, 4 + Math.ceil((r + 1) / 2));
   HOST.dance.seq = [];
   for (let i = 0; i < seqLen; i++) HOST.dance.seq.push(ARROWS[Math.floor(Math.random() * 4)].key);
-  // v2.2.7: 30% faster round timer with 3.5s minimum floor (4.48s -> 4.19s -> 3.89s -> 3.60s -> 3.50s)
-  HOST.dance.roundDuration = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
+  // v2.4.0: +15% round duration for Audition Spacebar/Beat timing finish (5.15s -> 4.03s floor)
+  const baseDur = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
+  HOST.dance.roundDuration = Number((baseDur * 1.15).toFixed(2));
   HOST.dance.timer = HOST.dance.roundDuration;
-  HOST.dance.phase = 'play'; HOST.dance.beatAccum = 0;
+  HOST.dance.phase = 'play';
+  HOST.dance.beatAccum = 0;
+  HOST.dance.beatPos = 0.08;
+  HOST.dance.beatTarget = 0.78;
+  HOST.dance.beatPeriod = Math.max(1.05, 1.48 - (r - 1) * 0.045);
   HOST.dance.playerState.clear();
 
   HOST.players.forEach(p => {
     const bp = getBotProfile(p);
     HOST.dance.playerState.set(p.id, {
-      progress: 0, hits: 0, results: [], failed: false, done: false, roundScore: 0, lastFailIdx: -1
+      progress: 0, hits: 0, results: [],
+      awaitingBeat: false, beatGrade: '',
+      failed: false, done: false, roundScore: 0, lastFailIdx: -1
     });
     p.pose = 'idle'; p.poseTimer = 0;
     p.botStepIdx = 0;
-    p.botNextPress = (0.26 + Math.random() * 0.34) * bp.danceDelayMult;
+    p.botNextPress = (0.26 + Math.random() * 0.32) * bp.danceDelayMult;
   });
 
   renderDanceBanner();
   MusicEngine.syncForHost();
   Sound.playPerfect();
   broadcastHostState();
-  HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { danceReset: true, seqLen }); });
+  HOST.players.forEach(p => {
+    if (!p.isBot && !p.isHost) {
+      sendPlayerPersonal(p, { danceReset: true, seqLen, beatTarget: HOST.dance.beatTarget });
+    }
+  });
 }
 
 const DANCE_ORB_MAP = {
@@ -13275,19 +13873,46 @@ const DANCE_ORB_MAP = {
   right: 'assets/ui/dance_orb_right.png'
 };
 
+function syncHostDanceBeatUi() {
+  const d = HOST.dance;
+  const ball = document.getElementById('danceBeatBall');
+  const zone = document.getElementById('danceBeatZone');
+  const barWrap = document.getElementById('danceBeatBarWrap');
+  const beatBtn = document.getElementById('hMobaDanceBeatBtn');
+  const hp = (typeof HostInputAdapter !== 'undefined') ? HostInputAdapter.getHostPlayer() : null;
+  const hst = (hp && d.playerState) ? d.playerState.get(hp.id) : null;
+  const ready = Boolean(d.active && d.phase === 'play' && hst && hst.awaitingBeat && !hst.done && !hst.failed);
+
+  if (ball) ball.style.left = Math.max(2, Math.min(98, (d.beatPos || 0) * 100)) + '%';
+  if (zone) zone.style.left = ((d.beatTarget || 0.78) * 100) + '%';
+  if (barWrap) barWrap.classList.toggle('beat-ready', ready);
+  if (beatBtn) beatBtn.classList.toggle('beat-ready', ready);
+}
+
 function renderDanceBanner() {
   const d = HOST.dance;
-  document.getElementById('danceRoundLabel').textContent = `🎵 รอบที่ ${d.round} / ${d.totalRounds} — กดลูกศรให้ครบ ${d.seq.length} ปุ่ม!`;
-  const box = document.getElementById('danceArrowSeq');
-  if (!box) return;
   const hp = (typeof HostInputAdapter !== 'undefined') ? HostInputAdapter.getHostPlayer() : null;
   const hst = (hp && d.playerState) ? d.playerState.get(hp.id) : null;
   const prog = hst ? (hst.progress || 0) : 0;
   const resArr = (hst && Array.isArray(hst.results)) ? hst.results : [];
   const timedOut = hst ? Boolean(hst.failed) : false;
   const done = hst ? Boolean(hst.done) : false;
+  const awaitingBeat = hst ? Boolean(hst.awaitingBeat) : false;
   const lastFailIdx = hst ? hst.lastFailIdx : -1;
 
+  const lbl = document.getElementById('danceRoundLabel');
+  if (lbl) {
+    if (awaitingBeat && !done && !timedOut) {
+      lbl.textContent = `⚡ รอบ ${d.round}/${d.totalRounds} — กด SPACE / ตบจังหวะให้ตรงจุดสว่าง!`;
+    } else if (done && hst && hst.beatGrade) {
+      lbl.textContent = `🎵 รอบ ${d.round}/${d.totalRounds} — ${hst.beatGrade}!`;
+    } else {
+      lbl.textContent = `🎵 รอบ ${d.round}/${d.totalRounds} — กดลูกศร ${d.seq.length} ปุ่ม แล้วตบจังหวะ!`;
+    }
+  }
+
+  const box = document.getElementById('danceArrowSeq');
+  if (!box) return;
   box.innerHTML = '';
   d.seq.forEach((k, idx) => {
     const info = ARROWS.find(a => a.key === k);
@@ -13310,6 +13935,7 @@ function renderDanceBanner() {
     el.innerHTML = imgSrc ? `<img src="${imgSrc}" alt="${info.label || k}" />` : info.symbol;
     box.appendChild(el);
   });
+  syncHostDanceBeatUi();
 }
 
 function pulseHostDanceFlash(kind) {
@@ -13326,7 +13952,7 @@ function handleDancePress(p, arrowKey) {
   if (!d.active || d.phase !== 'play' || p.spectating) return;
   if (!ARROWS.some(a => a.key === arrowKey)) return;
   const st = d.playerState.get(p.id);
-  if (!st || st.done || st.failed) return;
+  if (!st || st.done || st.failed || st.awaitingBeat) return;
 
   const idx = st.progress;
   const isCorrect = (arrowKey === d.seq[idx]);
@@ -13336,67 +13962,29 @@ function handleDancePress(p, arrowKey) {
     st.results[idx] = 'ok';
     st.hits = (st.hits || 0) + 1;
     st.progress++;
-    p.pose = arrowKey; p.poseTimer = 0.40; p.jumpV = 0.25;
+    p.pose = arrowKey; p.poseTimer = 0.38; p.jumpV = 0.24;
     spawnParticles(p.x, p.y - 0.04, '#fde047', 6);
   } else {
-    // v2.2.7: Wrong press dims this orb and advances immediately to the next arrow (no lockout!)
     st.results[idx] = 'miss';
     st.lastFailIdx = idx;
     st.progress++;
-    p.pose = 'fall'; p.poseTimer = 0.28;
+    p.pose = 'fall'; p.poseTimer = 0.25;
   }
 
   if (st.progress >= d.seq.length) {
-    st.done = true;
-    const total = d.seq.length;
-    const hits = st.hits || 0;
-    const allPerfect = (hits === total);
-    let rawPts = 0;
-    if (allPerfect) {
-      p.combo = (p.combo || 0) + 1;
-      const speedBonus = Math.round((Math.max(0, d.timer) / d.roundDuration) * 80);
-      rawPts = 100 + speedBonus + (p.combo - 1) * 25;
-      p.pose = 'cheer'; p.poseTimer = 1.6;
-      spawnParticles(p.x, p.y - 0.05, '#ffd43b', 18);
-    } else if (hits > 0) {
-      p.combo = 0;
-      const ratio = hits / total;
-      const speedBonus = Math.round((Math.max(0, d.timer) / d.roundDuration) * 35 * ratio);
-      rawPts = Math.round(ratio * 100) + speedBonus;
-      p.pose = 'cheer'; p.poseTimer = 1.0;
-      spawnParticles(p.x, p.y - 0.05, '#38bdf8', 10);
-    } else {
-      p.combo = 0;
-      p.pose = 'fall'; p.poseTimer = 1.2;
-    }
-
-    const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
-    st.roundScore = pts;
-    const praise = HOST.practiceRound
-      ? (allPerfect ? '🧪 ทดลอง: ครบทุกปุ่ม!' : `🧪 ทดลอง: ถูก ${hits}/${total}`)
-      : (allPerfect
-          ? (p.combo >= 3 ? `คอมโบ x${p.combo}! +${pts}` : `ครบทุกปุ่ม! +${pts}`)
-          : (hits > 0 ? `ถูก ${hits}/${total}! +${pts}` : 'พลาดหมด! 0'));
-    spawnPopup(p.x, p.y - 0.09, praise, allPerfect ? '#ffd43b' : (hits > 0 ? '#7dd3fc' : '#f87171'));
-
+    // Arrows finished -> enter Audition Beat-Timing phase (press Spacebar / ตบจังหวะ!)
+    st.awaitingBeat = true;
     if (!p.isBot) {
-      if (allPerfect) Sound.playPerfect();
-      else if (hits > 0) Sound.playHit();
-      else Sound.playMiss();
+      if (isCorrect) Sound.playHit(); else Sound.playMiss();
     }
     if (p.isHost) { renderDanceBanner(); pulseHostDanceFlash(isCorrect ? 'ok' : 'miss'); }
     if (!p.isHost) {
       sendPlayerPersonal(p, {
         danceProgress: st.progress,
         danceResults: st.results.slice(),
-        danceResult: 'ok',
-        gained: pts,
-        hits,
-        total,
-        allPerfect,
+        danceResult: 'beat_ready',
         lastWasMiss: !isCorrect,
-        failIdx: isCorrect ? -1 : idx,
-        isPractice: Boolean(HOST.practiceRound)
+        failIdx: isCorrect ? -1 : idx
       });
     }
   } else if (isCorrect) {
@@ -13423,25 +14011,128 @@ function handleDancePress(p, arrowKey) {
   }
 }
 
+function handleDanceBeat(p) {
+  const d = HOST.dance;
+  if (!d.active || d.phase !== 'play' || p.spectating) return;
+  const st = d.playerState.get(p.id);
+  if (!st || st.done || st.failed || !st.awaitingBeat) return;
+
+  st.awaitingBeat = false;
+  st.done = true;
+
+  const total = d.seq.length || 1;
+  const hits = st.hits || 0;
+  const allArrowsOk = (hits === total);
+  const target = d.beatTarget || 0.78;
+  const rawDist = Math.abs((d.beatPos || 0) - target);
+  const dist = Math.min(rawDist, 1 - rawDist);
+
+  let grade = 'MISS';
+  let gradeBonus = 0;
+  let gradeColor = '#f87171';
+  if (dist <= 0.065) {
+    grade = 'PERFECT!';
+    gradeBonus = 100;
+    gradeColor = '#fde047';
+  } else if (dist <= 0.13) {
+    grade = 'GREAT!';
+    gradeBonus = 60;
+    gradeColor = '#38bdf8';
+  } else if (dist <= 0.21) {
+    grade = 'GOOD';
+    gradeBonus = 30;
+    gradeColor = '#4ade80';
+  }
+
+  st.beatGrade = grade;
+  const arrowBase = Math.round((hits / total) * 100);
+  let rawPts = 0;
+  if (hits > 0 || gradeBonus > 0) {
+    if (grade === 'PERFECT!' && allArrowsOk) {
+      p.combo = (p.combo || 0) + 1;
+      rawPts = arrowBase + gradeBonus + (p.combo - 1) * 25;
+      p.pose = 'cheer'; p.poseTimer = 1.7;
+      spawnParticles(p.x, p.y - 0.05, '#fde047', 22);
+    } else if (gradeBonus > 0) {
+      p.combo = allArrowsOk ? (p.combo || 0) + 1 : 0;
+      rawPts = arrowBase + gradeBonus + (allArrowsOk ? (p.combo - 1) * 15 : 0);
+      p.pose = 'cheer'; p.poseTimer = 1.3;
+      spawnParticles(p.x, p.y - 0.05, gradeColor, 14);
+    } else {
+      p.combo = 0;
+      rawPts = Math.round(arrowBase * 0.7);
+      p.pose = 'fall'; p.poseTimer = 0.8;
+    }
+  } else {
+    p.combo = 0;
+    p.pose = 'fall'; p.poseTimer = 1.1;
+  }
+
+  const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
+  st.roundScore = pts;
+  const popupTxt = HOST.practiceRound
+    ? `🧪 ${grade} (${hits}/${total})`
+    : (p.combo >= 3 && grade === 'PERFECT!'
+        ? `PERFECT x${p.combo}! +${pts}`
+        : `${grade} +${pts}`);
+  spawnPopup(p.x, p.y - 0.09, popupTxt, gradeColor);
+
+  if (!p.isBot) {
+    if (grade === 'PERFECT!') Sound.playPerfect();
+    else if (gradeBonus > 0) Sound.playHit();
+    else Sound.playMiss();
+  }
+  if (p.isHost) { renderDanceBanner(); pulseHostDanceFlash(gradeBonus > 0 ? 'ok' : 'miss'); }
+  if (!p.isHost) {
+    sendPlayerPersonal(p, {
+      danceProgress: st.progress,
+      danceResults: st.results.slice(),
+      danceResult: 'ok',
+      beatGrade: grade,
+      gained: pts,
+      hits,
+      total,
+      allPerfect: (grade === 'PERFECT!' && allArrowsOk),
+      lastWasMiss: (grade === 'MISS'),
+      isPractice: Boolean(HOST.practiceRound)
+    });
+  }
+}
+
 function updateDance(dt) {
   const d = HOST.dance;
   if (!d.active) return;
 
   if (d.phase === 'play') {
-    d.timer -= dt; d.beatAccum += dt;
-    const beatInterval = Math.max(0.32, 0.56 - (d.round - 1) * 0.035);
+    d.timer -= dt;
+    d.beatAccum += dt;
+    const period = d.beatPeriod || 1.35;
+    d.beatPos = ((d.beatPos || 0) + dt / period) % 1.0;
+
+    const beatInterval = period * 0.5;
     if (d.beatAccum >= beatInterval) {
       d.beatAccum -= beatInterval;
-      Sound.playBeat(Math.floor(d.timer * 2) % 2 === 0);
+      Sound.playBeat(Math.abs(d.beatPos - (d.beatTarget || 0.78)) < 0.25);
     }
 
-    const isFinalStretch = d.round >= d.totalRounds || d.timer < 2.2;
+    const isFinalStretch = d.round >= d.totalRounds || d.timer < 2.0;
     HOST.players.forEach(p => {
       if (!p.isBot) return;
       const st = d.playerState.get(p.id);
       if (!st || st.done || st.failed) return;
       const bp = getBotProfile(p);
       const pers = getBotPersona(p);
+
+      if (st.awaitingBeat) {
+        const dist = Math.abs(d.beatPos - (d.beatTarget || 0.78));
+        const aimTol = bp.key === 'easy' ? 0.14 : 0.065;
+        if (dist <= aimTol || d.timer <= 0.35) {
+          handleDanceBeat(p);
+          if (st.done && p.combo >= 2) botEmote(p, 'taunts', '#fde047', 0.35);
+        }
+        return;
+      }
+
       p.botNextPress -= dt;
       if (p.botNextPress <= 0) {
         const clutchBonus = isFinalStretch ? pers.clutchBoost : 0;
@@ -13453,15 +14144,16 @@ function updateDance(dt) {
           botEmote(p, 'panics', '#fda4af', 0.45);
         }
         handleDancePress(p, key);
-        if (st.done && p.combo >= 2) botEmote(p, 'taunts', '#fde047', 0.35);
-        const baseInterval = Math.max(0.14, 0.48 - d.round * 0.032);
-        const flowSpeed = Math.max(0.74, 1.0 - st.progress * 0.045) * (1 - clutchBonus * 0.35);
-        const humanPause = Math.random() < pers.hesitateChance ? (0.11 + Math.random() * 0.16) : 0;
-        p.botNextPress = baseInterval * bp.danceDelayMult * pers.tapBurstMult * flowSpeed * (0.72 + Math.random() * 0.52) + humanPause;
+        const baseInterval = Math.max(0.14, 0.44 - d.round * 0.026);
+        const flowSpeed = Math.max(0.74, 1.0 - st.progress * 0.04) * (1 - clutchBonus * 0.35);
+        const humanPause = Math.random() < pers.hesitateChance ? (0.09 + Math.random() * 0.14) : 0;
+        p.botNextPress = baseInterval * bp.danceDelayMult * pers.tapBurstMult * flowSpeed * (0.72 + Math.random() * 0.50) + humanPause;
       }
     });
 
     document.getElementById('danceTimerFill').style.width = Math.max(0, (d.timer / d.roundDuration) * 100) + '%';
+    syncHostDanceBeatUi();
+
     let allDone = true;
     d.playerState.forEach(st => { if (!st.done && !st.failed) allDone = false; });
 
@@ -13470,10 +14162,10 @@ function updateDance(dt) {
       HOST.players.forEach(p => {
         const st = d.playerState.get(p.id);
         if (st && !st.done && !st.failed) {
-          st.failed = true; p.combo = 0;
+          st.failed = true; st.awaitingBeat = false; p.combo = 0;
           const total = d.seq.length || 1;
           const hits = st.hits || 0;
-          const rawPts = hits > 0 ? Math.round((hits / total) * 80) : 0;
+          const rawPts = hits > 0 ? Math.round((hits / total) * 65) : 0;
           const pts = rawPts > 0 ? PracticeMode.awardScore(p, rawPts) : 0;
           st.roundScore = pts;
           p.pose = hits > 0 ? 'idle' : 'fall'; p.poseTimer = 1.2;
@@ -13533,14 +14225,17 @@ GameRegistry.register('dance', {
   setup() { layoutDanceStage(); },
   start(fromParty = false) { startDanceGame(fromParty); },
   update(dt) { updateDance(dt); },
-  handleInput(p, msg) { if (msg.type === 'dance_input') handleDancePress(p, msg.arrow); },
+  handleInput(p, msg) {
+    if (msg.type === 'dance_input') handleDancePress(p, msg.arrow);
+    else if (msg.type === 'dance_beat') handleDanceBeat(p);
+  },
   stop(silent = false) { stopDanceGame(silent); },
   reset() { stopDanceGame(true); HOST.dance.round = 0; HOST.dance.seq = []; },
   getScore(p) { return p ? p.score : 0; }
 });
 
 // ============================================================================
-// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 4 Monster Variants + Skill Bots
+// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 8 Bosses with Unique Gimmicks (v2.4.0)
 // ============================================================================
 
 function layoutAeiouStart() {
@@ -13548,11 +14243,27 @@ function layoutAeiouStart() {
   const n = arr.length;
   arr.forEach((p, i) => {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
-    p.x = 0.07 + (i % 3) * 0.028; p.y = 0.28 + rowFrac * 0.58;
+    p.x = 0.07 + (i % 3) * 0.028; p.y = 0.295 + rowFrac * 0.56;
     p.vx = 0; p.vy = 0; p.holding = false; p.alive = true; p.finished = false; p.facing = 1;
     p.finishRank = 0; p.pose = 'idle'; p.flyVx = 0; p.flyVy = 0; p.flyAngle = 0; p.flySpin = 0;
     p.stunTimer = 0; p.fallingTimer = 0;
   });
+}
+
+function buildAeiouBossHazards(monsterKey) {
+  const arr = [];
+  if (monsterKey === 'octopus') {
+    // Dark ink puddles that slow players down by 50%
+    for (let i = 0; i < 4; i++) {
+      arr.push({ x: 0.24 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.35 + (i % 2) * 0.36 + (Math.random() - 0.5) * 0.10, r: 0.055, kind: 'ink' });
+    }
+  } else if (monsterKey === 'witch') {
+    // Swirling frost zones that chill/slow players strongly
+    for (let i = 0; i < 4; i++) {
+      arr.push({ x: 0.22 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.34 + ((i + 1) % 2) * 0.38 + (Math.random() - 0.5) * 0.10, r: 0.060, kind: 'frost' });
+    }
+  }
+  return arr;
 }
 
 function startAeiouGame(fromParty = false, isPractice = false) {
@@ -13573,7 +14284,11 @@ function startAeiouGame(fromParty = false, isPractice = false) {
   }
   const a = HOST.aeiou;
   a.active = true; a.monsterKey = chosen; a.totalTime = practice ? 25 : 45;
-  a.finishOrder = []; a.beamX = 0.78; a.beamDir = -1;
+  a.finishOrder = [];
+  a.beamX = 0.74; a.beamDir = -1;
+  a.beam2X = 0.20; a.beam2Dir = 1;
+  a.windGust = false; a.shockTimer = 0;
+  a.hazards = buildAeiouBossHazards(chosen);
   setAeiouPhase('green');
 
   PracticeMode.syncButtons('aeiou', true);
@@ -13584,36 +14299,76 @@ function startAeiouGame(fromParty = false, isPractice = false) {
 
 function setAeiouPhase(phase) {
   const a = HOST.aeiou;
-  const m = MONSTERS[a.monsterKey] || MONSTERS.cat;
+  const mk = a.monsterKey || 'cat';
+  const m = MONSTERS[mk] || MONSTERS.cat;
+  const catFrenzy = (mk === 'cat' && a.totalTime <= 15);
   a.phase = phase;
   const banner = document.getElementById('aeiouBanner');
   banner.className = 'top-banner';
 
   if (phase === 'green') {
-    a.phaseTimer = a.monsterKey === 'ghost' ? (1.4 + Math.random() * 2.4) : (2.2 + Math.random() * 2.0);
+    if (catFrenzy) a.phaseTimer = 1.0 + Math.random() * 1.1;
+    else if (mk === 'ghost') a.phaseTimer = 1.3 + Math.random() * 2.2;
+    else if (mk === 'owl') a.phaseTimer = Math.random() < 0.5 ? (1.0 + Math.random() * 0.7) : (2.6 + Math.random() * 1.4);
+    else a.phaseTimer = 2.1 + Math.random() * 1.9;
+    a.windGust = (mk === 'ghost' && Math.random() < 0.55);
     banner.classList.add('aeiou-green');
-    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินหน้าได้! (${m.emoji} ${m.name})`;
+    const windTag = a.windGust ? ' (ลมเย็นต้าน!)' : (catFrenzy ? ' (แมวคลั่ง!)' : '');
+    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${windTag}`;
   } else if (phase === 'warn') {
-    a.phaseTimer = a.monsterKey === 'cat' ? 0.85 : (a.monsterKey === 'ghost' ? 0.45 : 0.95);
+    a.windGust = false;
+    if (catFrenzy) a.phaseTimer = 0.55;
+    else if (mk === 'ghost' || mk === 'owl') a.phaseTimer = 0.45;
+    else if (mk === 'cat') a.phaseTimer = 0.80;
+    else a.phaseTimer = 0.90;
     banner.classList.add('aeiou-warn');
-    document.getElementById('aeiouBannerTitle').textContent =
-      a.monsterKey === 'cat' ? '🟡 เมี้ยวขู่!! แมวยักษ์กำลังจะหัน!' :
-      a.monsterKey === 'octopus' ? '🟡 ปลาหมึกเปิดไฟฉายแล้ว ระวังแสง!' :
-      a.monsterKey === 'dragon' ? '🟡 มังกรขยับตัว... จะหันจริงหรือหลอก?!' :
-      '🟡 วูบวาบ... ผีไทยกำลังจะโผล่!';
-    if (a.monsterKey === 'cat') Sound.playGrowl(); else Sound.playWarn();
+    const warnMap = {
+      cat: catFrenzy ? '🟡 แมวคลั่งคำราม!! ระวัง!' : '🟡 เมี้ยวขู่!! แมวกำลังจะหัน!',
+      octopus: '🟡 ปลาหมึกเปิดไฟฉาย + พ่นหมึก!',
+      dragon: '🟡 มังกรขยับ... หันจริงหรือหลอก?!',
+      ghost: '🟡 วูบวาบ... ผีไทยกำลังโผล่!',
+      owl: '🟡 ตาไฟนกฮูกสว่างวาบ!',
+      robot: '🟡 หุ่นยนต์เปิดเลเซอร์สแกนคู่!',
+      witch: '🟡 แม่มดร่ายเวทน้ำแข็ง!',
+      cyclops: '🟡 ยักษ์ตาเดียวเงื้อกระบอง!'
+    };
+    document.getElementById('aeiouBannerTitle').textContent = warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!';
+    if (mk === 'cat' || mk === 'cyclops') Sound.playGrowl(); else Sound.playWarn();
   } else if (phase === 'fake') {
-    a.phaseTimer = 0.9;
+    a.phaseTimer = 0.85;
     banner.classList.add('aeiou-green');
-    document.getElementById('aeiouBannerTitle').textContent = '😜 มังกรแกล้งหลอก! ไม่หันจ้า เดินต่อได้!';
+    document.getElementById('aeiouBannerTitle').textContent = `😜 ${m.name} แกล้งหลอก! เดินต่อได้!`;
     Sound.tone(520, 0.1, 'triangle', 0.12); Sound.tone(390, 0.12, 'triangle', 0.12, 0.1);
   } else if (phase === 'red') {
-    a.phaseTimer = a.monsterKey === 'octopus' ? 3.4 : (a.monsterKey === 'ghost' ? 1.7 : 2.3);
+    a.windGust = false;
+    if (mk === 'octopus' || mk === 'robot') a.phaseTimer = 3.4;
+    else if (mk === 'ghost') a.phaseTimer = 1.65;
+    else if (mk === 'owl') a.phaseTimer = Math.random() < 0.5 ? 1.4 : 2.8;
+    else a.phaseTimer = 2.25;
     a.redStartedAt = performance.now();
-    a.beamX = 0.82; a.beamDir = -1;
+    a.beamX = 0.74; a.beamDir = -1;
+    a.beam2X = 0.18; a.beam2Dir = 1;
+
+    // Boss red-phase gimmicks!
+    if (mk === 'octopus' || mk === 'witch') {
+      a.hazards = buildAeiouBossHazards(mk);
+    }
+    if (mk === 'cyclops' || catFrenzy) {
+      a.shockTimer = 0.55;
+      if (mk === 'cyclops') {
+        // Club slam shockwave nudges standing players slightly backward (non-lethal unless moving!)
+        HOST.players.forEach(p => {
+          if (!p.spectating && p.alive && !p.finished) {
+            p.x = Math.max(0.06, p.x - 0.032);
+          }
+        });
+      }
+    }
+
     banner.classList.add('aeiou-red');
     document.getElementById('aeiouBannerTitle').textContent =
-      a.monsterKey === 'octopus' ? '🔴 แสงไฟฉายกวาดมาแล้ว! โดนแสงห้ามขยับ!' :
+      mk === 'octopus' ? '🔴 แสงไฟฉายกวาด! โดนแสงห้ามขยับ!' :
+      mk === 'robot' ? '🔴 เลเซอร์คู่สแกน! โดนลำแสงห้ามขยับ!' :
       `🔴 หยุดนิ่ง!! ${m.emoji} ${m.name} จ้องอยู่!`;
     Sound.playGrowl();
   }
@@ -13621,13 +14376,13 @@ function setAeiouPhase(phase) {
   broadcastHostState();
 }
 
-function eliminatePlayer(p, reason) {
+function eliminatePlayer(p, reason, extraKnockback = 1.0) {
   if (!p.alive || p.finished) return;
   p.alive = false; p.holding = false;
-  p.flyVx = -0.85 - Math.random() * 0.55;
-  p.flyVy = -0.65 - Math.random() * 0.45;
+  p.flyVx = (-0.85 - Math.random() * 0.55) * extraKnockback;
+  p.flyVy = (-0.65 - Math.random() * 0.45) * extraKnockback;
   p.flySpin = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 6);
-  spawnParticles(p.x, p.y, '#ff3b5c', 16);
+  spawnParticles(p.x, p.y, extraKnockback > 1.1 ? '#f97316' : '#ff3b5c', extraKnockback > 1.1 ? 24 : 16);
   spawnPopup(p.x, p.y - 0.06, reason, '#ff3b5c');
   Sound.playBlast();
   if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { eliminatedReason: reason });
@@ -13639,25 +14394,33 @@ function updateAeiou(dt) {
 
   const prevT = a.totalTime;
   a.totalTime -= dt; a.phaseTimer -= dt;
+  if (a.shockTimer > 0) a.shockTimer = Math.max(0, a.shockTimer - dt);
   if (prevT > 12 && a.totalTime <= 12) MusicEngine.syncForHost();
   if (a.phaseTimer <= 0) {
     if (a.phase === 'green') setAeiouPhase('warn');
     else if (a.phase === 'warn') {
-      if (a.monsterKey === 'dragon' && Math.random() < 0.42) setAeiouPhase('fake');
+      if ((a.monsterKey === 'dragon' || a.monsterKey === 'cyclops') && Math.random() < 0.40) setAeiouPhase('fake');
       else setAeiouPhase('red');
     } else if (a.phase === 'fake' || a.phase === 'red') setAeiouPhase('green');
   }
 
-  if (a.monsterKey === 'octopus' && a.phase === 'red') {
-    a.beamX += a.beamDir * 0.42 * dt;
+  if ((a.monsterKey === 'octopus' || a.monsterKey === 'robot') && a.phase === 'red') {
+    const spd = a.monsterKey === 'robot' ? 0.38 : 0.42;
+    a.beamX += a.beamDir * spd * dt;
     if (a.beamX < 0.12) { a.beamX = 0.12; a.beamDir = 1; }
-    if (a.beamX > 0.80) { a.beamX = 0.80; a.beamDir = -1; }
+    if (a.beamX > 0.74) { a.beamX = 0.74; a.beamDir = -1; }
+    if (a.monsterKey === 'robot') {
+      a.beam2X += a.beam2Dir * 0.34 * dt;
+      if (a.beam2X < 0.12) { a.beam2X = 0.12; a.beam2Dir = 1; }
+      if (a.beam2X > 0.74) { a.beam2X = 0.74; a.beam2Dir = -1; }
+    }
   }
 
   const now = performance.now();
   const isPunishing = (a.phase === 'red') && (now - a.redStartedAt > a.graceMs);
-  const finishX = 0.82;
-  const monsterInfo = MONSTERS[a.monsterKey] || MONSTERS.cat;
+  const finishX = 0.76;
+  const mk = a.monsterKey || 'cat';
+  const monsterInfo = MONSTERS[mk] || MONSTERS.cat;
   let aliveNotFinished = 0, totalAlive = 0;
 
   HOST.players.forEach(p => {
@@ -13670,25 +14433,25 @@ function updateAeiou(dt) {
     if (p.finished) return;
     aliveNotFinished++;
 
+    // Ghost chilly headwind pushes players slightly backward during green gust
+    if (mk === 'ghost' && a.phase === 'green' && a.windGust) {
+      p.x = Math.max(0.06, p.x - 0.022 * dt);
+    }
+
     if (p.isBot) {
       const bp = getBotProfile(p);
       const pers = getBotPersona(p);
-      const nearFinish = p.x > 0.66;
+      const nearFinish = p.x > 0.64;
       const urgentTime = a.totalTime <= 12;
       if (p.botHesitateTimer > 0) p.botHesitateTimer -= dt;
 
       if (a.phase === 'green') {
-        // Human-like micro-hesitation right after red->green or nervous peeks when panicker
-        if (p.botHesitateTimer > 0) {
-          p.holding = false;
-        } else if (pers.key === 'panicker' && !urgentTime && Math.random() < 0.015) {
+        if (p.botHesitateTimer > 0) p.holding = false;
+        else if (pers.key === 'panicker' && !urgentTime && Math.random() < 0.015) {
           p.botHesitateTimer = 0.22 + Math.random() * 0.25;
           p.holding = false;
-        } else {
-          p.holding = true;
-        }
+        } else p.holding = true;
       } else if (a.phase === 'fake') {
-        // React playfully to dragon's fake-out!
         if (p.botHesitateTimer <= 0 && Math.random() < 0.04) botEmote(p, 'taunts', '#4ade80', 0.35);
         p.holding = (p.botHesitateTimer <= 0);
       } else if (a.phase === 'warn') {
@@ -13696,25 +14459,37 @@ function updateAeiou(dt) {
         p.holding = (a.phaseTimer > Math.max(0.03, p.botReactionDelay + braveExtra));
         if (!p.holding && pers.key === 'panicker') botEmote(p, 'panics', '#fde047', 0.18);
       } else if (a.phase === 'red') {
-        if (a.monsterKey === 'octopus') {
+        if (mk === 'octopus' || mk === 'robot') {
           const safeMargin = bp.key === 'easy' ? 0.085 : 0.118;
-          p.holding = (Math.abs(p.x - a.beamX) >= safeMargin) && Math.random() < bp.aeiouStopChance;
+          const hit1 = Math.abs(p.x - a.beamX) < safeMargin;
+          const hit2 = (mk === 'robot') && Math.abs(p.x - a.beam2X) < safeMargin;
+          p.holding = (!hit1 && !hit2) && Math.random() < bp.aeiouStopChance;
         } else {
-          // v2.0: bots capped at easy-medium
           const greedyMs = (pers.key === 'rusher' || nearFinish) ? 140 : 0;
           p.holding = (now - a.redStartedAt < p.botReactionDelay * (bp.key === 'easy' ? 1620 : 1180) + greedyMs);
         }
-        // Slight realistic start-up delay when green returns
         p.botHesitateTimer = Math.max(p.botHesitateTimer, 0.12 + Math.random() * 0.16);
       }
     }
 
     if (p.holding) {
-      p.x += 0.078 * dt; p.animPhase += dt * 15;
+      let spd = 0.078;
+      // Floor hazard slowdowns (Octopus ink = 50% speed, Witch frost = 38% speed)
+      if (Array.isArray(a.hazards) && a.hazards.length) {
+        const inHz = a.hazards.find(hz => Math.hypot(p.x - hz.x, p.y - hz.y) < hz.r);
+        if (inHz) spd *= (inHz.kind === 'frost' ? 0.38 : 0.50);
+      }
+      p.x += spd * dt; p.animPhase += dt * (spd > 0.05 ? 15 : 8);
       if (isPunishing) {
-        if (a.monsterKey === 'octopus') {
+        if (mk === 'octopus') {
           if (Math.abs(p.x - a.beamX) < 0.095) { eliminatePlayer(p, monsterInfo.hitText); return; }
-        } else { eliminatePlayer(p, monsterInfo.hitText); return; }
+        } else if (mk === 'robot') {
+          if (Math.abs(p.x - a.beamX) < 0.075 || Math.abs(p.x - a.beam2X) < 0.075) { eliminatePlayer(p, monsterInfo.hitText); return; }
+        } else if (mk === 'dragon') {
+          eliminatePlayer(p, monsterInfo.hitText, 1.45); return;
+        } else {
+          eliminatePlayer(p, monsterInfo.hitText); return;
+        }
       }
       if (p.x >= finishX) {
         p.finished = true; p.holding = false;
@@ -13730,8 +14505,7 @@ function updateAeiou(dt) {
     }
   });
 
-  document.getElementById('aeiouBannerSub').textContent =
-    `เหลือเวลา ${Math.max(0, Math.ceil(a.totalTime))} วิ • เข้าเส้นชัย ${a.finishOrder.length} คน • รอดชีวิต ${totalAlive} คน`;
+  document.getElementById('aeiouBannerSub').textContent = `⏱ ${Math.max(0, Math.ceil(a.totalTime))} วิ`;
   if (a.totalTime <= 0 || aliveNotFinished === 0) finishAeiouGame();
 }
 
@@ -13747,7 +14521,7 @@ function finishAeiouGame() {
     });
   }
 
-  a.active = false; a.phase = 'idle';
+  a.active = false; a.phase = 'idle'; a.hazards = []; a.windGust = false; a.shockTimer = 0;
   PracticeMode.syncButtons('aeiou', false);
   document.getElementById('aeiouBanner').classList.add('hidden');
   if (wasPractice) PracticeMode.end({ completed: true, gameName: 'เออีไอโอยู' });
@@ -13757,14 +14531,14 @@ function finishAeiouGame() {
   if (PartyDirector.isActive()) {
     PartyDirector.onMinigameCompleted('aeiou');
   } else {
-    openLeaderboardModal(`🐱 สรุปผลเออีไอโอยู (${MONSTERS[a.monsterKey].name})`);
+    openLeaderboardModal(`${(MONSTERS[a.monsterKey] || MONSTERS.cat).emoji} สรุปผลเออีไอโอยู (${(MONSTERS[a.monsterKey] || MONSTERS.cat).name})`);
   }
 }
 
 function stopAeiouGame(silent = false) {
   const wasActive = HOST.aeiou.active;
   const wasPractice = PracticeMode.isActive();
-  HOST.aeiou.active = false; HOST.aeiou.phase = 'idle';
+  HOST.aeiou.active = false; HOST.aeiou.phase = 'idle'; HOST.aeiou.hazards = []; HOST.aeiou.windGust = false;
   HOST.players.forEach(p => { p.holding = false; });
   PracticeMode.syncButtons('aeiou', false);
   document.getElementById('aeiouBanner').classList.add('hidden');
@@ -13784,8 +14558,11 @@ GameRegistry.register('aeiou', {
 });
 
 // ============================================================================
-// Module: src/games/dash.js — Mini-game 3: Dash Course (All 4 Stages + Skill Bots)
+// Module: src/games/dash.js — Mini-game 3: Dash Course (All 8 Stages + Strict Bounds + Skill Bots)
 // ============================================================================
+
+const DASH_TRACK_MIN_Y = 0.295;
+const DASH_TRACK_MAX_Y = 0.865;
 
 function layoutDashStart() {
   const arr = Array.from(HOST.players.values());
@@ -13793,18 +14570,19 @@ function layoutDashStart() {
   arr.forEach((p, i) => {
     const rowFrac = n <= 1 ? 0.5 : (i / Math.max(1, n - 1));
     p.x = 0.06 + (i % 3) * 0.022;
-    p.y = 0.30 + rowFrac * 0.56;
+    p.y = DASH_TRACK_MIN_Y + 0.015 + rowFrac * (DASH_TRACK_MAX_Y - DASH_TRACK_MIN_Y - 0.03);
     p.vx = 0; p.vy = 0; p.dashVx = 0; p.dashVy = 0; p.dashDirX = 0; p.dashDirY = 0; p.facing = 1;
     p.alive = true; p.finished = false; p.finishRank = 0;
-    p.stunTimer = 0; p.fallingTimer = 0; p.pose = 'idle'; p.flyAngle = 0;
+    p.stunTimer = 0; p.fallingTimer = 0; p.jumpZ = 0; p.pose = 'idle'; p.flyAngle = 0;
   });
 }
 
 function buildDashStageEnv(stageId) {
   const d = HOST.dash;
   d.tiles = []; d.shelters = []; d.windLines = []; d.iceBlocks = []; d.boulders = []; d.bombs = [];
+  d.conveyors = []; d.gears = []; d.quicksands = []; d.lasers = []; d.meteors = [];
   d.windPhase = 'calm'; d.windTimer = 2.6;
-  d.boulderTimer = 0.7; d.bombTimer = 1.0;
+  d.boulderTimer = 0.7; d.bombTimer = 1.0; d.meteorTimer = 0.85;
 
   if (stageId === 1) {
     const cols = 6, rows = 4;
@@ -13820,24 +14598,64 @@ function buildDashStageEnv(stageId) {
     }
   } else if (stageId === 2) {
     const spots = [
-      { x: 0.26, y: 0.38 }, { x: 0.28, y: 0.72 },
-      { x: 0.48, y: 0.52 }, { x: 0.52, y: 0.80 },
+      { x: 0.26, y: 0.38 }, { x: 0.28, y: 0.74 },
+      { x: 0.48, y: 0.54 }, { x: 0.52, y: 0.80 },
       { x: 0.68, y: 0.36 }, { x: 0.71, y: 0.66 }
     ];
     spots.forEach(s => d.shelters.push({ x: s.x, y: s.y, r: 0.042 }));
     for (let i = 0; i < 24; i++) {
-      d.windLines.push({ x: Math.random(), y: 0.26 + Math.random() * 0.64, len: 0.06 + Math.random() * 0.08 });
+      d.windLines.push({ x: Math.random(), y: 0.28 + Math.random() * 0.60, len: 0.06 + Math.random() * 0.08 });
     }
   } else if (stageId === 3) {
-    const cols = [0.26, 0.40, 0.54, 0.68, 0.78];
+    // Ice blocks cover full track height [0.30..0.85] including top/bottom edges (no edge hugging!)
+    const cols = [0.25, 0.39, 0.53, 0.67, 0.78];
     cols.forEach((cx, ci) => {
-      const count = ci % 2 === 0 ? 2 : 3;
-      for (let k = 0; k < count; k++) {
-        const cy = 0.33 + (k + 0.5) * (0.54 / count) + (Math.random() - 0.5) * 0.05;
-        d.iceBlocks.push({ x: cx, y: cy, r: 0.032, kind: k % 2 === 0 ? '⛄' : '🧊' });
-      }
+      const ys = ci % 2 === 0 ? [0.33, 0.58, 0.83] : [0.43, 0.71];
+      ys.forEach((cy, k) => {
+        d.iceBlocks.push({ x: cx, y: cy + (Math.random() - 0.5) * 0.03, r: 0.034, kind: (ci + k) % 2 === 0 ? '⛄' : '🧊' });
+      });
+    });
+  } else if (stageId === 5) {
+    // Stage 5: Clockwork Conveyor Factory (3 alternating horizontal belts + spinning brass gears)
+    const lanes = [
+      { y: 0.28, h: 0.20, vx: -0.105 },
+      { y: 0.48, h: 0.20, vx: +0.095 },
+      { y: 0.68, h: 0.20, vx: -0.115 }
+    ];
+    lanes.forEach(ln => d.conveyors.push(ln));
+    const gSpots = [
+      { x: 0.32, y: 0.38 }, { x: 0.46, y: 0.58 }, { x: 0.58, y: 0.78 },
+      { x: 0.70, y: 0.38 }, { x: 0.76, y: 0.60 }
+    ];
+    gSpots.forEach(gs => d.gears.push({ x: gs.x, y: gs.y, r: 0.036, rot: Math.random() * 6.28 }));
+  } else if (stageId === 6) {
+    // Stage 6: Quicksand Desert (swirling pits across full lane height so edges can't be abused)
+    const pits = [
+      { x: 0.27, y: 0.38, r: 0.072 }, { x: 0.31, y: 0.76, r: 0.074 },
+      { x: 0.49, y: 0.57, r: 0.080 }, { x: 0.66, y: 0.36, r: 0.074 },
+      { x: 0.72, y: 0.75, r: 0.076 }
+    ];
+    pits.forEach(pt => d.quicksands.push(pt));
+  } else if (stageId === 7) {
+    // Stage 7: Arcane Laser Castle (full-height & split vertical laser barriers cycling off -> warn -> on)
+    const xs = [0.28, 0.44, 0.60, 0.75];
+    xs.forEach((lx, idx) => {
+      d.lasers.push({
+        x: lx, y1: 0.27, y2: 0.89,
+        state: idx % 2 === 0 ? 'off' : 'warn',
+        timer: 0.9 + idx * 0.45
+      });
     });
   }
+}
+
+function buildRandom4StageQueue() {
+  const pool = [1, 2, 3, 4, 5, 6, 7, 8];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 4);
 }
 
 function startDashGame(fromParty = false, isPractice = false) {
@@ -13849,11 +14667,15 @@ function startDashGame(fromParty = false, isPractice = false) {
   HOST.roundSeq++;
   admitSpectatingPlayers();
   if (HOST.players.size === 0) addBots(15);
-  const sel = fromParty ? 'all' : document.getElementById('dashStageSelect').value;
+  const sel = fromParty ? 'random4' : document.getElementById('dashStageSelect').value;
   const dur = practice ? 22 : (Number(document.getElementById('dashTimeSelect').value) || 35);
   const d = HOST.dash;
-  d.stageQueue = sel === 'all' ? [1, 2, 3, 4] : [Number(sel)];
-  if (practice && sel === 'all') d.stageQueue = [1];
+  if (sel === 'all8') d.stageQueue = [1, 2, 3, 4, 5, 6, 7, 8];
+  else if (sel === 'random4') d.stageQueue = buildRandom4StageQueue();
+  else if (sel === 'new4') d.stageQueue = [5, 6, 7, 8];
+  else if (sel === 'all') d.stageQueue = [1, 2, 3, 4];
+  else d.stageQueue = [Math.max(1, Math.min(8, Number(sel) || 1))];
+  if (practice && d.stageQueue.length > 1) d.stageQueue = [d.stageQueue[0]];
   d.queueIdx = 0; d.stageDuration = dur; d.active = true;
 
   PracticeMode.syncButtons('dash', true);
@@ -13874,7 +14696,7 @@ function startNextDashStage() {
 
   const info = DASH_STAGES[d.stageId - 1] || DASH_STAGES[0];
   document.getElementById('dashBannerTitle').textContent =
-    `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length}) — ${info.tip}`;
+    `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length})`;
   Sound.playPerfect();
   MusicEngine.syncForHost();
   broadcastHostState();
@@ -13884,8 +14706,8 @@ function startNextDashStage() {
 function handleDashTap(p) {
   const d = HOST.dash;
   if (!d.active || d.phase !== 'play' || p.spectating || p.finished || p.stunTimer > 0 || p.fallingTimer > 0) return;
-  const boost = d.stageId === 3 ? 0.075 : 0.088;
-  const maxSpd = d.stageId === 3 ? 0.25 : 0.21;
+  const boost = (d.stageId === 3 || d.stageId === 8) ? 0.075 : 0.088;
+  const maxSpd = (d.stageId === 3 || d.stageId === 8) ? 0.25 : 0.21;
   p.dashVx = Math.min(maxSpd, p.dashVx + boost);
   p.animPhase += 0.9;
   if (!p.isBot && Math.random() < 0.35) Sound.tone(360 + Math.random() * 140, 0.04, 'triangle', 0.05);
@@ -13917,9 +14739,7 @@ function updateDash(dt) {
         else if (t.state === 'broken') { t.state = 'solid'; t.timer = 2.2 + Math.random() * 3.0; }
       }
     });
-  }
-
-  if (sid === 2) {
+  } else if (sid === 2) {
     d.windTimer -= dt;
     if (d.windTimer <= 0) {
       if (d.windPhase === 'calm') { d.windPhase = 'warn'; d.windTimer = 1.2; Sound.playWarn(); }
@@ -13929,15 +14749,13 @@ function updateDash(dt) {
     const windSpd = d.windPhase === 'gust' ? 1.55 : (d.windPhase === 'warn' ? 0.55 : 0.12);
     d.windLines.forEach(wl => {
       wl.x -= windSpd * dt;
-      if (wl.x < -0.1) { wl.x = 1.05; wl.y = 0.26 + Math.random() * 0.64; }
+      if (wl.x < -0.1) { wl.x = 1.05; wl.y = DASH_TRACK_MIN_Y + Math.random() * (DASH_TRACK_MAX_Y - DASH_TRACK_MIN_Y); }
     });
-  }
-
-  if (sid === 4) {
+  } else if (sid === 4) {
     d.boulderTimer -= dt;
     if (d.boulderTimer <= 0) {
-      d.boulderTimer = 0.72 + Math.random() * 0.55;
-      d.boulders.push({ x: 0.96, y: 0.30 + Math.random() * 0.56, vx: -0.22 - Math.random() * 0.14, r: 0.026, rot: 0 });
+      d.boulderTimer = 0.68 + Math.random() * 0.50;
+      d.boulders.push({ x: 0.96, y: DASH_TRACK_MIN_Y + Math.random() * (DASH_TRACK_MAX_Y - DASH_TRACK_MIN_Y), vx: -0.22 - Math.random() * 0.14, r: 0.028, rot: 0 });
     }
     for (let i = d.boulders.length - 1; i >= 0; i--) {
       const b = d.boulders[i];
@@ -13947,8 +14765,8 @@ function updateDash(dt) {
 
     d.bombTimer -= dt;
     if (d.bombTimer <= 0) {
-      d.bombTimer = 1.05 + Math.random() * 0.65;
-      d.bombs.push({ x: 0.22 + Math.random() * 0.62, y: 0.30 + Math.random() * 0.56, r: 0.048, fuse: 1.35, exploded: false, boomLife: 0.45 });
+      d.bombTimer = 1.0 + Math.random() * 0.60;
+      d.bombs.push({ x: 0.22 + Math.random() * 0.62, y: DASH_TRACK_MIN_Y + Math.random() * (DASH_TRACK_MAX_Y - DASH_TRACK_MIN_Y), r: 0.050, fuse: 1.35, exploded: false, boomLife: 0.45 });
     }
     for (let i = d.bombs.length - 1; i >= 0; i--) {
       const bm = d.bombs[i];
@@ -13969,6 +14787,44 @@ function updateDash(dt) {
         bm.boomLife -= dt;
         if (bm.boomLife <= 0) d.bombs.splice(i, 1);
       }
+    }
+  } else if (sid === 5) {
+    // Rotate gears & reverse conveyor direction periodically every ~4.5s
+    d.gears.forEach(g => { g.rot += 3.2 * dt; });
+    d.windTimer -= dt;
+    if (d.windTimer <= 0) {
+      d.windTimer = 4.2;
+      d.conveyors.forEach(cv => { cv.vx = -cv.vx; });
+      Sound.tone(420, 0.08, 'triangle', 0.08);
+    }
+  } else if (sid === 7) {
+    // Cycle vertical laser barriers off -> warn -> on -> off
+    d.lasers.forEach(ls => {
+      ls.timer -= dt;
+      if (ls.timer <= 0) {
+        if (ls.state === 'off') { ls.state = 'warn'; ls.timer = 0.85; Sound.playWarn(); }
+        else if (ls.state === 'warn') { ls.state = 'on'; ls.timer = 1.55; Sound.tone(760, 0.09, 'sawtooth', 0.07); }
+        else { ls.state = 'off'; ls.timer = 1.65 + Math.random() * 0.55; }
+      }
+    });
+  } else if (sid === 8) {
+    // Spawn streaking meteors across the cosmic bridge
+    d.meteorTimer -= dt;
+    if (d.meteorTimer <= 0) {
+      d.meteorTimer = 0.62 + Math.random() * 0.45;
+      const fromTop = Math.random() < 0.5;
+      d.meteors.push({
+        x: 0.24 + Math.random() * 0.68,
+        y: fromTop ? 0.22 : 0.94,
+        vx: -0.12 - Math.random() * 0.10,
+        vy: fromTop ? (0.24 + Math.random() * 0.14) : (-0.24 - Math.random() * 0.14),
+        r: 0.030
+      });
+    }
+    for (let i = d.meteors.length - 1; i >= 0; i--) {
+      const mt = d.meteors[i];
+      mt.x += mt.vx * dt; mt.y += mt.vy * dt;
+      if (mt.x < -0.08 || mt.y < 0.14 || mt.y > 1.02) d.meteors.splice(i, 1);
     }
   }
 
@@ -13996,25 +14852,20 @@ function updateDash(dt) {
       const bp = getBotProfile(p);
       const pers = getBotPersona(p);
       const isFinalStretch = d.timer <= 10 || p.x > 0.62;
-
-      // Human stamina / burst rhythm: sprint hard in bursts, brief finger fatigue, then clutch kick!
       p.botStamina = Math.max(0.25, Math.min(1.0, (p.botStamina || 1.0) + (p.botBurstTimer > 0 ? -0.18 : 0.14) * dt));
       if (p.botBurstTimer > 0) p.botBurstTimer -= dt;
       else if (Math.random() < (isFinalStretch ? 0.04 : 0.014)) {
         p.botBurstTimer = 1.1 + Math.random() * 1.4;
         if (isFinalStretch) botEmote(p, 'taunts', '#fde047', 0.28);
       }
-
-      // Rival persona speeds up slightly when behind the pack
       let leadX = p.x;
       HOST.players.forEach(op => { if (!op.spectating && op.x > leadX) leadX = op.x; });
-      const behindBoost = (pers.key === 'rival' && (leadX - p.x) > 0.14) ? 0.86 : 1.0;
+      const behindBoost = (pers.key === 'rival' && (leadX - p.x) > 0.14) ? 1.08 : 1.0;
 
       const shelteredNow = (sid === 2 && d.windPhase === 'gust') && d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.016));
       const burstBoost = p.botBurstTimer > 0 ? 1.08 : (p.botStamina < 0.45 ? 0.76 : 0.90);
       const clutchBoost = isFinalStretch ? (1 + pers.clutchBoost * 0.18) : 1.0;
-      const rivalBoost = behindBoost < 1 ? 1.08 : 1.0;
-      let desiredDirX = shelteredNow ? 0 : Math.min(0.98, 0.78 * burstBoost * clutchBoost * rivalBoost);
+      let desiredDirX = shelteredNow ? 0 : Math.min(0.98, 0.78 * burstBoost * clutchBoost * behindBoost);
       let desiredDirY = 0;
 
       const willDodge = Math.random() < Math.min(0.99, bp.dashDodgeChance + (isFinalStretch ? pers.clutchBoost * 0.15 : 0));
@@ -14022,9 +14873,7 @@ function updateDash(dt) {
         if (sid === 1) {
           const ahead = d.tiles.find(t => (p.x + 0.05) >= t.x && (p.x + 0.05) <= t.x + t.w && p.y >= t.y && p.y <= t.y + t.h);
           if (ahead && ahead.state !== 'solid') {
-            desiredDirY = p.y > 0.58 ? -1 : 1;
-            desiredDirX = 0.28;
-            if (ahead.state === 'broken') botEmote(p, 'panics', '#fda4af', 0.12);
+            desiredDirY = p.y > 0.58 ? -1 : 1; desiredDirX = 0.28;
           }
         } else if (sid === 2 && (d.windPhase === 'warn' || d.windPhase === 'gust')) {
           let bestS = null, bestD = 99;
@@ -14034,17 +14883,30 @@ function updateDash(dt) {
           });
           if (bestS && bestD < 0.26) desiredDirY = Math.abs(bestS.y - p.y) > 0.018 ? Math.sign(bestS.y - p.y) : 0;
         } else if (sid === 3) {
-          const obs = d.iceBlocks.find(ob => ob.x > p.x - 0.01 && ob.x - p.x < 0.18 && Math.abs(ob.y - p.y) < 0.062);
+          const obs = d.iceBlocks.find(ob => ob.x > p.x - 0.01 && ob.x - p.x < 0.18 && Math.abs(ob.y - p.y) < 0.065);
           if (obs) { desiredDirY = p.y < obs.y ? -1 : 1; desiredDirX = 0.45; }
         } else if (sid === 4) {
-          const b = d.boulders.find(bl => bl.x > p.x && bl.x - p.x < 0.22 && Math.abs(bl.y - p.y) < 0.062);
+          const b = d.boulders.find(bl => bl.x > p.x && bl.x - p.x < 0.22 && Math.abs(bl.y - p.y) < 0.065);
           if (b) { desiredDirY = p.y < b.y ? -1 : 1; desiredDirX = 0.45; }
           const bm = d.bombs.find(bm => !bm.exploded && Math.hypot(bm.x - p.x, bm.y - p.y) < bm.r + 0.055);
-          if (bm) {
-            desiredDirY = p.y < bm.y ? -1 : 1;
-            desiredDirX = p.x < bm.x ? -0.35 : 0.75;
-            if (bm.fuse < 0.55) botEmote(p, 'panics', '#fb923c', 0.16);
+          if (bm) { desiredDirY = p.y < bm.y ? -1 : 1; desiredDirX = p.x < bm.x ? -0.35 : 0.75; }
+        } else if (sid === 5) {
+          const fwdLane = d.conveyors.find(cv => cv.vx > 0);
+          if (fwdLane) {
+            const targetY = fwdLane.y + fwdLane.h * 0.5;
+            if (Math.abs(p.y - targetY) > 0.04) desiredDirY = Math.sign(targetY - p.y);
           }
+          const gr = d.gears.find(g => g.x > p.x - 0.01 && g.x - p.x < 0.14 && Math.abs(g.y - p.y) < 0.065);
+          if (gr) { desiredDirY = p.y < gr.y ? -1 : 1; desiredDirX = 0.5; }
+        } else if (sid === 6) {
+          const qs = d.quicksands.find(q => q.x > p.x - 0.02 && q.x - p.x < 0.14 && Math.abs(q.y - p.y) < q.r + 0.03);
+          if (qs) { desiredDirY = p.y < qs.y ? -1 : 1; }
+        } else if (sid === 7) {
+          const ls = d.lasers.find(l => l.x > p.x && l.x - p.x < 0.08 && l.state !== 'off');
+          if (ls) { desiredDirX = -0.05; }
+        } else if (sid === 8) {
+          const mt = d.meteors.find(m => Math.hypot(m.x - p.x, m.y - p.y) < 0.15);
+          if (mt) { desiredDirY = p.y < mt.y ? -1 : 1; desiredDirX = 0.45; }
         }
       }
       if (desiredDirY === 0 && pers.key === 'joker' && Math.random() < 0.06) {
@@ -14058,35 +14920,62 @@ function updateDash(dt) {
     const dirY = Math.max(-1, Math.min(1, Number(p.dashDirY) || 0));
     if (Math.abs(dirX) > 0.08) p.facing = dirX > 0 ? 1 : -1;
 
-    if (sid === 3) {
-      p.dashVx += dirX * 0.44 * dt;
-      p.dashVx *= Math.pow(0.28, dt);
+    if (sid === 3 || sid === 8) {
+      // Slippery ice / low-gravity space inertia
+      const accel = sid === 8 ? 0.36 : 0.44;
+      const drag = sid === 8 ? 0.40 : 0.28;
+      p.dashVx += dirX * accel * dt;
+      p.dashVx *= Math.pow(drag, dt);
       p.dashVx = Math.max(-0.22, Math.min(0.24, p.dashVx));
-      p.dashVy += dirY * 0.44 * dt;
-      p.dashVy *= Math.pow(0.28, dt);
+      p.dashVy += dirY * accel * dt;
+      p.dashVy *= Math.pow(drag, dt);
       p.dashVy = Math.max(-0.24, Math.min(0.24, p.dashVy));
-    } else {
-      if (Math.abs(dirX) > 0.02) {
-        p.dashVx = dirX * 0.195;
-      } else {
-        p.dashVx *= Math.pow(0.06, dt);
+      if (sid === 8 && Math.hypot(dirX, dirY) > 0.15) {
+        p.jumpZ = Math.abs(Math.sin(HOST.time * 4.5 + p.animPhase * 0.25)) * 0.06;
+      } else if (sid === 8) {
+        p.jumpZ = Math.max(0, (p.jumpZ || 0) - 0.2 * dt);
       }
+    } else {
+      if (Math.abs(dirX) > 0.02) p.dashVx = dirX * 0.195;
+      else p.dashVx *= Math.pow(0.06, dt);
       p.dashVy = dirY * 0.21;
     }
 
+    // Stage 2: Wind gust pushback unless sheltered
     if (sid === 2 && d.windPhase === 'gust') {
       const sheltered = d.shelters.some(s => (p.x >= s.x - 0.08 && p.x <= s.x + 0.03 && Math.abs(p.y - s.y) < s.r + 0.018));
       if (!sheltered) p.x -= 0.115 * dt;
     }
 
-    p.x = Math.max(0.04, Math.min(0.95, p.x + p.dashVx * dt));
-    const minY = sid === 1 ? 0.295 : 0.28;
-    const maxY = sid === 1 ? 0.865 : 0.88;
-    p.y = Math.max(minY, Math.min(maxY, p.y + p.dashVy * dt));
+    // Stage 5: Conveyor belts push left or right inside active zone
+    if (sid === 5 && p.x > 0.17 && p.x < 0.83) {
+      const belt = d.conveyors.find(cv => p.y >= cv.y && p.y <= cv.y + cv.h);
+      if (belt) p.x += belt.vx * dt;
+    }
+
+    // Stage 6: Quicksand pits slow movement and gently pull toward pit center
+    let speedMult = 1.0;
+    if (sid === 6) {
+      for (const qs of d.quicksands) {
+        const dist = Math.hypot(p.x - qs.x, p.y - qs.y);
+        if (dist < qs.r) {
+          speedMult = 0.42;
+          if (dist > 0.008) {
+            p.x += ((qs.x - p.x) / dist) * 0.038 * dt;
+            p.y += ((qs.y - p.y) / dist) * 0.038 * dt;
+          }
+          break;
+        }
+      }
+    }
+
+    // Strict track bounds across ALL 8 stages (blocks walking around top/bottom edges of obstacles!)
+    p.x = Math.max(0.04, Math.min(0.95, p.x + p.dashVx * speedMult * dt));
+    p.y = Math.max(DASH_TRACK_MIN_Y, Math.min(DASH_TRACK_MAX_Y, p.y + p.dashVy * speedMult * dt));
     if (Math.abs(p.dashVx) > 0.02 || Math.abs(p.dashVy) > 0.02) p.animPhase += dt * 16;
 
+    // Stage 1: Anti-exploit wooden bridge plank support check
     if (sid === 1 && p.x > 0.184 && p.x < 0.816) {
-      // Anti-exploit check: feet must be supported by an intact plank (blocks bottom/top edge & seam exploits)
       const footPad = 0.006;
       const onSolidPlank = d.tiles.some(t =>
         t.state !== 'broken' &&
@@ -14101,6 +14990,7 @@ function updateDash(dt) {
       }
     }
 
+    // Stage 3: Ice blocks collision
     if (sid === 3) {
       for (const ob of d.iceBlocks) {
         if (Math.hypot(p.x - ob.x, p.y - ob.y) < ob.r + 0.016) {
@@ -14114,6 +15004,7 @@ function updateDash(dt) {
       }
     }
 
+    // Stage 4: Rolling boulders collision
     if (sid === 4) {
       for (const b of d.boulders) {
         if (Math.hypot(p.x - b.x, p.y - b.y) < b.r + 0.018) {
@@ -14126,8 +15017,48 @@ function updateDash(dt) {
       }
     }
 
+    // Stage 5: Spinning brass gears collision
+    if (sid === 5) {
+      for (const g of d.gears) {
+        if (Math.hypot(p.x - g.x, p.y - g.y) < g.r + 0.015) {
+          p.stunTimer = 0.65; p.dashVx = -0.15; p.pose = 'fall'; p.poseTimer = 0.65;
+          spawnParticles(p.x, p.y, '#fbbf24', 10);
+          spawnPopup(p.x, p.y - 0.06, 'โดนเฟืองดีด!', '#fbbf24');
+          if (!p.isBot) Sound.playMiss();
+          break;
+        }
+      }
+    }
+
+    // Stage 7: Active laser barrier zap
+    if (sid === 7) {
+      for (const ls of d.lasers) {
+        if (ls.state === 'on' && Math.abs(p.x - ls.x) < 0.018 && p.y >= ls.y1 && p.y <= ls.y2) {
+          p.stunTimer = 0.70; p.dashVx = -0.18; p.x = Math.max(0.06, ls.x - 0.045);
+          p.pose = 'fall'; p.poseTimer = 0.70;
+          spawnParticles(p.x, p.y, '#e879f9', 14);
+          spawnPopup(p.x, p.y - 0.06, '⚡ ช็อตเลเซอร์!', '#e879f9');
+          if (!p.isBot) Sound.playBlast();
+          break;
+        }
+      }
+    }
+
+    // Stage 8: Cosmic meteors collision
+    if (sid === 8) {
+      for (const mt of d.meteors) {
+        if (Math.hypot(p.x - mt.x, p.y - mt.y) < mt.r + 0.018) {
+          p.stunTimer = 0.75; p.dashVx = -0.15; p.pose = 'fall'; p.poseTimer = 0.75;
+          spawnParticles(p.x, p.y, '#38bdf8', 14);
+          spawnPopup(p.x, p.y - 0.06, '☄️ โดนอุกกาบาต!', '#38bdf8');
+          if (!p.isBot) Sound.playBlast();
+          break;
+        }
+      }
+    }
+
     if (p.x >= finishX) {
-      p.finished = true; p.dashVx = 0; p.dashVy = 0;
+      p.finished = true; p.dashVx = 0; p.dashVy = 0; p.jumpZ = 0;
       d.finishOrder.push(p.id); p.finishRank = d.finishOrder.length;
       const rawPts = Math.max(60, 260 - (p.finishRank - 1) * 25);
       const pts = PracticeMode.awardScore(p, rawPts);
@@ -14139,9 +15070,8 @@ function updateDash(dt) {
     }
   });
 
-  const windNote = (sid === 2 && d.windPhase === 'gust') ? ' • 🌪️ พายุพัดแรง!' : ((sid === 2 && d.windPhase === 'warn') ? ' • ⚠️ พายุกำลังมา!' : '');
-  document.getElementById('dashBannerSub').textContent =
-    `เหลือเวลา ${Math.max(0, Math.ceil(d.timer))} วิ • เข้าเส้นชัย ${d.finishOrder.length} / ${HOST.players.size} คน${windNote}`;
+  const windNote = (sid === 2 && d.windPhase === 'gust') ? '  🌪️ พายุพัดแรง!' : ((sid === 2 && d.windPhase === 'warn') ? '  ⚠️ พายุกำลังมา!' : '');
+  document.getElementById('dashBannerSub').textContent = `⏱ ${Math.max(0, Math.ceil(d.timer))} วิ${windNote}`;
 
   if (d.timer <= 0 || remainingRunners === 0) {
     if (!HOST.practiceRound) {
@@ -14153,10 +15083,10 @@ function updateDash(dt) {
       });
     }
     if (d.queueIdx + 1 < d.stageQueue.length) {
-      d.phase = 'intermission'; d.interTimer = 2.6;
+      d.phase = 'intermission'; d.interTimer = 2.4;
       const nextInfo = DASH_STAGES[d.stageQueue[d.queueIdx + 1] - 1] || DASH_STAGES[0];
-      document.getElementById('dashBannerTitle').textContent = `✨ จบด่านแล้ว! เตรียมลุยต่อ: ${nextInfo.emoji} ${nextInfo.title}`;
-      document.getElementById('dashBannerSub').textContent = nextInfo.tip;
+      document.getElementById('dashBannerTitle').textContent = `✨ ด่านต่อไป: ${nextInfo.emoji} ${nextInfo.title}`;
+      document.getElementById('dashBannerSub').textContent = 'เตรียมตัว!';
       Sound.playHit();
     } else {
       finishDashGame();
@@ -14167,6 +15097,7 @@ function updateDash(dt) {
 function finishDashGame() {
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
+  HOST.players.forEach(p => { p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
   if (wasPractice) PracticeMode.end({ completed: true, gameName: 'วิ่งฝ่าด่าน' });
@@ -14183,7 +15114,7 @@ function stopDashGame(silent = false) {
   const wasActive = HOST.dash.active;
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
-  HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; });
+  HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
   if (wasActive && wasPractice) PracticeMode.end({ silent: Boolean(silent) });
@@ -14427,10 +15358,6 @@ function renderHostTriviaBoard() {
   const secLeft = Math.max(0, Math.ceil(tr.timer));
   const pct = isReveal ? 0 : Math.max(0, Math.min(100, (tr.timer / TRIVIA_QUESTION_SECONDS) * 100));
 
-  const statusLine = isReveal
-    ? (tr.revealMsg || '✨ เฉลยคำตอบแล้ว!')
-    : `เหลือเวลา ${secLeft} วิ • ผู้รอดชีวิต ${aliveList.length} คน`;
-
   const choicesHtml = qObj.choices.map((txt, idx) => {
     const meta = TRIVIA_CHOICE_META[idx];
     const isCorrect = isReveal && idx === qObj.answerIdx;
@@ -14447,22 +15374,21 @@ function renderHostTriviaBoard() {
       <button type="button" class="${cls}" ${hostCanAnswer ? `onclick="pickHostTriviaChoice(${idx})"` : 'disabled'}>
         <span class="tc-badge">${meta.key}</span>
         <span class="tc-text">${escapeHtml(txt)}</span>
-        <span class="tc-count tabular-num">${counts[idx]} คน</span>
       </button>
     `;
   }).join('');
 
+  const revealLine = isReveal ? `<div class="trivia-status-line">${escapeHtml(tr.revealMsg || '✨ เฉลยแล้ว!')}</div>` : '';
+
   board.innerHTML = `
     <div class="trivia-scroll-head">
       <div class="trivia-meta-row">
-        <span class="trivia-pill">❓ รู้มั้ย? ข้อ ${tr.qIndex + 1}/${tr.deck.length}</span>
-        <span class="trivia-pill diff-${qObj.diff}">${getTriviaDiffLabel(qObj.diff)}</span>
-        <span class="trivia-pill cat">${escapeHtml(getTriviaCatLabel(qObj.cat))}</span>
+        <span class="trivia-pill">ข้อ ${tr.qIndex + 1}/${tr.deck.length}</span>
         <span class="trivia-pill timer tabular-num ${secLeft <= 4 && !isReveal ? 'urgent' : ''}">${isReveal ? '✨ เฉลย' : ('⏱ ' + secLeft + ' วิ')}</span>
       </div>
       <div class="trivia-q-text">${escapeHtml(qObj.q)}</div>
       <div class="trivia-timer-bar"><div class="trivia-timer-fill" style="width:${pct}%"></div></div>
-      <div class="trivia-status-line">${escapeHtml(statusLine)}</div>
+      ${revealLine}
     </div>
     <div class="trivia-choices-grid">${choicesHtml}</div>
   `;
@@ -16278,8 +17204,13 @@ function renderWorldToCanvas(c, w, h, world, opts = {}) {
   }
 
   const aeiou = world.aeiou || {};
-  if (mode === 'aeiou' && aeiou.active && aeiou.monsterKey === 'octopus' && aeiou.phase === 'red') {
-    drawOctopusBeamTo(c, vw, vh, aeiou.beamX || 0.5);
+  if (mode === 'aeiou' && aeiou.active && aeiou.phase === 'red') {
+    if (aeiou.monsterKey === 'octopus') {
+      drawOctopusBeamTo(c, vw, vh, aeiou.beamX || 0.5, 'rgba(250,204,21,0.36)', 'rgba(250,204,21,0.9)', 0.085);
+    } else if (aeiou.monsterKey === 'robot') {
+      drawOctopusBeamTo(c, vw, vh, aeiou.beamX || 0.65, 'rgba(56,189,248,0.34)', 'rgba(103,232,249,0.92)', 0.068);
+      drawOctopusBeamTo(c, vw, vh, aeiou.beam2X || 0.25, 'rgba(56,189,248,0.34)', 'rgba(103,232,249,0.92)', 0.068);
+    }
   }
   if (mode === 'dash') drawDashForegroundTo(c, vw, vh, world.dash || {}, isMobile);
   if (mode === 'relic_rush') drawRelicForegroundTo(c, vw, vh, world.relic || {}, t, isMobile);
@@ -16354,8 +17285,60 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile) {
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.fillRect(0, h * 0.24, w * 0.13, h * 0.76);
-  drawFinishLineTo(c, w, h, 0.82, isMobile);
-  drawGiantMonsterTo(c, w, h, w * 0.905, h * 0.54, a, t, isMobile);
+
+  // Boss floor hazards: Octopus dark ink puddles & Witch glowing frost zones
+  if (Array.isArray(a.hazards) && a.hazards.length) {
+    const radUnit = Math.min(w, h * 1.7);
+    a.hazards.forEach(hz => {
+      const hx = hz.x * w, hy = hz.y * h, hr = hz.r * radUnit;
+      c.save();
+      if (hz.kind === 'frost') {
+        const fg = c.createRadialGradient(hx, hy, hr * 0.15, hx, hy, hr);
+        fg.addColorStop(0, 'rgba(186, 230, 253, 0.62)');
+        fg.addColorStop(0.7, 'rgba(56, 189, 248, 0.34)');
+        fg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        c.fillStyle = fg;
+        c.beginPath(); c.ellipse(hx, hy, hr * 1.05, hr * 0.68, 0, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(224, 242, 254, 0.78)';
+        c.lineWidth = isMobile ? 1.5 : 2.2;
+        c.beginPath(); c.ellipse(hx, hy, hr * 0.82, hr * 0.52, 0, 0, Math.PI * 2); c.stroke();
+      } else {
+        const ig = c.createRadialGradient(hx, hy, hr * 0.15, hx, hy, hr);
+        ig.addColorStop(0, 'rgba(30, 12, 54, 0.84)');
+        ig.addColorStop(0.72, 'rgba(88, 28, 135, 0.52)');
+        ig.addColorStop(1, 'rgba(30, 12, 54, 0)');
+        c.fillStyle = ig;
+        c.beginPath(); c.ellipse(hx, hy, hr * 1.05, hr * 0.66, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    });
+  }
+
+  // Ghost chilly headwind streaks during green gust
+  if (a.active && a.monsterKey === 'ghost' && a.windGust) {
+    c.save();
+    c.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+    c.lineWidth = isMobile ? 1.5 : 2.2;
+    for (let i = 0; i < 12; i++) {
+      const lx = 0.85 - ((t * 0.75 + i * 0.17) % 0.85);
+      const ly = 0.28 + ((i * 0.13) % 0.58);
+      c.beginPath(); c.moveTo(lx * w, ly * h); c.lineTo((lx + 0.09) * w, ly * h); c.stroke();
+    }
+    c.restore();
+  }
+
+  // Cyclops / Cat frenzy shockwave ring
+  if (a.active && (a.shockTimer > 0 || a.shock)) {
+    c.save();
+    const prog = a.shockTimer ? (1 - Math.min(1, a.shockTimer / 0.55)) : ((t * 2.2) % 1);
+    c.strokeStyle = `rgba(253, 224, 71, ${(1 - prog) * 0.85})`;
+    c.lineWidth = isMobile ? 3 : 5;
+    c.beginPath(); c.arc(w * 0.84, h * 0.54, (0.08 + prog * 0.72) * w, Math.PI * 0.65, Math.PI * 1.35); c.stroke();
+    c.restore();
+  }
+
+  drawFinishLineTo(c, w, h, 0.76, isMobile);
+  drawGiantMonsterTo(c, w, h, w * 0.88, h * 0.54, a, t, isMobile);
 }
 
 function drawFinishLineTo(c, w, h, normX, isMobile) {
@@ -16563,6 +17546,102 @@ function drawDashFieldBgTo(c, w, h, d, t, isMobile) {
     });
   }
 
+  if (sid === 5 && Array.isArray(d.conveyors)) {
+    // Stage 5: Alternating Conveyor Belts with moving chevron arrows + Spinning Brass Gears
+    d.conveyors.forEach(cv => {
+      const cy = cv.y * h, ch = cv.h * h, bx = w * 0.175, bw = w * 0.65;
+      const fwd = cv.vx > 0;
+      c.save();
+      c.fillStyle = fwd ? 'rgba(16, 185, 129, 0.24)' : 'rgba(244, 63, 94, 0.22)';
+      c.strokeStyle = fwd ? 'rgba(52, 211, 153, 0.70)' : 'rgba(251, 113, 133, 0.70)';
+      c.lineWidth = isMobile ? 1.5 : 2.2;
+      c.fillRect(bx, cy + 2, bw, ch - 4);
+      c.strokeRect(bx, cy + 2, bw, ch - 4);
+      // Animated chevrons showing conveyor push direction
+      const step = isMobile ? 28 : 44;
+      const shift = ((t * (fwd ? 65 : -65)) % step + step) % step;
+      c.strokeStyle = fwd ? 'rgba(167, 243, 208, 0.75)' : 'rgba(254, 205, 211, 0.75)';
+      c.lineWidth = isMobile ? 2 : 3;
+      const midY = cy + ch / 2;
+      const dir = fwd ? 1 : -1;
+      for (let x = bx + shift; x < bx + bw - 8; x += step) {
+        c.beginPath();
+        c.moveTo(x - 6 * dir, midY - 7);
+        c.lineTo(x + 4 * dir, midY);
+        c.lineTo(x - 6 * dir, midY + 7);
+        c.stroke();
+      }
+      c.restore();
+    });
+    if (Array.isArray(d.gears)) {
+      d.gears.forEach(g => {
+        const gx = g.x * w, gy = g.y * h, gr = g.r * radiusUnit;
+        c.save(); c.translate(gx, gy); c.rotate(g.rot || (t * 3));
+        c.fillStyle = '#b45309'; c.strokeStyle = '#fde047'; c.lineWidth = isMobile ? 1.8 : 2.8;
+        const teeth = 8;
+        c.beginPath();
+        for (let i = 0; i < teeth * 2; i++) {
+          const ang = (i * Math.PI) / teeth;
+          const rr = (i % 2 === 0) ? gr * 1.15 : gr * 0.78;
+          if (i === 0) c.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+          else c.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+        }
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#451a03'; c.beginPath(); c.arc(0, 0, gr * 0.34, 0, Math.PI * 2); c.fill();
+        c.restore();
+      });
+    }
+  }
+
+  if (sid === 6 && Array.isArray(d.quicksands)) {
+    // Stage 6: Swirling Quicksand Pits
+    d.quicksands.forEach((qs, idx) => {
+      const qx = qs.x * w, qy = qs.y * h, qr = qs.r * radiusUnit;
+      c.save();
+      const qg = c.createRadialGradient(qx, qy, qr * 0.1, qx, qy, qr);
+      qg.addColorStop(0, 'rgba(120, 53, 15, 0.85)');
+      qg.addColorStop(0.55, 'rgba(180, 83, 9, 0.56)');
+      qg.addColorStop(1, 'rgba(217, 119, 6, 0)');
+      c.fillStyle = qg;
+      c.beginPath(); c.ellipse(qx, qy, qr * 1.05, qr * 0.72, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(254, 240, 138, 0.65)';
+      c.lineWidth = isMobile ? 1.5 : 2.2;
+      const rot = t * (idx % 2 === 0 ? 1.8 : -1.8);
+      for (let ring = 0.4; ring <= 0.85; ring += 0.25) {
+        c.beginPath();
+        c.ellipse(qx, qy, qr * ring, qr * ring * 0.66, 0, rot, rot + Math.PI * 1.35);
+        c.stroke();
+      }
+      c.restore();
+    });
+  }
+
+  if (sid === 7 && Array.isArray(d.lasers)) {
+    // Stage 7: Arcane Crystal Laser Barriers
+    d.lasers.forEach(ls => {
+      const lx = ls.x * w, ly1 = ls.y1 * h, ly2 = ls.y2 * h;
+      c.save();
+      // Top & bottom crystal emitters
+      c.fillStyle = '#312e81'; c.strokeStyle = '#c084fc'; c.lineWidth = 2;
+      c.beginPath(); c.arc(lx, ly1, isMobile ? 6 : 9, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(lx, ly2, isMobile ? 6 : 9, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (ls.state === 'warn') {
+        c.setLineDash([6, 6]);
+        c.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+        c.lineWidth = isMobile ? 2 : 3;
+        c.beginPath(); c.moveTo(lx, ly1); c.lineTo(lx, ly2); c.stroke();
+        c.setLineDash([]);
+      } else if (ls.state === 'on') {
+        c.shadowColor = '#e879f9'; c.shadowBlur = 14;
+        c.strokeStyle = 'rgba(232, 121, 249, 0.55)'; c.lineWidth = isMobile ? 10 : 16;
+        c.beginPath(); c.moveTo(lx, ly1); c.lineTo(lx, ly2); c.stroke();
+        c.strokeStyle = '#ffffff'; c.lineWidth = isMobile ? 3 : 5;
+        c.beginPath(); c.moveTo(lx, ly1); c.lineTo(lx, ly2); c.stroke();
+      }
+      c.restore();
+    });
+  }
+
   drawFinishLineTo(c, w, h, 0.88, isMobile);
 }
 
@@ -16602,6 +17681,29 @@ function drawDashForegroundTo(c, w, h, d, isMobile) {
       c.restore();
     });
   }
+  if (sid === 8 && Array.isArray(d.meteors)) {
+    const radiusUnit = Math.min(w, h * 1.75);
+    d.meteors.forEach(mt => {
+      const mx = mt.x * w, my = mt.y * h, mr = mt.r * radiusUnit;
+      c.save();
+      // Glowing cosmic meteor tail
+      c.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      c.lineWidth = mr * 1.3;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(mx, my);
+      c.lineTo(mx - (mt.vx || -0.1) * w * 0.22, my - (mt.vy || 0.2) * h * 0.22);
+      c.stroke();
+      const mg = c.createRadialGradient(mx, my, mr * 0.15, mx, my, mr * 1.1);
+      mg.addColorStop(0, '#fef08a');
+      mg.addColorStop(0.5, '#38bdf8');
+      mg.addColorStop(1, '#7c3aed');
+      c.fillStyle = mg;
+      c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#ffffff'; c.lineWidth = 1.5; c.stroke();
+      c.restore();
+    });
+  }
 }
 
 function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
@@ -16615,16 +17717,16 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
   c.save();
   c.translate(mx + shakeX, my + bob);
 
-  const auraR = (watching ? 115 : 85) * (isMobile ? Math.min(w / 700, 0.65) : 1);
-  const rad = c.createRadialGradient(0, 0, auraR * 0.15, 0, 0, auraR);
-  rad.addColorStop(0, watching ? 'rgba(255,59,92,0.68)' : (warning ? 'rgba(250,204,21,0.52)' : 'rgba(56,189,248,0.22)'));
+  const sz = Math.min(w * 0.26, h * 0.62, isMobile ? 200 : 340);
+  const auraR = sz * (watching ? 0.68 : 0.54);
+  const rad = c.createRadialGradient(0, 0, auraR * 0.12, 0, 0, auraR);
+  rad.addColorStop(0, watching ? 'rgba(255,59,92,0.68)' : (warning ? 'rgba(250,204,21,0.52)' : 'rgba(56,189,248,0.24)'));
   rad.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = rad; c.beginPath(); c.arc(0, 0, auraR, 0, Math.PI * 2); c.fill();
 
-  const sz = Math.min(w * 0.17, h * 0.34, isMobile ? 110 : 210);
   if (mImg) {
     c.save();
-    if (!watching && !warning) { c.globalAlpha = 0.78; c.scale(-1, 1); }
+    if (!watching && !warning) { c.globalAlpha = 0.84; c.scale(-1, 1); }
     c.drawImage(mImg, -sz / 2, -sz / 2, sz, sz);
     c.restore();
   } else {
@@ -16637,29 +17739,31 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile) {
 
   if (watching && a.monsterKey === 'dragon') {
     c.fillStyle = 'rgba(249,115,22,0.26)';
-    c.beginPath(); c.moveTo(-sz * 0.25, 0); c.lineTo(-w * 0.72, -h * 0.18); c.lineTo(-w * 0.72, h * 0.18); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-sz * 0.28, 0); c.lineTo(-w * 0.72, -h * 0.18); c.lineTo(-w * 0.72, h * 0.18); c.closePath(); c.fill();
   }
 
-  c.font = isMobile ? '800 9px Kanit, sans-serif' : '800 15px Kanit, sans-serif';
+  const nameY = Math.min(sz * 0.50 + 10, h - my - 14);
+  c.font = isMobile ? '800 10px Kanit, sans-serif' : '800 15px Kanit, sans-serif';
   c.textAlign = 'center';
-  c.strokeStyle = 'rgba(0,0,0,0.9)'; c.lineWidth = isMobile ? 2.5 : 4;
-  c.strokeText(m.name, 0, sz * 0.56);
+  c.strokeStyle = 'rgba(0,0,0,0.92)'; c.lineWidth = isMobile ? 3 : 4;
+  c.strokeText(m.name, 0, nameY);
   c.fillStyle = watching ? '#fecdd3' : '#ffffff';
-  c.fillText(m.name, 0, sz * 0.56);
+  c.fillText(m.name, 0, nameY);
   c.restore();
 }
 
-function drawOctopusBeamTo(c, w, h, beamNormX) {
+function drawOctopusBeamTo(c, w, h, beamNormX, fillEnd = 'rgba(250,204,21,0.36)', strokeCol = 'rgba(250,204,21,0.9)', halfNorm = 0.085) {
   const bx = beamNormX * w, mx = w * 0.88, my = h * 0.52;
+  const hw = w * halfNorm;
   c.save();
   const grad = c.createLinearGradient(mx, my, bx, my);
-  grad.addColorStop(0, 'rgba(192,132,252,0.18)'); grad.addColorStop(1, 'rgba(250,204,21,0.36)');
+  grad.addColorStop(0, 'rgba(192,132,252,0.16)'); grad.addColorStop(1, fillEnd);
   c.fillStyle = grad;
   c.beginPath();
-  c.moveTo(mx, my); c.lineTo(bx - w * 0.085, h * 0.24); c.lineTo(bx + w * 0.085, h * 0.24);
-  c.lineTo(bx + w * 0.085, h); c.lineTo(bx - w * 0.085, h); c.closePath(); c.fill();
-  c.strokeStyle = 'rgba(250,204,21,0.9)'; c.lineWidth = 2.5;
-  c.strokeRect(bx - w * 0.085, h * 0.25, w * 0.17, h * 0.73);
+  c.moveTo(mx, my); c.lineTo(bx - hw, h * 0.24); c.lineTo(bx + hw, h * 0.24);
+  c.lineTo(bx + hw, h); c.lineTo(bx - hw, h); c.closePath(); c.fill();
+  c.strokeStyle = strokeCol; c.lineWidth = 2.5;
+  c.strokeRect(bx - hw, h * 0.25, hw * 2, h * 0.73);
   c.restore();
 }
 
@@ -16757,8 +17861,9 @@ function drawCharacterTo(c, w, h, p, scale, compact, mode, t, partyActive, highl
 
   if (p.alive || (px > -40 && px < w + 40 && py > -40 && py < h + 40)) {
     const modelScaleForLbl = bodyImg ? MascotRegistry.getScale(p.avatarId) : 1.0;
-    const labelOffset = Math.max(42, (62 * modelScaleForLbl) * scale);
-    const labelY = py - jumpPx - labelOffset;
+    const spriteTopOffset = (76 * modelScaleForLbl - 14) * scale;
+    const labelOffset = spriteTopOffset + Math.max(12, 16 * scale);
+    const labelY = Math.max(12, py - jumpPx - labelOffset);
     // v2.2: Clean character nameplate — show player name only (no accumulated score or coin/dot icon!)
     const labelText = String(p.name || '');
     const fontPx = isMobile ? 9.5 : (compact ? 10.5 : 12.5);
@@ -16849,9 +17954,9 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
     const chipSz = Math.min(maxChip, Math.max(21, (w - 44) / (seq.length + 1.45)));
     const gap = Math.max(5, Math.min(9, Math.round(chipSz * 0.22)));
     const totalW = seq.length * chipSz + (seq.length - 1) * gap;
-    const boxW = Math.min(w - 16, Math.max(totalW + 24, 176));
-    const boxH = chipSz + 26;
-    const bx = (w - boxW) / 2, by = isMobaMode ? 52 : 34;
+    const boxW = Math.min(w - 16, Math.max(totalW + 28, 210));
+    const boxH = chipSz + 44;
+    const bx = (w - boxW) / 2, by = isMobaMode ? 50 : 32;
 
     c.save();
     c.fillStyle = 'rgba(10, 15, 34, 0.84)';
@@ -16955,12 +18060,39 @@ function drawMobileLiveOverlays(c, w, h, world, isMobaMode = false) {
       c.restore();
     });
 
-    // Timer bar
+    // Audition Beat Timing Bar right below arrows
+    const awaitBeat = Boolean(world.localDanceAwaitBeat);
+    const barX = bx + 14, barW = boxW - 28, barY = by + chipSz + 14, barH = 10;
+    const targetFrac = Math.max(0.2, Math.min(0.9, Number(world.dance.beatTarget) || 0.78));
+    const beatPos = Math.max(0, Math.min(1, Number(world.dance.beatPos) || 0));
+
+    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.22)' : 'rgba(255, 255, 255, 0.12)';
+    c.beginPath(); safeRoundRect(c, barX, barY, barW, barH, 5); c.fill();
+
+    // Sweet-spot glowing target zone (GOOD -> GREAT -> PERFECT)
+    const tzCenter = barX + barW * targetFrac;
+    c.fillStyle = awaitBeat ? 'rgba(74, 222, 128, 0.45)' : 'rgba(56, 189, 248, 0.30)';
+    c.fillRect(tzCenter - barW * 0.12, barY, barW * 0.24, barH);
+    c.fillStyle = awaitBeat ? 'rgba(254, 240, 138, 0.92)' : 'rgba(253, 224, 71, 0.65)';
+    c.fillRect(tzCenter - barW * 0.045, barY - 1, barW * 0.09, barH + 2);
+
+    // Gliding Beat Ball
+    const ballX = barX + barW * beatPos;
+    c.save();
+    c.shadowColor = awaitBeat ? '#fde047' : '#38bdf8';
+    c.shadowBlur = awaitBeat ? 12 : 6;
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = awaitBeat ? '#fde047' : '#38bdf8';
+    c.lineWidth = 2.2;
+    c.beginPath(); c.arc(ballX, barY + barH / 2, awaitBeat ? 7 : 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+
+    // Round timer thin strip at bottom
     const frac = Math.max(0, Math.min(1, Number(world.dance.timerFrac) || 0));
     c.fillStyle = 'rgba(255,255,255,0.14)';
-    c.fillRect(bx + 12, by + boxH - 8, boxW - 24, 4);
+    c.fillRect(bx + 12, by + boxH - 7, boxW - 24, 3.5);
     c.fillStyle = isTimedOut ? 'rgba(148, 163, 184, 0.45)' : '#facc15';
-    c.fillRect(bx + 12, by + boxH - 8, (boxW - 24) * frac, 4);
+    c.fillRect(bx + 12, by + boxH - 7, (boxW - 24) * frac, 3.5);
     c.restore();
   }
 
@@ -18240,8 +19372,11 @@ function toggleHostQuickAudio() {
   if (!next) {
     MusicEngine.stop();
   } else {
+    if (Sound.musicVolume < 0.1) setMusicVolume(85);
+    if (Sound.sfxVolume < 0.1) setSfxVolume(85);
     MusicEngine.unlock();
     MusicEngine.syncForHost();
+    Sound.playHit();
   }
   const mBtn = document.getElementById('btnMusic');
   if (mBtn) mBtn.textContent = MusicEngine.enabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
@@ -18387,7 +19522,7 @@ function syncHostTouchPadMode() {
 
   if (joyWrap) joyWrap.classList.toggle('hidden', !(mode === 'stage' || mode === 'relic_rush' || mode === 'dash'));
   if (dashUd) dashUd.classList.add('hidden');
-  if (danceLr) danceLr.classList.add('hidden');
+  if (danceLr) danceLr.classList.toggle('hidden', mode !== 'dance');
   if (danceUd) danceUd.classList.toggle('hidden', mode !== 'dance');
 
   if (jumpBtn) jumpBtn.classList.toggle('hidden', mode !== 'stage');
@@ -18534,6 +19669,14 @@ function initHostTouchController() {
       if (typeof HostInputAdapter !== 'undefined') HostInputAdapter.dispatch({ type: 'dance_input', arrow: btn.getAttribute('data-hdance') });
     });
   });
+
+  const hBeatBtn = document.getElementById('hMobaDanceBeatBtn');
+  if (hBeatBtn) {
+    hBeatBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (typeof HostInputAdapter !== 'undefined') HostInputAdapter.dispatch({ type: 'dance_beat' });
+    });
+  }
 
   if (isTouchDeviceForHost()) toggleHostTouchPad(true);
   else syncHostTouchPadMode();
@@ -18850,7 +19993,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -19342,6 +20485,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
             <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
+            <button type="button" class="m-dance-beat-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
+              <span class="mdb-ico">⚡</span>
+              <span class="mdb-lbl">ตบจังหวะ!</span>
+            </button>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
               <button type="button" class="dance-btn dance-orb-btn arrow-left" data-arrow="left" aria-label="ซ้าย"><img src="assets/ui/dance_orb_left.png" alt="ซ้าย" /></button>
@@ -19566,6 +20713,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (!next) {
       MusicEngine.stop();
     } else {
+      if (Sound.musicVolume < 0.1) setMusicVolume(85);
+      if (Sound.sfxVolume < 0.1) setSfxVolume(85);
       MusicEngine.enabled = true;
       MusicEngine.unlock();
       playUserSfx('hit');
@@ -19889,7 +21038,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       particles: [],
       popups,
       dance: frame.dance || null,
-      aeiou: frame.aeiou || null,
+      aeiou: frame.aeiou ? Object.assign({}, frame.aeiou, {
+        hazards: (frame.aeiou.hazards || []).map(hz => ({ x: hz[0], y: hz[1], r: hz[2], kind: hz[3] ? 'frost' : 'ink' }))
+      }) : null,
       dash: null,
       relic: null,
       fair: null
@@ -19905,6 +21056,11 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         iceBlocks: (fd.iceBlocks || []).map(ob => ({ x: ob[0], y: ob[1], r: ob[2], kind: ob[3] })),
         boulders: (fd.boulders || []).map(b => ({ x: b[0], y: b[1], r: b[2], rot: b[3] })),
         bombs: (fd.bombs || []).map(bm => ({ x: bm[0], y: bm[1], r: bm[2], fuse: bm[3], exploded: Boolean(bm[4]), boomLife: bm[5] })),
+        conveyors: (fd.conveyors || []).map(cv => ({ y: cv[0], h: cv[1], vx: cv[2] })),
+        gears: (fd.gears || []).map(g => ({ x: g[0], y: g[1], r: g[2], rot: g[3] })),
+        quicksands: (fd.quicksands || []).map(qs => ({ x: qs[0], y: qs[1], r: qs[2] })),
+        lasers: (fd.lasers || []).map(ls => ({ x: ls[0], y1: ls[1], y2: ls[2], state: ls[3] === 2 ? 'on' : (ls[3] === 1 ? 'warn' : 'off') })),
+        meteors: (fd.meteors || []).map(mt => ({ x: mt[0], y: mt[1], r: mt[2], vx: mt[3], vy: mt[4] })),
         windLines: []
       };
     }
@@ -19946,8 +21102,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
+      const qTot = d.queueLen || 4;
+      const qCur = (d.queueIdx || 0) + 1;
       badge.textContent = d.active
-        ? `${ds.emoji} ด่าน ${ds.id}/4 (${d.timer || 0} วิ)`
+        ? `${ds.emoji} ${ds.title} (${qCur}/${qTot}) ${d.timer || 0} วิ`
         : `${ds.emoji} ${ds.title}`;
     } else if (w.mode === 'relic_rush') {
       const r = w.relic || {};
@@ -20035,8 +21193,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
               }
             });
             state.liveWorld.time += dt;
+            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
+              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045);
+              state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
+            }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             state.liveWorld.localDanceResults = state.mode === 'dance' ? state.danceResults : [];
+            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat) : false;
             state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
             state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
             state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
@@ -20212,13 +21375,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   container.querySelectorAll('.dance-btn').forEach(btn => {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (state.danceLocked || state.spectating) return;
+      if (state.danceLocked || state.danceAwaitingBeat || state.spectating) return;
       state.lastDanceBtnEl = btn;
       pulseHaptic(12);
       playUserSfx('hit');
       sendToHost({ type: 'dance_input', arrow: btn.dataset.arrow });
     });
   });
+
+  const mBeatBtn = q('#mDanceBeatBtn');
+  if (mBeatBtn) {
+    mBeatBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (state.danceLocked || !state.danceAwaitingBeat || state.spectating) return;
+      pulseHaptic(22);
+      playUserSfx('perfect');
+      sendToHost({ type: 'dance_beat' });
+    });
+  }
 
   function pulseDanceOrbButton(kind) {
     const b = state.lastDanceBtnEl;
@@ -20409,16 +21583,20 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         themeText = 'ลานโบราณสถาน กดค้างย่องเข้าเส้นชัย!';
       }
     } else if (state.mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
-      stageTheme = 'dash_' + sid;
+      const sid = Math.max(1, Math.min(8, Number(state.dashStageId) || 1));
+      stageTheme = 'dash_' + ((sid - 1) % 4 + 1);
       const dashThemes = {
-        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ ระวังแผ่นไม้พัง!'],
-        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า ต้านลมหรือหลบหลังหิน!'],
-        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น หลบผลึกน้ำแข็ง!'],
-        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา หนีหินกลิ้งและระเบิด!']
+        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ'],
+        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า'],
+        3: ['🧊', 'ด่าน 3 ลานน้ำแข็งลื่น'],
+        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา'],
+        5: ['⚙️', 'ด่าน 5 โรงงานสายพาน'],
+        6: ['🏜️', 'ด่าน 6 ทะเลทรายทรายดูด'],
+        7: ['⚡', 'ด่าน 7 ปราสาทเลเซอร์'],
+        8: ['🌌', 'ด่าน 8 สะพานอวกาศ']
       };
-      themeIcon = dashThemes[sid][0];
-      themeText = dashThemes[sid][1];
+      themeIcon = (dashThemes[sid] || dashThemes[1])[0];
+      themeText = (dashThemes[sid] || dashThemes[1])[1];
     }
     const mShell = q('.mobile-shell');
     const cPane = q('#mControlsPane');
@@ -20442,11 +21620,15 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
     if (state.mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
+      const sid = Math.max(1, Math.min(8, Number(state.dashStageId) || 1));
       q('#mDashTitle').textContent = state.finished ? '🏁 เข้าเส้นชัยด่านนี้แล้ว!' : ('🏃 ' + state.dashTitle);
       q('#mDashTip').textContent = state.finished ? 'รอเพื่อนๆ หรือเตรียมลุยด่านต่อไป!' : state.dashTip;
       const dJoyEl = q('#mDashJoyBase');
       if (dJoyEl) dJoyEl.dataset.dashStage = String(sid);
+    }
+    if (state.mode === 'dance') {
+      const bb = q('#mDanceBeatBtn');
+      if (bb) bb.classList.toggle('beat-ready', Boolean(state.danceAwaitingBeat && !state.danceLocked));
     }
     if (state.mode === 'relic_rush') {
       const pill = q('#mRelicCarry');
@@ -20506,9 +21688,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
     box.innerHTML = `
       <div class="m-trivia-head">
-        <span>❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10}</span>
+        <span>ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10}</span>
         ${statusInline}
-        <span>${diffLbl}</span>
       </div>
       <div class="m-trivia-q">${escapeHtml(qObj.q)}</div>
       <div class="m-trivia-grid">${btnsHtml}</div>
@@ -21151,7 +22332,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
       if (Array.isArray(fb.danceResults)) state.danceResults = fb.danceResults.slice();
       if (fb.danceResult === 'step') {
         state.danceProg = fb.danceProgress;
@@ -21165,9 +22346,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         pulseSoftDanceFlash('miss');
         pulseHaptic([30, 20, 30]);
         playUserSfx('miss');
-      } else if (fb.danceResult === 'ok') {
+      } else if (fb.danceResult === 'beat_ready') {
         state.danceProg = fb.danceProgress;
-        state.danceLocked = true;
+        state.danceAwaitingBeat = true;
         const isLastMiss = Boolean(fb.lastWasMiss);
         if (isLastMiss) {
           state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
@@ -21175,28 +22356,45 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         }
         pulseDanceOrbButton(isLastMiss ? 'miss' : 'ok');
         pulseSoftDanceFlash(isLastMiss ? 'miss' : 'ok');
+        q('#mDanceTitle').textContent = '⚡ กดปุ่ม "ตบจังหวะ!" ให้ตรงจุดสว่าง!';
+      } else if (fb.danceResult === 'ok') {
+        state.danceProg = fb.danceProgress;
+        state.danceAwaitingBeat = false;
+        state.danceLocked = true;
+        const isLastMiss = Boolean(fb.lastWasMiss);
+        if (isLastMiss) {
+          state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
+          state.danceFailAt = performance.now();
+        }
+        const beatBtnEl = q('#mDanceBeatBtn');
+        if (beatBtnEl) {
+          beatBtnEl.classList.remove('beat-flash-ok', 'beat-flash-miss');
+          void beatBtnEl.offsetWidth;
+          beatBtnEl.classList.add(isLastMiss ? 'beat-flash-miss' : 'beat-flash-ok');
+          setTimeout(() => { if (beatBtnEl) beatBtnEl.classList.remove('beat-flash-ok', 'beat-flash-miss'); }, 320);
+        }
+        pulseSoftDanceFlash(isLastMiss ? 'miss' : 'ok');
         const hits = typeof fb.hits === 'number' ? fb.hits : state.danceSeqLen;
         const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;
         const allPerf = Boolean(fb.allPerfect);
         if (allPerf) { pulseHaptic([25, 20, 40]); playUserSfx('perfect'); }
         else if (hits > 0) { pulseHaptic(18); playUserSfx('hit'); }
         else { pulseHaptic([45, 25, 45]); playUserSfx('miss'); }
+        const gLbl = fb.beatGrade ? (fb.beatGrade + ' ') : '';
         if (fb.isPractice || state.practiceRound) {
-          q('#mDanceTitle').textContent = allPerf ? '🧪 ทดลอง: ครบทุกปุ่ม! (ไม่เก็บคะแนน)' : `🧪 ทดลอง: ถูก ${hits}/${total} ปุ่ม`;
-        } else if (allPerf) {
-          q('#mDanceTitle').textContent = `✨ ครบทุกปุ่ม! +${fb.gained} แต้ม`;
-        } else if (hits > 0) {
-          q('#mDanceTitle').textContent = `🎵 ถูก ${hits}/${total} ปุ่ม! +${fb.gained} แต้ม`;
+          q('#mDanceTitle').textContent = `🧪 ${gLbl}(ถูก ${hits}/${total} ปุ่ม)`;
+        } else if (fb.gained > 0) {
+          q('#mDanceTitle').textContent = `✨ ${gLbl}+${fb.gained} แต้ม (ถูก ${hits}/${total})`;
         } else {
-          q('#mDanceTitle').textContent = '💥 พลาดหมด! รอบนี้ 0 แต้ม';
+          q('#mDanceTitle').textContent = '💥 MISS! รอบนี้ 0 แต้ม';
         }
       } else if (fb.danceResult === 'fail') {
-        state.danceLocked = true; state.danceFailed = true;
+        state.danceAwaitingBeat = false; state.danceLocked = true; state.danceFailed = true;
         state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now();
         pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss');
         q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม';
       } else if (fb.danceResult === 'timeout') {
-        state.danceLocked = true; state.danceFailed = true;
+        state.danceAwaitingBeat = false; state.danceLocked = true; state.danceFailed = true;
         const gained = Number(fb.gained) || 0;
         const hits = typeof fb.hits === 'number' ? fb.hits : 0;
         const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;
@@ -21847,7 +23045,7 @@ function resolveInitialRoute(searchStr, viewportWidth, globalApkFlag) {
   const isApk = detectApkBootstrapFlag(searchStr, globalApkFlag);
   if (room) return { route: 'player', roomCode: room.toUpperCase(), isApk };
   if (forceHost) return { route: 'host', roomCode: '', isApk };
-  if (isApk) return { route: 'launcher', roomCode: '', isApk: true };
+  if (isApk) return { route: 'host', roomCode: '', isApk: true };
   if (Number(viewportWidth) > 0 && Number(viewportWidth) <= 680) {
     return { route: 'launcher', roomCode: '', isApk: false };
   }

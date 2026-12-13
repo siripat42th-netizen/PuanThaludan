@@ -57,7 +57,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     heroSearch: '',
     score: 0, partyScore: 0, mode: 'stage', alive: true, finished: false, spectating: false,
     currentRoundId: '', seq: 0,
-    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
+    danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
@@ -549,6 +549,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
             <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
+            <button type="button" class="m-dance-beat-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
+              <span class="mdb-ico">⚡</span>
+              <span class="mdb-lbl">ตบจังหวะ!</span>
+            </button>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
               <button type="button" class="dance-btn dance-orb-btn arrow-left" data-arrow="left" aria-label="ซ้าย"><img src="assets/ui/dance_orb_left.png" alt="ซ้าย" /></button>
@@ -773,6 +777,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (!next) {
       MusicEngine.stop();
     } else {
+      if (Sound.musicVolume < 0.1) setMusicVolume(85);
+      if (Sound.sfxVolume < 0.1) setSfxVolume(85);
       MusicEngine.enabled = true;
       MusicEngine.unlock();
       playUserSfx('hit');
@@ -1096,7 +1102,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       particles: [],
       popups,
       dance: frame.dance || null,
-      aeiou: frame.aeiou || null,
+      aeiou: frame.aeiou ? Object.assign({}, frame.aeiou, {
+        hazards: (frame.aeiou.hazards || []).map(hz => ({ x: hz[0], y: hz[1], r: hz[2], kind: hz[3] ? 'frost' : 'ink' }))
+      }) : null,
       dash: null,
       relic: null,
       fair: null
@@ -1112,6 +1120,11 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         iceBlocks: (fd.iceBlocks || []).map(ob => ({ x: ob[0], y: ob[1], r: ob[2], kind: ob[3] })),
         boulders: (fd.boulders || []).map(b => ({ x: b[0], y: b[1], r: b[2], rot: b[3] })),
         bombs: (fd.bombs || []).map(bm => ({ x: bm[0], y: bm[1], r: bm[2], fuse: bm[3], exploded: Boolean(bm[4]), boomLife: bm[5] })),
+        conveyors: (fd.conveyors || []).map(cv => ({ y: cv[0], h: cv[1], vx: cv[2] })),
+        gears: (fd.gears || []).map(g => ({ x: g[0], y: g[1], r: g[2], rot: g[3] })),
+        quicksands: (fd.quicksands || []).map(qs => ({ x: qs[0], y: qs[1], r: qs[2] })),
+        lasers: (fd.lasers || []).map(ls => ({ x: ls[0], y1: ls[1], y2: ls[2], state: ls[3] === 2 ? 'on' : (ls[3] === 1 ? 'warn' : 'off') })),
+        meteors: (fd.meteors || []).map(mt => ({ x: mt[0], y: mt[1], r: mt[2], vx: mt[3], vy: mt[4] })),
         windLines: []
       };
     }
@@ -1153,8 +1166,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
+      const qTot = d.queueLen || 4;
+      const qCur = (d.queueIdx || 0) + 1;
       badge.textContent = d.active
-        ? `${ds.emoji} ด่าน ${ds.id}/4 (${d.timer || 0} วิ)`
+        ? `${ds.emoji} ${ds.title} (${qCur}/${qTot}) ${d.timer || 0} วิ`
         : `${ds.emoji} ${ds.title}`;
     } else if (w.mode === 'relic_rush') {
       const r = w.relic || {};
@@ -1242,8 +1257,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
               }
             });
             state.liveWorld.time += dt;
+            if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
+              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045);
+              state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
+            }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
             state.liveWorld.localDanceResults = state.mode === 'dance' ? state.danceResults : [];
+            state.liveWorld.localDanceAwaitBeat = state.mode === 'dance' ? Boolean(state.danceAwaitingBeat) : false;
             state.liveWorld.localDanceFailed = state.mode === 'dance' ? Boolean(state.danceFailed) : false;
             state.liveWorld.localDanceFailIdx = state.mode === 'dance' ? state.danceFailIdx : -1;
             state.liveWorld.localDanceFailAt = state.mode === 'dance' ? state.danceFailAt : 0;
@@ -1419,13 +1439,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   container.querySelectorAll('.dance-btn').forEach(btn => {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (state.danceLocked || state.spectating) return;
+      if (state.danceLocked || state.danceAwaitingBeat || state.spectating) return;
       state.lastDanceBtnEl = btn;
       pulseHaptic(12);
       playUserSfx('hit');
       sendToHost({ type: 'dance_input', arrow: btn.dataset.arrow });
     });
   });
+
+  const mBeatBtn = q('#mDanceBeatBtn');
+  if (mBeatBtn) {
+    mBeatBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (state.danceLocked || !state.danceAwaitingBeat || state.spectating) return;
+      pulseHaptic(22);
+      playUserSfx('perfect');
+      sendToHost({ type: 'dance_beat' });
+    });
+  }
 
   function pulseDanceOrbButton(kind) {
     const b = state.lastDanceBtnEl;
@@ -1616,16 +1647,20 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         themeText = 'ลานโบราณสถาน กดค้างย่องเข้าเส้นชัย!';
       }
     } else if (state.mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
-      stageTheme = 'dash_' + sid;
+      const sid = Math.max(1, Math.min(8, Number(state.dashStageId) || 1));
+      stageTheme = 'dash_' + ((sid - 1) % 4 + 1);
       const dashThemes = {
-        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ ระวังแผ่นไม้พัง!'],
-        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า ต้านลมหรือหลบหลังหิน!'],
-        3: ['🧊', 'ด่าน 3 ถ้ำน้ำแข็งลื่น หลบผลึกน้ำแข็ง!'],
-        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา หนีหินกลิ้งและระเบิด!']
+        1: ['🌉', 'ด่าน 1 สะพานไม้ผุ'],
+        2: ['🌪️', 'ด่าน 2 พายุสายฟ้า'],
+        3: ['🧊', 'ด่าน 3 ลานน้ำแข็งลื่น'],
+        4: ['🌋', 'ด่าน 4 ภูเขาไฟลาวา'],
+        5: ['⚙️', 'ด่าน 5 โรงงานสายพาน'],
+        6: ['🏜️', 'ด่าน 6 ทะเลทรายทรายดูด'],
+        7: ['⚡', 'ด่าน 7 ปราสาทเลเซอร์'],
+        8: ['🌌', 'ด่าน 8 สะพานอวกาศ']
       };
-      themeIcon = dashThemes[sid][0];
-      themeText = dashThemes[sid][1];
+      themeIcon = (dashThemes[sid] || dashThemes[1])[0];
+      themeText = (dashThemes[sid] || dashThemes[1])[1];
     }
     const mShell = q('.mobile-shell');
     const cPane = q('#mControlsPane');
@@ -1649,11 +1684,15 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
     if (state.mode === 'dash') {
-      const sid = Math.max(1, Math.min(4, Number(state.dashStageId) || 1));
+      const sid = Math.max(1, Math.min(8, Number(state.dashStageId) || 1));
       q('#mDashTitle').textContent = state.finished ? '🏁 เข้าเส้นชัยด่านนี้แล้ว!' : ('🏃 ' + state.dashTitle);
       q('#mDashTip').textContent = state.finished ? 'รอเพื่อนๆ หรือเตรียมลุยด่านต่อไป!' : state.dashTip;
       const dJoyEl = q('#mDashJoyBase');
       if (dJoyEl) dJoyEl.dataset.dashStage = String(sid);
+    }
+    if (state.mode === 'dance') {
+      const bb = q('#mDanceBeatBtn');
+      if (bb) bb.classList.toggle('beat-ready', Boolean(state.danceAwaitingBeat && !state.danceLocked));
     }
     if (state.mode === 'relic_rush') {
       const pill = q('#mRelicCarry');
@@ -1713,9 +1752,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
     box.innerHTML = `
       <div class="m-trivia-head">
-        <span>❓ รู้มั้ย? ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10}</span>
+        <span>ข้อ ${(tr.qIndex || 0) + 1}/${tr.total || 10}</span>
         ${statusInline}
-        <span>${diffLbl}</span>
       </div>
       <div class="m-trivia-q">${escapeHtml(qObj.q)}</div>
       <div class="m-trivia-grid">${btnsHtml}</div>
@@ -2358,7 +2396,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (fb.fjVoteLocked) { state.fairLocked = true; }
       if (fb.fjRevealSummary) { state.fairReveal = fb.fjRevealSummary; pulseHaptic([35, 25, 45]); playUserSfx('win'); }
       if (fb.roundId) state.currentRoundId = fb.roundId;
-      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
+      if (fb.danceReset) { state.danceSeqLen = fb.seqLen || 5; state.danceProg = 0; state.danceResults = []; state.danceAwaitingBeat = false; state.danceLocked = false; state.danceFailed = false; state.danceFailIdx = -1; state.danceFailAt = 0; renderDanceProgress(); }
       if (Array.isArray(fb.danceResults)) state.danceResults = fb.danceResults.slice();
       if (fb.danceResult === 'step') {
         state.danceProg = fb.danceProgress;
@@ -2372,9 +2410,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         pulseSoftDanceFlash('miss');
         pulseHaptic([30, 20, 30]);
         playUserSfx('miss');
-      } else if (fb.danceResult === 'ok') {
+      } else if (fb.danceResult === 'beat_ready') {
         state.danceProg = fb.danceProgress;
-        state.danceLocked = true;
+        state.danceAwaitingBeat = true;
         const isLastMiss = Boolean(fb.lastWasMiss);
         if (isLastMiss) {
           state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
@@ -2382,28 +2420,45 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         }
         pulseDanceOrbButton(isLastMiss ? 'miss' : 'ok');
         pulseSoftDanceFlash(isLastMiss ? 'miss' : 'ok');
+        q('#mDanceTitle').textContent = '⚡ กดปุ่ม "ตบจังหวะ!" ให้ตรงจุดสว่าง!';
+      } else if (fb.danceResult === 'ok') {
+        state.danceProg = fb.danceProgress;
+        state.danceAwaitingBeat = false;
+        state.danceLocked = true;
+        const isLastMiss = Boolean(fb.lastWasMiss);
+        if (isLastMiss) {
+          state.danceFailIdx = typeof fb.failIdx === 'number' ? fb.failIdx : (fb.danceProgress - 1);
+          state.danceFailAt = performance.now();
+        }
+        const beatBtnEl = q('#mDanceBeatBtn');
+        if (beatBtnEl) {
+          beatBtnEl.classList.remove('beat-flash-ok', 'beat-flash-miss');
+          void beatBtnEl.offsetWidth;
+          beatBtnEl.classList.add(isLastMiss ? 'beat-flash-miss' : 'beat-flash-ok');
+          setTimeout(() => { if (beatBtnEl) beatBtnEl.classList.remove('beat-flash-ok', 'beat-flash-miss'); }, 320);
+        }
+        pulseSoftDanceFlash(isLastMiss ? 'miss' : 'ok');
         const hits = typeof fb.hits === 'number' ? fb.hits : state.danceSeqLen;
         const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;
         const allPerf = Boolean(fb.allPerfect);
         if (allPerf) { pulseHaptic([25, 20, 40]); playUserSfx('perfect'); }
         else if (hits > 0) { pulseHaptic(18); playUserSfx('hit'); }
         else { pulseHaptic([45, 25, 45]); playUserSfx('miss'); }
+        const gLbl = fb.beatGrade ? (fb.beatGrade + ' ') : '';
         if (fb.isPractice || state.practiceRound) {
-          q('#mDanceTitle').textContent = allPerf ? '🧪 ทดลอง: ครบทุกปุ่ม! (ไม่เก็บคะแนน)' : `🧪 ทดลอง: ถูก ${hits}/${total} ปุ่ม`;
-        } else if (allPerf) {
-          q('#mDanceTitle').textContent = `✨ ครบทุกปุ่ม! +${fb.gained} แต้ม`;
-        } else if (hits > 0) {
-          q('#mDanceTitle').textContent = `🎵 ถูก ${hits}/${total} ปุ่ม! +${fb.gained} แต้ม`;
+          q('#mDanceTitle').textContent = `🧪 ${gLbl}(ถูก ${hits}/${total} ปุ่ม)`;
+        } else if (fb.gained > 0) {
+          q('#mDanceTitle').textContent = `✨ ${gLbl}+${fb.gained} แต้ม (ถูก ${hits}/${total})`;
         } else {
-          q('#mDanceTitle').textContent = '💥 พลาดหมด! รอบนี้ 0 แต้ม';
+          q('#mDanceTitle').textContent = '💥 MISS! รอบนี้ 0 แต้ม';
         }
       } else if (fb.danceResult === 'fail') {
-        state.danceLocked = true; state.danceFailed = true;
+        state.danceAwaitingBeat = false; state.danceLocked = true; state.danceFailed = true;
         state.danceFailIdx = state.danceProg; state.danceFailAt = performance.now();
         pulseDanceOrbButton('miss'); pulseSoftDanceFlash('miss'); pulseHaptic([50, 30, 50]); playUserSfx('miss');
         q('#mDanceTitle').textContent = '💥 กดผิด! รอบนี้ 0 แต้ม';
       } else if (fb.danceResult === 'timeout') {
-        state.danceLocked = true; state.danceFailed = true;
+        state.danceAwaitingBeat = false; state.danceLocked = true; state.danceFailed = true;
         const gained = Number(fb.gained) || 0;
         const hits = typeof fb.hits === 'number' ? fb.hits : 0;
         const total = typeof fb.total === 'number' ? fb.total : state.danceSeqLen;

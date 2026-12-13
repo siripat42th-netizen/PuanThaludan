@@ -42,14 +42,14 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
   'move', 'jump', 'cheer',
-  'dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
+  'dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
 const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
-const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
-const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
+const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
+const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
 function generateSecureHex(byteLen) {
@@ -288,7 +288,7 @@ function validateIncomingMessage(msg) {
 
 function isActionAllowedInCurrentPhase(msgType) {
   if (STAGE_MSG_TYPES.has(msgType)) return HOST.mode === 'stage';
-  if (msgType === 'dance_input') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
+  if (msgType === 'dance_input' || msgType === 'dance_beat') return HOST.mode === 'dance' && HOST.dance.active && HOST.dance.phase === 'play';
   if (msgType === 'aeiou_hold') return HOST.mode === 'aeiou' && HOST.aeiou.active;
   if (msgType === 'dash_tap' || msgType === 'dash_steer' || msgType === 'dash_move') return HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'play';
   if (msgType === 'relic_move' || msgType === 'relic_dash') return HOST.mode === 'relic_rush' && HOST.relic.active && HOST.relic.phase === 'play';
@@ -793,7 +793,7 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
         sendRelicCarryFeedback(p);
       } else if (HOST.mode === 'dance' && HOST.dance.active) {
         const dst = HOST.dance.playerState.get(p.id);
-        if (dst) sendPlayerPersonal(p, { danceProgress: dst.progress, danceResult: dst.done ? 'ok' : (dst.failed ? 'fail' : 'step') });
+        if (dst) sendPlayerPersonal(p, { danceProgress: dst.progress, danceResults: Array.isArray(dst.results) ? dst.results.slice() : [], danceResult: dst.done ? 'ok' : (dst.failed ? 'timeout' : (dst.awaitingBeat ? 'beat_ready' : 'step')) });
       }
     }
 
@@ -1029,13 +1029,18 @@ function buildLiveFramePayload() {
     frame.dance = {
       active: d.active, phase: d.phase, round: d.round, totalRounds: d.totalRounds,
       seq: d.seq.slice(),
-      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0
+      timerFrac: d.roundDuration > 0 ? q3(Math.max(0, d.timer / d.roundDuration)) : 0,
+      beatPos: q3(d.beatPos || 0),
+      beatTarget: q3(d.beatTarget || 0.78)
     };
   } else if (mode === 'aeiou') {
     const a = HOST.aeiou;
     frame.aeiou = {
       active: a.active, monsterKey: a.monsterKey, phase: a.phase,
-      beamX: q3(a.beamX), totalTime: Math.max(0, Math.ceil(a.totalTime))
+      beamX: q3(a.beamX), beam2X: q3(a.beam2X || 0.25),
+      windGust: Boolean(a.windGust), shock: (a.shockTimer || 0) > 0 ? 1 : 0,
+      hazards: (a.hazards || []).map(hz => [q3(hz.x), q3(hz.y), q3(hz.r), hz.kind === 'frost' ? 1 : 0]),
+      totalTime: Math.max(0, Math.ceil(a.totalTime))
     };
   } else if (mode === 'dash') {
     const d = HOST.dash;
@@ -1053,6 +1058,15 @@ function buildLiveFramePayload() {
     } else if (sid === 4) {
       dashData.boulders = d.boulders.map(b => [q3(b.x), q3(b.y), q3(b.r), q3(b.rot)]);
       dashData.bombs = d.bombs.map(bm => [q3(bm.x), q3(bm.y), q3(bm.r), q3(bm.fuse), bm.exploded ? 1 : 0, q3(bm.boomLife)]);
+    } else if (sid === 5) {
+      dashData.conveyors = (d.conveyors || []).map(cv => [q3(cv.y), q3(cv.h), q3(cv.vx)]);
+      dashData.gears = (d.gears || []).map(g => [q3(g.x), q3(g.y), q3(g.r), q3(g.rot)]);
+    } else if (sid === 6) {
+      dashData.quicksands = (d.quicksands || []).map(qs => [q3(qs.x), q3(qs.y), q3(qs.r)]);
+    } else if (sid === 7) {
+      dashData.lasers = (d.lasers || []).map(ls => [q3(ls.x), q3(ls.y1), q3(ls.y2), ls.state === 'on' ? 2 : (ls.state === 'warn' ? 1 : 0)]);
+    } else if (sid === 8) {
+      dashData.meteors = (d.meteors || []).map(mt => [q3(mt.x), q3(mt.y), q3(mt.r), q3(mt.vx), q3(mt.vy)]);
     }
     frame.dash = dashData;
   } else if (mode === 'relic_rush') {
