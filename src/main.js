@@ -26,10 +26,9 @@ function resolveInitialRoute(searchStr, viewportWidth, globalApkFlag) {
   if (room) return { route: 'player', roomCode: room.toUpperCase(), isApk };
   if (forceHost) return { route: 'host', roomCode: '', isApk };
   if (isApk) return { route: 'host', roomCode: '', isApk: true };
-  if (Number(viewportWidth) > 0 && Number(viewportWidth) <= 680) {
-    return { route: 'launcher', roomCode: '', isApk: false };
-  }
-  return { route: 'host', roomCode: '', isApk: false };
+  // v2.5.0: Anyone visiting the public URL goes straight to the roomless Join Launcher!
+  // Host opens via APK, ?host=1, or the top-right "👑 พิธีกร" button.
+  return { route: 'launcher', roomCode: '', isApk: false };
 }
 
 function initHost() {
@@ -49,9 +48,19 @@ function initHost() {
       HOST.hostProfile.name = sanitizePlayerName(window._ptdHostLauncherPick.name, HOST.hostProfile.name || 'พิธีกร');
     }
   }
+  // v2.5.0: Fixed main room code (PTD1) so anyone with the URL joins directly without typing a code!
   if (!didRecover || !HOST.roomCode) {
-    HOST.roomCode = genRoomCode();
+    HOST.roomCode = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
   }
+  // v2.5.0: One-time default migration so Host starts with Oat (avatarId 110) instead of Little Dragon (0)
+  try {
+    if (!localStorage.getItem('ptd_host_oat_default_v25')) {
+      if (!window._ptdHostLauncherPick && HOST.hostProfile.avatarId === 0) {
+        HOST.hostProfile.avatarId = 110;
+      }
+      localStorage.setItem('ptd_host_oat_default_v25', '1');
+    }
+  } catch (e) {}
 
   document.getElementById('roomCodeText').textContent = HOST.roomCode;
   document.getElementById('qrRoomCode').textContent = HOST.roomCode;

@@ -51,15 +51,16 @@ function nextDanceRound() {
   const seqLen = Math.min(8, 4 + Math.ceil((r + 1) / 2));
   HOST.dance.seq = [];
   for (let i = 0; i < seqLen; i++) HOST.dance.seq.push(ARROWS[Math.floor(Math.random() * 4)].key);
-  // v2.4.0: +15% round duration for Audition Spacebar/Beat timing finish (5.15s -> 4.03s floor)
+  // v2.5.0: Extra +15% round duration & +15% slower beat gauge for comfortable Audition timing
   const baseDur = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
-  HOST.dance.roundDuration = Number((baseDur * 1.15).toFixed(2));
+  const v24Dur = baseDur * 1.15;
+  HOST.dance.roundDuration = Number((v24Dur * 1.15).toFixed(2));
   HOST.dance.timer = HOST.dance.roundDuration;
   HOST.dance.phase = 'play';
   HOST.dance.beatAccum = 0;
   HOST.dance.beatPos = 0.08;
   HOST.dance.beatTarget = 0.78;
-  HOST.dance.beatPeriod = Math.max(1.05, 1.48 - (r - 1) * 0.045);
+  HOST.dance.beatPeriod = Number((Math.max(1.05, 1.48 - (r - 1) * 0.045) * 1.15).toFixed(3));
   HOST.dance.playerState.clear();
 
   HOST.players.forEach(p => {
@@ -249,15 +250,15 @@ function handleDanceBeat(p) {
   let grade = 'MISS';
   let gradeBonus = 0;
   let gradeColor = '#f87171';
-  if (dist <= 0.065) {
+  if (dist <= 0.075) {
     grade = 'PERFECT!';
     gradeBonus = 100;
     gradeColor = '#fde047';
-  } else if (dist <= 0.13) {
+  } else if (dist <= 0.145) {
     grade = 'GREAT!';
     gradeBonus = 60;
     gradeColor = '#38bdf8';
-  } else if (dist <= 0.21) {
+  } else if (dist <= 0.23) {
     grade = 'GOOD';
     gradeBonus = 30;
     gradeColor = '#4ade80';

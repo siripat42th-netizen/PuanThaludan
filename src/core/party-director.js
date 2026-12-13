@@ -122,10 +122,10 @@ const PartyDirector = {
         if (!adapter || typeof adapter.start !== 'function') {
           throw new Error('ไม่พบโหมดเกม ' + item.key);
         }
-        // In automated Dash, default to random 4 of all 8 stages
+        // In automated Dash, default to full 8-stage gauntlet
         if (item.key === 'dash') {
           const sel = document.getElementById('dashStageSelect');
-          if (sel) sel.value = 'random4';
+          if (sel) sel.value = 'all8';
         }
         adapter.start(true);
       } catch (err) {

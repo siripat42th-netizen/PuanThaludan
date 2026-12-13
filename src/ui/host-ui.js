@@ -64,16 +64,17 @@ function setSavedCustomWebBase(rawUrl) {
   return { ok: true, value: normalized };
 }
 
-const DEFAULT_PUBLIC_PAGES_BASE = 'https://siripat42th-netizen.github.io/PuanThaludan/';
+const DEFAULT_PUBLIC_PAGES_BASE = 'https://puanthaludan.oatlnwza.workers.dev/';
 
 function getJoinUrl() {
+  const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+  const suffix = (HOST.roomCode && HOST.roomCode !== mainRoom) ? ('?room=' + HOST.roomCode) : '';
   const customBase = getSavedCustomWebBase();
-  if (customBase) return customBase + '?room=' + HOST.roomCode;
-  if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + '?room=' + HOST.roomCode;
+  if (customBase) return customBase + suffix;
+  if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + suffix;
   const currentNorm = normalizePartyWebBase(window.location.href);
-  if (currentNorm) return currentNorm + '?room=' + HOST.roomCode;
-  // When opened via file:// locally, default QR/Join URL to the live GitHub Pages HTTPS site
-  return DEFAULT_PUBLIC_PAGES_BASE + '?room=' + HOST.roomCode;
+  if (currentNorm) return currentNorm + suffix;
+  return DEFAULT_PUBLIC_PAGES_BASE + suffix;
 }
 
 function renderQrBoxContent(box, url) {
@@ -319,6 +320,27 @@ function resetAllScores() {
   showAstralToast('🔄 รีเซ็ตคะแนนทุกคนเป็น 0 แล้ว');
 }
 
+function confirmClearAllPlayers() {
+  pendingConfirmAction = { type: 'clear_all_players' };
+  document.getElementById('confirmTitle').textContent = '🧹 เคลียร์ผู้เล่นและบอททั้งหมด?';
+  document.getElementById('confirmDesc').textContent = 'ลบผู้เล่นและบอททุกคนออกจากห้อง (เหลือเฉพาะพิธีกร) และรีเซ็ตคะแนนเริ่มรอบใหม่';
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function clearAllPlayersNow() {
+  PartyDirector.returnToLobby();
+  GameRegistry.stopAll(true);
+  const removed = RoomService.clearAllNonHostPlayers();
+  ScoringService.resetPartyScoring();
+  RoomService.ensureHostPlayer();
+  renderHostRosterRail();
+  broadcastHostState();
+  broadcastLiveFrameNow();
+  if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+  setHostLog(`เคลียร์ผู้เล่นและบอททั้งหมดเรียบร้อย (${removed} คน)`);
+  showAstralToast(`🧹 เคลียร์คนทั้งหมดออกแล้ว (${removed} คน)`, 2600);
+}
+
 // Guard against accidental tab click during active automated Party
 function requestSwitchMode(newMode) {
   if (PartyDirector.isActive() && PartyDirector.state !== 'FINAL_RESULTS') {
@@ -445,6 +467,9 @@ function executeConfirmedAction() {
   }
   else if (act.type === 'new_room') {
     startFreshRoom();
+  }
+  else if (act.type === 'clear_all_players') {
+    clearAllPlayersNow();
   }
 }
 
@@ -741,7 +766,7 @@ function startFreshRoom() {
   NetworkAdapter.cleanup(true, true);
   HOST.players.clear();
   ScoringService.resetPartyScoring();
-  HOST.roomCode = genRoomCode();
+  HOST.roomCode = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : genRoomCode();
   const rcEl = document.getElementById('roomCodeText');
   const qrEl = document.getElementById('qrRoomCode');
   if (rcEl) rcEl.textContent = HOST.roomCode;
@@ -777,7 +802,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-let _launcherPickedAvatarId = 112; // Default Praew (อัศวินโล่ดาว)
+let _launcherPickedAvatarId = 110; // Default Oat (นักธนูพนา)
 let _launcherCharFilter = 'TROUBLEMAKER';
 
 function openQuickHostRename() {
@@ -839,10 +864,14 @@ function joinRoomFromLauncher() {
   const inp = document.getElementById('launcherRoomInput');
   const nameInp = document.getElementById('launcherNameInput');
   const typedCode = (inp ? inp.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  // If user leaves room code blank, seamlessly enter Living Lounge with 8 bots!
-  const code = typedCode.length >= 4 ? typedCode : 'LOUNGE';
-  const pickedName = sanitizePlayerName(nameInp ? nameInp.value : '', '');
-  window._ptdLauncherPrefill = { name: pickedName, avatarId: _launcherPickedAvatarId, autoJoin: Boolean(pickedName) };
+  // v2.5.0: Roomless direct URL join! Always connect straight to the main room (PTD1) unless a custom code is entered.
+  const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+  const code = typedCode.length >= 4 ? typedCode : mainRoom;
+  const rawName = (nameInp ? nameInp.value : '').trim();
+  const avPick = (typeof MascotRegistry !== 'undefined') ? MascotRegistry.getByAvatarId(_launcherPickedAvatarId) : null;
+  const fallbackName = (avPick && avPick.nickname) ? avPick.nickname : ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
+  const pickedName = sanitizePlayerName(rawName, fallbackName);
+  window._ptdLauncherPrefill = { name: pickedName, avatarId: _launcherPickedAvatarId, autoJoin: true };
 
   const hub = document.getElementById('mobileEntryHub');
   if (hub) hub.classList.add('hidden');

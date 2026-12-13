@@ -6296,6 +6296,133 @@ html.android-apk .dance-beat-bar-wrap {
   padding: 3px 8px !important;
 }
 
+/* ============================================================================
+   v2.5.0 — Nano Banana Golden Crystal Beat Orb Button, Portrait Rotate Hint
+            & Live In-Lobby Character/Name Editor
+   ============================================================================ */
+
+.dance-beat-orb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 98px !important;
+  height: 98px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.62;
+  filter: saturate(0.75) brightness(0.82);
+  transition: transform 0.12s ease, opacity 0.16s ease, filter 0.16s ease;
+}
+
+.dance-beat-orb-btn .beat-orb-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
+}
+
+.dance-beat-orb-btn .beat-orb-label {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(12, 18, 40, 0.88);
+  border: 1.5px solid rgba(253, 224, 71, 0.72);
+  color: #fef08a;
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.48);
+}
+
+.dance-beat-orb-btn.beat-ready {
+  opacity: 1 !important;
+  filter: saturate(1.22) brightness(1.12) drop-shadow(0 0 18px rgba(253, 224, 71, 0.85)) !important;
+  transform: scale(1.08);
+}
+.dance-beat-orb-btn.beat-ready .beat-orb-label {
+  background: linear-gradient(135deg, #f59e0b, #ca8a04);
+  color: #1c1002;
+  border-color: #fef9c3;
+}
+.dance-beat-orb-btn:active {
+  transform: scale(0.92) !important;
+}
+
+.mobile-shell.moba-mode.moba-portrait-native #mModeDance #mDanceBeatBtn {
+  width: 84px !important;
+  height: 84px !important;
+}
+
+.m-rotate-hint {
+  position: fixed;
+  top: calc(max(6px, env(safe-area-inset-top)) + 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 88;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 52, 0.90);
+  border: 1px solid rgba(103, 232, 249, 0.65);
+  color: #e0f2fe;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+.m-rotate-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.m-lobby-profile-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 95;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(10, 16, 38, 0.96);
+  border: 1.5px solid rgba(253, 224, 71, 0.6);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+}
+.m-lobby-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 210px;
+  padding-right: 2px;
+}
+
 </style>
 </head>
 <body>
@@ -6338,7 +6465,7 @@ html.android-apk .dance-beat-bar-wrap {
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.4.0</div>
+          <div class="brand-sub">MAD DASH • v2.5.0</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -6391,7 +6518,8 @@ html.android-apk .dance-beat-bar-wrap {
           <div class="ctrl-group" id="ctrlStage">
             <button type="button" class="btn sm cyan" onclick="addBots(5)">+5 บอท</button>
             <button type="button" class="btn sm green" onclick="setBotTarget(20)">🚀 ทดสอบ 20 คน</button>
-            <button type="button" class="btn sm" onclick="resetAllScores()">รีเซ็ตคะแนน</button>
+            <button type="button" class="btn sm" id="btnResetScores" onclick="resetAllScores()">🔄 รีเซ็ตคะแนน</button>
+            <button type="button" class="btn sm red" id="btnClearAllPlayers" onclick="confirmClearAllPlayers()">🧹 เคลียร์คนทั้งหมด</button>
           </div>
 
           <div class="ctrl-group hidden" id="ctrlDance">
@@ -6409,8 +6537,9 @@ html.android-apk .dance-beat-bar-wrap {
 
           <div class="ctrl-group hidden" id="ctrlAeiou">
             <label class="dock-label-sub" for="monsterSelect">สัตว์ประหลาด:</label>
-            <select id="monsterSelect" class="styled">
-              <option value="random">🎲 สุ่มบอสทั้ง 8 ตัว</option>
+            <select id="monsterSelect" class="styled" onchange="previewSelectedAeiouBoss(this.value)">
+              <option value="all8_random" selected>🔥 ตะลุยสุ่มครบ 8 บอสต่อเนื่อง!</option>
+              <option value="random">🎲 สุ่มบอส 1 ตัว (จาก 8 ตัว)</option>
               <option value="cat">🐱 แมวยักษ์ตาแดง (โหมดคลั่งท้ายเกม)</option>
               <option value="octopus">🐙 ปลาหมึกยักษ์ (ไฟฉาย + พ่นหมึก)</option>
               <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก + คลื่นไฟ)</option>
@@ -6444,8 +6573,8 @@ html.android-apk .dance-beat-bar-wrap {
           <div class="ctrl-group hidden" id="ctrlDash">
             <label class="dock-label-sub" for="dashStageSelect">รูปแบบด่าน:</label>
             <select id="dashStageSelect" class="styled">
-              <option value="random4" selected>🎲 สุ่ม 4 ด่าน (แนะนำ)</option>
-              <option value="all8">🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="all8" selected>🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="random4">🎲 สุ่ม 4 ด่าน</option>
               <option value="all">🔥 ด่าน 1–4 คลาสสิก</option>
               <option value="new4">⚡ ด่าน 5–8 ใหม่!</option>
               <option value="1">🌉 ด่าน 1: สะพานไม้ผุ</option>
@@ -6642,7 +6771,7 @@ html.android-apk .dance-beat-bar-wrap {
               <button type="button" class="moba-skill-orb sm cyan" id="hDashUpBtn" aria-label="หลบขึ้น">▲<span>ขึ้น</span></button>
               <button type="button" class="moba-skill-orb sm cyan" id="hDashDownBtn" aria-label="หลบลง">▼<span>ลง</span></button>
             </div>
-            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="moba-skill-orb lg gold dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ">⚡<span>ตบจังหวะ!</span></button></div>
+            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="dance-beat-orb-btn dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ"><img src="assets/ui/dance_beat_orb.png" alt="ตบจังหวะ!" class="beat-orb-art" /><span class="beat-orb-label">ตบจังหวะ!</span></button></div>
           </div>
 
           <div class="moba-right-zone">
@@ -6769,13 +6898,13 @@ html.android-apk .dance-beat-bar-wrap {
           <label for="launcherNameInput">ชื่อเล่น (ไม่เกิน 10 ตัว)</label>
           <input id="launcherNameInput" class="input-box mmorpg-input" maxlength="10" placeholder="ตั้งชื่อเล่น..." autocomplete="off" />
         </div>
-        <div class="mmorpg-field room-field">
-          <label for="launcherRoomInput">รหัสห้อง 4 ตัว (เว้นว่างเข้าเดินเล่น)</label>
-          <input id="launcherRoomInput" class="input-box launcher-code-input mmorpg-input" maxlength="6" placeholder="เช่น ABCD" autocomplete="off" />
+        <div class="mmorpg-field room-field hidden" aria-hidden="true">
+          <label for="launcherRoomInput">รหัสห้อง (เข้าห้องหลักอัตโนมัติ)</label>
+          <input id="launcherRoomInput" class="input-box launcher-code-input mmorpg-input" maxlength="6" value="" placeholder="PTD1" autocomplete="off" />
         </div>
         <button type="button" class="btn sm cyan mmorpg-char-toggle" id="btnLauncherPickChar" onclick="toggleLauncherCharDrawer()">
-          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_113.png" alt="" />
-          <span id="launcherPickedAvatarName">เลือกตัวละคร</span>
+          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_111.png" alt="" />
+          <span id="launcherPickedAvatarName">Oat</span>
         </button>
       </div>
 
@@ -6810,7 +6939,7 @@ html.android-apk .dance-beat-bar-wrap {
   <div class="modal-box astral-modal" id="qrModalBox">
     <div class="modal-eyebrow">SCAN TO JOIN THE CARNIVAL</div>
     <h2 class="modal-heading">📲 สแกนเข้าเล่นเกมบนจอใหญ่</h2>
-    <p class="modal-sub">ใช้กล้องมือถือสแกนคิวอาร์โค้ด หรือกรอกรหัสห้องในแอปป่วนทะลุด่านได้เลย</p>
+    <p class="modal-sub">ใช้กล้องมือถือสแกนคิวอาร์โค้ด หรือส่งลิงก์ให้เพื่อนกดเข้าเล่นได้ทันที (ไม่ต้องกรอกรหัสห้อง)</p>
     <div class="qr-box"><div id="qrCanvasBox"></div></div>
     <div class="qr-room-display">รหัสห้อง: <span id="qrRoomCode" class="tabular-num">----</span></div>
     <div class="qr-env-warning hidden" id="qrEnvWarning"></div>
@@ -7073,8 +7202,9 @@ html.android-apk .dance-beat-bar-wrap {
 // Product: ป่วนทะลุด่าน (MAD DASH) — v0.7.0 (110 Custom Characters, Human Bots & Enhanced BGM)
 // ============================================================================
 
-const APP_VERSION = '2.4.0-audition-8stages';
+const APP_VERSION = '2.5.0-cloudflare-8boss-roomless';
 const HOST_PLAYER_ID = 'host_local';
+const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 
 const CHAT_EMOJIS = ['👍', '😂', '❤️', '🔥', '🎉', '⚔️', '💎', '👏', '😮', '🏃'];
 
@@ -9065,49 +9195,49 @@ const MONSTERS = {
     id: 'cat', name: 'แมวยักษ์ตาแดง', emoji: '🐱', hitText: 'โดนแมวเป่าปลิว!', color: '#ff3b5c',
     ability: 'ส่งเสียงเมี้ยวขู่ก่อนหันจ้อง และช่วง 15 วิสุดท้ายจะเข้าสู่โหมดคลั่งหันเร็วพร้อมคลื่นขู่สั่นจอ!',
     tip: 'ช่วง 15 วิสุดท้ายแมวจะหันเร็วมาก อย่าโลภก้าวสุดท้าย!',
-    sprite: 'assets/monsters/monster_cat.png'
+    sprite: 'assets/monsters/monster_cat.png', bgKey: 'bg_aeiou'
   },
   octopus: {
     id: 'octopus', name: 'ปลาหมึกยักษ์', emoji: '🐙', hitText: 'โดนหนวดปลาหมึกจับ!', color: '#a855f7',
     ability: 'กวาดลำแสงไฟฉายไป–กลับ พร้อมพ่นวงหมึกดำบนพื้น ใครเหยียบหมึกจะเดินหนืดช้าลงครึ่งหนึ่ง!',
     tip: 'อยู่นอกลำแสงย่องต่อได้ แต่ระวังวงหมึกดำทำให้เดินช้า!',
-    sprite: 'assets/monsters/monster_octopus.png'
+    sprite: 'assets/monsters/monster_octopus.png', bgKey: 'bg_aeiou_octopus'
   },
   dragon: {
     id: 'dragon', name: 'มังกรพ่นไฟ', emoji: '🐉', hitText: 'โดนเพลิงมังกรเป่าปลิว!', color: '#f97316',
     ability: 'จอมแกล้งหลอก! บางครั้งทำท่าเตือนแล้วไม่หันจริง แต่ถ้าหันจริงจะพ่นคลื่นไฟร้อนเป่าปลิวสุดแรง!',
     tip: 'หยุดปลอดภัยตอนไฟเหลือง ถ้าแกล้งหลอกค่อยรีบย่องต่อ',
-    sprite: 'assets/monsters/monster_dragon.png'
+    sprite: 'assets/monsters/monster_dragon.png', bgKey: 'bg_aeiou_dragon'
   },
   ghost: {
     id: 'ghost', name: 'ผีไทยสุดป่วน', emoji: '👻', hitText: 'โดนผีไทยหลอกปลิว!', color: '#38bdf8',
     ability: 'จังหวะวาร์ปหันเร็วสลับช้า พร้อมพัดลมเย็นสวนเป็นระยะตอนไฟเขียว ต้องกดค้างฝืนลมเข้าเส้นชัย!',
     tip: 'อย่ากดค้างเพลิน เตรียมปล่อยนิ้วไวตลอดเวลา!',
-    sprite: 'assets/monsters/monster_ghost.png'
+    sprite: 'assets/monsters/monster_ghost.png', bgKey: 'bg_aeiou_ghost'
   },
   owl: {
     id: 'owl', name: 'นกฮูกตาไฟ', emoji: '🦉', hitText: 'โดนนกฮูกจ้องเผา!', color: '#f59e0b',
     ability: 'สุ่มหันเร็วปานสายฟ้าสลับจ้องนิ่งยาว พร้อมคลื่นตาไฟเตือนสั้นมาก เดาทางยากสุดๆ!',
     tip: 'ย่องเป็นจังหวะสั้นๆ อย่าวัดดวงกับสายตานกฮูก!',
-    sprite: 'assets/monsters/monster_owl.png'
+    sprite: 'assets/monsters/monster_owl.png', bgKey: 'bg_aeiou_owl'
   },
   robot: {
     id: 'robot', name: 'หุ่นยนต์สแกน', emoji: '🤖', hitText: 'โดนเลเซอร์สแกนจับ!', color: '#06b6d4',
     ability: 'ยิงลำแสงสแกนคู่ 2 เส้นกวาดสวนทางกันทั่วสนาม ใครขยับโดนเส้นใดเส้นหนึ่งตกรอบทันที!',
     tip: 'มองจังหวะช่องว่างระหว่างลำแสงคู่แล้วค่อยแอบย่อง!',
-    sprite: 'assets/monsters/monster_robot.png'
+    sprite: 'assets/monsters/monster_robot.png', bgKey: 'bg_aeiou_robot'
   },
   witch: {
     id: 'witch', name: 'แม่มดแช่แข็ง', emoji: '🧙‍♀️', hitText: 'โดนเวทน้ำแข็งซัดปลิว!', color: '#60a5fa',
     ability: 'เสกวงน้ำแข็งบนพื้น ใครเหยียบจะถูกแช่แข็งเดินช้าลงมาก ต้องรีบหลุดพ้นก่อนหมดเวลา!',
     tip: 'ช่วงโดนน้ำแข็งจะเดินช้า แต่ตอนไฟแดงยังปลอดภัยถ้านิ่งไว้!',
-    sprite: 'assets/monsters/monster_witch.png'
+    sprite: 'assets/monsters/monster_witch.png', bgKey: 'bg_aeiou_witch'
   },
   cyclops: {
     id: 'cyclops', name: 'ยักษ์ตาเดียว', emoji: '👁️', hitText: 'โดนกระบองยักษ์ฟาดปลิว!', color: '#eab308',
     ability: 'แกล้งหลอกหันได้ และเมื่อหันจริงจะทุบกระบองปล่อยคลื่นกระแทกผลักทุกคนถอยหลังเล็กน้อย!',
     tip: 'แม้จะโดนคลื่นผลักตอนไฟแดง ขอแค่ไม่กดเดินก็รอด!',
-    sprite: 'assets/monsters/monster_cyclops.png'
+    sprite: 'assets/monsters/monster_cyclops.png', bgKey: 'bg_aeiou_cyclops'
   }
 };
 
@@ -9484,6 +9614,13 @@ const AssetLoader = {
     });
     this.loadImage('bg_stage_dance', 'assets/backgrounds/stage_dance_arena.jpg');
     this.loadImage('bg_aeiou', 'assets/backgrounds/aeiou_courtyard.jpg');
+    this.loadImage('bg_aeiou_octopus', 'assets/backgrounds/aeiou_octopus.jpg');
+    this.loadImage('bg_aeiou_dragon', 'assets/backgrounds/aeiou_dragon.jpg');
+    this.loadImage('bg_aeiou_ghost', 'assets/backgrounds/aeiou_ghost.jpg');
+    this.loadImage('bg_aeiou_owl', 'assets/backgrounds/aeiou_owl.jpg');
+    this.loadImage('bg_aeiou_robot', 'assets/backgrounds/aeiou_robot.jpg');
+    this.loadImage('bg_aeiou_witch', 'assets/backgrounds/aeiou_witch.jpg');
+    this.loadImage('bg_aeiou_cyclops', 'assets/backgrounds/aeiou_cyclops.jpg');
     this.loadImage('bg_dash_1', 'assets/backgrounds/dash_stage_1_bridge.jpg');
     this.loadImage('bg_dash_2', 'assets/backgrounds/dash_stage_2_storm.jpg');
     this.loadImage('bg_dash_3', 'assets/backgrounds/dash_stage_3_ice.jpg');
@@ -9507,6 +9644,7 @@ const AssetLoader = {
     this.loadImage('dance_orb_down', 'assets/ui/dance_orb_down.png');
     this.loadImage('dance_orb_left', 'assets/ui/dance_orb_left.png');
     this.loadImage('dance_orb_right', 'assets/ui/dance_orb_right.png');
+    this.loadImage('dance_beat_orb', 'assets/ui/dance_beat_orb.png');
     this.loadImage('relic_crystal_normal', 'assets/obstacles/relic_crystal_normal.png');
     this.loadImage('relic_crystal_rare', 'assets/obstacles/relic_crystal_rare.png');
     this.loadImage('relic_guardian_orb', 'assets/obstacles/relic_guardian_orb.png');
@@ -10433,7 +10571,7 @@ const HOST = {
   hostProfile: {
     participating: true,
     name: 'พิธีกร',
-    avatarId: 0
+    avatarId: 110
   },
   dance: {
     active: false, round: 0, totalRounds: 8, phase: 'idle',
@@ -10443,6 +10581,7 @@ const HOST = {
   },
   aeiou: {
     active: false, monsterKey: 'cat', phase: 'idle', phaseTimer: 0,
+    bossQueue: ['cat'], bossQueueIdx: 0, interTimer: 0,
     totalTime: 45, redStartedAt: 0, graceMs: 380,
     beamX: 0.5, beamDir: -1, beam2X: 0.25, beam2Dir: 1,
     hazards: [], windGust: false, shockTimer: 0,
@@ -10450,7 +10589,7 @@ const HOST = {
   },
   dash: {
     active: false,
-    stageQueue: [1, 2, 3, 4],
+    stageQueue: [1, 2, 3, 4, 5, 6, 7, 8],
     queueIdx: 0,
     stageId: 1,
     stageDuration: 35,
@@ -10556,12 +10695,15 @@ function showPlayerChatBubble(p, rawText) {
     p.chatText = text;
     p.chatTimer = 4.6;
   }
-  HOST.lastChatBanner = {
-    sender: p ? (p.isHost ? ('👑 ' + p.name) : p.name) : '👑 พิธีกร',
-    text,
-    timer: 4.8
-  };
-  if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
+  // v2.5.0: Center-screen announcement banner triggers ONLY when the Host speaks!
+  if (!p || p.isHost) {
+    HOST.lastChatBanner = {
+      sender: p ? ('👑 ' + p.name) : '👑 พิธีกร',
+      text,
+      timer: 4.8
+    };
+    if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
+  }
   if (typeof Sound !== 'undefined' && Sound.enabled) Sound.tone(640, 0.06, 'sine', 0.07);
   if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
   if (p && !p.isBot && typeof BotDialogueEngine !== 'undefined' && typeof BotDialogueEngine.onHumanChat === 'function') {
@@ -10709,6 +10851,30 @@ const RoomService = {
       if (p.isBot) HOST.players.delete(id);
     }
     updatePlayerCount();
+  },
+  clearAllNonHostPlayers() {
+    let removed = 0;
+    for (const [id, p] of Array.from(HOST.players.entries())) {
+      if (!p.isHost) {
+        HOST.players.delete(id);
+        removed++;
+      }
+    }
+    if (HOST.sessionTokens) HOST.sessionTokens.clear();
+    if (HOST.sessionMeta) HOST.sessionMeta.clear();
+    if (typeof NetworkAdapter !== 'undefined' && NetworkAdapter.connToPlayerId) {
+      HOST.conns.forEach(conn => {
+        if (conn && conn.open) {
+          try { conn.send({ type: 'kicked', reason: 'พิธีกรล้างรายชื่อผู้เล่นในห้องแล้ว' }); } catch (e) {}
+          try { conn.close(); } catch (e) {}
+        }
+      });
+      HOST.conns.clear();
+      NetworkAdapter.connToPlayerId.clear();
+      NetworkAdapter.connToToken.clear();
+    }
+    updatePlayerCount();
+    return removed;
   }
 };
 
@@ -10842,7 +11008,8 @@ const HostPersistence = {
 
   restore(snapshot) {
     if (!snapshot) return false;
-    HOST.roomCode = snapshot.roomCode;
+    const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+    HOST.roomCode = mainRoom;
     if (snapshot.hostProfile) {
       HOST.hostProfile.participating = Boolean(snapshot.hostProfile.participating);
       HOST.hostProfile.name = sanitizePlayerName(snapshot.hostProfile.name, 'พิธีกร');
@@ -12077,10 +12244,10 @@ const PartyDirector = {
         if (!adapter || typeof adapter.start !== 'function') {
           throw new Error('ไม่พบโหมดเกม ' + item.key);
         }
-        // In automated Dash, default to random 4 of all 8 stages
+        // In automated Dash, default to full 8-stage gauntlet
         if (item.key === 'dash') {
           const sel = document.getElementById('dashStageSelect');
-          if (sel) sel.value = 'random4';
+          if (sel) sel.value = 'all8';
         }
         adapter.start(true);
       } catch (err) {
@@ -12564,15 +12731,15 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
-  'move', 'jump', 'cheer',
+  'move', 'jump', 'cheer', 'update_profile',
   'dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
-const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
+const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer', 'update_profile']);
 const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
-const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
+const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'update_profile', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
 function generateSecureHex(byteLen) {
@@ -12753,7 +12920,7 @@ function validateIncomingMessage(msg) {
     msgId
   };
 
-  if (msg.type === 'join') {
+  if (msg.type === 'join' || msg.type === 'update_profile') {
     if (msg.name !== undefined && typeof msg.name !== 'string') return null;
     if (msg.avatarId !== undefined && !Number.isFinite(Number(msg.avatarId))) return null;
     clean.name = sanitizePlayerName(msg.name, 'ผู้เล่น');
@@ -13396,6 +13563,23 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
     return;
   }
 
+  if (msg.type === 'update_profile') {
+    if (HOST.mode !== 'stage') return;
+    p.lastSeenAt = Date.now();
+    p.connected = true;
+    p.disconnectedAt = 0;
+    if (msg.name) p.name = sanitizePlayerName(msg.name, p.name);
+    if (Number.isFinite(Number(msg.avatarId))) {
+      p.avatarId = normalizeAvatarId(msg.avatarId);
+      p.mascotId = MascotRegistry.getByAvatarId(p.avatarId).mascotId;
+    }
+    if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
+    if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+    broadcastLiveFrameNow();
+    sendPlayerPersonal(p, { profileUpdated: true, name: p.name, avatarId: p.avatarId });
+    return;
+  }
+
   if (msg.type === 'leave') {
     p.connected = false;
     if (!p.disconnectedAt) p.disconnectedAt = Date.now();
@@ -13560,6 +13744,8 @@ function buildLiveFramePayload() {
     const a = HOST.aeiou;
     frame.aeiou = {
       active: a.active, monsterKey: a.monsterKey, phase: a.phase,
+      bossQueueIdx: a.bossQueueIdx || 0,
+      bossQueueLen: (a.bossQueue && a.bossQueue.length) ? a.bossQueue.length : 1,
       beamX: q3(a.beamX), beam2X: q3(a.beam2X || 0.25),
       windGust: Boolean(a.windGust), shock: (a.shockTimer || 0) > 0 ? 1 : 0,
       hazards: (a.hazards || []).map(hz => [q3(hz.x), q3(hz.y), q3(hz.r), hz.kind === 'frost' ? 1 : 0]),
@@ -13674,7 +13860,9 @@ function buildStatePayload() {
     },
     aeiou: {
       active: HOST.aeiou.active, phase: HOST.aeiou.phase,
-      monsterKey: HOST.aeiou.monsterKey, monsterName: m.name, monsterEmoji: m.emoji
+      monsterKey: HOST.aeiou.monsterKey, monsterName: m.name, monsterEmoji: m.emoji,
+      bossQueueIdx: HOST.aeiou.bossQueueIdx || 0,
+      bossQueueLen: (HOST.aeiou.bossQueue && HOST.aeiou.bossQueue.length) ? HOST.aeiou.bossQueue.length : 1
     },
     dash: {
       active: HOST.dash.active, phase: HOST.dash.phase,
@@ -13832,15 +14020,16 @@ function nextDanceRound() {
   const seqLen = Math.min(8, 4 + Math.ceil((r + 1) / 2));
   HOST.dance.seq = [];
   for (let i = 0; i < seqLen; i++) HOST.dance.seq.push(ARROWS[Math.floor(Math.random() * 4)].key);
-  // v2.4.0: +15% round duration for Audition Spacebar/Beat timing finish (5.15s -> 4.03s floor)
+  // v2.5.0: Extra +15% round duration & +15% slower beat gauge for comfortable Audition timing
   const baseDur = Math.max(3.5, Number(((6.4 - (r - 1) * 0.42) * 0.7).toFixed(2)));
-  HOST.dance.roundDuration = Number((baseDur * 1.15).toFixed(2));
+  const v24Dur = baseDur * 1.15;
+  HOST.dance.roundDuration = Number((v24Dur * 1.15).toFixed(2));
   HOST.dance.timer = HOST.dance.roundDuration;
   HOST.dance.phase = 'play';
   HOST.dance.beatAccum = 0;
   HOST.dance.beatPos = 0.08;
   HOST.dance.beatTarget = 0.78;
-  HOST.dance.beatPeriod = Math.max(1.05, 1.48 - (r - 1) * 0.045);
+  HOST.dance.beatPeriod = Number((Math.max(1.05, 1.48 - (r - 1) * 0.045) * 1.15).toFixed(3));
   HOST.dance.playerState.clear();
 
   HOST.players.forEach(p => {
@@ -14030,15 +14219,15 @@ function handleDanceBeat(p) {
   let grade = 'MISS';
   let gradeBonus = 0;
   let gradeColor = '#f87171';
-  if (dist <= 0.065) {
+  if (dist <= 0.075) {
     grade = 'PERFECT!';
     gradeBonus = 100;
     gradeColor = '#fde047';
-  } else if (dist <= 0.13) {
+  } else if (dist <= 0.145) {
     grade = 'GREAT!';
     gradeBonus = 60;
     gradeColor = '#38bdf8';
-  } else if (dist <= 0.21) {
+  } else if (dist <= 0.23) {
     grade = 'GOOD';
     gradeBonus = 30;
     gradeColor = '#4ade80';
@@ -14235,7 +14424,7 @@ GameRegistry.register('dance', {
 });
 
 // ============================================================================
-// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 8 Bosses with Unique Gimmicks (v2.4.0)
+// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 8 Bosses Gauntlet + 8 Unique BGs (v2.5.0)
 // ============================================================================
 
 function layoutAeiouStart() {
@@ -14253,17 +14442,33 @@ function layoutAeiouStart() {
 function buildAeiouBossHazards(monsterKey) {
   const arr = [];
   if (monsterKey === 'octopus') {
-    // Dark ink puddles that slow players down by 50%
     for (let i = 0; i < 4; i++) {
       arr.push({ x: 0.24 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.35 + (i % 2) * 0.36 + (Math.random() - 0.5) * 0.10, r: 0.055, kind: 'ink' });
     }
   } else if (monsterKey === 'witch') {
-    // Swirling frost zones that chill/slow players strongly
     for (let i = 0; i < 4; i++) {
       arr.push({ x: 0.22 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.34 + ((i + 1) % 2) * 0.38 + (Math.random() - 0.5) * 0.10, r: 0.060, kind: 'frost' });
     }
   }
   return arr;
+}
+
+function buildShuffledAllBossQueue() {
+  const keys = Object.keys(MONSTERS);
+  for (let i = keys.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+  }
+  return keys;
+}
+
+function previewSelectedAeiouBoss(val) {
+  if (HOST.aeiou.active) return;
+  if (val && MONSTERS[val]) {
+    HOST.aeiou.monsterKey = val;
+    broadcastHostState();
+    broadcastLiveFrameNow();
+  }
 }
 
 function startAeiouGame(fromParty = false, isPractice = false) {
@@ -14275,24 +14480,41 @@ function startAeiouGame(fromParty = false, isPractice = false) {
   HOST.roundSeq++;
   admitSpectatingPlayers();
   if (HOST.players.size === 0) addBots(15);
-  layoutAeiouStart();
 
-  let chosen = document.getElementById('monsterSelect').value;
-  if (chosen === 'random' || !MONSTERS[chosen]) {
-    const keys = Object.keys(MONSTERS);
-    chosen = keys[Math.floor(Math.random() * keys.length)];
-  }
+  const selEl = document.getElementById('monsterSelect');
+  const chosen = fromParty ? 'random' : (selEl ? selEl.value : 'all8_random');
   const a = HOST.aeiou;
-  a.active = true; a.monsterKey = chosen; a.totalTime = practice ? 25 : 45;
+  if (chosen === 'all8_random') {
+    const shuffled = buildShuffledAllBossQueue();
+    a.bossQueue = practice ? [shuffled[0]] : shuffled;
+  } else if (chosen === 'random' || !MONSTERS[chosen]) {
+    const keys = Object.keys(MONSTERS);
+    a.bossQueue = [keys[Math.floor(Math.random() * keys.length)]];
+  } else {
+    a.bossQueue = [chosen];
+  }
+  a.bossQueueIdx = 0;
+  a.active = true;
+
+  PracticeMode.syncButtons('aeiou', true);
+  document.getElementById('aeiouBanner').classList.remove('hidden');
+  startNextAeiouBoss(practice);
+}
+
+function startNextAeiouBoss(isPractice = false) {
+  const a = HOST.aeiou;
+  if (a.bossQueueIdx >= a.bossQueue.length) { finishAeiouGame(); return; }
+  admitSpectatingPlayers();
+  layoutAeiouStart();
+  const mk = a.bossQueue[a.bossQueueIdx] || 'cat';
+  a.monsterKey = mk;
+  a.totalTime = (isPractice || HOST.practiceRound) ? 25 : (a.bossQueue.length > 1 ? 35 : 45);
   a.finishOrder = [];
   a.beamX = 0.74; a.beamDir = -1;
   a.beam2X = 0.20; a.beam2Dir = 1;
   a.windGust = false; a.shockTimer = 0;
-  a.hazards = buildAeiouBossHazards(chosen);
+  a.hazards = buildAeiouBossHazards(mk);
   setAeiouPhase('green');
-
-  PracticeMode.syncButtons('aeiou', true);
-  document.getElementById('aeiouBanner').classList.remove('hidden');
   Sound.playHit();
   HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
 }
@@ -14302,6 +14524,7 @@ function setAeiouPhase(phase) {
   const mk = a.monsterKey || 'cat';
   const m = MONSTERS[mk] || MONSTERS.cat;
   const catFrenzy = (mk === 'cat' && a.totalTime <= 15);
+  const qTag = (a.bossQueue && a.bossQueue.length > 1) ? ` [${a.bossQueueIdx + 1}/${a.bossQueue.length}]` : '';
   a.phase = phase;
   const banner = document.getElementById('aeiouBanner');
   banner.className = 'top-banner';
@@ -14314,7 +14537,7 @@ function setAeiouPhase(phase) {
     a.windGust = (mk === 'ghost' && Math.random() < 0.55);
     banner.classList.add('aeiou-green');
     const windTag = a.windGust ? ' (ลมเย็นต้าน!)' : (catFrenzy ? ' (แมวคลั่ง!)' : '');
-    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${windTag}`;
+    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${qTag}${windTag}`;
   } else if (phase === 'warn') {
     a.windGust = false;
     if (catFrenzy) a.phaseTimer = 0.55;
@@ -14332,12 +14555,12 @@ function setAeiouPhase(phase) {
       witch: '🟡 แม่มดร่ายเวทน้ำแข็ง!',
       cyclops: '🟡 ยักษ์ตาเดียวเงื้อกระบอง!'
     };
-    document.getElementById('aeiouBannerTitle').textContent = warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!';
+    document.getElementById('aeiouBannerTitle').textContent = (warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!') + qTag;
     if (mk === 'cat' || mk === 'cyclops') Sound.playGrowl(); else Sound.playWarn();
   } else if (phase === 'fake') {
     a.phaseTimer = 0.85;
     banner.classList.add('aeiou-green');
-    document.getElementById('aeiouBannerTitle').textContent = `😜 ${m.name} แกล้งหลอก! เดินต่อได้!`;
+    document.getElementById('aeiouBannerTitle').textContent = `😜 ${m.name} แกล้งหลอก! เดินต่อได้!${qTag}`;
     Sound.tone(520, 0.1, 'triangle', 0.12); Sound.tone(390, 0.12, 'triangle', 0.12, 0.1);
   } else if (phase === 'red') {
     a.windGust = false;
@@ -14349,14 +14572,12 @@ function setAeiouPhase(phase) {
     a.beamX = 0.74; a.beamDir = -1;
     a.beam2X = 0.18; a.beam2Dir = 1;
 
-    // Boss red-phase gimmicks!
     if (mk === 'octopus' || mk === 'witch') {
       a.hazards = buildAeiouBossHazards(mk);
     }
     if (mk === 'cyclops' || catFrenzy) {
       a.shockTimer = 0.55;
       if (mk === 'cyclops') {
-        // Club slam shockwave nudges standing players slightly backward (non-lethal unless moving!)
         HOST.players.forEach(p => {
           if (!p.spectating && p.alive && !p.finished) {
             p.x = Math.max(0.06, p.x - 0.032);
@@ -14367,9 +14588,9 @@ function setAeiouPhase(phase) {
 
     banner.classList.add('aeiou-red');
     document.getElementById('aeiouBannerTitle').textContent =
-      mk === 'octopus' ? '🔴 แสงไฟฉายกวาด! โดนแสงห้ามขยับ!' :
-      mk === 'robot' ? '🔴 เลเซอร์คู่สแกน! โดนลำแสงห้ามขยับ!' :
-      `🔴 หยุดนิ่ง!! ${m.emoji} ${m.name} จ้องอยู่!`;
+      mk === 'octopus' ? `🔴 แสงไฟฉายกวาด! ห้ามขยับ!${qTag}` :
+      mk === 'robot' ? `🔴 เลเซอร์คู่สแกน! ห้ามขยับ!${qTag}` :
+      `🔴 หยุดนิ่ง!! ${m.emoji} ${m.name} จ้องอยู่!${qTag}`;
     Sound.playGrowl();
   }
   MusicEngine.syncForHost();
@@ -14388,9 +14609,28 @@ function eliminatePlayer(p, reason, extraKnockback = 1.0) {
   if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { eliminatedReason: reason });
 }
 
+function awardAeiouRoundSurvivors() {
+  if (HOST.practiceRound) return;
+  const survivors = Array.from(HOST.players.values()).filter(p => p.alive && !p.finished).sort((x, y) => y.x - x.x);
+  survivors.forEach((p, idx) => {
+    const pts = PracticeMode.awardScore(p, Math.max(20, Math.round(p.x * 120) - idx * 5));
+    spawnPopup(p.x, p.y - 0.07, `รอดชีวิต! +${pts}`, '#00e5ff');
+    if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { gained: pts });
+  });
+}
+
 function updateAeiou(dt) {
   const a = HOST.aeiou;
   if (!a.active) return;
+
+  if (a.phase === 'intermission') {
+    a.interTimer -= dt;
+    if (a.interTimer <= 0) {
+      a.bossQueueIdx++;
+      startNextAeiouBoss(HOST.practiceRound);
+    }
+    return;
+  }
 
   const prevT = a.totalTime;
   a.totalTime -= dt; a.phaseTimer -= dt;
@@ -14433,7 +14673,6 @@ function updateAeiou(dt) {
     if (p.finished) return;
     aliveNotFinished++;
 
-    // Ghost chilly headwind pushes players slightly backward during green gust
     if (mk === 'ghost' && a.phase === 'green' && a.windGust) {
       p.x = Math.max(0.06, p.x - 0.022 * dt);
     }
@@ -14474,7 +14713,6 @@ function updateAeiou(dt) {
 
     if (p.holding) {
       let spd = 0.078;
-      // Floor hazard slowdowns (Octopus ink = 50% speed, Witch frost = 38% speed)
       if (Array.isArray(a.hazards) && a.hazards.length) {
         const inHz = a.hazards.find(hz => Math.hypot(p.x - hz.x, p.y - hz.y) < hz.r);
         if (inHz) spd *= (inHz.kind === 'frost' ? 0.38 : 0.50);
@@ -14506,21 +14744,28 @@ function updateAeiou(dt) {
   });
 
   document.getElementById('aeiouBannerSub').textContent = `⏱ ${Math.max(0, Math.ceil(a.totalTime))} วิ`;
-  if (a.totalTime <= 0 || aliveNotFinished === 0) finishAeiouGame();
+  if (a.totalTime <= 0 || aliveNotFinished === 0) {
+    awardAeiouRoundSurvivors();
+    if (a.bossQueue && a.bossQueueIdx + 1 < a.bossQueue.length) {
+      a.phase = 'intermission';
+      a.interTimer = 2.5;
+      const nextKey = a.bossQueue[a.bossQueueIdx + 1];
+      const nextM = MONSTERS[nextKey] || MONSTERS.cat;
+      const banner = document.getElementById('aeiouBanner');
+      banner.className = 'top-banner aeiou-warn';
+      document.getElementById('aeiouBannerTitle').textContent = `✨ บอสต่อไป (${a.bossQueueIdx + 2}/${a.bossQueue.length}): ${nextM.emoji} ${nextM.name}`;
+      document.getElementById('aeiouBannerSub').textContent = 'เตรียมตัว!';
+      Sound.playHit();
+      broadcastHostState();
+    } else {
+      finishAeiouGame();
+    }
+  }
 }
 
 function finishAeiouGame() {
   const a = HOST.aeiou;
   const wasPractice = PracticeMode.isActive();
-  if (!wasPractice) {
-    const survivors = Array.from(HOST.players.values()).filter(p => p.alive && !p.finished).sort((x, y) => y.x - x.x);
-    survivors.forEach((p, idx) => {
-      const pts = PracticeMode.awardScore(p, Math.max(20, Math.round(p.x * 120) - idx * 5));
-      spawnPopup(p.x, p.y - 0.07, `รอดชีวิต! +${pts}`, '#00e5ff');
-      if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { gained: pts });
-    });
-  }
-
   a.active = false; a.phase = 'idle'; a.hazards = []; a.windGust = false; a.shockTimer = 0;
   PracticeMode.syncButtons('aeiou', false);
   document.getElementById('aeiouBanner').classList.add('hidden');
@@ -14531,7 +14776,10 @@ function finishAeiouGame() {
   if (PartyDirector.isActive()) {
     PartyDirector.onMinigameCompleted('aeiou');
   } else {
-    openLeaderboardModal(`${(MONSTERS[a.monsterKey] || MONSTERS.cat).emoji} สรุปผลเออีไอโอยู (${(MONSTERS[a.monsterKey] || MONSTERS.cat).name})`);
+    const title = (a.bossQueue && a.bossQueue.length > 1)
+      ? `👑 สรุปผลตะลุยครบ ${a.bossQueue.length} บอสเออีไอโอยู!`
+      : `${(MONSTERS[a.monsterKey] || MONSTERS.cat).emoji} สรุปผลเออีไอโอยู (${(MONSTERS[a.monsterKey] || MONSTERS.cat).name})`;
+    openLeaderboardModal(title);
   }
 }
 
@@ -14667,7 +14915,7 @@ function startDashGame(fromParty = false, isPractice = false) {
   HOST.roundSeq++;
   admitSpectatingPlayers();
   if (HOST.players.size === 0) addBots(15);
-  const sel = fromParty ? 'random4' : document.getElementById('dashStageSelect').value;
+  const sel = fromParty ? 'all8' : document.getElementById('dashStageSelect').value;
   const dur = practice ? 22 : (Number(document.getElementById('dashTimeSelect').value) || 35);
   const d = HOST.dash;
   if (sel === 'all8') d.stageQueue = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -17096,7 +17344,9 @@ function drawFullBleedBackdropTo(c, w, h, world, mode, t) {
   } else if (mode === 'aeiou') {
     const a = world.aeiou || {};
     const isRed = a.active && a.phase === 'red';
-    const bg = AssetLoader.getReady('bg_aeiou');
+    const mk = a.monsterKey || 'cat';
+    const mInfo = (typeof MONSTERS !== 'undefined' && MONSTERS[mk]) ? MONSTERS[mk] : null;
+    const bg = AssetLoader.getReady((mInfo && mInfo.bgKey) ? mInfo.bgKey : 'bg_aeiou') || AssetLoader.getReady('bg_aeiou');
     if (bg) {
       drawCoverImageTo(c, bg, 0, 0, w, h, 1);
       c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';
@@ -18370,16 +18620,17 @@ function setSavedCustomWebBase(rawUrl) {
   return { ok: true, value: normalized };
 }
 
-const DEFAULT_PUBLIC_PAGES_BASE = 'https://siripat42th-netizen.github.io/PuanThaludan/';
+const DEFAULT_PUBLIC_PAGES_BASE = 'https://puanthaludan.oatlnwza.workers.dev/';
 
 function getJoinUrl() {
+  const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+  const suffix = (HOST.roomCode && HOST.roomCode !== mainRoom) ? ('?room=' + HOST.roomCode) : '';
   const customBase = getSavedCustomWebBase();
-  if (customBase) return customBase + '?room=' + HOST.roomCode;
-  if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + '?room=' + HOST.roomCode;
+  if (customBase) return customBase + suffix;
+  if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + suffix;
   const currentNorm = normalizePartyWebBase(window.location.href);
-  if (currentNorm) return currentNorm + '?room=' + HOST.roomCode;
-  // When opened via file:// locally, default QR/Join URL to the live GitHub Pages HTTPS site
-  return DEFAULT_PUBLIC_PAGES_BASE + '?room=' + HOST.roomCode;
+  if (currentNorm) return currentNorm + suffix;
+  return DEFAULT_PUBLIC_PAGES_BASE + suffix;
 }
 
 function renderQrBoxContent(box, url) {
@@ -18625,6 +18876,27 @@ function resetAllScores() {
   showAstralToast('🔄 รีเซ็ตคะแนนทุกคนเป็น 0 แล้ว');
 }
 
+function confirmClearAllPlayers() {
+  pendingConfirmAction = { type: 'clear_all_players' };
+  document.getElementById('confirmTitle').textContent = '🧹 เคลียร์ผู้เล่นและบอททั้งหมด?';
+  document.getElementById('confirmDesc').textContent = 'ลบผู้เล่นและบอททุกคนออกจากห้อง (เหลือเฉพาะพิธีกร) และรีเซ็ตคะแนนเริ่มรอบใหม่';
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function clearAllPlayersNow() {
+  PartyDirector.returnToLobby();
+  GameRegistry.stopAll(true);
+  const removed = RoomService.clearAllNonHostPlayers();
+  ScoringService.resetPartyScoring();
+  RoomService.ensureHostPlayer();
+  renderHostRosterRail();
+  broadcastHostState();
+  broadcastLiveFrameNow();
+  if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+  setHostLog(`เคลียร์ผู้เล่นและบอททั้งหมดเรียบร้อย (${removed} คน)`);
+  showAstralToast(`🧹 เคลียร์คนทั้งหมดออกแล้ว (${removed} คน)`, 2600);
+}
+
 // Guard against accidental tab click during active automated Party
 function requestSwitchMode(newMode) {
   if (PartyDirector.isActive() && PartyDirector.state !== 'FINAL_RESULTS') {
@@ -18751,6 +19023,9 @@ function executeConfirmedAction() {
   }
   else if (act.type === 'new_room') {
     startFreshRoom();
+  }
+  else if (act.type === 'clear_all_players') {
+    clearAllPlayersNow();
   }
 }
 
@@ -19047,7 +19322,7 @@ function startFreshRoom() {
   NetworkAdapter.cleanup(true, true);
   HOST.players.clear();
   ScoringService.resetPartyScoring();
-  HOST.roomCode = genRoomCode();
+  HOST.roomCode = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : genRoomCode();
   const rcEl = document.getElementById('roomCodeText');
   const qrEl = document.getElementById('qrRoomCode');
   if (rcEl) rcEl.textContent = HOST.roomCode;
@@ -19083,7 +19358,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-let _launcherPickedAvatarId = 112; // Default Praew (อัศวินโล่ดาว)
+let _launcherPickedAvatarId = 110; // Default Oat (นักธนูพนา)
 let _launcherCharFilter = 'TROUBLEMAKER';
 
 function openQuickHostRename() {
@@ -19145,10 +19420,14 @@ function joinRoomFromLauncher() {
   const inp = document.getElementById('launcherRoomInput');
   const nameInp = document.getElementById('launcherNameInput');
   const typedCode = (inp ? inp.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  // If user leaves room code blank, seamlessly enter Living Lounge with 8 bots!
-  const code = typedCode.length >= 4 ? typedCode : 'LOUNGE';
-  const pickedName = sanitizePlayerName(nameInp ? nameInp.value : '', '');
-  window._ptdLauncherPrefill = { name: pickedName, avatarId: _launcherPickedAvatarId, autoJoin: Boolean(pickedName) };
+  // v2.5.0: Roomless direct URL join! Always connect straight to the main room (PTD1) unless a custom code is entered.
+  const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+  const code = typedCode.length >= 4 ? typedCode : mainRoom;
+  const rawName = (nameInp ? nameInp.value : '').trim();
+  const avPick = (typeof MascotRegistry !== 'undefined') ? MascotRegistry.getByAvatarId(_launcherPickedAvatarId) : null;
+  const fallbackName = (avPick && avPick.nickname) ? avPick.nickname : ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
+  const pickedName = sanitizePlayerName(rawName, fallbackName);
+  window._ptdLauncherPrefill = { name: pickedName, avatarId: _launcherPickedAvatarId, autoJoin: true };
 
   const hub = document.getElementById('mobileEntryHub');
   if (hub) hub.classList.add('hidden');
@@ -20280,7 +20559,25 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       stopClientHeartbeatAndWatchdog();
       clearReconnectTimer();
       if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
-      setMobileNetState('disconnected', 'ห้องนี้ถูกปิดแล้วโดยพิธีกร — สแกนคิวอาร์ห้องใหม่เพื่อเข้าเล่น');
+      setMobileNetState('disconnected', 'ห้องนี้ถูกปิดแล้วโดยพิธีกร — กดเชื่อมใหม่เมื่อพิธีกรเปิดห้อง');
+    }
+    else if (d.type === 'kicked') {
+      state.roomClosed = false;
+      state.joined = false;
+      state.joinPending = false;
+      state.sessionToken = '';
+      state.playerId = '';
+      state.reconnectAttempts = 0;
+      stopClientHeartbeatAndWatchdog();
+      clearReconnectTimer();
+      if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
+      setMobaMode(false, true);
+      const jb = q('#mJoinBtn');
+      if (jb) { jb.disabled = false; jb.textContent = '🚀 เข้าห้องเล่นสด!'; }
+      q('#mCtrlScreen').classList.add('hidden');
+      q('#mJoinScreen').classList.remove('hidden');
+      setMobileNetState('reconnecting', d.reason || 'พิธีกรล้างห้องแล้ว — กำลังเตรียมเชื่อมใหม่...');
+      setTimeout(() => { if (!state.destroyed && !state.joined) connectPeer(); }, 650);
     }
   }
 
@@ -20321,7 +20618,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   container.innerHTML = `
     <div class="mobile-shell astral-mobile">
       <div class="mobile-header">
-        <div class="m-head-id" id="mHeadName">✦ ห้อง ${escapeHtml(targetRoom)}</div>
+        <div class="m-head-id" id="mHeadName">✦ ป่วนทะลุด่าน</div>
         <div class="m-head-right">
           <span class="m-head-score tabular-num" id="mHeadScore">0 แต้ม</span>
           <span class="m-conn-pill" id="mConnPill" title="สถานะการเชื่อมต่อ">
@@ -20332,6 +20629,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div class="m-more-wrap" id="mMoreWrap">
             <button type="button" class="btn sm m-more-btn" id="mMoreMenuBtn" aria-expanded="false" aria-controls="mMoreMenu" aria-label="เมนูเพิ่มเติม">⋯ เพิ่มเติม</button>
             <div class="m-more-menu hidden" id="mMoreMenu">
+              <button type="button" class="btn sm" id="mLobbyProfileMenuBtn" aria-label="เปลี่ยนตัวละครและชื่อ">🎭 เปลี่ยนตัวละคร/ชื่อ</button>
               <button type="button" class="btn sm" id="mGuideBtn" aria-label="เปิดกติกาเกม">📖 กติกาเกม</button>
               ${isEmbedded ? '' : '<button type="button" class="btn sm" id="mMusicBtn" aria-label="เปิดปิดเพลง">🎵 เพลง: เปิด</button>'}
               ${isEmbedded ? '' : '<button type="button" class="btn sm" id="mSfxBtn" aria-label="เปิดปิดเสียงเอฟเฟกต์">🔊 เอฟเฟกต์: เปิด</button>'}
@@ -20356,7 +20654,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <img src="assets/ui/app_icon_512.png" alt="ป่วนทะลุด่าน" class="m-join-crest hidden" />
         <h3 style="margin:2px 0 4px;font-size:1.12rem;color:var(--warm-ivory);">เข้าร่วมปาร์ตี้ ป่วนทะลุด่าน!</h3>
         <div class="m-join-room-bar">
-          <span class="m-room-chip tabular-num">ห้อง ${escapeHtml(targetRoom)}</span>
+          <span class="m-room-chip tabular-num">${targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1') ? '🎪 ห้องหลัก' : ('ห้อง ' + escapeHtml(targetRoom))}</span>
           <span id="mJoinNetChip" style="font-weight:700;color:${isEmbedded ? '#69EBD4' : 'var(--warning-amber)'};">${isEmbedded ? '● พร้อมเข้าเล่น (2 จอ)' : '◌ กำลังติดต่อห้อง...'}</span>
         </div>
         ${isEmbedded ? '' : `
@@ -20403,6 +20701,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             </div>
             <div class="m-moba-top-right">
               <button type="button" class="btn sm gold m-moba-lounge-btn hidden" id="mMobaLoungeBtn" aria-label="สถานะรอโฮสต์และทดลองแข่งกับบอท">⏳ รอโฮสต์ 5:00</button>
+              <button type="button" class="btn sm gold m-moba-hud-btn" id="mMobaProfileBtn" aria-label="เปลี่ยนตัวละครและชื่อในล็อบบี้">🎭</button>
               <button type="button" class="btn sm violet m-moba-hud-btn" id="mMobaEmojiBtn" aria-label="ส่งอีโมจิด่วน">😊</button>
               <button type="button" class="btn sm cyan m-moba-hud-btn" id="mMobaChatBtn" aria-label="เปิดปิดแชท">💬</button>
               ${isEmbedded ? '' : '<button type="button" class="btn sm m-moba-hud-btn" id="mMobaSoundBtn" aria-label="เปิดปิดเสียง">🔊</button>'}
@@ -20418,6 +20717,28 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             <button type="button" class="moba-em-btn" data-moba-emoji="👏">👏</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="😮">😮</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="🏃">🏃</button>
+          </div>
+          <div class="m-rotate-hint hidden" id="mRotateHint" role="status">
+            <span>📱 หมุนจอนอนเพื่อเล่นเต็มตา</span>
+            <button type="button" class="m-rotate-close" id="mRotateHintClose" aria-label="ซ่อนคำแนะนำ">✕</button>
+          </div>
+          <div class="m-lobby-profile-modal hidden" id="mLobbyProfileModal" role="dialog" aria-label="เปลี่ยนตัวละครและชื่อในล็อบบี้">
+            <div class="m-lp-head">
+              <span>🎭 เปลี่ยนตัวละคร / ชื่อเล่น (ทำได้ในล็อบบี้)</span>
+              <button type="button" class="btn sm" id="mLobbyProfileClose" aria-label="ปิด">✕</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input class="input-box" id="mLobbyNameInput" maxlength="10" placeholder="ตั้งชื่อใหม่..." style="margin:0;flex:1;padding:6px 10px;font-size:0.86rem;" />
+              <button type="button" class="btn sm gold" id="mLobbyProfileSave">💾 บันทึก</button>
+            </div>
+            <div class="hero-filter-row" id="mLobbyFilterRow" style="justify-content:flex-start;margin-bottom:6px;">
+              <button type="button" class="btn sm active" data-lpreg="TROUBLEMAKER">🌟 ตัวป่วน</button>
+              <button type="button" class="btn sm" data-lpreg="ALL">ทั้งหมด</button>
+              <button type="button" class="btn sm" data-lpreg="BEAST">🐾 สัตว์</button>
+              <button type="button" class="btn sm" data-lpreg="ANIME">✨ อนิเมะ</button>
+              <button type="button" class="btn sm" data-lpreg="HERO">🦸 ผู้กล้า</button>
+            </div>
+            <div class="m-lobby-avatar-grid" id="mLobbyAvatarGrid"></div>
           </div>
           <div class="m-lounge-chat-toast hidden" id="mLoungeChatToast" role="status" aria-live="polite"></div>
           <div class="m-lounge-practice-menu hidden" id="mLoungePracticeMenu" role="dialog" aria-label="เลือกเกมทดลองแข่งกับบอท">
@@ -20485,9 +20806,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
             <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
-            <button type="button" class="m-dance-beat-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
-              <span class="mdb-ico">⚡</span>
-              <span class="mdb-lbl">ตบจังหวะ!</span>
+            <button type="button" class="m-dance-beat-btn dance-beat-orb-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
+              <img src="assets/ui/dance_beat_orb.png" alt="ตบจังหวะ!" class="beat-orb-art" />
+              <span class="beat-orb-label">ตบจังหวะ!</span>
             </button>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
@@ -20574,7 +20895,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
     const manualWrap = q('#mManualRoomWrap');
     if (manualWrap) {
-      manualWrap.classList.toggle('hidden', st === 'connected' || st === 'connecting');
+      const isMainRoom = targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1');
+      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'connecting');
     }
     const banner = q('#mNetBanner');
     const txt = q('#mNetBannerText');
@@ -20673,6 +20995,78 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   const mGuideBtn = q('#mGuideBtn');
   if (mGuideBtn) mGuideBtn.onclick = () => { closeMoreMenu(); openGameGuide('rules'); };
+
+  const rhClose = q('#mRotateHintClose');
+  if (rhClose) {
+    rhClose.onclick = () => {
+      state.rotateHintDismissed = true;
+      const rh = q('#mRotateHint');
+      if (rh) rh.classList.add('hidden');
+    };
+  }
+
+  let lobbyProfileRegion = 'TROUBLEMAKER';
+  let lobbyPendingAvatarId = state.avatarId;
+  function renderLobbyProfileGrid() {
+    const grid = q('#mLobbyAvatarGrid');
+    if (!grid) return;
+    const list = lobbyProfileRegion === 'ALL' ? AVATARS : AVATARS.filter(a => a.region === lobbyProfileRegion);
+    grid.innerHTML = '';
+    list.forEach(av => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'launcher-char-opt' + (av.id === lobbyPendingAvatarId ? ' selected' : '');
+      b.innerHTML = `<img src="${escapeHtml(av.portrait)}" alt="${escapeHtml(av.label)}" loading="lazy" /><span>${escapeHtml(av.nickname || av.label)}</span>`;
+      b.onclick = () => {
+        lobbyPendingAvatarId = av.id;
+        renderLobbyProfileGrid();
+      };
+      grid.appendChild(b);
+    });
+  }
+  function openLobbyProfileModal() {
+    if (state.mode !== 'stage') return;
+    closeMoreMenu();
+    lobbyPendingAvatarId = state.avatarId;
+    const inp = q('#mLobbyNameInput');
+    if (inp) inp.value = state.name || '';
+    const mod = q('#mLobbyProfileModal');
+    if (mod) { mod.classList.remove('hidden'); renderLobbyProfileGrid(); }
+  }
+  const mLobbyProfileMenuBtn = q('#mLobbyProfileMenuBtn');
+  const mMobaProfileBtn = q('#mMobaProfileBtn');
+  const mLobbyProfileClose = q('#mLobbyProfileClose');
+  const mLobbyProfileSave = q('#mLobbyProfileSave');
+  if (mLobbyProfileMenuBtn) mLobbyProfileMenuBtn.onclick = openLobbyProfileModal;
+  if (mMobaProfileBtn) mMobaProfileBtn.onclick = openLobbyProfileModal;
+  if (mLobbyProfileClose) mLobbyProfileClose.onclick = () => { const m = q('#mLobbyProfileModal'); if (m) m.classList.add('hidden'); };
+  container.querySelectorAll('[data-lpreg]').forEach(btn => {
+    btn.onclick = () => {
+      lobbyProfileRegion = btn.getAttribute('data-lpreg') || 'TROUBLEMAKER';
+      container.querySelectorAll('[data-lpreg]').forEach(b => b.classList.toggle('active', b === btn));
+      renderLobbyProfileGrid();
+    };
+  });
+  if (mLobbyProfileSave) {
+    mLobbyProfileSave.onclick = () => {
+      const inp = q('#mLobbyNameInput');
+      const nextName = sanitizePlayerName(inp ? inp.value : '', state.name || 'ผู้เล่น');
+      state.name = nextName;
+      state.avatarId = normalizeAvatarId(lobbyPendingAvatarId);
+      const mn = q('#mNameInput');
+      if (mn) mn.value = state.name;
+      const portUrl = MascotRegistry.getPortraitUrl(state.avatarId);
+      const hn = q('#mHeadName');
+      if (hn) hn.innerHTML = `<img class="m-head-avatar" src="${escapeHtml(portUrl)}" alt="" /><span>${escapeHtml(state.name)}</span>`;
+      const mp = q('#mMobaPlayerPill');
+      if (mp) mp.innerHTML = `<img class="m-head-avatar" src="${escapeHtml(portUrl)}" alt="" /><span>${escapeHtml(state.name)}</span>`;
+      sendToHost({ type: 'update_profile', name: state.name, avatarId: state.avatarId });
+      pulseHaptic(16);
+      playUserSfx('hit');
+      const m = q('#mLobbyProfileModal');
+      if (m) m.classList.add('hidden');
+    };
+  }
 
   const mMusicBtn = q('#mMusicBtn');
   const mSfxBtn = q('#mSfxBtn');
@@ -20886,6 +21280,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const isPortrait = window.innerHeight > window.innerWidth;
       mShellEl.classList.add('moba-landscape-native');
       mShellEl.classList.toggle('moba-portrait-native', isPortrait);
+      const rh = q('#mRotateHint');
+      if (rh) rh.classList.toggle('hidden', !isPortrait || Boolean(state.rotateHintDismissed));
     }
     scheduleResizeMobileCanvas(40);
     setTimeout(resizeMobileLiveCanvas, 200);
@@ -20907,19 +21303,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (!isEmbedded) {
       document.body.classList.toggle('ptd-moba-active', state.mobaMode);
       if (state.mobaMode) {
+        const tryLockLand = () => {
+          try {
+            if (screen.orientation && screen.orientation.lock) {
+              const lp = screen.orientation.lock('landscape');
+              if (lp && typeof lp.catch === 'function') lp.catch(() => {});
+            }
+          } catch (e) {}
+        };
         try {
           const de = document.documentElement;
           if (de.requestFullscreen && !document.fullscreenElement) {
             const fp = de.requestFullscreen();
-            if (fp && typeof fp.catch === 'function') fp.catch(() => {});
+            if (fp && typeof fp.then === 'function') fp.then(tryLockLand).catch(tryLockLand);
+            else tryLockLand();
+          } else {
+            tryLockLand();
           }
-        } catch (e) {}
-        try {
-          if (screen.orientation && screen.orientation.lock) {
-            const lp = screen.orientation.lock('landscape');
-            if (lp && typeof lp.catch === 'function') lp.catch(() => {});
-          }
-        } catch (e) {}
+        } catch (e) { tryLockLand(); }
       } else {
         try {
           if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
@@ -21096,9 +21497,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const a = w.aeiou || {};
       const m = MONSTERS[a.monsterKey] || MONSTERS.cat;
       const light = a.phase === 'red' ? 'หยุด!' : (a.phase === 'warn' ? 'ระวัง!' : 'เดินได้');
+      const bq = (a.bossQueueLen && a.bossQueueLen > 1) ? ` (${(a.bossQueueIdx || 0) + 1}/${a.bossQueueLen})` : '';
       badge.textContent = a.active
-        ? `${m.emoji} ${light} ${a.totalTime || 0} วิ`
-        : `${m.emoji} เออีไอโอยู`;
+        ? `${m.emoji} ${light}${bq} ${a.totalTime || 0} วิ`
+        : `${m.emoji} ${m.name}`;
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
@@ -21194,7 +21596,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             });
             state.liveWorld.time += dt;
             if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
-              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045);
+              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15;
               state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
             }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
@@ -21545,6 +21947,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
 
     q('#mModeStage').classList.toggle('hidden', state.spectating || state.mode !== 'stage');
+    const profBtnTop = q('#mMobaProfileBtn');
+    if (profBtnTop) profBtnTop.classList.toggle('hidden', state.mode !== 'stage');
+    if (state.mode !== 'stage') { const lpm = q('#mLobbyProfileModal'); if (lpm) lpm.classList.add('hidden'); }
     q('#mModeDance').classList.toggle('hidden', state.spectating || state.mode !== 'dance');
     q('#mModeAeiou').classList.toggle('hidden', state.spectating || state.mode !== 'aeiou');
     q('#mModeDash').classList.toggle('hidden', state.spectating || state.mode !== 'dash');
@@ -21616,6 +22021,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (!state.alive) { pill.classList.add('aeiou-red'); pill.textContent = '💥 ตกรอบแล้ว! รอรอบถัดไปนะ'; }
       else if (state.finished) { pill.classList.add('aeiou-green'); pill.textContent = '🏁 เข้าเส้นชัยแล้ว! สุดยอด!'; }
       else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🚨 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
+      else if (state.aeiouPhase === 'intermission') { pill.classList.add('aeiou-warn'); pill.textContent = '✨ เตรียมเจอบอสตัวต่อไป!'; }
       else if (state.aeiouPhase === 'warn') { pill.classList.add('aeiou-warn'); pill.textContent = '🟡 ระวัง! เตรียมปล่อยนิ้ว!'; }
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
@@ -22084,8 +22490,25 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         setTimeout(() => { if (!state.destroyed && !state.joined) startLocalLivingLounge(); }, 60);
       }
     } else {
+      const wantsAutoJoin = Boolean(window._ptdLauncherPrefill && window._ptdLauncherPrefill.autoJoin);
+      window._ptdLauncherPrefill = null;
       connectPeer();
-      // If Host doesn't answer within 3.5s, show friendly ready status so player can enter Lounge immediately!
+      if (wantsAutoJoin) {
+        let tries = 0;
+        const autoJoinPoll = setInterval(() => {
+          tries++;
+          if (state.destroyed || state.joined) { clearInterval(autoJoinPoll); return; }
+          if (state.conn && state.conn.open) {
+            clearInterval(autoJoinPoll);
+            const jb = q('#mJoinBtn');
+            if (jb) jb.click();
+          } else if (tries >= 14) {
+            clearInterval(autoJoinPoll);
+            markHostOfflineTimestamp();
+            startLocalLivingLounge();
+          }
+        }, 180);
+      }
       state.loungeFallbackTimer = setTimeout(() => {
         if (!state.destroyed && !state.joined && (!state.conn || !state.conn.open)) {
           markHostOfflineTimestamp();
@@ -23046,10 +23469,9 @@ function resolveInitialRoute(searchStr, viewportWidth, globalApkFlag) {
   if (room) return { route: 'player', roomCode: room.toUpperCase(), isApk };
   if (forceHost) return { route: 'host', roomCode: '', isApk };
   if (isApk) return { route: 'host', roomCode: '', isApk: true };
-  if (Number(viewportWidth) > 0 && Number(viewportWidth) <= 680) {
-    return { route: 'launcher', roomCode: '', isApk: false };
-  }
-  return { route: 'host', roomCode: '', isApk: false };
+  // v2.5.0: Anyone visiting the public URL goes straight to the roomless Join Launcher!
+  // Host opens via APK, ?host=1, or the top-right "👑 พิธีกร" button.
+  return { route: 'launcher', roomCode: '', isApk: false };
 }
 
 function initHost() {
@@ -23069,9 +23491,19 @@ function initHost() {
       HOST.hostProfile.name = sanitizePlayerName(window._ptdHostLauncherPick.name, HOST.hostProfile.name || 'พิธีกร');
     }
   }
+  // v2.5.0: Fixed main room code (PTD1) so anyone with the URL joins directly without typing a code!
   if (!didRecover || !HOST.roomCode) {
-    HOST.roomCode = genRoomCode();
+    HOST.roomCode = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
   }
+  // v2.5.0: One-time default migration so Host starts with Oat (avatarId 110) instead of Little Dragon (0)
+  try {
+    if (!localStorage.getItem('ptd_host_oat_default_v25')) {
+      if (!window._ptdHostLauncherPick && HOST.hostProfile.avatarId === 0) {
+        HOST.hostProfile.avatarId = 110;
+      }
+      localStorage.setItem('ptd_host_oat_default_v25', '1');
+    }
+  } catch (e) {}
 
   document.getElementById('roomCodeText').textContent = HOST.roomCode;
   document.getElementById('qrRoomCode').textContent = HOST.roomCode;

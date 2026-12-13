@@ -108,7 +108,7 @@ function startDashGame(fromParty = false, isPractice = false) {
   HOST.roundSeq++;
   admitSpectatingPlayers();
   if (HOST.players.size === 0) addBots(15);
-  const sel = fromParty ? 'random4' : document.getElementById('dashStageSelect').value;
+  const sel = fromParty ? 'all8' : document.getElementById('dashStageSelect').value;
   const dur = practice ? 22 : (Number(document.getElementById('dashTimeSelect').value) || 35);
   const d = HOST.dash;
   if (sel === 'all8') d.stageQueue = [1, 2, 3, 4, 5, 6, 7, 8];

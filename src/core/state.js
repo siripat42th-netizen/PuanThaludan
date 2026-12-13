@@ -34,7 +34,7 @@ const HOST = {
   hostProfile: {
     participating: true,
     name: 'พิธีกร',
-    avatarId: 0
+    avatarId: 110
   },
   dance: {
     active: false, round: 0, totalRounds: 8, phase: 'idle',
@@ -44,6 +44,7 @@ const HOST = {
   },
   aeiou: {
     active: false, monsterKey: 'cat', phase: 'idle', phaseTimer: 0,
+    bossQueue: ['cat'], bossQueueIdx: 0, interTimer: 0,
     totalTime: 45, redStartedAt: 0, graceMs: 380,
     beamX: 0.5, beamDir: -1, beam2X: 0.25, beam2Dir: 1,
     hazards: [], windGust: false, shockTimer: 0,
@@ -51,7 +52,7 @@ const HOST = {
   },
   dash: {
     active: false,
-    stageQueue: [1, 2, 3, 4],
+    stageQueue: [1, 2, 3, 4, 5, 6, 7, 8],
     queueIdx: 0,
     stageId: 1,
     stageDuration: 35,
@@ -157,12 +158,15 @@ function showPlayerChatBubble(p, rawText) {
     p.chatText = text;
     p.chatTimer = 4.6;
   }
-  HOST.lastChatBanner = {
-    sender: p ? (p.isHost ? ('👑 ' + p.name) : p.name) : '👑 พิธีกร',
-    text,
-    timer: 4.8
-  };
-  if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
+  // v2.5.0: Center-screen announcement banner triggers ONLY when the Host speaks!
+  if (!p || p.isHost) {
+    HOST.lastChatBanner = {
+      sender: p ? ('👑 ' + p.name) : '👑 พิธีกร',
+      text,
+      timer: 4.8
+    };
+    if (typeof renderHostChatBanner === 'function') renderHostChatBanner();
+  }
   if (typeof Sound !== 'undefined' && Sound.enabled) Sound.tone(640, 0.06, 'sine', 0.07);
   if (typeof broadcastLiveFrameNow === 'function') broadcastLiveFrameNow();
   if (p && !p.isBot && typeof BotDialogueEngine !== 'undefined' && typeof BotDialogueEngine.onHumanChat === 'function') {
@@ -310,6 +314,30 @@ const RoomService = {
       if (p.isBot) HOST.players.delete(id);
     }
     updatePlayerCount();
+  },
+  clearAllNonHostPlayers() {
+    let removed = 0;
+    for (const [id, p] of Array.from(HOST.players.entries())) {
+      if (!p.isHost) {
+        HOST.players.delete(id);
+        removed++;
+      }
+    }
+    if (HOST.sessionTokens) HOST.sessionTokens.clear();
+    if (HOST.sessionMeta) HOST.sessionMeta.clear();
+    if (typeof NetworkAdapter !== 'undefined' && NetworkAdapter.connToPlayerId) {
+      HOST.conns.forEach(conn => {
+        if (conn && conn.open) {
+          try { conn.send({ type: 'kicked', reason: 'พิธีกรล้างรายชื่อผู้เล่นในห้องแล้ว' }); } catch (e) {}
+          try { conn.close(); } catch (e) {}
+        }
+      });
+      HOST.conns.clear();
+      NetworkAdapter.connToPlayerId.clear();
+      NetworkAdapter.connToToken.clear();
+    }
+    updatePlayerCount();
+    return removed;
   }
 };
 
@@ -443,7 +471,8 @@ const HostPersistence = {
 
   restore(snapshot) {
     if (!snapshot) return false;
-    HOST.roomCode = snapshot.roomCode;
+    const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
+    HOST.roomCode = mainRoom;
     if (snapshot.hostProfile) {
       HOST.hostProfile.participating = Boolean(snapshot.hostProfile.participating);
       HOST.hostProfile.name = sanitizePlayerName(snapshot.hostProfile.name, 'พิธีกร');

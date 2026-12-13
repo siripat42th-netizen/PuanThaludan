@@ -344,7 +344,25 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       stopClientHeartbeatAndWatchdog();
       clearReconnectTimer();
       if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
-      setMobileNetState('disconnected', 'ห้องนี้ถูกปิดแล้วโดยพิธีกร — สแกนคิวอาร์ห้องใหม่เพื่อเข้าเล่น');
+      setMobileNetState('disconnected', 'ห้องนี้ถูกปิดแล้วโดยพิธีกร — กดเชื่อมใหม่เมื่อพิธีกรเปิดห้อง');
+    }
+    else if (d.type === 'kicked') {
+      state.roomClosed = false;
+      state.joined = false;
+      state.joinPending = false;
+      state.sessionToken = '';
+      state.playerId = '';
+      state.reconnectAttempts = 0;
+      stopClientHeartbeatAndWatchdog();
+      clearReconnectTimer();
+      if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
+      setMobaMode(false, true);
+      const jb = q('#mJoinBtn');
+      if (jb) { jb.disabled = false; jb.textContent = '🚀 เข้าห้องเล่นสด!'; }
+      q('#mCtrlScreen').classList.add('hidden');
+      q('#mJoinScreen').classList.remove('hidden');
+      setMobileNetState('reconnecting', d.reason || 'พิธีกรล้างห้องแล้ว — กำลังเตรียมเชื่อมใหม่...');
+      setTimeout(() => { if (!state.destroyed && !state.joined) connectPeer(); }, 650);
     }
   }
 
@@ -385,7 +403,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   container.innerHTML = `
     <div class="mobile-shell astral-mobile">
       <div class="mobile-header">
-        <div class="m-head-id" id="mHeadName">✦ ห้อง ${escapeHtml(targetRoom)}</div>
+        <div class="m-head-id" id="mHeadName">✦ ป่วนทะลุด่าน</div>
         <div class="m-head-right">
           <span class="m-head-score tabular-num" id="mHeadScore">0 แต้ม</span>
           <span class="m-conn-pill" id="mConnPill" title="สถานะการเชื่อมต่อ">
@@ -396,6 +414,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div class="m-more-wrap" id="mMoreWrap">
             <button type="button" class="btn sm m-more-btn" id="mMoreMenuBtn" aria-expanded="false" aria-controls="mMoreMenu" aria-label="เมนูเพิ่มเติม">⋯ เพิ่มเติม</button>
             <div class="m-more-menu hidden" id="mMoreMenu">
+              <button type="button" class="btn sm" id="mLobbyProfileMenuBtn" aria-label="เปลี่ยนตัวละครและชื่อ">🎭 เปลี่ยนตัวละคร/ชื่อ</button>
               <button type="button" class="btn sm" id="mGuideBtn" aria-label="เปิดกติกาเกม">📖 กติกาเกม</button>
               ${isEmbedded ? '' : '<button type="button" class="btn sm" id="mMusicBtn" aria-label="เปิดปิดเพลง">🎵 เพลง: เปิด</button>'}
               ${isEmbedded ? '' : '<button type="button" class="btn sm" id="mSfxBtn" aria-label="เปิดปิดเสียงเอฟเฟกต์">🔊 เอฟเฟกต์: เปิด</button>'}
@@ -420,7 +439,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <img src="assets/ui/app_icon_512.png" alt="ป่วนทะลุด่าน" class="m-join-crest hidden" />
         <h3 style="margin:2px 0 4px;font-size:1.12rem;color:var(--warm-ivory);">เข้าร่วมปาร์ตี้ ป่วนทะลุด่าน!</h3>
         <div class="m-join-room-bar">
-          <span class="m-room-chip tabular-num">ห้อง ${escapeHtml(targetRoom)}</span>
+          <span class="m-room-chip tabular-num">${targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1') ? '🎪 ห้องหลัก' : ('ห้อง ' + escapeHtml(targetRoom))}</span>
           <span id="mJoinNetChip" style="font-weight:700;color:${isEmbedded ? '#69EBD4' : 'var(--warning-amber)'};">${isEmbedded ? '● พร้อมเข้าเล่น (2 จอ)' : '◌ กำลังติดต่อห้อง...'}</span>
         </div>
         ${isEmbedded ? '' : `
@@ -467,6 +486,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             </div>
             <div class="m-moba-top-right">
               <button type="button" class="btn sm gold m-moba-lounge-btn hidden" id="mMobaLoungeBtn" aria-label="สถานะรอโฮสต์และทดลองแข่งกับบอท">⏳ รอโฮสต์ 5:00</button>
+              <button type="button" class="btn sm gold m-moba-hud-btn" id="mMobaProfileBtn" aria-label="เปลี่ยนตัวละครและชื่อในล็อบบี้">🎭</button>
               <button type="button" class="btn sm violet m-moba-hud-btn" id="mMobaEmojiBtn" aria-label="ส่งอีโมจิด่วน">😊</button>
               <button type="button" class="btn sm cyan m-moba-hud-btn" id="mMobaChatBtn" aria-label="เปิดปิดแชท">💬</button>
               ${isEmbedded ? '' : '<button type="button" class="btn sm m-moba-hud-btn" id="mMobaSoundBtn" aria-label="เปิดปิดเสียง">🔊</button>'}
@@ -482,6 +502,28 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             <button type="button" class="moba-em-btn" data-moba-emoji="👏">👏</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="😮">😮</button>
             <button type="button" class="moba-em-btn" data-moba-emoji="🏃">🏃</button>
+          </div>
+          <div class="m-rotate-hint hidden" id="mRotateHint" role="status">
+            <span>📱 หมุนจอนอนเพื่อเล่นเต็มตา</span>
+            <button type="button" class="m-rotate-close" id="mRotateHintClose" aria-label="ซ่อนคำแนะนำ">✕</button>
+          </div>
+          <div class="m-lobby-profile-modal hidden" id="mLobbyProfileModal" role="dialog" aria-label="เปลี่ยนตัวละครและชื่อในล็อบบี้">
+            <div class="m-lp-head">
+              <span>🎭 เปลี่ยนตัวละคร / ชื่อเล่น (ทำได้ในล็อบบี้)</span>
+              <button type="button" class="btn sm" id="mLobbyProfileClose" aria-label="ปิด">✕</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input class="input-box" id="mLobbyNameInput" maxlength="10" placeholder="ตั้งชื่อใหม่..." style="margin:0;flex:1;padding:6px 10px;font-size:0.86rem;" />
+              <button type="button" class="btn sm gold" id="mLobbyProfileSave">💾 บันทึก</button>
+            </div>
+            <div class="hero-filter-row" id="mLobbyFilterRow" style="justify-content:flex-start;margin-bottom:6px;">
+              <button type="button" class="btn sm active" data-lpreg="TROUBLEMAKER">🌟 ตัวป่วน</button>
+              <button type="button" class="btn sm" data-lpreg="ALL">ทั้งหมด</button>
+              <button type="button" class="btn sm" data-lpreg="BEAST">🐾 สัตว์</button>
+              <button type="button" class="btn sm" data-lpreg="ANIME">✨ อนิเมะ</button>
+              <button type="button" class="btn sm" data-lpreg="HERO">🦸 ผู้กล้า</button>
+            </div>
+            <div class="m-lobby-avatar-grid" id="mLobbyAvatarGrid"></div>
           </div>
           <div class="m-lounge-chat-toast hidden" id="mLoungeChatToast" role="status" aria-live="polite"></div>
           <div class="m-lounge-practice-menu hidden" id="mLoungePracticeMenu" role="dialog" aria-label="เลือกเกมทดลองแข่งกับบอท">
@@ -549,9 +591,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
           <div id="mModeDance" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
             <div style="font-weight:800;font-size:0.92rem;color:var(--sun-gold-bright);text-align:center;" id="mDanceTitle">🎵 รอเริ่มรอบเต้น...</div>
             <div class="dance-progress hidden" id="mDanceProg" aria-hidden="true"></div>
-            <button type="button" class="m-dance-beat-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
-              <span class="mdb-ico">⚡</span>
-              <span class="mdb-lbl">ตบจังหวะ!</span>
+            <button type="button" class="m-dance-beat-btn dance-beat-orb-btn" id="mDanceBeatBtn" aria-label="ตบจังหวะปิดท้าย">
+              <img src="assets/ui/dance_beat_orb.png" alt="ตบจังหวะ!" class="beat-orb-art" />
+              <span class="beat-orb-label">ตบจังหวะ!</span>
             </button>
             <div class="dance-pad dance-cross-pad m-dance-compact">
               <button type="button" class="dance-btn dance-orb-btn arrow-up" data-arrow="up" aria-label="ขึ้น"><img src="assets/ui/dance_orb_up.png" alt="ขึ้น" /></button>
@@ -638,7 +680,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
     const manualWrap = q('#mManualRoomWrap');
     if (manualWrap) {
-      manualWrap.classList.toggle('hidden', st === 'connected' || st === 'connecting');
+      const isMainRoom = targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1');
+      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'connecting');
     }
     const banner = q('#mNetBanner');
     const txt = q('#mNetBannerText');
@@ -737,6 +780,78 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   const mGuideBtn = q('#mGuideBtn');
   if (mGuideBtn) mGuideBtn.onclick = () => { closeMoreMenu(); openGameGuide('rules'); };
+
+  const rhClose = q('#mRotateHintClose');
+  if (rhClose) {
+    rhClose.onclick = () => {
+      state.rotateHintDismissed = true;
+      const rh = q('#mRotateHint');
+      if (rh) rh.classList.add('hidden');
+    };
+  }
+
+  let lobbyProfileRegion = 'TROUBLEMAKER';
+  let lobbyPendingAvatarId = state.avatarId;
+  function renderLobbyProfileGrid() {
+    const grid = q('#mLobbyAvatarGrid');
+    if (!grid) return;
+    const list = lobbyProfileRegion === 'ALL' ? AVATARS : AVATARS.filter(a => a.region === lobbyProfileRegion);
+    grid.innerHTML = '';
+    list.forEach(av => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'launcher-char-opt' + (av.id === lobbyPendingAvatarId ? ' selected' : '');
+      b.innerHTML = `<img src="${escapeHtml(av.portrait)}" alt="${escapeHtml(av.label)}" loading="lazy" /><span>${escapeHtml(av.nickname || av.label)}</span>`;
+      b.onclick = () => {
+        lobbyPendingAvatarId = av.id;
+        renderLobbyProfileGrid();
+      };
+      grid.appendChild(b);
+    });
+  }
+  function openLobbyProfileModal() {
+    if (state.mode !== 'stage') return;
+    closeMoreMenu();
+    lobbyPendingAvatarId = state.avatarId;
+    const inp = q('#mLobbyNameInput');
+    if (inp) inp.value = state.name || '';
+    const mod = q('#mLobbyProfileModal');
+    if (mod) { mod.classList.remove('hidden'); renderLobbyProfileGrid(); }
+  }
+  const mLobbyProfileMenuBtn = q('#mLobbyProfileMenuBtn');
+  const mMobaProfileBtn = q('#mMobaProfileBtn');
+  const mLobbyProfileClose = q('#mLobbyProfileClose');
+  const mLobbyProfileSave = q('#mLobbyProfileSave');
+  if (mLobbyProfileMenuBtn) mLobbyProfileMenuBtn.onclick = openLobbyProfileModal;
+  if (mMobaProfileBtn) mMobaProfileBtn.onclick = openLobbyProfileModal;
+  if (mLobbyProfileClose) mLobbyProfileClose.onclick = () => { const m = q('#mLobbyProfileModal'); if (m) m.classList.add('hidden'); };
+  container.querySelectorAll('[data-lpreg]').forEach(btn => {
+    btn.onclick = () => {
+      lobbyProfileRegion = btn.getAttribute('data-lpreg') || 'TROUBLEMAKER';
+      container.querySelectorAll('[data-lpreg]').forEach(b => b.classList.toggle('active', b === btn));
+      renderLobbyProfileGrid();
+    };
+  });
+  if (mLobbyProfileSave) {
+    mLobbyProfileSave.onclick = () => {
+      const inp = q('#mLobbyNameInput');
+      const nextName = sanitizePlayerName(inp ? inp.value : '', state.name || 'ผู้เล่น');
+      state.name = nextName;
+      state.avatarId = normalizeAvatarId(lobbyPendingAvatarId);
+      const mn = q('#mNameInput');
+      if (mn) mn.value = state.name;
+      const portUrl = MascotRegistry.getPortraitUrl(state.avatarId);
+      const hn = q('#mHeadName');
+      if (hn) hn.innerHTML = `<img class="m-head-avatar" src="${escapeHtml(portUrl)}" alt="" /><span>${escapeHtml(state.name)}</span>`;
+      const mp = q('#mMobaPlayerPill');
+      if (mp) mp.innerHTML = `<img class="m-head-avatar" src="${escapeHtml(portUrl)}" alt="" /><span>${escapeHtml(state.name)}</span>`;
+      sendToHost({ type: 'update_profile', name: state.name, avatarId: state.avatarId });
+      pulseHaptic(16);
+      playUserSfx('hit');
+      const m = q('#mLobbyProfileModal');
+      if (m) m.classList.add('hidden');
+    };
+  }
 
   const mMusicBtn = q('#mMusicBtn');
   const mSfxBtn = q('#mSfxBtn');
@@ -950,6 +1065,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const isPortrait = window.innerHeight > window.innerWidth;
       mShellEl.classList.add('moba-landscape-native');
       mShellEl.classList.toggle('moba-portrait-native', isPortrait);
+      const rh = q('#mRotateHint');
+      if (rh) rh.classList.toggle('hidden', !isPortrait || Boolean(state.rotateHintDismissed));
     }
     scheduleResizeMobileCanvas(40);
     setTimeout(resizeMobileLiveCanvas, 200);
@@ -971,19 +1088,24 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (!isEmbedded) {
       document.body.classList.toggle('ptd-moba-active', state.mobaMode);
       if (state.mobaMode) {
+        const tryLockLand = () => {
+          try {
+            if (screen.orientation && screen.orientation.lock) {
+              const lp = screen.orientation.lock('landscape');
+              if (lp && typeof lp.catch === 'function') lp.catch(() => {});
+            }
+          } catch (e) {}
+        };
         try {
           const de = document.documentElement;
           if (de.requestFullscreen && !document.fullscreenElement) {
             const fp = de.requestFullscreen();
-            if (fp && typeof fp.catch === 'function') fp.catch(() => {});
+            if (fp && typeof fp.then === 'function') fp.then(tryLockLand).catch(tryLockLand);
+            else tryLockLand();
+          } else {
+            tryLockLand();
           }
-        } catch (e) {}
-        try {
-          if (screen.orientation && screen.orientation.lock) {
-            const lp = screen.orientation.lock('landscape');
-            if (lp && typeof lp.catch === 'function') lp.catch(() => {});
-          }
-        } catch (e) {}
+        } catch (e) { tryLockLand(); }
       } else {
         try {
           if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
@@ -1160,9 +1282,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const a = w.aeiou || {};
       const m = MONSTERS[a.monsterKey] || MONSTERS.cat;
       const light = a.phase === 'red' ? 'หยุด!' : (a.phase === 'warn' ? 'ระวัง!' : 'เดินได้');
+      const bq = (a.bossQueueLen && a.bossQueueLen > 1) ? ` (${(a.bossQueueIdx || 0) + 1}/${a.bossQueueLen})` : '';
       badge.textContent = a.active
-        ? `${m.emoji} ${light} ${a.totalTime || 0} วิ`
-        : `${m.emoji} เออีไอโอยู`;
+        ? `${m.emoji} ${light}${bq} ${a.totalTime || 0} วิ`
+        : `${m.emoji} ${m.name}`;
     } else if (w.mode === 'dash') {
       const d = w.dash || {};
       const ds = DASH_STAGES[(d.stageId || 1) - 1] || DASH_STAGES[0];
@@ -1258,7 +1381,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
             });
             state.liveWorld.time += dt;
             if (state.liveWorld.mode === 'dance' && state.liveWorld.dance && state.liveWorld.dance.active) {
-              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045);
+              const estPeriod = Math.max(1.05, 1.48 - ((state.liveWorld.dance.round || 1) - 1) * 0.045) * 1.15;
               state.liveWorld.dance.beatPos = ((Number(state.liveWorld.dance.beatPos) || 0) + dt / estPeriod) % 1.0;
             }
             state.liveWorld.localDanceProg = state.mode === 'dance' ? state.danceProg : -1;
@@ -1609,6 +1732,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
 
     q('#mModeStage').classList.toggle('hidden', state.spectating || state.mode !== 'stage');
+    const profBtnTop = q('#mMobaProfileBtn');
+    if (profBtnTop) profBtnTop.classList.toggle('hidden', state.mode !== 'stage');
+    if (state.mode !== 'stage') { const lpm = q('#mLobbyProfileModal'); if (lpm) lpm.classList.add('hidden'); }
     q('#mModeDance').classList.toggle('hidden', state.spectating || state.mode !== 'dance');
     q('#mModeAeiou').classList.toggle('hidden', state.spectating || state.mode !== 'aeiou');
     q('#mModeDash').classList.toggle('hidden', state.spectating || state.mode !== 'dash');
@@ -1680,6 +1806,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (!state.alive) { pill.classList.add('aeiou-red'); pill.textContent = '💥 ตกรอบแล้ว! รอรอบถัดไปนะ'; }
       else if (state.finished) { pill.classList.add('aeiou-green'); pill.textContent = '🏁 เข้าเส้นชัยแล้ว! สุดยอด!'; }
       else if (state.aeiouPhase === 'red') { pill.classList.add('aeiou-red'); pill.textContent = '🚨 หยุดนิ่ง! ปล่อยนิ้วทันที!'; }
+      else if (state.aeiouPhase === 'intermission') { pill.classList.add('aeiou-warn'); pill.textContent = '✨ เตรียมเจอบอสตัวต่อไป!'; }
       else if (state.aeiouPhase === 'warn') { pill.classList.add('aeiou-warn'); pill.textContent = '🟡 ระวัง! เตรียมปล่อยนิ้ว!'; }
       else { pill.classList.add('aeiou-green'); pill.textContent = '🟢 กดค้างเพื่อเดินหน้าเลย!'; }
     }
@@ -2148,8 +2275,25 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         setTimeout(() => { if (!state.destroyed && !state.joined) startLocalLivingLounge(); }, 60);
       }
     } else {
+      const wantsAutoJoin = Boolean(window._ptdLauncherPrefill && window._ptdLauncherPrefill.autoJoin);
+      window._ptdLauncherPrefill = null;
       connectPeer();
-      // If Host doesn't answer within 3.5s, show friendly ready status so player can enter Lounge immediately!
+      if (wantsAutoJoin) {
+        let tries = 0;
+        const autoJoinPoll = setInterval(() => {
+          tries++;
+          if (state.destroyed || state.joined) { clearInterval(autoJoinPoll); return; }
+          if (state.conn && state.conn.open) {
+            clearInterval(autoJoinPoll);
+            const jb = q('#mJoinBtn');
+            if (jb) jb.click();
+          } else if (tries >= 14) {
+            clearInterval(autoJoinPoll);
+            markHostOfflineTimestamp();
+            startLocalLivingLounge();
+          }
+        }, 180);
+      }
       state.loungeFallbackTimer = setTimeout(() => {
         if (!state.destroyed && !state.joined && (!state.conn || !state.conn.open)) {
           markHostOfflineTimestamp();

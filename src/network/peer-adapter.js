@@ -41,15 +41,15 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
 
 const ALLOWED_MSG_TYPES = new Set([
   'join', 'leave', 'ping', 'client_heartbeat', 'request_sync',
-  'move', 'jump', 'cheer',
+  'move', 'jump', 'cheer', 'update_profile',
   'dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move',
   'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg'
 ]);
 
 const CONTROL_MSG_TYPES = new Set(['ping', 'client_heartbeat', 'request_sync']);
-const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer']);
+const STAGE_MSG_TYPES = new Set(['move', 'jump', 'cheer', 'update_profile']);
 const GAMEPLAY_MSG_TYPES = new Set(['dance_input', 'dance_beat', 'aeiou_hold', 'dash_tap', 'dash_steer', 'dash_move', 'relic_move', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer']);
-const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
+const ONE_SHOT_MSG_TYPES = new Set(['join', 'leave', 'jump', 'cheer', 'update_profile', 'dance_input', 'dance_beat', 'dash_tap', 'relic_dash', 'fj_vote', 'fj_ping_topic', 'trivia_answer', 'chat_msg']);
 const MSG_ID_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
 
 function generateSecureHex(byteLen) {
@@ -230,7 +230,7 @@ function validateIncomingMessage(msg) {
     msgId
   };
 
-  if (msg.type === 'join') {
+  if (msg.type === 'join' || msg.type === 'update_profile') {
     if (msg.name !== undefined && typeof msg.name !== 'string') return null;
     if (msg.avatarId !== undefined && !Number.isFinite(Number(msg.avatarId))) return null;
     clean.name = sanitizePlayerName(msg.name, 'ผู้เล่น');
@@ -873,6 +873,23 @@ function handleIncomingMessage(senderId, rawMsg, conn) {
     return;
   }
 
+  if (msg.type === 'update_profile') {
+    if (HOST.mode !== 'stage') return;
+    p.lastSeenAt = Date.now();
+    p.connected = true;
+    p.disconnectedAt = 0;
+    if (msg.name) p.name = sanitizePlayerName(msg.name, p.name);
+    if (Number.isFinite(Number(msg.avatarId))) {
+      p.avatarId = normalizeAvatarId(msg.avatarId);
+      p.mascotId = MascotRegistry.getByAvatarId(p.avatarId).mascotId;
+    }
+    if (typeof renderHostRosterRail === 'function') renderHostRosterRail();
+    if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
+    broadcastLiveFrameNow();
+    sendPlayerPersonal(p, { profileUpdated: true, name: p.name, avatarId: p.avatarId });
+    return;
+  }
+
   if (msg.type === 'leave') {
     p.connected = false;
     if (!p.disconnectedAt) p.disconnectedAt = Date.now();
@@ -1037,6 +1054,8 @@ function buildLiveFramePayload() {
     const a = HOST.aeiou;
     frame.aeiou = {
       active: a.active, monsterKey: a.monsterKey, phase: a.phase,
+      bossQueueIdx: a.bossQueueIdx || 0,
+      bossQueueLen: (a.bossQueue && a.bossQueue.length) ? a.bossQueue.length : 1,
       beamX: q3(a.beamX), beam2X: q3(a.beam2X || 0.25),
       windGust: Boolean(a.windGust), shock: (a.shockTimer || 0) > 0 ? 1 : 0,
       hazards: (a.hazards || []).map(hz => [q3(hz.x), q3(hz.y), q3(hz.r), hz.kind === 'frost' ? 1 : 0]),
@@ -1151,7 +1170,9 @@ function buildStatePayload() {
     },
     aeiou: {
       active: HOST.aeiou.active, phase: HOST.aeiou.phase,
-      monsterKey: HOST.aeiou.monsterKey, monsterName: m.name, monsterEmoji: m.emoji
+      monsterKey: HOST.aeiou.monsterKey, monsterName: m.name, monsterEmoji: m.emoji,
+      bossQueueIdx: HOST.aeiou.bossQueueIdx || 0,
+      bossQueueLen: (HOST.aeiou.bossQueue && HOST.aeiou.bossQueue.length) ? HOST.aeiou.bossQueue.length : 1
     },
     dash: {
       active: HOST.dash.active, phase: HOST.dash.phase,

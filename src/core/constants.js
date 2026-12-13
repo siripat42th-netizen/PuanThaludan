@@ -3,8 +3,9 @@
 // Product: ป่วนทะลุด่าน (MAD DASH) — v0.7.0 (110 Custom Characters, Human Bots & Enhanced BGM)
 // ============================================================================
 
-const APP_VERSION = '2.4.0-audition-8stages';
+const APP_VERSION = '2.5.0-cloudflare-8boss-roomless';
 const HOST_PLAYER_ID = 'host_local';
+const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 
 const CHAT_EMOJIS = ['👍', '😂', '❤️', '🔥', '🎉', '⚔️', '💎', '👏', '😮', '🏃'];
 
@@ -1995,49 +1996,49 @@ const MONSTERS = {
     id: 'cat', name: 'แมวยักษ์ตาแดง', emoji: '🐱', hitText: 'โดนแมวเป่าปลิว!', color: '#ff3b5c',
     ability: 'ส่งเสียงเมี้ยวขู่ก่อนหันจ้อง และช่วง 15 วิสุดท้ายจะเข้าสู่โหมดคลั่งหันเร็วพร้อมคลื่นขู่สั่นจอ!',
     tip: 'ช่วง 15 วิสุดท้ายแมวจะหันเร็วมาก อย่าโลภก้าวสุดท้าย!',
-    sprite: 'assets/monsters/monster_cat.png'
+    sprite: 'assets/monsters/monster_cat.png', bgKey: 'bg_aeiou'
   },
   octopus: {
     id: 'octopus', name: 'ปลาหมึกยักษ์', emoji: '🐙', hitText: 'โดนหนวดปลาหมึกจับ!', color: '#a855f7',
     ability: 'กวาดลำแสงไฟฉายไป–กลับ พร้อมพ่นวงหมึกดำบนพื้น ใครเหยียบหมึกจะเดินหนืดช้าลงครึ่งหนึ่ง!',
     tip: 'อยู่นอกลำแสงย่องต่อได้ แต่ระวังวงหมึกดำทำให้เดินช้า!',
-    sprite: 'assets/monsters/monster_octopus.png'
+    sprite: 'assets/monsters/monster_octopus.png', bgKey: 'bg_aeiou_octopus'
   },
   dragon: {
     id: 'dragon', name: 'มังกรพ่นไฟ', emoji: '🐉', hitText: 'โดนเพลิงมังกรเป่าปลิว!', color: '#f97316',
     ability: 'จอมแกล้งหลอก! บางครั้งทำท่าเตือนแล้วไม่หันจริง แต่ถ้าหันจริงจะพ่นคลื่นไฟร้อนเป่าปลิวสุดแรง!',
     tip: 'หยุดปลอดภัยตอนไฟเหลือง ถ้าแกล้งหลอกค่อยรีบย่องต่อ',
-    sprite: 'assets/monsters/monster_dragon.png'
+    sprite: 'assets/monsters/monster_dragon.png', bgKey: 'bg_aeiou_dragon'
   },
   ghost: {
     id: 'ghost', name: 'ผีไทยสุดป่วน', emoji: '👻', hitText: 'โดนผีไทยหลอกปลิว!', color: '#38bdf8',
     ability: 'จังหวะวาร์ปหันเร็วสลับช้า พร้อมพัดลมเย็นสวนเป็นระยะตอนไฟเขียว ต้องกดค้างฝืนลมเข้าเส้นชัย!',
     tip: 'อย่ากดค้างเพลิน เตรียมปล่อยนิ้วไวตลอดเวลา!',
-    sprite: 'assets/monsters/monster_ghost.png'
+    sprite: 'assets/monsters/monster_ghost.png', bgKey: 'bg_aeiou_ghost'
   },
   owl: {
     id: 'owl', name: 'นกฮูกตาไฟ', emoji: '🦉', hitText: 'โดนนกฮูกจ้องเผา!', color: '#f59e0b',
     ability: 'สุ่มหันเร็วปานสายฟ้าสลับจ้องนิ่งยาว พร้อมคลื่นตาไฟเตือนสั้นมาก เดาทางยากสุดๆ!',
     tip: 'ย่องเป็นจังหวะสั้นๆ อย่าวัดดวงกับสายตานกฮูก!',
-    sprite: 'assets/monsters/monster_owl.png'
+    sprite: 'assets/monsters/monster_owl.png', bgKey: 'bg_aeiou_owl'
   },
   robot: {
     id: 'robot', name: 'หุ่นยนต์สแกน', emoji: '🤖', hitText: 'โดนเลเซอร์สแกนจับ!', color: '#06b6d4',
     ability: 'ยิงลำแสงสแกนคู่ 2 เส้นกวาดสวนทางกันทั่วสนาม ใครขยับโดนเส้นใดเส้นหนึ่งตกรอบทันที!',
     tip: 'มองจังหวะช่องว่างระหว่างลำแสงคู่แล้วค่อยแอบย่อง!',
-    sprite: 'assets/monsters/monster_robot.png'
+    sprite: 'assets/monsters/monster_robot.png', bgKey: 'bg_aeiou_robot'
   },
   witch: {
     id: 'witch', name: 'แม่มดแช่แข็ง', emoji: '🧙‍♀️', hitText: 'โดนเวทน้ำแข็งซัดปลิว!', color: '#60a5fa',
     ability: 'เสกวงน้ำแข็งบนพื้น ใครเหยียบจะถูกแช่แข็งเดินช้าลงมาก ต้องรีบหลุดพ้นก่อนหมดเวลา!',
     tip: 'ช่วงโดนน้ำแข็งจะเดินช้า แต่ตอนไฟแดงยังปลอดภัยถ้านิ่งไว้!',
-    sprite: 'assets/monsters/monster_witch.png'
+    sprite: 'assets/monsters/monster_witch.png', bgKey: 'bg_aeiou_witch'
   },
   cyclops: {
     id: 'cyclops', name: 'ยักษ์ตาเดียว', emoji: '👁️', hitText: 'โดนกระบองยักษ์ฟาดปลิว!', color: '#eab308',
     ability: 'แกล้งหลอกหันได้ และเมื่อหันจริงจะทุบกระบองปล่อยคลื่นกระแทกผลักทุกคนถอยหลังเล็กน้อย!',
     tip: 'แม้จะโดนคลื่นผลักตอนไฟแดง ขอแค่ไม่กดเดินก็รอด!',
-    sprite: 'assets/monsters/monster_cyclops.png'
+    sprite: 'assets/monsters/monster_cyclops.png', bgKey: 'bg_aeiou_cyclops'
   }
 };
 

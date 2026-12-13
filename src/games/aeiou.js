@@ -1,5 +1,5 @@
 // ============================================================================
-// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 8 Bosses with Unique Gimmicks (v2.4.0)
+// Module: src/games/aeiou.js — Mini-game 2: Aeiou + 8 Bosses Gauntlet + 8 Unique BGs (v2.5.0)
 // ============================================================================
 
 function layoutAeiouStart() {
@@ -17,17 +17,33 @@ function layoutAeiouStart() {
 function buildAeiouBossHazards(monsterKey) {
   const arr = [];
   if (monsterKey === 'octopus') {
-    // Dark ink puddles that slow players down by 50%
     for (let i = 0; i < 4; i++) {
       arr.push({ x: 0.24 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.35 + (i % 2) * 0.36 + (Math.random() - 0.5) * 0.10, r: 0.055, kind: 'ink' });
     }
   } else if (monsterKey === 'witch') {
-    // Swirling frost zones that chill/slow players strongly
     for (let i = 0; i < 4; i++) {
       arr.push({ x: 0.22 + i * 0.13 + (Math.random() - 0.5) * 0.04, y: 0.34 + ((i + 1) % 2) * 0.38 + (Math.random() - 0.5) * 0.10, r: 0.060, kind: 'frost' });
     }
   }
   return arr;
+}
+
+function buildShuffledAllBossQueue() {
+  const keys = Object.keys(MONSTERS);
+  for (let i = keys.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+  }
+  return keys;
+}
+
+function previewSelectedAeiouBoss(val) {
+  if (HOST.aeiou.active) return;
+  if (val && MONSTERS[val]) {
+    HOST.aeiou.monsterKey = val;
+    broadcastHostState();
+    broadcastLiveFrameNow();
+  }
 }
 
 function startAeiouGame(fromParty = false, isPractice = false) {
@@ -39,24 +55,41 @@ function startAeiouGame(fromParty = false, isPractice = false) {
   HOST.roundSeq++;
   admitSpectatingPlayers();
   if (HOST.players.size === 0) addBots(15);
-  layoutAeiouStart();
 
-  let chosen = document.getElementById('monsterSelect').value;
-  if (chosen === 'random' || !MONSTERS[chosen]) {
-    const keys = Object.keys(MONSTERS);
-    chosen = keys[Math.floor(Math.random() * keys.length)];
-  }
+  const selEl = document.getElementById('monsterSelect');
+  const chosen = fromParty ? 'random' : (selEl ? selEl.value : 'all8_random');
   const a = HOST.aeiou;
-  a.active = true; a.monsterKey = chosen; a.totalTime = practice ? 25 : 45;
+  if (chosen === 'all8_random') {
+    const shuffled = buildShuffledAllBossQueue();
+    a.bossQueue = practice ? [shuffled[0]] : shuffled;
+  } else if (chosen === 'random' || !MONSTERS[chosen]) {
+    const keys = Object.keys(MONSTERS);
+    a.bossQueue = [keys[Math.floor(Math.random() * keys.length)]];
+  } else {
+    a.bossQueue = [chosen];
+  }
+  a.bossQueueIdx = 0;
+  a.active = true;
+
+  PracticeMode.syncButtons('aeiou', true);
+  document.getElementById('aeiouBanner').classList.remove('hidden');
+  startNextAeiouBoss(practice);
+}
+
+function startNextAeiouBoss(isPractice = false) {
+  const a = HOST.aeiou;
+  if (a.bossQueueIdx >= a.bossQueue.length) { finishAeiouGame(); return; }
+  admitSpectatingPlayers();
+  layoutAeiouStart();
+  const mk = a.bossQueue[a.bossQueueIdx] || 'cat';
+  a.monsterKey = mk;
+  a.totalTime = (isPractice || HOST.practiceRound) ? 25 : (a.bossQueue.length > 1 ? 35 : 45);
   a.finishOrder = [];
   a.beamX = 0.74; a.beamDir = -1;
   a.beam2X = 0.20; a.beam2Dir = 1;
   a.windGust = false; a.shockTimer = 0;
-  a.hazards = buildAeiouBossHazards(chosen);
+  a.hazards = buildAeiouBossHazards(mk);
   setAeiouPhase('green');
-
-  PracticeMode.syncButtons('aeiou', true);
-  document.getElementById('aeiouBanner').classList.remove('hidden');
   Sound.playHit();
   HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
 }
@@ -66,6 +99,7 @@ function setAeiouPhase(phase) {
   const mk = a.monsterKey || 'cat';
   const m = MONSTERS[mk] || MONSTERS.cat;
   const catFrenzy = (mk === 'cat' && a.totalTime <= 15);
+  const qTag = (a.bossQueue && a.bossQueue.length > 1) ? ` [${a.bossQueueIdx + 1}/${a.bossQueue.length}]` : '';
   a.phase = phase;
   const banner = document.getElementById('aeiouBanner');
   banner.className = 'top-banner';
@@ -78,7 +112,7 @@ function setAeiouPhase(phase) {
     a.windGust = (mk === 'ghost' && Math.random() < 0.55);
     banner.classList.add('aeiou-green');
     const windTag = a.windGust ? ' (ลมเย็นต้าน!)' : (catFrenzy ? ' (แมวคลั่ง!)' : '');
-    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${windTag}`;
+    document.getElementById('aeiouBannerTitle').textContent = `🟢 เดินได้! ${m.emoji} ${m.name}${qTag}${windTag}`;
   } else if (phase === 'warn') {
     a.windGust = false;
     if (catFrenzy) a.phaseTimer = 0.55;
@@ -96,12 +130,12 @@ function setAeiouPhase(phase) {
       witch: '🟡 แม่มดร่ายเวทน้ำแข็ง!',
       cyclops: '🟡 ยักษ์ตาเดียวเงื้อกระบอง!'
     };
-    document.getElementById('aeiouBannerTitle').textContent = warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!';
+    document.getElementById('aeiouBannerTitle').textContent = (warnMap[mk] || '🟡 ระวัง! กำลังจะหัน!') + qTag;
     if (mk === 'cat' || mk === 'cyclops') Sound.playGrowl(); else Sound.playWarn();
   } else if (phase === 'fake') {
     a.phaseTimer = 0.85;
     banner.classList.add('aeiou-green');
-    document.getElementById('aeiouBannerTitle').textContent = `😜 ${m.name} แกล้งหลอก! เดินต่อได้!`;
+    document.getElementById('aeiouBannerTitle').textContent = `😜 ${m.name} แกล้งหลอก! เดินต่อได้!${qTag}`;
     Sound.tone(520, 0.1, 'triangle', 0.12); Sound.tone(390, 0.12, 'triangle', 0.12, 0.1);
   } else if (phase === 'red') {
     a.windGust = false;
@@ -113,14 +147,12 @@ function setAeiouPhase(phase) {
     a.beamX = 0.74; a.beamDir = -1;
     a.beam2X = 0.18; a.beam2Dir = 1;
 
-    // Boss red-phase gimmicks!
     if (mk === 'octopus' || mk === 'witch') {
       a.hazards = buildAeiouBossHazards(mk);
     }
     if (mk === 'cyclops' || catFrenzy) {
       a.shockTimer = 0.55;
       if (mk === 'cyclops') {
-        // Club slam shockwave nudges standing players slightly backward (non-lethal unless moving!)
         HOST.players.forEach(p => {
           if (!p.spectating && p.alive && !p.finished) {
             p.x = Math.max(0.06, p.x - 0.032);
@@ -131,9 +163,9 @@ function setAeiouPhase(phase) {
 
     banner.classList.add('aeiou-red');
     document.getElementById('aeiouBannerTitle').textContent =
-      mk === 'octopus' ? '🔴 แสงไฟฉายกวาด! โดนแสงห้ามขยับ!' :
-      mk === 'robot' ? '🔴 เลเซอร์คู่สแกน! โดนลำแสงห้ามขยับ!' :
-      `🔴 หยุดนิ่ง!! ${m.emoji} ${m.name} จ้องอยู่!`;
+      mk === 'octopus' ? `🔴 แสงไฟฉายกวาด! ห้ามขยับ!${qTag}` :
+      mk === 'robot' ? `🔴 เลเซอร์คู่สแกน! ห้ามขยับ!${qTag}` :
+      `🔴 หยุดนิ่ง!! ${m.emoji} ${m.name} จ้องอยู่!${qTag}`;
     Sound.playGrowl();
   }
   MusicEngine.syncForHost();
@@ -152,9 +184,28 @@ function eliminatePlayer(p, reason, extraKnockback = 1.0) {
   if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { eliminatedReason: reason });
 }
 
+function awardAeiouRoundSurvivors() {
+  if (HOST.practiceRound) return;
+  const survivors = Array.from(HOST.players.values()).filter(p => p.alive && !p.finished).sort((x, y) => y.x - x.x);
+  survivors.forEach((p, idx) => {
+    const pts = PracticeMode.awardScore(p, Math.max(20, Math.round(p.x * 120) - idx * 5));
+    spawnPopup(p.x, p.y - 0.07, `รอดชีวิต! +${pts}`, '#00e5ff');
+    if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { gained: pts });
+  });
+}
+
 function updateAeiou(dt) {
   const a = HOST.aeiou;
   if (!a.active) return;
+
+  if (a.phase === 'intermission') {
+    a.interTimer -= dt;
+    if (a.interTimer <= 0) {
+      a.bossQueueIdx++;
+      startNextAeiouBoss(HOST.practiceRound);
+    }
+    return;
+  }
 
   const prevT = a.totalTime;
   a.totalTime -= dt; a.phaseTimer -= dt;
@@ -197,7 +248,6 @@ function updateAeiou(dt) {
     if (p.finished) return;
     aliveNotFinished++;
 
-    // Ghost chilly headwind pushes players slightly backward during green gust
     if (mk === 'ghost' && a.phase === 'green' && a.windGust) {
       p.x = Math.max(0.06, p.x - 0.022 * dt);
     }
@@ -238,7 +288,6 @@ function updateAeiou(dt) {
 
     if (p.holding) {
       let spd = 0.078;
-      // Floor hazard slowdowns (Octopus ink = 50% speed, Witch frost = 38% speed)
       if (Array.isArray(a.hazards) && a.hazards.length) {
         const inHz = a.hazards.find(hz => Math.hypot(p.x - hz.x, p.y - hz.y) < hz.r);
         if (inHz) spd *= (inHz.kind === 'frost' ? 0.38 : 0.50);
@@ -270,21 +319,28 @@ function updateAeiou(dt) {
   });
 
   document.getElementById('aeiouBannerSub').textContent = `⏱ ${Math.max(0, Math.ceil(a.totalTime))} วิ`;
-  if (a.totalTime <= 0 || aliveNotFinished === 0) finishAeiouGame();
+  if (a.totalTime <= 0 || aliveNotFinished === 0) {
+    awardAeiouRoundSurvivors();
+    if (a.bossQueue && a.bossQueueIdx + 1 < a.bossQueue.length) {
+      a.phase = 'intermission';
+      a.interTimer = 2.5;
+      const nextKey = a.bossQueue[a.bossQueueIdx + 1];
+      const nextM = MONSTERS[nextKey] || MONSTERS.cat;
+      const banner = document.getElementById('aeiouBanner');
+      banner.className = 'top-banner aeiou-warn';
+      document.getElementById('aeiouBannerTitle').textContent = `✨ บอสต่อไป (${a.bossQueueIdx + 2}/${a.bossQueue.length}): ${nextM.emoji} ${nextM.name}`;
+      document.getElementById('aeiouBannerSub').textContent = 'เตรียมตัว!';
+      Sound.playHit();
+      broadcastHostState();
+    } else {
+      finishAeiouGame();
+    }
+  }
 }
 
 function finishAeiouGame() {
   const a = HOST.aeiou;
   const wasPractice = PracticeMode.isActive();
-  if (!wasPractice) {
-    const survivors = Array.from(HOST.players.values()).filter(p => p.alive && !p.finished).sort((x, y) => y.x - x.x);
-    survivors.forEach((p, idx) => {
-      const pts = PracticeMode.awardScore(p, Math.max(20, Math.round(p.x * 120) - idx * 5));
-      spawnPopup(p.x, p.y - 0.07, `รอดชีวิต! +${pts}`, '#00e5ff');
-      if (!p.isBot && !p.isHost) sendPlayerPersonal(p, { gained: pts });
-    });
-  }
-
   a.active = false; a.phase = 'idle'; a.hazards = []; a.windGust = false; a.shockTimer = 0;
   PracticeMode.syncButtons('aeiou', false);
   document.getElementById('aeiouBanner').classList.add('hidden');
@@ -295,7 +351,10 @@ function finishAeiouGame() {
   if (PartyDirector.isActive()) {
     PartyDirector.onMinigameCompleted('aeiou');
   } else {
-    openLeaderboardModal(`${(MONSTERS[a.monsterKey] || MONSTERS.cat).emoji} สรุปผลเออีไอโอยู (${(MONSTERS[a.monsterKey] || MONSTERS.cat).name})`);
+    const title = (a.bossQueue && a.bossQueue.length > 1)
+      ? `👑 สรุปผลตะลุยครบ ${a.bossQueue.length} บอสเออีไอโอยู!`
+      : `${(MONSTERS[a.monsterKey] || MONSTERS.cat).emoji} สรุปผลเออีไอโอยู (${(MONSTERS[a.monsterKey] || MONSTERS.cat).name})`;
+    openLeaderboardModal(title);
   }
 }
 

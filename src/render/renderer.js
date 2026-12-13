@@ -137,7 +137,9 @@ function drawFullBleedBackdropTo(c, w, h, world, mode, t) {
   } else if (mode === 'aeiou') {
     const a = world.aeiou || {};
     const isRed = a.active && a.phase === 'red';
-    const bg = AssetLoader.getReady('bg_aeiou');
+    const mk = a.monsterKey || 'cat';
+    const mInfo = (typeof MONSTERS !== 'undefined' && MONSTERS[mk]) ? MONSTERS[mk] : null;
+    const bg = AssetLoader.getReady((mInfo && mInfo.bgKey) ? mInfo.bgKey : 'bg_aeiou') || AssetLoader.getReady('bg_aeiou');
     if (bg) {
       drawCoverImageTo(c, bg, 0, 0, w, h, 1);
       c.fillStyle = isRed ? 'rgba(180, 15, 45, 0.34)' : 'rgba(10, 18, 30, 0.15)';

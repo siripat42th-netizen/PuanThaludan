@@ -37,7 +37,7 @@
         </span>
         <div>
           <div class="brand-badge">ป่วนทะลุด่าน</div>
-          <div class="brand-sub">MAD DASH • v2.4.0</div>
+          <div class="brand-sub">MAD DASH • v2.5.0</div>
         </div>
       </div>
       <button type="button" class="btn sm red" id="btnHostNavClose" onclick="closeHostNavDrawer()" aria-label="พับซ่อนเมนู">✕ ซ่อน</button>
@@ -90,7 +90,8 @@
           <div class="ctrl-group" id="ctrlStage">
             <button type="button" class="btn sm cyan" onclick="addBots(5)">+5 บอท</button>
             <button type="button" class="btn sm green" onclick="setBotTarget(20)">🚀 ทดสอบ 20 คน</button>
-            <button type="button" class="btn sm" onclick="resetAllScores()">รีเซ็ตคะแนน</button>
+            <button type="button" class="btn sm" id="btnResetScores" onclick="resetAllScores()">🔄 รีเซ็ตคะแนน</button>
+            <button type="button" class="btn sm red" id="btnClearAllPlayers" onclick="confirmClearAllPlayers()">🧹 เคลียร์คนทั้งหมด</button>
           </div>
 
           <div class="ctrl-group hidden" id="ctrlDance">
@@ -108,8 +109,9 @@
 
           <div class="ctrl-group hidden" id="ctrlAeiou">
             <label class="dock-label-sub" for="monsterSelect">สัตว์ประหลาด:</label>
-            <select id="monsterSelect" class="styled">
-              <option value="random">🎲 สุ่มบอสทั้ง 8 ตัว</option>
+            <select id="monsterSelect" class="styled" onchange="previewSelectedAeiouBoss(this.value)">
+              <option value="all8_random" selected>🔥 ตะลุยสุ่มครบ 8 บอสต่อเนื่อง!</option>
+              <option value="random">🎲 สุ่มบอส 1 ตัว (จาก 8 ตัว)</option>
               <option value="cat">🐱 แมวยักษ์ตาแดง (โหมดคลั่งท้ายเกม)</option>
               <option value="octopus">🐙 ปลาหมึกยักษ์ (ไฟฉาย + พ่นหมึก)</option>
               <option value="dragon">🐉 มังกรพ่นไฟ (แกล้งหลอก + คลื่นไฟ)</option>
@@ -143,8 +145,8 @@
           <div class="ctrl-group hidden" id="ctrlDash">
             <label class="dock-label-sub" for="dashStageSelect">รูปแบบด่าน:</label>
             <select id="dashStageSelect" class="styled">
-              <option value="random4" selected>🎲 สุ่ม 4 ด่าน (แนะนำ)</option>
-              <option value="all8">🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="all8" selected>🌟 ลุยยาวครบ 8 ด่าน!</option>
+              <option value="random4">🎲 สุ่ม 4 ด่าน</option>
               <option value="all">🔥 ด่าน 1–4 คลาสสิก</option>
               <option value="new4">⚡ ด่าน 5–8 ใหม่!</option>
               <option value="1">🌉 ด่าน 1: สะพานไม้ผุ</option>
@@ -341,7 +343,7 @@
               <button type="button" class="moba-skill-orb sm cyan" id="hDashUpBtn" aria-label="หลบขึ้น">▲<span>ขึ้น</span></button>
               <button type="button" class="moba-skill-orb sm cyan" id="hDashDownBtn" aria-label="หลบลง">▼<span>ลง</span></button>
             </div>
-            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="moba-skill-orb lg gold dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ">⚡<span>ตบจังหวะ!</span></button></div>
+            <div class="moba-dance-lr hidden" id="hMobaDanceLr"><button type="button" class="dance-beat-orb-btn dance-beat-touch-btn" id="hMobaDanceBeatBtn" aria-label="ตบจังหวะ"><img src="assets/ui/dance_beat_orb.png" alt="ตบจังหวะ!" class="beat-orb-art" /><span class="beat-orb-label">ตบจังหวะ!</span></button></div>
           </div>
 
           <div class="moba-right-zone">
@@ -468,13 +470,13 @@
           <label for="launcherNameInput">ชื่อเล่น (ไม่เกิน 10 ตัว)</label>
           <input id="launcherNameInput" class="input-box mmorpg-input" maxlength="10" placeholder="ตั้งชื่อเล่น..." autocomplete="off" />
         </div>
-        <div class="mmorpg-field room-field">
-          <label for="launcherRoomInput">รหัสห้อง 4 ตัว (เว้นว่างเข้าเดินเล่น)</label>
-          <input id="launcherRoomInput" class="input-box launcher-code-input mmorpg-input" maxlength="6" placeholder="เช่น ABCD" autocomplete="off" />
+        <div class="mmorpg-field room-field hidden" aria-hidden="true">
+          <label for="launcherRoomInput">รหัสห้อง (เข้าห้องหลักอัตโนมัติ)</label>
+          <input id="launcherRoomInput" class="input-box launcher-code-input mmorpg-input" maxlength="6" value="" placeholder="PTD1" autocomplete="off" />
         </div>
         <button type="button" class="btn sm cyan mmorpg-char-toggle" id="btnLauncherPickChar" onclick="toggleLauncherCharDrawer()">
-          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_113.png" alt="" />
-          <span id="launcherPickedAvatarName">เลือกตัวละคร</span>
+          <img id="launcherPickedAvatarImg" src="assets/mascots/portraits/char_111.png" alt="" />
+          <span id="launcherPickedAvatarName">Oat</span>
         </button>
       </div>
 
@@ -509,7 +511,7 @@
   <div class="modal-box astral-modal" id="qrModalBox">
     <div class="modal-eyebrow">SCAN TO JOIN THE CARNIVAL</div>
     <h2 class="modal-heading">📲 สแกนเข้าเล่นเกมบนจอใหญ่</h2>
-    <p class="modal-sub">ใช้กล้องมือถือสแกนคิวอาร์โค้ด หรือกรอกรหัสห้องในแอปป่วนทะลุด่านได้เลย</p>
+    <p class="modal-sub">ใช้กล้องมือถือสแกนคิวอาร์โค้ด หรือส่งลิงก์ให้เพื่อนกดเข้าเล่นได้ทันที (ไม่ต้องกรอกรหัสห้อง)</p>
     <div class="qr-box"><div id="qrCanvasBox"></div></div>
     <div class="qr-room-display">รหัสห้อง: <span id="qrRoomCode" class="tabular-num">----</span></div>
     <div class="qr-env-warning hidden" id="qrEnvWarning"></div>

@@ -50,7 +50,7 @@ check('V123-APK-01', 'build-apk.yml removes broken setup-android@v3, uses preins
       'setup-android@v3' not in APK_YML
       and 'ANDROID_HOME' in APK_YML
       and 'platforms;android-34' in APK_YML
-      and 'PuanThaluDan_v2.4.0_QA-debug.apk' in APK_YML
+      and 'PuanThaluDan_v2.5.0_QA-debug.apk' in APK_YML
       and 'cp -r assets android/app/src/main/assets/www/assets' in APK_YML
       and 'gh release' in APK_YML)
 

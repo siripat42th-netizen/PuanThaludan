@@ -44,6 +44,13 @@ const AssetLoader = {
     });
     this.loadImage('bg_stage_dance', 'assets/backgrounds/stage_dance_arena.jpg');
     this.loadImage('bg_aeiou', 'assets/backgrounds/aeiou_courtyard.jpg');
+    this.loadImage('bg_aeiou_octopus', 'assets/backgrounds/aeiou_octopus.jpg');
+    this.loadImage('bg_aeiou_dragon', 'assets/backgrounds/aeiou_dragon.jpg');
+    this.loadImage('bg_aeiou_ghost', 'assets/backgrounds/aeiou_ghost.jpg');
+    this.loadImage('bg_aeiou_owl', 'assets/backgrounds/aeiou_owl.jpg');
+    this.loadImage('bg_aeiou_robot', 'assets/backgrounds/aeiou_robot.jpg');
+    this.loadImage('bg_aeiou_witch', 'assets/backgrounds/aeiou_witch.jpg');
+    this.loadImage('bg_aeiou_cyclops', 'assets/backgrounds/aeiou_cyclops.jpg');
     this.loadImage('bg_dash_1', 'assets/backgrounds/dash_stage_1_bridge.jpg');
     this.loadImage('bg_dash_2', 'assets/backgrounds/dash_stage_2_storm.jpg');
     this.loadImage('bg_dash_3', 'assets/backgrounds/dash_stage_3_ice.jpg');
@@ -67,6 +74,7 @@ const AssetLoader = {
     this.loadImage('dance_orb_down', 'assets/ui/dance_orb_down.png');
     this.loadImage('dance_orb_left', 'assets/ui/dance_orb_left.png');
     this.loadImage('dance_orb_right', 'assets/ui/dance_orb_right.png');
+    this.loadImage('dance_beat_orb', 'assets/ui/dance_beat_orb.png');
     this.loadImage('relic_crystal_normal', 'assets/obstacles/relic_crystal_normal.png');
     this.loadImage('relic_crystal_rare', 'assets/obstacles/relic_crystal_rare.png');
     this.loadImage('relic_guardian_orb', 'assets/obstacles/relic_guardian_orb.png');
