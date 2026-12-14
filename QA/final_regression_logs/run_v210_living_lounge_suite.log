@@ -1,0 +1,6 @@
+[PASS] V210-LOUNGE-01: Hostless lounge entry is disabled; Player can only wait for Host and connect over PeerJS
+[PASS] V210-BOTS-01: Existing bot catalog remains intact but cannot be used to bypass Host-required room joining (botCount=8)
+[PASS] V210-DIALOG-01: Over 1,000 unique natural Thai dialogue lines + multi-turn bot conversations + keyword player replies + 5-game race banter (uniqueLines=1396, threadLines=90)
+[PASS] V210-PRAC5M-01: Legacy practice assets remain packaged but no standalone join entry is exposed
+
+SUMMARY: 4 PASS, 0 FAIL

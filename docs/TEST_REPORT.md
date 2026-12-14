@@ -1,23 +1,23 @@
 # รายงานการตรวจระบบ — ป่วนทะลุด่าน
 
 **วันที่ตรวจ:** 14 ธันวาคม 2026  
-**Android metadata:** `versionName 2.5.2` / `versionCode 30`  
-**Build SHA-256:** `ce46ec42da28dc42585a02506d5648af8db7e0879791bef3602d249de06805e1`
+**Release:** `2.5.3` / Android `versionCode 31`  
+**Build SHA-256:** `a2acdfad6fbcf6623c8b30768aec770a15f7cf06ff8ffb3fa6258bb27b9ea852`
 
-## สถานะที่มีหลักฐาน
+## สรุปผล
 
-- Source เป็น Vanilla HTML/CSS/JavaScript และ Android WebView wrapper; เมนูเปิดใช้งาน 5 โหมด
-- Dash มี 8 stages; mascot manifest มีตัวละคร 52 ตัว; AEIOU มีบอส 8 ตัว
-- Build `python3 build.py` ผ่านและสร้างซ้ำได้ hash เดียวกัน
-- JavaScript source ทุกโมดูลและ inline bundle ผ่าน `node --check`
-- Regression suite **49 suites / 335 assertions PASS / 0 FAIL**
-- Asset manifests มี 146 + 104 references ตรวจไม่พบไฟล์หาย; ไม่พบ path case collisions
-- แก้ตำแหน่งบอส AEIOU จากหลังเส้นชัยให้มาอยู่ก่อนเส้นชัย โดยใช้ขอบภาพบอส responsive; จุด finish threshold และ gameplay ไม่เปลี่ยน
-- Boss art 8/8 และ Dash backgrounds 8/8 ผ่าน asset acceptance suites
-- Security, reconnect, Host-required User Join, lifecycle, audio, UI structure และ GitHub pipeline source tests ผ่านตาม scope ของ regression suites
+- Build `python3 build.py` ผ่านและทดสอบสร้างซ้ำได้ hash เดิม
+- JavaScript source ทุกโมดูลและ generated inline bundle ผ่าน syntax validation
+- Regression suite: **49 suites / 336 assertions PASS / 0 FAIL**
+- Boss cross-platform suite: **9 checks PASS / 0 FAIL**; geometry ครอบคลุม 10 viewport combinations
+- Asset manifests: 146 asset references + 104 mascot references; ตรวจไฟล์หายและ path case collision
+- ตรวจว่า GitHub Pages Host, Android APK workflow และ User Join ใช้ Renderer/bundle เดียวกัน
+- ไม่เปลี่ยนกติกา AEIOU, finish threshold, scoring หรือ Dash gameplay
 
-## ข้อจำกัดของการตรวจรอบนี้
+## ข้อจำกัดที่ยังต้องทดสอบ
 
-Chromium ถูก environment บล็อกการเปิดทั้ง local HTTP และ `file://` ด้วย `ERR_BLOCKED_BY_ADMINISTRATOR`; จึงไม่อ้างว่า Browser visual/E2E ผ่านจริง ส่วน Android APK compile/install, orientation, safe-area/thermal และ P2P ข้ามเครือข่ายยังต้องยืนยันบนอุปกรณ์จริง; โปรเจกต์ตั้ง STUN สาธารณะไว้ แต่ยังไม่มี TURN relay สำหรับเครือข่าย NAT ที่เข้มงวด
+- ตรวจ browser renderer ด้วย Chromium แบบ inline runtime harness ได้ แต่ browser navigation ไป localhost/file ถูก environment block; จึงไม่อ้างว่า live browser E2E หรือ P2P ผ่าน
+- ยังไม่มี Android SDK/ADB ใน environment นี้ จึงไม่ได้ compile/install APK บนอุปกรณ์จริง
+- การหมุนจอจริง, safe-area, audio permission และ P2P ข้ามเครือข่ายยังต้องยืนยันบนอุปกรณ์จริง
 
-รายละเอียด: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md` และ `Handoff/REMAINING_WORK_TH.md`
+ดู `QA/QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md` และ `QA/DEVICE_TEST_MATRIX.md` สำหรับหลักฐานการตรวจเฉพาะงานนี้

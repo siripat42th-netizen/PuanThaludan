@@ -1,4 +1,4 @@
-# ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — v2.5.2
+# ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — v2.5.3
 
 เกมปาร์ตี้แบบเล่นร่วมกัน: พิธีกรใช้คอมพิวเตอร์หรือจอใหญ่ควบคุมเกม ส่วนผู้เล่นเข้าร่วมห้องผ่าน QR Code หรือรหัสห้องบนมือถือ รองรับเว็บ GitHub Pages และแอป Android APK โดยมี 5 โหมดเกมหลักที่เปิดใช้งาน
 
@@ -33,7 +33,7 @@
 - เว็บ: https://siripat42th-netizen.github.io/PuanThaludan/
 - Repository: https://github.com/siripat42th-netizen/PuanThaludan
 - APK release: https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
-- Android Gradle: `versionName 2.5.2`, `versionCode 30`
+- Android Gradle: `versionName 2.5.3`, `versionCode 31`
 - สร้างเว็บจากซอร์ส: `python3 build.py`
 
 ### อัปโหลดจาก Windows
@@ -59,11 +59,11 @@
 
 - Build จาก `build.py`: ผ่านและสร้างซ้ำได้ hash เดิม
 - JavaScript syntax: ผ่าน (`node --check` ทุกไฟล์ใน `src/`)
-- Regression: 49 suites / 335 assertions ผ่าน, 0 fail (รวมการตรวจตำแหน่งบอสและ Host-required User Join)
+- Regression: 49 suites / 336 assertions ผ่าน, 0 fail (รวมการตรวจตำแหน่งบอสแบบ cross-platform และ Host-required User Join)
 - Browser E2E / P2P ข้ามอุปกรณ์: ยังไม่ยืนยันจาก sandbox นี้ (Chromium ถูกบล็อกการเปิด localhost/file URL)
 - Android APK build และติดตั้งบนอุปกรณ์จริง: ยังไม่ยืนยันจาก sandbox นี้
 - สถานะงานค้างและข้อจำกัด: ดู `Handoff/REMAINING_WORK_TH.md`
-- รายงานตรวจระบบและตำแหน่งบอสก่อนเส้นชัย: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
+- รายงานตรวจบอสข้ามแพลตฟอร์ม: `QA/QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md`
 
 ## QA hotfix — Host-required User Join (14 Dec 2026)
 

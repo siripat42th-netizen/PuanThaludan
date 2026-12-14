@@ -1,0 +1,12 @@
+[PASS] M04-NET-01: Session token persistence & auto-reconnect with backoff
+[PASS] M04-NET-02: Message schema validation & per-sender rate limiter
+[PASS] M04-NET-03: RoundId stale-input guard & explicit leave/room_closed handling
+[PASS] M04-NET-04: Late-join spectator mode & automatic next-round admission
+[PASS] M04-DIAG-01: Diagnostics service & live modal present
+[PASS] M04-UX-01: Mobile safe-area viewport-fit=cover & landscape split layout
+[PASS] M04-UX-02: Reduced motion mode & separate Music/SFX volume sliders
+[PASS] M04-UX-03: Host optional Gamepad polling integrated
+[PASS] M04-ART-01: All 7 active Dash obstacle PNGs plus the new texture VFX atlas are present & wired
+[PASS] M04-ART-02: Victory Celebration Arena backdrop present & wired
+
+SUMMARY: 10 PASS, 0 FAIL

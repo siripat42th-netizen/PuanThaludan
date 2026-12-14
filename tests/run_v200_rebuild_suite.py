@@ -57,14 +57,14 @@ check('V200-CHEER-01', 'Stage cheer awards 0 points (no p.score += 10 and no +10
       and 'เฮ้! +10' not in STAGE)
 
 # 5. Honor X9c / Android APK Native Landscape Immersive + Cutout + Back Key + v2.0.0
-check('V200-APK-01', 'Android APK locks sensorLandscape, immersive fullscreen, shortEdges cutout, Back key hook & current release version 2.5.2 (code 30)',
+check('V200-APK-01', 'Android APK locks sensorLandscape, immersive fullscreen, shortEdges cutout, Back key hook & current release version 2.5.3 (code 30)',
       'android:screenOrientation="sensorLandscape"' in AM
       and 'SCREEN_ORIENTATION_SENSOR_LANDSCAPE' in JAVA
       and 'LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES' in JAVA
       and 'windowLayoutInDisplayCutoutMode' in STYLES
       and 'handleAndroidBackKey' in JAVA
-      and 'versionName "2.5.2"' in GRADLE
-      and 'versionCode 30' in GRADLE
+      and 'versionName "2.5.3"' in GRADLE
+      and 'versionCode 31' in GRADLE
       and 'kotlin-bom:1.8.22' in GRADLE)
 
 # 6. Host Canvas-First + Hide Navigator Drawer + MOBA Touch Controller (all 6 modes) + VisualViewport Chat

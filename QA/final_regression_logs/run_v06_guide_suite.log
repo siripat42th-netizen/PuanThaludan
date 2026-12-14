@@ -1,0 +1,8 @@
+[PASS] V06-GUIDE-01: Game Guide Modal with all 4 tabs (Rules, How-to, Characters, Scoring)
+[PASS] V06-GUIDE-02: Guide entry buttons on both Host topbar and Mobile screen
+[PASS] V06-CHAR-01: All 52 characters have complete title, bio & signature in manifest and runtime
+[PASS] V06-BOSS-01: All 4 Aeiou boss monsters have ability & survival tip descriptions
+[PASS] V06-SCORE-01: Complete scoring rules, tie-breakers & guideModal keyboard focus guard
+[PASS] V06-DOC-01: Complete Thai Game Guide document present (docs/GAME_GUIDE_TH.md)
+
+SUMMARY: 6 PASS, 0 FAIL

@@ -1,10 +1,11 @@
-[PASS] V260-BOSS-01: Boss is no longer rendered beyond the finish line at x=0.88
-[PASS] V260-BOSS-02: Boss sprite size is shared by the responsive layout and boss renderer
-[PASS] V260-BOSS-03: Boss right edge is mathematically separated from the checkered finish line
-[PASS] V260-BOSS-04: Finish line remains at the original x=0.76 and is drawn before the boss
-[PASS] V260-GAME-01: AEIOU finish threshold and gameplay module are unchanged
-[PASS] V260-GAME-02: Dash gameplay module remains unchanged by the visual boss placement fix
-[PASS] V260-BUILD-01: Built distribution includes the new boss placement helper and spacing logic
-[PASS] V260-GEO-01: Boss silhouette fits before finish line on phone/tablet/desktop/superwide viewports (8 viewport combinations)
+[PASS] V261-BOSS-01: Boss center is anchored to the AEIOU finish marker x=0.76
+[PASS] V261-BOSS-02: Boss sizing is unified across Host web/APK and User Join mobile rendering
+[PASS] V261-BOSS-03: Renderer reserves the complete red+enrage scale when clamping visual bounds
+[PASS] V261-BOSS-04: Host and User Join share the same central renderer and finish-line constant
+[PASS] V261-BOSS-05: Built web bundle contains the same shared boss geometry as source
+[PASS] V261-BOSS-06: Android APK build consumes the same generated index.html bundle
+[PASS] V261-GAME-01: AEIOU finish threshold and scoring are unchanged
+[PASS] V261-GAME-02: Dash gameplay module remains unchanged by the visual boss placement fix
+[PASS] V261-GEO-01: Shared boss geometry stays aligned and within the playfield on phone/tablet/desktop/superwide (10 viewport combinations; Host/User size+anchor match)
 
-SUMMARY: 8 PASS, 0 FAIL
+SUMMARY: 9 PASS, 0 FAIL

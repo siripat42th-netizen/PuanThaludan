@@ -5,7 +5,7 @@
 [PASS] V121-QA04: Quiet 4-tier button hierarchy & refined flat-satin surfaces present in v1.2.1 CSS
 [PASS] V121-QA05: Mobile Player header simplified (score + conn pill + "เพิ่มเติม" menu) & sticky Join CTA wired
 [PASS] V121-QA06: Viewport meta preserves pinch-zoom accessibility (no user-scalable=no / maximum-scale=1.0) (width=device-width, initial-scale=1.0, viewport-fit=cover)
-[PASS] V121-QA07: Current-state docs aligned to v2.5.2, five active modes and actual roster count; upload guide present
+[PASS] V121-QA07: Current-state docs aligned to v2.5.3, five active modes and actual roster count; upload guide present
 [PASS] V121-STACK-01: Zero prohibited Game Engines, UI frameworks or extra CDNs introduced
 [PASS] V121-DELIV-01: Clean package report, remaining-work handoff and current UI screenshots are present
 

@@ -86,7 +86,7 @@ check('V220-DANCE-01', 'Audition circular directional dance orbs (cross D-pad) +
       and 'pulseHostDanceFlash(' in DANCE
       and 'dance-soft-ok' in CSS)
 
-# 7. APK Proportion Lock (setTextZoom(100) + 16:9 refUnit sprite scale) + Brand-new 6-Hero App Icon + current release version 2.5.2 (code 30)
+# 7. APK Proportion Lock (setTextZoom(100) + 16:9 refUnit sprite scale) + Brand-new 6-Hero App Icon + current release version 2.5.3 (code 30)
 new_art = [
     'assets/backgrounds/mmorpg_login_bg.jpg', 'assets/backgrounds/trivia_arena.jpg',
     'assets/ui/trivia_choice_a.png', 'assets/ui/trivia_choice_d.png',
@@ -99,12 +99,12 @@ for rel in new_art:
     if not os.path.isfile(p): art_ok = False; break
     with Image.open(p) as im:
         if im.getexif() and len(im.getexif()) > 0: art_ok = False; break
-check('V220-APK-01', 'APK proportion fix (setTextZoom 100 + refUnit scale), new MMORPG/Trivia/Icon assets (zero EXIF) & current release version 2.5.2 (code 30)',
+check('V220-APK-01', 'APK proportion fix (setTextZoom 100 + refUnit scale), new MMORPG/Trivia/Icon assets (zero EXIF) & current release version 2.5.3 (code 30)',
       art_ok
       and 'settings.setTextZoom(100);' in JAVA
       and 'const refUnit = Math.min(w / 960, h / 540);' in REND
-      and ('versionName "2.5.2"' in GRADLE)
-      and ('versionCode 30' in GRADLE))
+      and ('versionName "2.5.3"' in GRADLE)
+      and ('versionCode 31' in GRADLE))
 
 passed = sum(1 for r in results if r[2] == 'PASS')
 failed = sum(1 for r in results if r[2] == 'FAIL')

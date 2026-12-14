@@ -415,8 +415,10 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
   }
 }
 
-function getGiantMonsterSize(w, h, isMobile) {
-  return Math.min(w * (isMobile ? 0.42 : 0.40), h * 0.76, isMobile ? 256 : 480);
+// Keep the boss geometry identical on Host (web/APK) and User Join canvases.
+// Only visual-detail density remains mobile-specific; size/anchor must not diverge.
+function getGiantMonsterSize(w, h) {
+  return Math.min(w * 0.36, h * 0.76, 480);
 }
 
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
@@ -474,14 +476,16 @@ function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
     c.restore();
   }
 
-  // Place the entire boss sprite on the approach side of the finish line.
-  // Keep a visible gap so the enlarged art never covers the checkered marker.
+  // Anchor the boss on the finish marker instead of placing its entire body
+  // in front of the line. Shared normalized geometry keeps Host web, APK WebView
+  // and User Join live canvas visually aligned at the same viewport size.
   const finishLineNormX = 0.76;
-  const bossSize = getGiantMonsterSize(w, h, isMobile);
-  const bossClearance = Math.max(isMobile ? 8 : 12, w * 0.024);
+  const bossSize = getGiantMonsterSize(w, h);
+  const maxLungeScale = 1.06 * 1.06; // red phase + enrage peak
+  const edgeSafety = Math.max(6, w * 0.012);
   const bossCenterX = Math.max(
-    bossSize * 0.5 + 8,
-    finishLineNormX * w - bossSize * 0.5 - bossClearance
+    bossSize * maxLungeScale * 0.5 + 8,
+    Math.min(finishLineNormX * w, w - bossSize * maxLungeScale * 0.5 - edgeSafety)
   );
   drawFinishLineTo(c, w, h, finishLineNormX, isMobile);
   drawGiantMonsterTo(c, w, h, bossCenterX, h * 0.54, a, t, isMobile, lowFx);
@@ -1069,8 +1073,8 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile, lowFx = false) {
   const shakeX = (!HOST.reducedMotion && warning) ? Math.sin(t * 45) * (isMobile ? 3 : 5) : 0;
 
   // Boss-scale pass: larger silhouette while preserving a safe margin for the nameplate and edge VFX.
-  const sz = getGiantMonsterSize(w, h, isMobile);
-  const safeSz = sz * 1.10; // reserve room for the short lunge scale during attack frames
+  const sz = getGiantMonsterSize(w, h);
+  const safeSz = sz * 1.14; // reserve the full red+enrage lunge scale (1.1236x)
   const padRight = isMobile ? 8 : 14;
   const safeMx = Math.max(safeSz * 0.5 + 8, Math.min(mx, w - safeSz * 0.5 - padRight));
   const safeMy = Math.max(safeSz * 0.5 + 8, Math.min(my, h - safeSz * 0.5 - (isMobile ? 18 : 24)));

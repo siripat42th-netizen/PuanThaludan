@@ -1,0 +1,8 @@
+[PASS] V122-AUD-01: All 11 CC0 royalty-free stage BGM WAV files exist, valid PCM, >=5s & audible RMS (files=11, min_rms=0.210)
+[PASS] V122-AUD-02: bgm-manifest.json & BGM_AUDIO_FILES map all 11 CC0 WAV tracks
+[PASS] V122-AUD-03: Web Audio gapless BufferSource engine, silent iOS/Android unlock & continuous gesture resume wired
+[PASS] V122-AUD-04: Host syncs all 11 tracks & broadcasts climax state to User phones
+[PASS] V122-AUD-05: User mobile/APK speaker plays synced BGM + SFX for all 6 modes with synchronous Join unlock & SFX toggle
+[PASS] V122-AUD-06: Android WebView enables media playback & Web Audio over HTTPS asset origin
+
+SUMMARY: 6 PASS, 0 FAIL

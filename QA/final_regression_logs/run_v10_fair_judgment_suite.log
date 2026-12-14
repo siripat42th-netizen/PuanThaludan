@@ -1,0 +1,9 @@
+[PASS] V10-FAIR-01: Fair Judgment registered as GameAdapter & wired into PartyDirector playlist
+[PASS] V10-FAIR-02: Curated 8 Thai scenarios (40 distributed factual clues, 60s timer, zero free-text) (scenarios=8, clues=40)
+[PASS] V10-FAIR-03: Private clues sent ONLY via sendPrivateToConnection (fail-closed) & excluded from public state before reveal
+[PASS] V10-FAIR-04: Reconnect resends private clue & Milestone B enforces strict fj_vote schema/roundId/msgId/phase
+[PASS] V10-FAIR-05: Host board, Mobile private clue card/voting, BGM track, Canvas scales & Guide wired
+[PASS] V10-FAIR-06: Asymmetric clues, zero leak, single-vote lock & 70/30 fair scoring verified (verdict=A, team=924, p1=947, p4=767)
+[PASS] V10-SCOPE-01: All 6 game modes registered (Stage/Dance/Aeiou/Dash/RelicRush/FairJudgment) cleanly
+
+SUMMARY: 7 PASS, 0 FAIL

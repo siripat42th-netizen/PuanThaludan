@@ -4,8 +4,8 @@
 [PASS] BOSS-ART-04: Every boss silhouette is complete and fills a healthy portion of its canvas
 [PASS] BOSS-ART-05: Monster registry still maps all eight IDs to their existing sprite paths
 [PASS] BOSS-ART-06: Asset loader still preloads all boss sprites through the monster registry
-[PASS] BOSS-ART-07: Boss renderer uses larger responsive dimensions for mobile and desktop
-[PASS] BOSS-ART-08: Lunge-safe bounds protect the enlarged sprite from screen-edge clipping
+[PASS] BOSS-ART-07: Boss renderer uses one shared responsive size formula on Host and User Join
+[PASS] BOSS-ART-08: Lunge-safe bounds reserve the complete attack and enrage scale
 [PASS] BOSS-ART-09: Grounded aura ring and boss identity glow are rendered
 [PASS] BOSS-ART-10: Boss title label remains readable at enlarged scale
 [PASS] BOSS-ART-11: Generated distribution contains the latest boss sizing and bounds logic

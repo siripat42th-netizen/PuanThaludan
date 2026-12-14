@@ -2,7 +2,7 @@
 [PASS] V229-UI-01: Nameplate floats above sprite top (zero head overlap) & bottom-right action orbs redesigned
 [PASS] V229-HINTS-01: All top hint/instruction bars (#modeHintHud, .hud-hint, .m-ctrl-hint, #mDashTip) hidden across all screens
 [PASS] V229-TRIVIA-01: Trivia board removes choice player counts (tc-count) and compacts question/answer cards proportionately
-[PASS] V229-BOSS-01: All 4 boss sprites upgraded (1024x1024 RGBA, zero EXIF) and enlarged in drawGiantMonsterTo
+[PASS] V229-BOSS-01: Boss sprites retain 1024x1024 RGBA quality and shared cross-platform sizing
 [PASS] V229-BANNER-01: Dash & AEIOU banners condensed into slim single-line top pills without blocking stage
 
 SUMMARY: 6 PASS, 0 FAIL

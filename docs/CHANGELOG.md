@@ -1,5 +1,14 @@
 # บันทึกการส่งมอบ — ป่วนทะลุด่าน
 
+## 2.5.3 — AEIOU Boss Finish Anchor & Cross-platform Renderer Fix (14 Dec 2026)
+
+- แก้ตำแหน่งบอส AEIOU ที่เคยถูกวางทั้งตัวก่อนเส้นชัย ให้จุดกึ่งกลางบอสยึดแนวเส้นชัย `x=0.76` แทน จึงเห็นบอสคร่อมจุดเส้นชัย ไม่ใช่กองอยู่ก่อนเส้นชัยทั้งหมด
+- รวมสูตรคำนวณขนาดบอส Host Web, Android APK WebView และ User Join ให้ใช้สัดส่วนเดียวกัน ไม่จำกัดขนาด User Join ไว้ที่ 256 px อีกต่อไป
+- เผื่อขอบภาพสูงสุดสำหรับจังหวะโจมตีและ Enrage (1.1236×) พร้อมระยะปลอดภัยจากขอบสนาม
+- คง finish threshold `x=0.76`, movement, timing, collision, scoring, bots และ network protocol เดิม
+- อัปเดต Android เป็น `versionName 2.5.3` / `versionCode 31` และ asset manifests ให้ตรงกัน
+- เพิ่ม regression ตรวจเส้นทาง Host/User/APK และ geometry 10 viewport combinations
+
 ## 2.5.2 — Host-required User Join (14 Dec 2026)
 
 - ปิด Hostless Living Lounge และ launcher shortcut; User ต้องรอ Host เปิดห้องออนไลน์จริงก่อนเข้าห้อง
@@ -11,6 +20,8 @@
 
 
 ## Full System QA + AEIOU Boss Finish-Line Layout Fix — 14 ธันวาคม 2026
+
+> หมายเหตุ: รายละเอียดในหัวข้อนี้เป็น snapshot ก่อน hotfix รุ่น 2.5.3; แนวทางจัดวางบอสแบบขอบภาพอยู่ก่อนเส้นชัยถูกแทนที่แล้วด้วยการยึดจุดกึ่งกลางบอสที่แนวเส้นชัย ดูหัวข้อ 2.5.3 ด้านบน
 
 - แก้ภาพบอส AEIOU ที่เดิมอยู่หลังเส้นชัย (`boss x=0.88`, finish line `x=0.76`) ให้ขอบ sprite อยู่ก่อนเส้นชัยพร้อม responsive clearance บนมือถือ/แท็บเล็ต/เดสก์ท็อป
 - ใช้ helper คำนวณขนาดบอสตัวเดียวกันทั้งตอนจัดตำแหน่งและตอนวาดจริง ป้องกันขนาดคำนวณไม่ตรงกัน

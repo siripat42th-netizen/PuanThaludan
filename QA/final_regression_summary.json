@@ -1,6 +1,6 @@
 {
   "suites": 49,
-  "passed": 335,
+  "passed": 336,
   "failed": 0,
   "results": [
     {
@@ -245,7 +245,7 @@
     },
     {
       "suite": "run_v260_aeiou_boss_finish_line_layout_suite.py",
-      "passed": 8,
+      "passed": 9,
       "failed": 0
     }
   ]

@@ -15,4 +15,4 @@ CDN fallback ที่ pin เวอร์ชันไว้ในซอร์�
 
 ตัวโหลดจะใช้ URL สำรองจาก jsDelivr เมื่อ CDN หลักไม่พร้อมใช้งาน; หากโหลดไม่สำเร็จ ระบบยังแสดงรหัสห้อง/ลิงก์ให้ผู้เล่นเข้าร่วมได้โดยไม่พึ่ง QR Code
 
-GitHub Pages เป็น static hosting ไม่ใช่ game server ส่วน Android APK ใช้ Android WebView wrapper และสร้างผ่าน `.github/workflows/build-apk.yml` โดยปัจจุบัน Gradle ระบุ `versionName 2.5.2` / `versionCode 30`
+GitHub Pages เป็น static hosting ไม่ใช่ game server ส่วน Android APK ใช้ Android WebView wrapper และสร้างผ่าน `.github/workflows/build-apk.yml` โดยปัจจุบัน Gradle ระบุ `versionName 2.5.3` / `versionCode 31`

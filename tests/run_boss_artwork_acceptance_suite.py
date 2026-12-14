@@ -49,12 +49,12 @@ check('BOSS-ART-05', 'Monster registry still maps all eight IDs to their existin
       all(f"sprite: 'assets/monsters/monster_{name}.png'" in CONSTANTS for name in BOSSES))
 check('BOSS-ART-06', 'Asset loader still preloads all boss sprites through the monster registry',
       "Object.values(MONSTERS).forEach(m => {" in LOADER and "this.loadImage('monster_' + m.id, m.sprite)" in LOADER)
-check('BOSS-ART-07', 'Boss renderer uses larger responsive dimensions for mobile and desktop',
-      'w * (isMobile ? 0.42 : 0.40)' in RENDERER and 'h * 0.76' in RENDERER
-      and 'isMobile ? 256 : 480' in RENDERER)
-check('BOSS-ART-08', 'Lunge-safe bounds protect the enlarged sprite from screen-edge clipping',
-      'const safeSz = sz * 1.10' in RENDERER and 'w - safeSz * 0.5 - padRight' in RENDERER
-      and 'h - safeSz * 0.5' in RENDERER)
+check('BOSS-ART-07', 'Boss renderer uses one shared responsive size formula on Host and User Join',
+      'function getGiantMonsterSize(w, h)' in RENDERER and 'Math.min(w * 0.36, h * 0.76, 480)' in RENDERER
+      and 'getGiantMonsterSize(w, h, isMobile)' not in RENDERER)
+check('BOSS-ART-08', 'Lunge-safe bounds reserve the complete attack and enrage scale',
+      'const safeSz = sz * 1.14' in RENDERER and 'w - safeSz * 0.5 - padRight' in RENDERER
+      and 'h - safeSz * 0.5' in RENDERER and 'const maxLungeScale = 1.06 * 1.06;' in RENDERER)
 check('BOSS-ART-09', 'Grounded aura ring and boss identity glow are rendered',
       'const groundY = sz * 0.405' in RENDERER and 'bossAuraRgb' in RENDERER
       and 'createRadialGradient(0, groundY' in RENDERER)
@@ -62,7 +62,7 @@ check('BOSS-ART-10', 'Boss title label remains readable at enlarged scale',
       "isMobile ? '800 11px Kanit, sans-serif' : '800 17px Kanit, sans-serif'" in RENDERER
       and 'c.shadowBlur = isMobile ? 5 : 9' in RENDERER)
 check('BOSS-ART-11', 'Generated distribution contains the latest boss sizing and bounds logic',
-      'w * (isMobile ? 0.42 : 0.40)' in DIST and 'const safeSz = sz * 1.10' in DIST)
+      'Math.min(w * 0.36, h * 0.76, 480)' in DIST and 'const safeSz = sz * 1.14' in DIST)
 check('BOSS-ART-12', 'Low FX and Reduced Motion support remain present in boss VFX path',
       "const rm = Boolean(typeof HOST !== 'undefined' && HOST.reducedMotion)" in RENDERER
       and 'if (!HOST.reducedMotion)' in RENDERER)

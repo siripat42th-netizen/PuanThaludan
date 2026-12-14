@@ -1,15 +1,15 @@
 # QA Report — Host-required User Join
 
 **ตรวจวันที่:** 14 ธันวาคม 2026  
-**Release:** `2.5.2` (`versionCode 30`)  
+**Release in this package:** `2.5.3` (`versionCode 31`; Host-required User Join changes from 2.5.2 are retained)  
 **Build:** `index.html`  
-**Build SHA-256:** `ce46ec42da28dc42585a02506d5648af8db7e0879791bef3602d249de06805e1`
+**Build SHA-256:** `a2acdfad6fbcf6623c8b30768aec770a15f7cf06ff8ffb3fa6258bb27b9ea852`
 
 ## สรุป
 
 เปลี่ยนระบบ User Join ให้ใช้ห้องสดของ Host เท่านั้น ไม่มีทางเข้าลานอิสระหรือการ fallback ไปเล่นกับบอทบนเครื่อง User เมื่อค้นหา Host ไม่พบ หน้า User จะรอและค้นหา Host ซ้ำอัตโนมัติจนกว่าจะเชื่อมต่อได้หรือผู้ใช้ออกจากหน้า
 
-**Automated regression:** 49 suites / 335 assertions PASS / 0 FAIL  
+**Automated regression:** 49 suites / 336 assertions PASS / 0 FAIL  
 **Join-specific suite:** 20 checks PASS / 0 FAIL  
 **Reconnect suite:** 10 checks PASS / 0 FAIL  
 **JavaScript syntax:** 25 source files + 1 inline script block PASS  

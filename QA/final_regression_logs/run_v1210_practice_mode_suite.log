@@ -1,0 +1,6 @@
+[PASS] V1210-PRAC-01: Practice buttons wired on all 5 minigames + stage HUD badge + mobile host quick bar
+[PASS] V1210-PRAC-02: All 5 minigames route score awards through PracticeMode.awardScore() with full begin/end/button sync (issues=[])
+[PASS] V1210-PRAC-03: Snapshot backup/restore, HostPersistence guard, ScoringService guard & Party/GameRegistry cleanup wired
+[PASS] V1210-PRAC-04: Practice state synced to player phones via host_state & live_frame with clear UI indicators
+
+SUMMARY: 4 PASS, 0 FAIL
