@@ -405,6 +405,7 @@ const MusicEngine = {
   _loadingKey: null,
   _loadingGen: 0,
   _playGen: 0,
+  _preloadPromises: new Map(),
 
   _getSharedHtmlAudio() {
     if (typeof Audio !== 'function') return null;
@@ -645,6 +646,42 @@ const MusicEngine = {
     }
   },
 
+  // Fetch/decode a Dash soundtrack during the current stage so the next
+  // scene does not trigger a simultaneous music decode on its first frame.
+  preloadTrack(trackKey) {
+    const key = String(trackKey || '');
+    const src = BGM_AUDIO_FILES[key];
+    if (!src || this.bufferCache.has(key)) return Promise.resolve(this.bufferCache.get(key) || null);
+    if (this._preloadPromises.has(key)) return this._preloadPromises.get(key);
+    // Mobile browsers that already primed HTMLAudio use that path instead;
+    // pre-decoding another WebAudio copy would waste memory and bandwidth.
+    if (this._isMobileUserActive() && !this._isApkEnv()) return Promise.resolve(null);
+    if (typeof fetch !== 'function' || !window.location || window.location.protocol === 'file:') return Promise.resolve(null);
+    const ctx = Sound.ensure();
+    if (!ctx || typeof ctx.decodeAudioData !== 'function') return Promise.resolve(null);
+
+    this.bufferLoading.add(key);
+    const task = fetch(src)
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.arrayBuffer(); })
+      .then(ab => new Promise((resolve, reject) => {
+        let settled = false;
+        const ok = buffer => { if (!settled) { settled = true; resolve(buffer); } };
+        const fail = error => { if (!settled) { settled = true; reject(error || new Error('Audio decode failed')); } };
+        try {
+          const result = ctx.decodeAudioData(ab, ok, fail);
+          if (result && typeof result.then === 'function') result.then(ok, fail);
+        } catch (err) { fail(err); }
+      }))
+      .then(buffer => { this.bufferCache.set(key, buffer); return buffer; })
+      .catch(() => null)
+      .finally(() => {
+        this.bufferLoading.delete(key);
+        this._preloadPromises.delete(key);
+      });
+    this._preloadPromises.set(key, task);
+    return task;
+  },
+
   _startPlayback() {
     if (!this.enabled || !Sound.enabled) return;
     const key = this.currentTrack;
@@ -663,6 +700,18 @@ const MusicEngine = {
     if (src && !this.audioUnavailable.has(key)) {
       if (this.bufferCache.has(key)) {
         this._playDecodedBuffer(key, this.bufferCache.get(key), gen);
+        return;
+      }
+      const pendingPreload = this._preloadPromises.get(key);
+      if (pendingPreload) {
+        this._loadingKey = key;
+        this._loadingGen = gen;
+        pendingPreload.then(audioBuf => {
+          if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
+          if (gen !== this._playGen || this.currentTrack !== key || !this.enabled || !Sound.enabled) return;
+          if (audioBuf) this._playDecodedBuffer(key, audioBuf, gen);
+          else this._playHtmlAudioFallback(key, src, gen);
+        });
         return;
       }
       const ctx = Sound.ensure();

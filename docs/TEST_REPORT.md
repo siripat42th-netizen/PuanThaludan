@@ -1,24 +1,23 @@
 # รายงานการตรวจระบบ — ป่วนทะลุด่าน
 
-**วันที่ชุดส่งมอบ:** 14 ธันวาคม 2026  
+**วันที่ตรวจ:** 14 ธันวาคม 2026  
 **Android metadata:** `versionName 2.5.1` / `versionCode 29`  
-**Build:** `python3 build.py` ผ่านและสร้างซ้ำได้ hash เดิม โดย SHA-256 `90fc6218027ff1e34ad495f83ff8c25317e79107ef3651341be9305453f71b81`
+**Build SHA-256:** `9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62`
 
 ## สถานะที่มีหลักฐาน
 
-- Source เป็น HTML/CSS/JavaScript แบบ Vanilla และ Android WebView wrapper
-- เมนูมีโหมดที่เปิดใช้งาน 5 โหมด
-- Dash มี stage catalog 8 รายการ
-- Manifest มีมาสคอต 52 รายการ พร้อมภาพเต็มตัวและ portrait
-- GitHub workflows มี reusable verification สำหรับ JavaScript, build และ regression suite
-- Regression suite รอบส่งมอบนี้ผ่าน 45 suites / 288 assertions รวม Dash artwork acceptance 8 checks
-- JavaScript source modules ทุกไฟล์ผ่าน `node --check`
-- Dash artwork acceptance: 8 PASS / 0 FAIL; ตรวจรูปแบบภาพ, manifest, preload, viewport-aware render และการแยก hazard ออกจากพื้นหลัง
-- Epic Boss + Dash Atmosphere VFX: 12 PASS / 0 FAIL; บอส 8 ตัวและบรรยากาศ 8 ด่าน; รวม regression 45 suites / 288 assertions ผ่าน
-- Boss/Dash VFX เป็น renderer-only; ไม่เปลี่ยนเกมเพลย์, collision, timing, scoring หรือ networking; รองรับ Reduced Motion / Low FX
+- Source เป็น Vanilla HTML/CSS/JavaScript และ Android WebView wrapper; เมนูเปิดใช้งาน 5 โหมด
+- Dash มี 8 stages; mascot manifest มีตัวละคร 52 ตัว; AEIOU มีบอส 8 ตัว
+- Build `python3 build.py` ผ่านและสร้างซ้ำได้ hash เดียวกัน
+- JavaScript source ทุกโมดูลและ inline bundle ผ่าน `node --check`
+- Regression suite **47 suites / 308 assertions PASS / 0 FAIL**
+- Asset manifests มี 146 + 104 references ตรวจไม่พบไฟล์หาย; ไม่พบ path case collisions
+- แก้ตำแหน่งบอส AEIOU จากหลังเส้นชัยให้มาอยู่ก่อนเส้นชัย โดยใช้ขอบภาพบอส responsive; จุด finish threshold และ gameplay ไม่เปลี่ยน
+- Boss art 8/8 และ Dash backgrounds 8/8 ผ่าน asset acceptance suites
+- Security, reconnect, lifecycle, audio, UI structure และ GitHub pipeline source tests ผ่านตาม scope ของ regression suites
 
 ## ข้อจำกัดของการตรวจรอบนี้
 
-การตรวจรอบนี้ครอบคลุม static/source regression และ browser navigation smoke attempt เท่านั้น ไม่ได้แทนการทดสอบ Browser E2E, P2P ข้ามอุปกรณ์ หรือ Android APK/device acceptance ซึ่งยังไม่ยืนยันใน environment นี้ (Chromium ถูกบล็อกเมื่อเปิด localhost; ไม่มี Android SDK/ADB)
+Chromium ถูก environment บล็อกการเปิดทั้ง local HTTP และ `file://` ด้วย `ERR_BLOCKED_BY_ADMINISTRATOR`; จึงไม่อ้างว่า Browser visual/E2E ผ่านจริง ส่วน Android APK compile/install, orientation, safe-area/thermal และ P2P ข้ามเครือข่ายยังต้องยืนยันบน CI/อุปกรณ์จริง
 
-รายละเอียดงานค้างอยู่ใน `Handoff/REMAINING_WORK_TH.md` และผลตรวจฉาก Dash อยู่ใน `docs/DASH_ARTWORK_ACCEPTANCE_TH.md`
+รายละเอียด: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md` และ `Handoff/REMAINING_WORK_TH.md`

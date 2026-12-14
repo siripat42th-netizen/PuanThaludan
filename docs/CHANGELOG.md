@@ -1,5 +1,14 @@
 # บันทึกการส่งมอบ — ป่วนทะลุด่าน
 
+## Full System QA + AEIOU Boss Finish-Line Layout Fix — 14 ธันวาคม 2026
+
+- แก้ภาพบอส AEIOU ที่เดิมอยู่หลังเส้นชัย (`boss x=0.88`, finish line `x=0.76`) ให้ขอบ sprite อยู่ก่อนเส้นชัยพร้อม responsive clearance บนมือถือ/แท็บเล็ต/เดสก์ท็อป
+- ใช้ helper คำนวณขนาดบอสตัวเดียวกันทั้งตอนจัดตำแหน่งและตอนวาดจริง ป้องกันขนาดคำนวณไม่ตรงกัน
+- ไม่เปลี่ยน finish threshold, movement, timing, collision, scoring, Bot หรือ network gameplay
+- เพิ่ม regression `run_v260_aeiou_boss_finish_line_layout_suite.py`; ตรวจ geometry 8 viewport combinations
+- ตรวจรวมล่าสุด 47 suites / 308 assertions PASS, 0 FAIL; source JS, bundle syntax, asset manifest และ deterministic build ผ่าน
+- Browser E2E/Android physical device/P2P ยัง NOT VERIFIED ตามข้อจำกัด environment; ดู `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
+
 ## Boss Artwork Scale-Up — 14 ธันวาคม 2026
 
 - ยกระดับภาพบอส AEIOU ครบ 8 ตัวเป็น PNG 1024×1024 RGBA พร้อมรักษาเส้นทางไฟล์และรหัสบอสเดิม

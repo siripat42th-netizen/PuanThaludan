@@ -59,7 +59,8 @@
 
 - Build จาก `build.py`: ผ่านและสร้างซ้ำได้ hash เดิม
 - JavaScript syntax: ผ่าน (`node --check` ทุกไฟล์ใน `src/`)
-- Regression: 45 suites / 288 assertions ผ่าน, 0 fail
-- Browser E2E / P2P ข้ามอุปกรณ์: ยังไม่ยืนยันจาก sandbox นี้
+- Regression: 47 suites / 308 assertions ผ่าน, 0 fail (รวมการตรวจตำแหน่งบอสก่อนเส้นชัย)
+- Browser E2E / P2P ข้ามอุปกรณ์: ยังไม่ยืนยันจาก sandbox นี้ (Chromium ถูกบล็อกการเปิด localhost/file URL)
 - Android APK build และติดตั้งบนอุปกรณ์จริง: ยังไม่ยืนยันจาก sandbox นี้
 - สถานะงานค้างและข้อจำกัด: ดู `Handoff/REMAINING_WORK_TH.md`
+- รายงานตรวจระบบและตำแหน่งบอสก่อนเส้นชัย: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`

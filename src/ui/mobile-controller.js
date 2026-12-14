@@ -60,6 +60,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, danceBeatPos: 0.08, danceBeatPeriod: 1.5, danceBeatLockedPos: -1, danceBeatGrade: '', danceLastRoundKey: '', lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
+    dashPreparedAssetStages: new Set(),
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
     fairData: null, fairPickChoice: '', fairPickReason: '', fairLocked: false, fairPinged: false, fairReveal: null,
     triviaData: null, triviaPicked: -1, triviaLastQKey: '', top3: [], myRank: 0,
@@ -931,6 +932,22 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     };
   }
 
+  function prepareMobileDashStageAssets(stageId) {
+    const sid = Math.floor(Number(stageId) || 0);
+    if (sid < 1 || sid > 8 || state.dashPreparedAssetStages.has(sid)) return;
+    state.dashPreparedAssetStages.add(sid);
+    try {
+      if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+        AssetLoader.prepareDashStage(sid).catch(() => false);
+      }
+    } catch (e) {}
+    try {
+      if (typeof MusicEngine !== 'undefined' && typeof MusicEngine.preloadTrack === 'function') {
+        MusicEngine.preloadTrack('dash_' + sid).catch(() => null);
+      }
+    } catch (e) {}
+  }
+
   function syncMobileMusic() {
     if (isEmbedded) return;
     if (!state.mobileMusicOn || !state.joined || state.partyPaused) {
@@ -1236,6 +1253,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const fd = frame.dash;
       world.dash = {
         active: fd.active, stageId: fd.stageId, queueIdx: fd.queueIdx, queueLen: fd.queueLen,
+        nextStageId: fd.nextStageId || 0,
         phase: fd.phase, timer: fd.timer, windPhase: fd.windPhase,
         tiles: (fd.tiles || []).map(t => ({ x: t[0], y: t[1], w: t[2], h: t[3], state: t[4] === 2 ? 'broken' : (t[4] === 1 ? 'shaking' : 'solid') })),
         shelters: (fd.shelters || []).map(s => ({ x: s[0], y: s[1], r: s[2] })),
@@ -2418,6 +2436,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.dashStageId = data.dash.stageId || 1;
         state.dashTitle = data.dash.stageTitle || state.dashTitle;
         state.dashTip = data.dash.stageTip || state.dashTip;
+        prepareMobileDashStageAssets(state.dashStageId);
+        prepareMobileDashStageAssets(data.dash.nextStageId);
         if (!data.dash.active) { state.alive = true; state.finished = false; state.spectating = false; }
       }
       if (data.relic && !data.relic.active) {
@@ -2443,6 +2463,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (!frame || typeof frame !== 'object') return;
       if (frame.roundId) state.currentRoundId = frame.roundId;
       state.liveWorld = decodeLiveFrame(frame);
+      if (frame.dash) {
+        prepareMobileDashStageAssets(frame.dash.stageId);
+        prepareMobileDashStageAssets(frame.dash.nextStageId);
+      }
       let uiDirty = false;
       let audioDirty = false;
       if (state.spectating && state.liveWorld.players.some(p => p.id === state.playerId)) {

@@ -8540,19 +8540,61 @@ const AssetLoader = {
     if (this.failed.has(key)) return null;
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { img._ready = true; };
-    img.onerror = () => {
-      img._ready = false;
-      this.failed.add(key);
-      this.cache.delete(key);
+    img._ready = false;
+    img._decoded = false;
+    img._decodePromise = null;
+    img._readyPromise = new Promise(resolve => { img._resolveReady = resolve; });
+    const settleReady = (ok) => {
+      const valid = Boolean(ok && img.naturalWidth > 0 && img.naturalHeight > 0);
+      img._ready = valid;
+      if (!valid) {
+        this.failed.add(key);
+        if (this.cache.get(key) === img) this.cache.delete(key);
+      }
+      if (typeof img._resolveReady === 'function') {
+        img._resolveReady(valid);
+        img._resolveReady = null;
+      }
     };
-    img.src = src;
+    img.onload = () => settleReady(true);
+    img.onerror = () => settleReady(false);
+    // Register before assigning src so even an immediately cached image is tracked.
     this.cache.set(key, img);
+    img.src = src;
     return img;
   },
   getReady(key) {
     const img = this.cache.get(key);
     return (img && img._ready && img.naturalWidth > 0) ? img : null;
+  },
+  // Decode an upcoming Dash background during the current stage, not on the
+  // first visible frame after a scene switch. The returned promise is cached
+  // on the Image object so Host and Player never decode the same stage twice.
+  prepareDashStage(stageId) {
+    const info = (typeof DASH_STAGES !== 'undefined') ? DASH_STAGES[Number(stageId) - 1] : null;
+    if (!info || !info.bgKey) return Promise.resolve(false);
+    const img = this.cache.get(info.bgKey);
+    if (!img) return Promise.resolve(false);
+    const decodeWhenReady = () => {
+      if (!img._ready || img.naturalWidth <= 0 || img.naturalHeight <= 0) return false;
+      if (img._decoded) return true;
+      if (!img._decodePromise) {
+        img._decodePromise = (typeof img.decode === 'function')
+          ? Promise.resolve().then(() => img.decode()).then(() => {
+              img._decoded = true;
+              return true;
+            }).catch(() => {
+              // Some older Android WebViews reject decode() despite a valid
+              // loaded image; keep the non-blocking renderer fallback available.
+              img._decoded = true;
+              return img.naturalWidth > 0;
+            })
+          : Promise.resolve().then(() => { img._decoded = true; return true; });
+      }
+      return img._decodePromise;
+    };
+    if (img._ready) return Promise.resolve(decodeWhenReady());
+    return Promise.resolve(img._readyPromise).then(ready => ready ? decodeWhenReady() : false);
   },
   ensureCharacterLoaded(avatarId) {
     const av = MascotRegistry.getByAvatarId(avatarId);
@@ -9040,6 +9082,7 @@ const MusicEngine = {
   _loadingKey: null,
   _loadingGen: 0,
   _playGen: 0,
+  _preloadPromises: new Map(),
 
   _getSharedHtmlAudio() {
     if (typeof Audio !== 'function') return null;
@@ -9280,6 +9323,42 @@ const MusicEngine = {
     }
   },
 
+  // Fetch/decode a Dash soundtrack during the current stage so the next
+  // scene does not trigger a simultaneous music decode on its first frame.
+  preloadTrack(trackKey) {
+    const key = String(trackKey || '');
+    const src = BGM_AUDIO_FILES[key];
+    if (!src || this.bufferCache.has(key)) return Promise.resolve(this.bufferCache.get(key) || null);
+    if (this._preloadPromises.has(key)) return this._preloadPromises.get(key);
+    // Mobile browsers that already primed HTMLAudio use that path instead;
+    // pre-decoding another WebAudio copy would waste memory and bandwidth.
+    if (this._isMobileUserActive() && !this._isApkEnv()) return Promise.resolve(null);
+    if (typeof fetch !== 'function' || !window.location || window.location.protocol === 'file:') return Promise.resolve(null);
+    const ctx = Sound.ensure();
+    if (!ctx || typeof ctx.decodeAudioData !== 'function') return Promise.resolve(null);
+
+    this.bufferLoading.add(key);
+    const task = fetch(src)
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.arrayBuffer(); })
+      .then(ab => new Promise((resolve, reject) => {
+        let settled = false;
+        const ok = buffer => { if (!settled) { settled = true; resolve(buffer); } };
+        const fail = error => { if (!settled) { settled = true; reject(error || new Error('Audio decode failed')); } };
+        try {
+          const result = ctx.decodeAudioData(ab, ok, fail);
+          if (result && typeof result.then === 'function') result.then(ok, fail);
+        } catch (err) { fail(err); }
+      }))
+      .then(buffer => { this.bufferCache.set(key, buffer); return buffer; })
+      .catch(() => null)
+      .finally(() => {
+        this.bufferLoading.delete(key);
+        this._preloadPromises.delete(key);
+      });
+    this._preloadPromises.set(key, task);
+    return task;
+  },
+
   _startPlayback() {
     if (!this.enabled || !Sound.enabled) return;
     const key = this.currentTrack;
@@ -9298,6 +9377,18 @@ const MusicEngine = {
     if (src && !this.audioUnavailable.has(key)) {
       if (this.bufferCache.has(key)) {
         this._playDecodedBuffer(key, this.bufferCache.get(key), gen);
+        return;
+      }
+      const pendingPreload = this._preloadPromises.get(key);
+      if (pendingPreload) {
+        this._loadingKey = key;
+        this._loadingGen = gen;
+        pendingPreload.then(audioBuf => {
+          if (this._loadingGen === gen) { this._loadingKey = null; this._loadingGen = 0; }
+          if (gen !== this._playGen || this.currentTrack !== key || !this.enabled || !Sound.enabled) return;
+          if (audioBuf) this._playDecodedBuffer(key, audioBuf, gen);
+          else this._playHtmlAudioFallback(key, src, gen);
+        });
         return;
       }
       const ctx = Sound.ensure();
@@ -9569,6 +9660,9 @@ const HOST = {
     timer: 35,
     phase: 'idle',
     interTimer: 0,
+    transitionToken: 0,
+    loadingStageId: 0,
+    transitionTimeoutId: null,
     finishOrder: [],
     tiles: [],
     windPhase: 'calm',
@@ -12745,6 +12839,7 @@ function buildLiveFramePayload() {
     const sid = d.stageId || 1;
     const dashData = {
       active: d.active, stageId: sid, queueIdx: d.queueIdx, queueLen: d.stageQueue.length,
+      nextStageId: Number(d.stageQueue[d.queueIdx + 1]) || 0,
       phase: d.phase, timer: Math.max(0, Math.ceil(d.timer)), windPhase: d.windPhase
     };
     if (sid === 1) {
@@ -12855,7 +12950,8 @@ function buildStatePayload() {
     },
     dash: {
       active: HOST.dash.active, phase: HOST.dash.phase,
-      stageId: ds.id, stageTitle: ds.title, stageTip: ds.tip
+      stageId: ds.id, stageTitle: ds.title, stageTip: ds.tip,
+      nextStageId: Number(HOST.dash.stageQueue[HOST.dash.queueIdx + 1]) || 0
     },
     relic: {
       active: HOST.relic.active,
@@ -13942,24 +14038,80 @@ function startDashGame(fromParty = false, isPractice = false) {
   startNextDashStage();
 }
 
+function prepareDashNextStageAssets(stageId) {
+  const sid = Number(stageId) || 0;
+  if (sid < 1 || sid > 8) return;
+  try {
+    if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+      AssetLoader.prepareDashStage(sid).catch(() => false);
+    }
+  } catch (e) {}
+  try {
+    if (typeof MusicEngine !== 'undefined' && typeof MusicEngine.preloadTrack === 'function') {
+      MusicEngine.preloadTrack('dash_' + sid).catch(() => null);
+    }
+  } catch (e) {}
+}
+
 function startNextDashStage() {
   const d = HOST.dash;
   if (d.queueIdx >= d.stageQueue.length) { finishDashGame(); return; }
-  admitSpectatingPlayers();
-  d.stageId = d.stageQueue[d.queueIdx];
+  const stageId = Number(d.stageQueue[d.queueIdx]) || 1;
+  // Idempotent transition gate: prevent duplicate scene setup if a transition
+  // callback and a late frame arrive close together.
+  if (d.phase === 'loading' && d.loadingStageId === stageId) return;
+  const token = (Number(d.transitionToken) || 0) + 1;
+  d.transitionToken = token;
+  d.loadingStageId = stageId;
+  d.phase = 'loading';
   d.timer = d.stageDuration;
-  d.phase = 'play';
-  d.finishOrder = [];
-  buildDashStageEnv(d.stageId);
-  layoutDashStart();
+  const info = DASH_STAGES[stageId - 1] || DASH_STAGES[0];
+  const titleEl = document.getElementById('dashBannerTitle');
+  const subEl = document.getElementById('dashBannerSub');
+  if (titleEl) titleEl.textContent = `กำลังเตรียมฉาก ${d.queueIdx + 1}/${d.stageQueue.length}: ${info.emoji} ${info.title}`;
+  if (subEl) subEl.textContent = 'กำลังเตรียมภาพฉาก...';
 
-  const info = DASH_STAGES[d.stageId - 1] || DASH_STAGES[0];
-  document.getElementById('dashBannerTitle').textContent =
-    `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length})`;
-  Sound.playPerfect();
-  MusicEngine.syncForHost();
-  broadcastHostState();
-  HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
+  let readyPromise = Promise.resolve(true);
+  try {
+    if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+      readyPromise = AssetLoader.prepareDashStage(stageId);
+    }
+  } catch (e) { readyPromise = Promise.resolve(false); }
+
+  let settled = false;
+  const activateStage = () => {
+    if (settled) return;
+    settled = true;
+    if (d.transitionTimeoutId !== null && d.transitionTimeoutId !== undefined) {
+      clearTimeout(d.transitionTimeoutId);
+      d.transitionTimeoutId = null;
+    }
+    if (!d.active || d.transitionToken !== token || d.phase !== 'loading') return;
+
+    admitSpectatingPlayers();
+    d.stageId = stageId;
+    d.loadingStageId = 0;
+    d.timer = d.stageDuration;
+    d.phase = 'play';
+    d.finishOrder = [];
+    buildDashStageEnv(d.stageId);
+    layoutDashStart();
+
+    if (titleEl) titleEl.textContent = `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length})`;
+    if (subEl) subEl.textContent = `⏱ ${Math.max(0, Math.ceil(d.timer))} วิ`;
+    Sound.playPerfect();
+    MusicEngine.syncForHost();
+    broadcastHostState();
+    HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
+
+    // Warm the next stage image and soundtrack while this stage is playable.
+    prepareDashNextStageAssets(d.stageQueue[d.queueIdx + 1]);
+  };
+
+  // A broken/missing image must never trap the game in a loading phase.
+  // Most transitions resolve immediately because the next scene is prewarmed.
+  d.transitionTimeoutId = setTimeout(activateStage, 1600);
+  Promise.resolve(readyPromise).then(activateStage, activateStage);
 }
 
 function handleDashTap(p) {
@@ -13981,6 +14133,7 @@ function updateDash(dt) {
     if (d.interTimer <= 0) { d.queueIdx++; startNextDashStage(); }
     return;
   }
+  if (d.phase === 'loading') return;
 
   const prevDashT = d.timer;
   d.timer -= dt;
@@ -14343,7 +14496,9 @@ function updateDash(dt) {
     }
     if (d.queueIdx + 1 < d.stageQueue.length) {
       d.phase = 'intermission'; d.interTimer = 2.4;
-      const nextInfo = DASH_STAGES[d.stageQueue[d.queueIdx + 1] - 1] || DASH_STAGES[0];
+      const nextStageId = d.stageQueue[d.queueIdx + 1];
+      const nextInfo = DASH_STAGES[nextStageId - 1] || DASH_STAGES[0];
+      prepareDashNextStageAssets(nextStageId);
       document.getElementById('dashBannerTitle').textContent = `✨ ด่านต่อไป: ${nextInfo.emoji} ${nextInfo.title}`;
       document.getElementById('dashBannerSub').textContent = 'เตรียมตัว!';
       Sound.playHit();
@@ -14356,6 +14511,11 @@ function updateDash(dt) {
 function finishDashGame() {
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
+  HOST.dash.transitionToken = (Number(HOST.dash.transitionToken) || 0) + 1;
+  HOST.dash.loadingStageId = 0;
+  if (HOST.dash.transitionTimeoutId !== null && HOST.dash.transitionTimeoutId !== undefined) {
+    clearTimeout(HOST.dash.transitionTimeoutId); HOST.dash.transitionTimeoutId = null;
+  }
   HOST.players.forEach(p => { p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
@@ -14373,6 +14533,11 @@ function stopDashGame(silent = false) {
   const wasActive = HOST.dash.active;
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
+  HOST.dash.transitionToken = (Number(HOST.dash.transitionToken) || 0) + 1;
+  HOST.dash.loadingStageId = 0;
+  if (HOST.dash.transitionTimeoutId !== null && HOST.dash.transitionTimeoutId !== undefined) {
+    clearTimeout(HOST.dash.transitionTimeoutId); HOST.dash.transitionTimeoutId = null;
+  }
   HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
@@ -16633,6 +16798,10 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
   }
 }
 
+function getGiantMonsterSize(w, h, isMobile) {
+  return Math.min(w * (isMobile ? 0.42 : 0.40), h * 0.76, isMobile ? 256 : 480);
+}
+
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.fillRect(0, h * 0.24, w * 0.13, h * 0.76);
@@ -16688,8 +16857,17 @@ function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
     c.restore();
   }
 
-  drawFinishLineTo(c, w, h, 0.76, isMobile);
-  drawGiantMonsterTo(c, w, h, w * 0.88, h * 0.54, a, t, isMobile, lowFx);
+  // Place the entire boss sprite on the approach side of the finish line.
+  // Keep a visible gap so the enlarged art never covers the checkered marker.
+  const finishLineNormX = 0.76;
+  const bossSize = getGiantMonsterSize(w, h, isMobile);
+  const bossClearance = Math.max(isMobile ? 8 : 12, w * 0.024);
+  const bossCenterX = Math.max(
+    bossSize * 0.5 + 8,
+    finishLineNormX * w - bossSize * 0.5 - bossClearance
+  );
+  drawFinishLineTo(c, w, h, finishLineNormX, isMobile);
+  drawGiantMonsterTo(c, w, h, bossCenterX, h * 0.54, a, t, isMobile, lowFx);
 }
 
 function drawFinishLineTo(c, w, h, normX, isMobile) {
@@ -17274,7 +17452,7 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile, lowFx = false) {
   const shakeX = (!HOST.reducedMotion && warning) ? Math.sin(t * 45) * (isMobile ? 3 : 5) : 0;
 
   // Boss-scale pass: larger silhouette while preserving a safe margin for the nameplate and edge VFX.
-  const sz = Math.min(w * (isMobile ? 0.42 : 0.40), h * 0.76, isMobile ? 256 : 480);
+  const sz = getGiantMonsterSize(w, h, isMobile);
   const safeSz = sz * 1.10; // reserve room for the short lunge scale during attack frames
   const padRight = isMobile ? 8 : 14;
   const safeMx = Math.max(safeSz * 0.5 + 8, Math.min(mx, w - safeSz * 0.5 - padRight));
@@ -20063,6 +20241,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     danceSeqLen: 5, danceRound: 1, danceProg: 0, danceResults: [], danceAwaitingBeat: false, danceLocked: false, danceFailed: false, danceFailIdx: -1, danceFailAt: 0, danceBeatPos: 0.08, danceBeatPeriod: 1.5, danceBeatLockedPos: -1, danceBeatGrade: '', danceLastRoundKey: '', lastDanceBtnEl: null, triviaQIdx: 0,
     aeiouPhase: 'green', holding: false,
     dashStageId: 1,
+    dashPreparedAssetStages: new Set(),
     relicNormal: 0, relicRare: 0, relicDashCdUntil: 0,
     fairData: null, fairPickChoice: '', fairPickReason: '', fairLocked: false, fairPinged: false, fairReveal: null,
     triviaData: null, triviaPicked: -1, triviaLastQKey: '', top3: [], myRank: 0,
@@ -20934,6 +21113,22 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     };
   }
 
+  function prepareMobileDashStageAssets(stageId) {
+    const sid = Math.floor(Number(stageId) || 0);
+    if (sid < 1 || sid > 8 || state.dashPreparedAssetStages.has(sid)) return;
+    state.dashPreparedAssetStages.add(sid);
+    try {
+      if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+        AssetLoader.prepareDashStage(sid).catch(() => false);
+      }
+    } catch (e) {}
+    try {
+      if (typeof MusicEngine !== 'undefined' && typeof MusicEngine.preloadTrack === 'function') {
+        MusicEngine.preloadTrack('dash_' + sid).catch(() => null);
+      }
+    } catch (e) {}
+  }
+
   function syncMobileMusic() {
     if (isEmbedded) return;
     if (!state.mobileMusicOn || !state.joined || state.partyPaused) {
@@ -21239,6 +21434,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const fd = frame.dash;
       world.dash = {
         active: fd.active, stageId: fd.stageId, queueIdx: fd.queueIdx, queueLen: fd.queueLen,
+        nextStageId: fd.nextStageId || 0,
         phase: fd.phase, timer: fd.timer, windPhase: fd.windPhase,
         tiles: (fd.tiles || []).map(t => ({ x: t[0], y: t[1], w: t[2], h: t[3], state: t[4] === 2 ? 'broken' : (t[4] === 1 ? 'shaking' : 'solid') })),
         shelters: (fd.shelters || []).map(s => ({ x: s[0], y: s[1], r: s[2] })),
@@ -22421,6 +22617,8 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         state.dashStageId = data.dash.stageId || 1;
         state.dashTitle = data.dash.stageTitle || state.dashTitle;
         state.dashTip = data.dash.stageTip || state.dashTip;
+        prepareMobileDashStageAssets(state.dashStageId);
+        prepareMobileDashStageAssets(data.dash.nextStageId);
         if (!data.dash.active) { state.alive = true; state.finished = false; state.spectating = false; }
       }
       if (data.relic && !data.relic.active) {
@@ -22446,6 +22644,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (!frame || typeof frame !== 'object') return;
       if (frame.roundId) state.currentRoundId = frame.roundId;
       state.liveWorld = decodeLiveFrame(frame);
+      if (frame.dash) {
+        prepareMobileDashStageAssets(frame.dash.stageId);
+        prepareMobileDashStageAssets(frame.dash.nextStageId);
+      }
       let uiDirty = false;
       let audioDirty = false;
       if (state.spectating && state.liveWorld.players.some(p => p.id === state.playerId)) {

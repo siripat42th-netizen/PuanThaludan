@@ -1,10 +1,16 @@
-# DEVICE & RUNTIME TEST MATRIX — v1.2.10
+# Device & Runtime Test Matrix — 14 ธันวาคม 2026
 
-| Test Area | Environment | Status | Notes |
-|---|---|---|---|
-| Deterministic Build + 22 Automated Suites (160 checks) | Sandbox CI | **PASS** | See `QA/TEST_RUN_LOG.txt` |
-| Desktop Host (6 modes, Party flow, Practice Mode, Chat, Bots) | Desktop Chrome/Edge | **NOT VERIFIED** | Pending manual runtime capture |
-| Mobile Player (QR/manual join, 116 chars, MOBA landscape, Audio) | Android Chrome (HTTPS) | **NOT VERIFIED** | Pending physical device E2E |
-| Mobile Player (iOS Safari audio unlock, rotation, safe area) | iOS Safari (HTTPS) | **NOT VERIFIED** | Pending physical device E2E |
-| Android APK Fresh Install & Upgrade over v1.2.4 (vc 16 -> vc 22) | Physical Android Phone/Tablet | **NOT VERIFIED** | Run `build-apk.yml` on GitHub Actions first |
-| Viewport Runtime Screenshots | Real Browser | **BLOCKED** | Headless browser not available in sandbox |
+| Test Area | Status | Evidence / Remaining action |
+|---|---|---|
+| Build + source syntax | **PASS** | Deterministic `build.py`, all source JS and built bundle syntax |
+| Regression | **PASS** | 47 suites / 308 assertions / 0 failures |
+| Boss position before AEIOU finish line | **SOURCE PASS** | Geometry suite: 8 viewport combinations; still needs live visual confirmation |
+| Manifest assets | **PASS** | 146 asset-manifest refs + 104 mascot-manifest refs; zero missing files |
+| Desktop Host in real browser | **NOT VERIFIED** | Chromium navigation blocked by environment; capture after deploy |
+| Mobile Player / QR / room-code join | **NOT VERIFIED** | Test on Android Chrome HTTPS, including reconnect |
+| iOS Safari rotation / audio / safe-area | **NOT VERIFIED** | Physical iPhone/iPad acceptance required |
+| Android APK compile/install/upgrade | **NOT VERIFIED** | Run GitHub Actions build, then install QA-debug APK on device |
+| P2P over different networks | **NOT VERIFIED** | Test home/mobile hotspot/enterprise Wi-Fi; TURN not configured |
+| FPS / thermal / DPR / safe-area | **NOT VERIFIED** | Measure on representative physical phone/tablet |
+
+Recommended viewport coverage: 360×800, 390×844, 430×932, 844×390, 932×430 and 820×1180. Check Launcher, Host drawer, each active game mode, Player join/controller, modals, keyboard, browser bars and safe areas.

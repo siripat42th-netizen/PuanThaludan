@@ -1073,6 +1073,7 @@ function buildLiveFramePayload() {
     const sid = d.stageId || 1;
     const dashData = {
       active: d.active, stageId: sid, queueIdx: d.queueIdx, queueLen: d.stageQueue.length,
+      nextStageId: Number(d.stageQueue[d.queueIdx + 1]) || 0,
       phase: d.phase, timer: Math.max(0, Math.ceil(d.timer)), windPhase: d.windPhase
     };
     if (sid === 1) {
@@ -1183,7 +1184,8 @@ function buildStatePayload() {
     },
     dash: {
       active: HOST.dash.active, phase: HOST.dash.phase,
-      stageId: ds.id, stageTitle: ds.title, stageTip: ds.tip
+      stageId: ds.id, stageTitle: ds.title, stageTip: ds.tip,
+      nextStageId: Number(HOST.dash.stageQueue[HOST.dash.queueIdx + 1]) || 0
     },
     relic: {
       active: HOST.relic.active,

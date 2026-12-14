@@ -124,24 +124,80 @@ function startDashGame(fromParty = false, isPractice = false) {
   startNextDashStage();
 }
 
+function prepareDashNextStageAssets(stageId) {
+  const sid = Number(stageId) || 0;
+  if (sid < 1 || sid > 8) return;
+  try {
+    if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+      AssetLoader.prepareDashStage(sid).catch(() => false);
+    }
+  } catch (e) {}
+  try {
+    if (typeof MusicEngine !== 'undefined' && typeof MusicEngine.preloadTrack === 'function') {
+      MusicEngine.preloadTrack('dash_' + sid).catch(() => null);
+    }
+  } catch (e) {}
+}
+
 function startNextDashStage() {
   const d = HOST.dash;
   if (d.queueIdx >= d.stageQueue.length) { finishDashGame(); return; }
-  admitSpectatingPlayers();
-  d.stageId = d.stageQueue[d.queueIdx];
+  const stageId = Number(d.stageQueue[d.queueIdx]) || 1;
+  // Idempotent transition gate: prevent duplicate scene setup if a transition
+  // callback and a late frame arrive close together.
+  if (d.phase === 'loading' && d.loadingStageId === stageId) return;
+  const token = (Number(d.transitionToken) || 0) + 1;
+  d.transitionToken = token;
+  d.loadingStageId = stageId;
+  d.phase = 'loading';
   d.timer = d.stageDuration;
-  d.phase = 'play';
-  d.finishOrder = [];
-  buildDashStageEnv(d.stageId);
-  layoutDashStart();
+  const info = DASH_STAGES[stageId - 1] || DASH_STAGES[0];
+  const titleEl = document.getElementById('dashBannerTitle');
+  const subEl = document.getElementById('dashBannerSub');
+  if (titleEl) titleEl.textContent = `กำลังเตรียมฉาก ${d.queueIdx + 1}/${d.stageQueue.length}: ${info.emoji} ${info.title}`;
+  if (subEl) subEl.textContent = 'กำลังเตรียมภาพฉาก...';
 
-  const info = DASH_STAGES[d.stageId - 1] || DASH_STAGES[0];
-  document.getElementById('dashBannerTitle').textContent =
-    `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length})`;
-  Sound.playPerfect();
-  MusicEngine.syncForHost();
-  broadcastHostState();
-  HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
+  let readyPromise = Promise.resolve(true);
+  try {
+    if (typeof AssetLoader !== 'undefined' && typeof AssetLoader.prepareDashStage === 'function') {
+      readyPromise = AssetLoader.prepareDashStage(stageId);
+    }
+  } catch (e) { readyPromise = Promise.resolve(false); }
+
+  let settled = false;
+  const activateStage = () => {
+    if (settled) return;
+    settled = true;
+    if (d.transitionTimeoutId !== null && d.transitionTimeoutId !== undefined) {
+      clearTimeout(d.transitionTimeoutId);
+      d.transitionTimeoutId = null;
+    }
+    if (!d.active || d.transitionToken !== token || d.phase !== 'loading') return;
+
+    admitSpectatingPlayers();
+    d.stageId = stageId;
+    d.loadingStageId = 0;
+    d.timer = d.stageDuration;
+    d.phase = 'play';
+    d.finishOrder = [];
+    buildDashStageEnv(d.stageId);
+    layoutDashStart();
+
+    if (titleEl) titleEl.textContent = `${info.emoji} ${info.title} (${d.queueIdx + 1}/${d.stageQueue.length})`;
+    if (subEl) subEl.textContent = `⏱ ${Math.max(0, Math.ceil(d.timer))} วิ`;
+    Sound.playPerfect();
+    MusicEngine.syncForHost();
+    broadcastHostState();
+    HOST.players.forEach(p => { if (!p.isBot && !p.isHost) sendPlayerPersonal(p); });
+
+    // Warm the next stage image and soundtrack while this stage is playable.
+    prepareDashNextStageAssets(d.stageQueue[d.queueIdx + 1]);
+  };
+
+  // A broken/missing image must never trap the game in a loading phase.
+  // Most transitions resolve immediately because the next scene is prewarmed.
+  d.transitionTimeoutId = setTimeout(activateStage, 1600);
+  Promise.resolve(readyPromise).then(activateStage, activateStage);
 }
 
 function handleDashTap(p) {
@@ -163,6 +219,7 @@ function updateDash(dt) {
     if (d.interTimer <= 0) { d.queueIdx++; startNextDashStage(); }
     return;
   }
+  if (d.phase === 'loading') return;
 
   const prevDashT = d.timer;
   d.timer -= dt;
@@ -525,7 +582,9 @@ function updateDash(dt) {
     }
     if (d.queueIdx + 1 < d.stageQueue.length) {
       d.phase = 'intermission'; d.interTimer = 2.4;
-      const nextInfo = DASH_STAGES[d.stageQueue[d.queueIdx + 1] - 1] || DASH_STAGES[0];
+      const nextStageId = d.stageQueue[d.queueIdx + 1];
+      const nextInfo = DASH_STAGES[nextStageId - 1] || DASH_STAGES[0];
+      prepareDashNextStageAssets(nextStageId);
       document.getElementById('dashBannerTitle').textContent = `✨ ด่านต่อไป: ${nextInfo.emoji} ${nextInfo.title}`;
       document.getElementById('dashBannerSub').textContent = 'เตรียมตัว!';
       Sound.playHit();
@@ -538,6 +597,11 @@ function updateDash(dt) {
 function finishDashGame() {
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
+  HOST.dash.transitionToken = (Number(HOST.dash.transitionToken) || 0) + 1;
+  HOST.dash.loadingStageId = 0;
+  if (HOST.dash.transitionTimeoutId !== null && HOST.dash.transitionTimeoutId !== undefined) {
+    clearTimeout(HOST.dash.transitionTimeoutId); HOST.dash.transitionTimeoutId = null;
+  }
   HOST.players.forEach(p => { p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');
@@ -555,6 +619,11 @@ function stopDashGame(silent = false) {
   const wasActive = HOST.dash.active;
   const wasPractice = PracticeMode.isActive();
   HOST.dash.active = false; HOST.dash.phase = 'idle';
+  HOST.dash.transitionToken = (Number(HOST.dash.transitionToken) || 0) + 1;
+  HOST.dash.loadingStageId = 0;
+  if (HOST.dash.transitionTimeoutId !== null && HOST.dash.transitionTimeoutId !== undefined) {
+    clearTimeout(HOST.dash.transitionTimeoutId); HOST.dash.transitionTimeoutId = null;
+  }
   HOST.players.forEach(p => { p.dashDirX = 0; p.dashDirY = 0; p.dashVx = 0; p.dashVy = 0; p.jumpZ = 0; });
   PracticeMode.syncButtons('dash', false);
   document.getElementById('dashBanner').classList.add('hidden');

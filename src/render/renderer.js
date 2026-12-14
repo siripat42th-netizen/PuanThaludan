@@ -415,6 +415,10 @@ function drawPartyStageBgTo(c, w, h, mode, t) {
   }
 }
 
+function getGiantMonsterSize(w, h, isMobile) {
+  return Math.min(w * (isMobile ? 0.42 : 0.40), h * 0.76, isMobile ? 256 : 480);
+}
+
 function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.fillRect(0, h * 0.24, w * 0.13, h * 0.76);
@@ -470,8 +474,17 @@ function drawAeiouFieldBgTo(c, w, h, a, t, isMobile, lowFx = false) {
     c.restore();
   }
 
-  drawFinishLineTo(c, w, h, 0.76, isMobile);
-  drawGiantMonsterTo(c, w, h, w * 0.88, h * 0.54, a, t, isMobile, lowFx);
+  // Place the entire boss sprite on the approach side of the finish line.
+  // Keep a visible gap so the enlarged art never covers the checkered marker.
+  const finishLineNormX = 0.76;
+  const bossSize = getGiantMonsterSize(w, h, isMobile);
+  const bossClearance = Math.max(isMobile ? 8 : 12, w * 0.024);
+  const bossCenterX = Math.max(
+    bossSize * 0.5 + 8,
+    finishLineNormX * w - bossSize * 0.5 - bossClearance
+  );
+  drawFinishLineTo(c, w, h, finishLineNormX, isMobile);
+  drawGiantMonsterTo(c, w, h, bossCenterX, h * 0.54, a, t, isMobile, lowFx);
 }
 
 function drawFinishLineTo(c, w, h, normX, isMobile) {
@@ -1056,7 +1069,7 @@ function drawGiantMonsterTo(c, w, h, mx, my, a, t, isMobile, lowFx = false) {
   const shakeX = (!HOST.reducedMotion && warning) ? Math.sin(t * 45) * (isMobile ? 3 : 5) : 0;
 
   // Boss-scale pass: larger silhouette while preserving a safe margin for the nameplate and edge VFX.
-  const sz = Math.min(w * (isMobile ? 0.42 : 0.40), h * 0.76, isMobile ? 256 : 480);
+  const sz = getGiantMonsterSize(w, h, isMobile);
   const safeSz = sz * 1.10; // reserve room for the short lunge scale during attack frames
   const padRight = isMobile ? 8 : 14;
   const safeMx = Math.max(safeSz * 0.5 + 8, Math.min(mx, w - safeSz * 0.5 - padRight));

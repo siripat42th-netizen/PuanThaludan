@@ -1,7 +1,7 @@
 # QA Report — Boss Artwork Scale-Up + Visual Integrity
 
 **วันที่:** 14 ธันวาคม 2026  
-**ผล Automated QA:** **46/46 suites PASS · 300/300 assertions PASS · 0 FAIL**
+**ผล Automated QA รอบล่าสุด:** **47/47 suites PASS · 308/308 assertions PASS · 0 FAIL**
 
 ## งานภาพที่เปลี่ยน
 
@@ -17,6 +17,7 @@
 - เพิ่ม safe bounds เผื่อการ lunge เพื่อป้องกันภาพบอส/เอฟเฟกต์ถูกตัดที่ขอบ
 - เพิ่มวง aura พื้นสนามและ ground presence เพื่อให้ตัวบอสอ่านเป็นตัวใหญ่และมีน้ำหนักมากขึ้น
 - ปรับขนาด/แสงของป้ายชื่อให้ยังอ่านง่าย
+- แก้ตำแหน่งบอสให้อยู่ก่อนเส้นชัย โดยคำนวณจากขอบ sprite จริงและเว้นระยะ responsive อย่างน้อย 2.4% ของความกว้างสนามหรือ 8/12 px
 - Reduced Motion และ Low FX paths ยังคงอยู่
 
 ## Visual asset integrity
@@ -34,14 +35,14 @@
 
 ## ผลการตรวจระบบรอบสุดท้าย
 
-- Regression: **46 suites / 300 assertions PASS, 0 FAIL**
+- Regression: **47 suites / 308 assertions PASS, 0 FAIL**
 - `node --check` สำหรับ JavaScript ทุกไฟล์: PASS
-- `python3 build.py` สองรอบได้ SHA-256 ตรงกัน: `adce8445d58b5d88e195ea385463ac6ab7239f7959201be43802af27fb214b44`
+- `python3 build.py` สองรอบได้ SHA-256 ตรงกัน: `9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62`
 - Gameplay logic comparison against previous ZIP: `src/games/dash.js`, scoring, loop และ network modules unchanged
 
 ## ข้อจำกัดที่ยังต้องยืนยัน
 
-- Browser visual/runtime E2E: NOT VERIFIED (sandbox block การเปิด localhost)
+- Browser visual/runtime E2E: NOT VERIFIED (Chromium ถูกบล็อกทั้ง localhost และ file URL)
 - Android APK compile/install และ physical-device testing: NOT VERIFIED (ไม่มี Android SDK/ADB)
 - Frame time / thermal behavior และ P2P ข้ามเครือข่ายจริง: NOT VERIFIED
 

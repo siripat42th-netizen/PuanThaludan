@@ -6,14 +6,20 @@
 
 - ยกระดับเอฟเฟกต์โจมตีและสถานะ Enrage ของบอส AEIOU ทั้ง 8 ตัวให้มีวัสดุ/สี/รูปทรงเอฟเฟกต์เฉพาะตัว
 - ยกระดับ atmospheric VFX ของ Dash ครบ 8 ด่าน และเพิ่ม pressure ring/เศษสะเก็ดตกแต่งเมื่อระเบิดในด่าน 4
-- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks; รวมผลตรวจ 45 suites / 288 assertions ผ่าน, 0 fail
-- Build `index.html` ซ้ำได้ hash เดียวกัน: `90fc6218027ff1e34ad495f83ff8c25317e79107ef3651341be9305453f71b81`
+- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks (ตัวเลขนี้เป็น snapshot ก่อนตรวจรอบเต็มล่าสุด; ผลรวมปัจจุบัน 47 suites / 308 assertions ผ่าน, 0 fail)
+- Build `index.html` รอบตรวจล่าสุดซ้ำได้ SHA-256 เดียวกัน: `9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62`
 - ไม่แก้ `src/games/dash.js`, กติกา AEIOU, scoring, movement, collision, bot หรือ network gameplay
 
 - ตัดชุด Prototype/Handoff/Prompt และไฟล์สำรองที่เป็นงานอื่นหรือซ้ำกับโปรเจกต์หลัก
 - เก็บซอร์สเกม, assets, Android wrapper, GitHub workflows และ regression tests ของโปรเจกต์ไว้
 - แก้ README/คู่มือ/manifest ให้ตรงกับจำนวนตัวละครจริง 52 ตัวและ Dash 8 ด่าน
 - สร้าง `index.html` ใหม่จาก `build.py` และปรับเฉพาะการจัดวางฉากใน Renderer โดยไม่เปลี่ยน gameplay rules หรือ `src/games/dash.js`
+
+## จุดที่แก้เพิ่มจากการตรวจรอบ 14 ธันวาคม 2026
+
+- แก้บอส AEIOU ที่เดิมแสดงอยู่หลังเส้นชัย (บอส x=0.88 ขณะที่เส้นชัย x=0.76) ให้ขอบภาพบอสอยู่ก่อนเส้นชัยด้วย responsive clearance โดยไม่เปลี่ยน gameplay threshold หรือ scoring
+- เพิ่ม `tests/run_v260_aeiou_boss_finish_line_layout_suite.py`; regression ล่าสุดรวม 47 suites / 308 assertions ผ่าน, 0 fail
+- ผลตรวจรายละเอียด: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
 
 ## งานที่ยังต้องทำ
 

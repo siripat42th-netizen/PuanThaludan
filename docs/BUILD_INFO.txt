@@ -2,20 +2,22 @@ Product: ป่วนทะลุด่าน (PuanThaluDan / MAD DASH)
 Package date: 2026-12-14
 Android versionName: 2.5.1
 Android versionCode: 29
-Media manifests: version 2.5.2 (version discrepancy not silently changed)
+Media manifests: version 2.5.2 (separate metadata; not silently changed)
 Active modes: Stage, Dance, AEIOU, Trivia Elimination, Dash
 Dash stages: 8
 Character assets present: 52 (6 TROUBLEMAKER, 12 BEAST, 12 ANIME, 22 HERO)
 Character target mentioned in historical metadata: 116 (not delivered in this package)
 Built App: index.html
-Built SHA-256: adce8445d58b5d88e195ea385463ac6ab7239f7959201be43802af27fb214b44
+Built SHA-256: 9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62
 Build command: python3 build.py
 Target Repository: https://github.com/siripat42th-netizen/PuanThaludan.git
 Pages URL: https://siripat42th-netizen.github.io/PuanThaludan/
 
 Verification status:
-- Reproducible source build: PASS (`index.html` regenerated twice; identical SHA-256 recorded above)
-- JavaScript source syntax: PASS (`node --check` on all `src/**/*.js`); GitHub Actions release gate still required
-- Browser E2E and P2P across physical devices: NOT VERIFIED (Chromium localhost navigation blocked by sandbox policy)
+- Reproducible source build: PASS (two builds produce the same SHA-256)
+- JavaScript source syntax: PASS (all src/**/*.js); built inline bundle syntax: PASS
+- Full regression suite: PASS — 47 suites / 308 assertions, 0 failures
+- Asset manifests: PASS — 146 + 104 references checked, 0 missing files; 0 case collisions
+- AEIOU boss placement: FIXED — sprite is constrained before the finish line with responsive clearance; gameplay threshold remains x=0.76
+- Browser E2E and P2P across physical devices: NOT VERIFIED (Chromium blocked local HTTP/file navigation with ERR_BLOCKED_BY_ADMINISTRATOR)
 - Android APK compile/install on physical device: NOT VERIFIED (Android SDK/ADB unavailable in this environment)
-- Full regression suite: PASS — 46 suites / 300 assertions, 0 failures (includes Boss Artwork Acceptance, Dash artwork acceptance and Epic Boss/Dash VFX suites)

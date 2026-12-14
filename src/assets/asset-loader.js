@@ -12,19 +12,61 @@ const AssetLoader = {
     if (this.failed.has(key)) return null;
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { img._ready = true; };
-    img.onerror = () => {
-      img._ready = false;
-      this.failed.add(key);
-      this.cache.delete(key);
+    img._ready = false;
+    img._decoded = false;
+    img._decodePromise = null;
+    img._readyPromise = new Promise(resolve => { img._resolveReady = resolve; });
+    const settleReady = (ok) => {
+      const valid = Boolean(ok && img.naturalWidth > 0 && img.naturalHeight > 0);
+      img._ready = valid;
+      if (!valid) {
+        this.failed.add(key);
+        if (this.cache.get(key) === img) this.cache.delete(key);
+      }
+      if (typeof img._resolveReady === 'function') {
+        img._resolveReady(valid);
+        img._resolveReady = null;
+      }
     };
-    img.src = src;
+    img.onload = () => settleReady(true);
+    img.onerror = () => settleReady(false);
+    // Register before assigning src so even an immediately cached image is tracked.
     this.cache.set(key, img);
+    img.src = src;
     return img;
   },
   getReady(key) {
     const img = this.cache.get(key);
     return (img && img._ready && img.naturalWidth > 0) ? img : null;
+  },
+  // Decode an upcoming Dash background during the current stage, not on the
+  // first visible frame after a scene switch. The returned promise is cached
+  // on the Image object so Host and Player never decode the same stage twice.
+  prepareDashStage(stageId) {
+    const info = (typeof DASH_STAGES !== 'undefined') ? DASH_STAGES[Number(stageId) - 1] : null;
+    if (!info || !info.bgKey) return Promise.resolve(false);
+    const img = this.cache.get(info.bgKey);
+    if (!img) return Promise.resolve(false);
+    const decodeWhenReady = () => {
+      if (!img._ready || img.naturalWidth <= 0 || img.naturalHeight <= 0) return false;
+      if (img._decoded) return true;
+      if (!img._decodePromise) {
+        img._decodePromise = (typeof img.decode === 'function')
+          ? Promise.resolve().then(() => img.decode()).then(() => {
+              img._decoded = true;
+              return true;
+            }).catch(() => {
+              // Some older Android WebViews reject decode() despite a valid
+              // loaded image; keep the non-blocking renderer fallback available.
+              img._decoded = true;
+              return img.naturalWidth > 0;
+            })
+          : Promise.resolve().then(() => { img._decoded = true; return true; });
+      }
+      return img._decodePromise;
+    };
+    if (img._ready) return Promise.resolve(decodeWhenReady());
+    return Promise.resolve(img._readyPromise).then(ready => ready ? decodeWhenReady() : false);
   },
   ensureCharacterLoaded(avatarId) {
     const av = MascotRegistry.getByAvatarId(avatarId);
