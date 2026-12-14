@@ -99,8 +99,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     rttMs: null,
     reconnectAttempts: 0,
     reconnectTimer: null,
+    connecting: false,
     heartbeatTimer: null,
     watchdogTimer: null,
+    connectionAttemptId: 0,
+    peerOpenTimer: null,
+    connOpenTimer: null,
+    joinAckTimer: null,
     peer: null, conn: null, bc: null,
     liveWorld: null,
     smoothPlayers: new Map(),
@@ -165,6 +170,15 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     }
   }
 
+  function clearConnectionTimers() {
+    if (state.peerOpenTimer !== null) { clearTimeout(state.peerOpenTimer); state.peerOpenTimer = null; }
+    if (state.connOpenTimer !== null) { clearTimeout(state.connOpenTimer); state.connOpenTimer = null; }
+  }
+
+  function clearJoinAckTimer() {
+    if (state.joinAckTimer !== null) { clearTimeout(state.joinAckTimer); state.joinAckTimer = null; }
+  }
+
   function stopClientHeartbeatAndWatchdog() {
     if (state.heartbeatTimer !== null) {
       clearInterval(state.heartbeatTimer);
@@ -213,15 +227,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function scheduleReconnect(reasonPrefix = 'สัญญาณหลุด') {
     if (isEmbedded || state.destroyed || state.roomClosed) return;
-    // Local lounge is intentionally independent from the Host connection.
-    // Ignore stale PeerJS close/error callbacks so they cannot overwrite its UI state.
-    if (state.loungeMode) {
-      clearReconnectTimer();
-      stopClientHeartbeatAndWatchdog();
-      setMobileNetState('lounge', '');
-      return;
-    }
-    if (state.joined && !state.loungeMode) {
+    clearConnectionTimers();
+    state.connecting = false;
+    // Invalidate every callback from the previous Peer/Connection before retrying.
+    state.connectionAttemptId += 1;
+    if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
+    if (state.peer) { try { state.peer.destroy(); } catch (e) {} state.peer = null; }
+    if (state.joined) {
       if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
       if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
         clearExpiredSessionToJoin();
@@ -232,52 +244,81 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     clearReconnectTimer();
     state.reconnectAttempts++;
     const maxAtt = NETWORK_LIMITS.RECONNECT_MAX_ATTEMPTS || 8;
-    if (!state.loungeMode && state.reconnectAttempts >= 1) {
-      markHostOfflineTimestamp();
-      if (state.joined) {
-        startLocalLivingLounge();
-        return;
-      }
-      const chip = q('#mJoinNetChip');
-      if (chip) {
-        chip.textContent = '🎪 โฮสต์ยังไม่เปิดแอป — กดเข้าเดินเล่นคุยกับบอท 8 ตัวได้เลย!';
-        chip.style.color = '#67e8f9';
-      }
-    }
-    if (state.reconnectAttempts > maxAtt) {
-      if (!state.loungeMode && state.joined) {
-        startLocalLivingLounge();
-        return;
-      }
-      setMobileNetState('failed', 'โฮสต์ยังไม่เปิดแอป — กดเข้าห้องเพื่อเดินเล่นคุยกับบอท 8 ตัวรอได้เลย');
-      return;
-    }
+    const retryExponent = Math.min(maxAtt - 1, state.reconnectAttempts - 1);
     const delay = Math.min(
       NETWORK_LIMITS.RECONNECT_MAX_MS,
-      NETWORK_LIMITS.RECONNECT_BASE_MS * Math.pow(1.55, Math.min(5, state.reconnectAttempts - 1))
+      NETWORK_LIMITS.RECONNECT_BASE_MS * Math.pow(1.55, retryExponent)
     );
-    setMobileNetState('reconnecting', `${reasonPrefix} — กำลังเชื่อมใหม่ (${state.reconnectAttempts}/${maxAtt}) ใน ${Math.ceil(delay / 1000)} วิ...`);
+    const reason = reasonPrefix || 'สัญญาณหลุด';
+    const waitLabel = state.joined
+      ? 'กำลังเชื่อมผู้เล่นกลับเข้าห้อง'
+      : 'กำลังรอ Host เปิดห้อง';
+    setMobileNetState('reconnecting', reason + ' — ' + waitLabel + ' ' + state.roomCode + ' (ลองครั้งที่ ' + state.reconnectAttempts + ') ใน ' + Math.ceil(delay / 1000) + ' วินาที');
+    // Keep waiting for Host indefinitely; only the retry interval is capped.
     state.reconnectTimer = setTimeout(() => {
       state.reconnectTimer = null;
       connectPeer();
     }, delay);
   }
 
+  function sendJoinRequest() {
+    const transportOpen = isEmbedded ? Boolean(simConn && simConn.open) : Boolean(state.conn && state.conn.open);
+    if (state.destroyed || !transportOpen) return false;
+    if (!state.joinPending && !state.joined) return false;
+    const jb = q('#mJoinBtn');
+    if (jb) { jb.disabled = true; jb.textContent = '⏳ กำลังยืนยันเข้าห้อง...'; }
+    const sent = sendToHost({ type: 'join', name: state.name, avatarId: state.avatarId });
+    if (!sent) {
+      state.joinPending = false;
+      if (jb) { jb.disabled = false; jb.textContent = '🚀 เข้าห้องเล่นสด!'; }
+      setMobileNetState('failed', 'ส่งคำขอเข้าห้องไม่สำเร็จ — ตรวจสัญญาณแล้วลองใหม่');
+      return false;
+    }
+    if (isEmbedded) return true;
+    clearJoinAckTimer();
+    state.joinAckTimer = setTimeout(() => {
+      state.joinAckTimer = null;
+      if (!state.destroyed && state.joinPending && !state.joined) {
+        state.joinPending = false;
+        if (jb) { jb.disabled = false; jb.textContent = '🚀 เข้าห้องเล่นสด!'; }
+        setMobileNetState('failed', 'Host ยังไม่ยืนยันการเข้าห้อง — ตรวจว่า Host เปิดห้องอยู่ แล้วลองใหม่');
+      }
+    }, 9000);
+    return true;
+  }
+
   function connectPeer() {
-    if (isEmbedded || state.destroyed || state.roomClosed || state.loungeMode) return;
+    if (isEmbedded || state.destroyed || state.roomClosed) return;
+    if (state.conn && state.conn.open) {
+      if (state.joinPending || state.joined) sendJoinRequest();
+      else setMobileNetState('connected', '');
+      return;
+    }
+    if (state.connecting) return;
+    state.connecting = true;
+    clearConnectionTimers();
+    const attemptId = ++state.connectionAttemptId;
     if (typeof window.Peer !== 'function') {
       const fbUrl = (typeof EXTERNAL_DEPS !== 'undefined' && EXTERNAL_DEPS.peerjs) ? EXTERNAL_DEPS.peerjs.fallback : '';
       if (typeof loadExternalScriptOnce === 'function' && fbUrl) {
-        setMobileNetState('connecting', 'กำลังโหลดระบบเชื่อมต่อจากช่องทางสำรอง...');
+        setMobileNetState('connecting', 'กำลังโหลดระบบเชื่อมต่อออนไลน์...');
         loadExternalScriptOnce(fbUrl, () => {
-          if (typeof window.Peer === 'function' && !state.destroyed) connectPeer();
-          else setMobileNetState('fallback', 'ไม่พบระบบออนไลน์ — ตรวจอินเทอร์เน็ตแล้วลองรีเฟรชหน้านี้');
+          if (typeof window.Peer === 'function' && !state.destroyed && attemptId === state.connectionAttemptId) {
+            state.connecting = false;
+            connectPeer();
+          } else if (!state.destroyed && attemptId === state.connectionAttemptId) {
+            state.connecting = false;
+            scheduleReconnect('โหลดระบบเชื่อมต่อไม่สำเร็จ');
+          }
         }, () => {
-          setMobileNetState('fallback', 'ไม่พบระบบออนไลน์ (โหลดสคริปต์เชื่อมต่อไม่สำเร็จ) — กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่');
+          if (state.destroyed || attemptId !== state.connectionAttemptId) return;
+          state.connecting = false;
+          scheduleReconnect('โหลด PeerJS ไม่สำเร็จ');
         });
         return;
       }
-      setMobileNetState('fallback', 'ไม่พบระบบออนไลน์ — ใช้งานได้เฉพาะบนเครื่องเดียวกัน');
+      state.connecting = false;
+      scheduleReconnect('ไม่พบระบบเชื่อมต่อออนไลน์');
       return;
     }
     try {
@@ -285,47 +326,96 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (simConn) { simConn.open = false; if (typeof NetworkAdapter !== 'undefined') NetworkAdapter.onConnDrop(simConn.peer); simConn = null; }
       if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
       if (state.peer) { try { state.peer.destroy(); } catch (e) {} state.peer = null; }
-      setMobileNetState(state.reconnectAttempts > 0 ? 'reconnecting' : 'connecting', 'กำลังเชื่อมต่อไปยังห้อง ' + targetRoom + '...');
+      setMobileNetState(state.reconnectAttempts > 0 ? 'reconnecting' : 'connecting', 'กำลังค้นหา Host ของห้อง ' + state.roomCode + '...');
       const peer = new Peer({ config: { iceServers: NETWORK_LIMITS.ICE_SERVERS } });
       state.peer = peer;
+      state.peerOpenTimer = setTimeout(() => {
+        if (state.destroyed || attemptId !== state.connectionAttemptId || state.peer !== peer) return;
+        state.peerOpenTimer = null;
+        state.connecting = false;
+        try { peer.destroy(); } catch (e) {}
+        if (state.peer === peer) state.peer = null;
+        scheduleReconnect('ระบบสัญญาณออนไลน์ไม่ตอบสนอง');
+      }, 15000);
       peer.on('open', () => {
-        if (state.destroyed || state.roomClosed || state.loungeMode) return;
-        const conn = peer.connect('PARTYGAME_' + targetRoom, { reliable: true });
+        if (state.destroyed || state.roomClosed || attemptId !== state.connectionAttemptId || state.peer !== peer) return;
+        if (state.peerOpenTimer !== null) { clearTimeout(state.peerOpenTimer); state.peerOpenTimer = null; }
+        let conn;
+        try { conn = peer.connect('PARTYGAME_' + state.roomCode, { reliable: true }); }
+        catch (e) { state.connecting = false; scheduleReconnect('เริ่มเชื่อมต่อ Host ไม่สำเร็จ'); return; }
+        state.conn = conn;
+        state.connOpenTimer = setTimeout(() => {
+          if (state.destroyed || attemptId !== state.connectionAttemptId || state.conn !== conn || conn.open) return;
+          state.connOpenTimer = null;
+          state.connecting = false;
+          try { conn.close(); } catch (e) {}
+          if (state.conn === conn) state.conn = null;
+          scheduleReconnect('ยังไม่พบ Host ห้อง ' + state.roomCode);
+        }, 15000);
         conn.on('open', () => {
-          if (state.destroyed || state.roomClosed) return;
-          const wasLounge = Boolean(state.loungeMode);
-          if (wasLounge) stopLocalLivingLounge(true);
+          if (state.destroyed || state.roomClosed || attemptId !== state.connectionAttemptId || state.peer !== peer || state.conn !== conn) {
+            try { conn.close(); } catch (e) {}
+            return;
+          }
+          if (state.connOpenTimer !== null) { clearTimeout(state.connOpenTimer); state.connOpenTimer = null; }
+          state.connecting = false;
           try { localStorage.removeItem('ptd_host_offline_since_' + state.roomCode); } catch (e) {}
-          state.conn = conn;
           state.reconnectAttempts = 0;
           state.lastHostSeenAt = Date.now();
           stopClientHeartbeatAndWatchdog();
           clearReconnectTimer();
           setMobileNetState('connected', '');
-          if (wasLounge && typeof showAstralToast === 'function') {
-            showAstralToast('👑 โฮสต์ออนไลน์แล้ว! กำลังพาเข้าห้องจริงอัตโนมัติ...', 3600);
-          }
           startClientHeartbeatAndWatchdog();
-          sendToHost({ type: 'request_sync' });
-          if (state.joined || state.joinPending) {
-            sendToHost({ type: 'join', name: state.name, avatarId: state.avatarId });
-          }
+          if (state.joinPending || state.joined) sendJoinRequest();
         });
-        conn.on('data', (data) => handleServerData(data));
+        conn.on('data', (data) => {
+          if (state.destroyed || attemptId !== state.connectionAttemptId || state.conn !== conn) return;
+          handleServerData(data);
+        });
         conn.on('close', () => {
+          if (attemptId !== state.connectionAttemptId || state.conn !== conn) return;
+          if (state.connOpenTimer !== null) { clearTimeout(state.connOpenTimer); state.connOpenTimer = null; }
           state.conn = null;
-          if (!state.roomClosed) scheduleReconnect('การเชื่อมต่อหลุด');
+          state.connecting = false;
+          if (!state.roomClosed) scheduleReconnect('การเชื่อมต่อ Host หลุด');
         });
-        conn.on('error', () => {
+        conn.on('error', (err) => {
+          if (attemptId !== state.connectionAttemptId || state.conn !== conn) return;
+          const errType = err && err.type ? String(err.type) : 'data-connection';
+          if (state.connOpenTimer !== null) { clearTimeout(state.connOpenTimer); state.connOpenTimer = null; }
+          try { conn.close(); } catch (e) {}
           state.conn = null;
-          if (!state.roomClosed) scheduleReconnect('สัญญาณขัดข้อง');
+          state.connecting = false;
+          scheduleReconnect(errType === 'peer-unavailable' ? 'ยังไม่พบ Host ห้อง ' + state.roomCode : 'ช่องทางเชื่อมต่อผิดพลาด (' + errType + ')');
         });
       });
-      peer.on('error', () => {
-        if (!state.roomClosed) scheduleReconnect('ไม่พบสัญญาณห้อง');
+      peer.on('disconnected', () => {
+        if (state.destroyed || attemptId !== state.connectionAttemptId || state.peer !== peer) return;
+        scheduleReconnect('เซิร์ฟเวอร์สัญญาณขาดการเชื่อมต่อ');
+      });
+      peer.on('error', (err) => {
+        if (state.destroyed || attemptId !== state.connectionAttemptId || state.peer !== peer) return;
+        const errType = err && err.type ? String(err.type) : 'network';
+        const reason = errType === 'peer-unavailable'
+          ? 'ยังไม่พบ Host ห้อง ' + state.roomCode + ' — รอให้ Host เปิดห้องออนไลน์'
+          : 'ระบบเชื่อมต่อขัดข้อง (' + errType + ')';
+        if (typeof Diagnostics !== 'undefined') Diagnostics.log('USER_PEER_ERROR', errType + (err && err.message ? ': ' + String(err.message).slice(0, 180) : ''));
+        if (state.peerOpenTimer !== null) { clearTimeout(state.peerOpenTimer); state.peerOpenTimer = null; }
+        state.connecting = false;
+        try { peer.destroy(); } catch (e) {}
+        if (state.peer === peer) state.peer = null;
+        if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
+        scheduleReconnect(reason);
+      });
+      peer.on('close', () => {
+        if (attemptId !== state.connectionAttemptId || state.peer !== peer) return;
+        state.peer = null;
+        state.connecting = false;
+        if (!state.destroyed && !state.roomClosed) scheduleReconnect('ช่องทางออนไลน์ปิดลง');
       });
     } catch (e) {
-      setMobileNetState('failed', 'เชื่อมต่อไม่สำเร็จ กดเชื่อมใหม่เพื่อลองอีกครั้ง');
+      state.connecting = false;
+      scheduleReconnect('เริ่มระบบเชื่อมต่อไม่ได้ — ' + (e && e.message ? String(e.message).slice(0, 80) : 'network'));
     }
   }
 
@@ -349,15 +439,27 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     else if (d.type === 'player_feedback' && d.playerId === state.playerId) api.onPersonalFeedback(d);
     else if (d.type === 'fj_private_clue' && d.playerId === state.playerId) api.onFairPrivateClue(d);
     else if (d.type === 'room_closed') {
-      state.roomClosed = true;
+      // A Host may reopen the same room. Return to the Join screen and keep waiting;
+      // do not trap the User in a terminal closed-room state or start a local lounge.
+      state.roomClosed = false;
+      state.joined = false;
+      state.joinPending = false;
+      clearJoinAckTimer();
+      const joinBtn = q('#mJoinBtn');
+      if (joinBtn) { joinBtn.disabled = false; joinBtn.textContent = '🚀 เข้าห้องเล่นสด!'; }
       stopClientHeartbeatAndWatchdog();
       clearReconnectTimer();
-      if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
-      setMobileNetState('disconnected', 'ห้องนี้ถูกปิดแล้วโดยพิธีกร — กดเชื่อมใหม่เมื่อพิธีกรเปิดห้อง');
+      if (state.mobaMode) setMobaMode(false, true);
+      const ctrlScreen = q('#mCtrlScreen');
+      const joinScreen = q('#mJoinScreen');
+      if (ctrlScreen) ctrlScreen.classList.add('hidden');
+      if (joinScreen) joinScreen.classList.remove('hidden');
+      scheduleReconnect('Host ปิดห้องแล้ว — กำลังรอให้เปิดห้อง ' + state.roomCode + ' อีกครั้ง');
     }
     else if (d.type === 'kicked') {
       state.roomClosed = false;
       state.joined = false;
+      clearJoinAckTimer();
       state.joinPending = false;
       state.sessionToken = '';
       state.playerId = '';
@@ -397,16 +499,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       msgId: createClientMsgId()
     });
     if (isEmbedded) {
-      if (simConn && simConn.open) handleIncomingMessage(simConn.peer, payload, simConn);
-      return;
-    }
-    if (state.loungeMode && state.loungeConn && state.loungeConn.open) {
-      handleIncomingMessage(state.loungeConn.peer, payload, state.loungeConn);
-      return;
+      if (simConn && simConn.open) { handleIncomingMessage(simConn.peer, payload, simConn); return true; }
+      return false;
     }
     if (state.conn && state.conn.open) {
-      try { state.conn.send(payload); } catch (e) {}
+      try { state.conn.send(payload); return true; } catch (e) { return false; }
     }
+    return false;
   }
 
   container.innerHTML = `
@@ -472,9 +571,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="hero-preview-card compact" id="mHeroInfoCard"></div>
         <div class="m-join-sticky-foot">
           <button type="button" class="btn gold m-join-cta" id="mJoinBtn">🚀 เข้าห้องเล่นสด!</button>
-          ${isEmbedded ? '' : '<button type="button" class="btn cyan m-join-lounge-cta" id="mJoinLoungeBtn">🎪 เข้าเดินเล่นทันที (ไม่ต้องรอ Host)</button>'}
           <div class="m-privacy-note">ใช้ชื่อเล่นเพื่อแสดงในห้องนี้เท่านั้น ไม่เก็บข้อมูลส่วนตัวอื่น</div>
-          <div class="m-privacy-note m-lounge-note">ลานอิสระเล่นและคุยกับบอท 8 ตัวบนเครื่องนี้ได้ โดยไม่ต้องรอ Host</div>
         </div>
       </div>
 
@@ -657,20 +754,16 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   const q = (sel) => container.querySelector(sel);
 
   function setMobileNetState(st, msg) {
-    // Ignore delayed network callbacks while in the device-local lounge.
-    // The lounge exits this guard only after a real Host connection is accepted.
-    if (state.loungeMode && st !== 'lounge') return;
     state.netState = st;
     const dot = q('#mConnDot');
     if (dot) {
-      dot.classList.toggle('online', st === 'connected' || st === 'lounge');
+      dot.classList.toggle('online', st === 'connected');
       dot.classList.toggle('warn', st === 'connecting' || st === 'reconnecting' || st === 'fallback');
     }
     const connLbl = q('#mConnLabel');
     if (connLbl) {
       const lblMap = {
         connected: isEmbedded ? '2 จอ' : 'ออนไลน์',
-        lounge: 'ลานอิสระ',
         connecting: 'เชื่อม...',
         reconnecting: 'เชื่อมใหม่',
         fallback: 'ออฟไลน์',
@@ -683,7 +776,6 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (chip) {
       const chipMap = {
         connected: ['● เชื่อมต่อห้องแล้ว', '#69EBD4'],
-        lounge: ['● ลานอิสระบนเครื่องนี้ (บอท 8 ตัว)', '#67e8f9'],
         connecting: ['◌ กำลังติดต่อห้อง...', 'var(--warning-amber)'],
         reconnecting: ['◌ กำลังเชื่อมใหม่...', 'var(--warning-amber)'],
         fallback: ['⚠️ ไม่พบระบบออนไลน์', 'var(--danger-coral)'],
@@ -697,18 +789,18 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const manualWrap = q('#mManualRoomWrap');
     if (manualWrap) {
       const isMainRoom = targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1');
-      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'lounge' || st === 'connecting');
+      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'connecting' || st === 'reconnecting');
     }
     const banner = q('#mNetBanner');
     const txt = q('#mNetBannerText');
     const retryBtn = q('#mRetryBtn');
     if (!banner || !txt) return;
-    if (st === 'connected' || st === 'lounge' || !msg) {
+    if (st === 'connected' || !msg) {
       banner.classList.add('hidden');
     } else {
       txt.textContent = msg;
       banner.classList.remove('hidden');
-      if (retryBtn) retryBtn.classList.toggle('hidden', state.roomClosed || st === 'fallback');
+      if (retryBtn) retryBtn.classList.toggle('hidden', state.roomClosed || st === 'connected');
     }
   }
 
@@ -727,8 +819,15 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   const retryBtn = q('#mRetryBtn');
   if (retryBtn) {
     retryBtn.onclick = () => {
+      state.roomClosed = false;
       state.reconnectAttempts = 0;
       clearReconnectTimer();
+      clearConnectionTimers();
+      state.connecting = false;
+      state.connectionAttemptId += 1;
+      if (state.peer) { try { state.peer.destroy(); } catch (e) {} state.peer = null; }
+      if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
+      setMobileNetState('connecting', 'กำลังลองเชื่อมต่อห้อง ' + state.roomCode + ' ใหม่...');
       connectPeer();
     };
   }
@@ -1472,42 +1571,20 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     syncControllerUi();
   }
 
-  const mJoinLoungeBtn = q('#mJoinLoungeBtn');
-  if (mJoinLoungeBtn) {
-    mJoinLoungeBtn.onclick = () => {
-      const raw = q('#mNameInput').value.trim();
-      state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
-      state.joinPending = true;
-      if (!isEmbedded) { MusicEngine.unlock(); playUserSfx('hit'); }
-      pulseHaptic(18);
-      startLocalLivingLounge();
-    };
-  }
-
   q('#mJoinBtn').onclick = () => {
+    if (state.joined || state.joinPending || state.destroyed) return;
     const raw = q('#mNameInput').value.trim();
     state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
     state.joinPending = true;
     if (!isEmbedded) { MusicEngine.unlock(); playUserSfx('hit'); }
     pulseHaptic(18);
     const jb = q('#mJoinBtn');
-    if (!isEmbedded && !state.loungeMode && (!state.conn || !state.conn.open)) {
-      // v2.1: If Host hasn't opened the app yet, immediately enter Hostless Living Lounge with 8 lifelike bots!
-      startLocalLivingLounge();
-      return;
-    }
-    if (jb) { jb.disabled = true; jb.textContent = '⏳ กำลังยืนยันเข้าห้อง...'; }
-    sendToHost({ type: 'join', name: state.name, avatarId: state.avatarId });
-    sendToHost({ type: 'request_sync' });
-    // Safety release if ack takes > 4s over slow mobile network
-    if (!isEmbedded) {
-      setTimeout(() => {
-        if (state.joinPending && !state.joined && !state.destroyed) {
-          state.joinPending = false;
-          if (jb) { jb.disabled = false; jb.textContent = '🚀 เข้าห้องเล่นสด!'; }
-          setMobileNetState('reconnecting', 'ยังไม่ได้รับการยืนยันจากห้อง — กดลองเข้าห้องอีกครั้ง');
-        }
-      }, 4500);
+    if (jb) { jb.disabled = true; jb.textContent = '⏳ กำลังรอ Host...'; }
+    if (state.conn && state.conn.open) {
+      sendJoinRequest();
+    } else {
+      setMobileNetState(state.connecting ? 'reconnecting' : 'connecting', 'กำลังรอ Host เปิดห้อง ' + state.roomCode + ' และยืนยันการเชื่อมต่อ...');
+      if (!state.connecting) connectPeer();
     }
   };
 
@@ -2181,107 +2258,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function startLocalLivingLounge() {
-    if (isEmbedded || state.destroyed || state.loungeMode) return;
-    clearReconnectTimer();
-    stopClientHeartbeatAndWatchdog();
-    state.loungeMode = true;
-    // Close an already-open Host data channel: this choice is a local lounge,
-    // not a parallel live-room session. Keep PeerJS signalling alive for probes.
-    if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
-    markHostOfflineTimestamp();
-
-    // Cleanly boot isolated local world on player's device (never touches HostPersistence or Host PeerJS ID)
-    HOST.isLocalLounge = true;
-    HOST.roomCode = state.roomCode;
-    HOST.mode = 'stage';
-    HOST.players.clear();
-    if (typeof BotDialogueEngine !== 'undefined') BotDialogueEngine.reset();
-
-    const lc = {
-      peer: 'lounge_' + generateSecureHex(6),
-      open: true,
-      isLocalSim: true,
-      send(data) { handleServerData(data); }
-    };
-    state.loungeConn = lc;
-    if (HOST.conns) HOST.conns.add(lc);
-
-    // Spawn 8 lifelike human-like bots (easy-medium only)
-    const botTotal = (typeof LOUNGE_DEFAULT_BOT_COUNT === 'number') ? LOUNGE_DEFAULT_BOT_COUNT : 8;
-    spawnLivingLoungeBots(botTotal);
-
-    LoopController.start();
-
-    // Register local human player via standard Milestone B join handler
-    if (!state.name) state.name = 'ผู้เล่น ' + Math.floor(10 + Math.random() * 89);
-    sendToHost({ type: 'join', name: state.name, avatarId: state.avatarId });
-    sendToHost({ type: 'request_sync' });
-
-    // Trigger warm bot greetings to the newly arrived player
-    setTimeout(() => {
-      if (!state.loungeMode || state.destroyed) return;
-      const hp = HOST.players.get(state.playerId);
-      if (hp && typeof BotDialogueEngine !== 'undefined') BotDialogueEngine.greetHumanPlayer(hp);
-    }, 350);
-
-    setMobileNetState('lounge', '');
-
-    window.onLocalLoungePracticeEnded = (opts) => {
-      if (!state.loungeMode || state.destroyed) return;
-      state.loungePracticeRunning = false;
-      setTimeout(() => {
-        if (!state.loungeMode || state.destroyed || state.loungePracticeRunning) return;
-        switchMode('stage', false);
-        syncLoungeCountdownUi();
-        if (typeof BotDialogueEngine !== 'undefined') BotDialogueEngine.announcePracticeUnlocked();
-      }, opts && opts.completed ? 2600 : 200);
-    };
-
-    syncLoungeCountdownUi();
-    if (state.loungeTickTimer !== null) clearInterval(state.loungeTickTimer);
-    state.loungeTickTimer = setInterval(syncLoungeCountdownUi, 1000);
-
-    // Quietly probe for real Host every 14s (unless this is pure public LOUNGE or mid-practice)
-    if (state.roomCode !== 'LOUNGE') {
-      if (state.loungeProbeTimer !== null) clearInterval(state.loungeProbeTimer);
-      state.loungeProbeTimer = setInterval(() => {
-        if (!state.loungeMode || state.destroyed || state.roomClosed || state.loungePracticeRunning) return;
-        if (state.conn && state.conn.open) return;
-        if (typeof window.Peer !== 'function') return;
-        try {
-          if (state.peer && !state.peer.destroyed && state.peer.open) {
-            const probe = state.peer.connect('PARTYGAME_' + state.roomCode, { reliable: true });
-            probe.on('open', () => {
-              if (state.destroyed || state.roomClosed) { try { probe.close(); } catch (e) {} return; }
-              stopLocalLivingLounge(true);
-              try { localStorage.removeItem(offlineStorageKey); } catch (e) {}
-              state.conn = probe;
-              state.reconnectAttempts = 0;
-              state.lastHostSeenAt = Date.now();
-              setMobileNetState('connected', '');
-              startClientHeartbeatAndWatchdog();
-              sendToHost({ type: 'request_sync' });
-              sendToHost({ type: 'join', name: state.name, avatarId: state.avatarId });
-              if (typeof showAstralToast === 'function') {
-                showAstralToast('👑 โฮสต์ออนไลน์แล้ว! พาเข้าห้องจริงเรียบร้อย', 3800);
-              }
-            });
-            probe.on('data', (data) => handleServerData(data));
-            probe.on('close', () => {
-              if (state.conn === probe) {
-                state.conn = null;
-                if (!state.roomClosed) scheduleReconnect('การเชื่อมต่อหลุด');
-              }
-            });
-            probe.on('error', () => { try { probe.close(); } catch (e) {} });
-          }
-        } catch (e) {}
-      }, 14000);
-    }
-
-    if (typeof showAstralToast === 'function') {
-      showAstralToast('🎪 เข้าลานรอโฮสต์พร้อมบอท 8 ตัวแล้ว! เดินเล่นและพิมพ์คุยได้เลย', 3600);
-    }
+    state.loungeMode = false;
+    state.joinPending = false;
+    setMobileNetState('failed', 'การเข้าห้องต้องรอ Host เปิดห้องออนไลน์เท่านั้น');
+    return false;
   }
 
   const mMobaLoungeBtn = q('#mMobaLoungeBtn');
@@ -2322,45 +2302,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   if (!isEmbedded) {
-    if (targetRoom === 'LOUNGE') {
-      markHostOfflineTimestamp();
-      const chip = q('#mJoinNetChip');
-      if (chip) { chip.textContent = '🎪 ลานรอโฮสต์พร้อมบอท 8 ตัว — กดเข้าเล่นได้เลย!'; chip.style.color = '#67e8f9'; }
-      if (window._ptdLauncherPrefill && window._ptdLauncherPrefill.autoJoin) {
-        window._ptdLauncherPrefill = null;
-        setTimeout(() => { if (!state.destroyed && !state.joined) startLocalLivingLounge(); }, 60);
-      }
-    } else {
-      const wantsAutoJoin = Boolean(window._ptdLauncherPrefill && window._ptdLauncherPrefill.autoJoin);
-      window._ptdLauncherPrefill = null;
-      connectPeer();
-      if (wantsAutoJoin) {
-        let tries = 0;
-        const autoJoinPoll = setInterval(() => {
-          tries++;
-          if (state.destroyed || state.joined) { clearInterval(autoJoinPoll); return; }
-          if (state.conn && state.conn.open) {
-            clearInterval(autoJoinPoll);
-            const jb = q('#mJoinBtn');
-            if (jb) jb.click();
-          } else if (tries >= 14) {
-            clearInterval(autoJoinPoll);
-            markHostOfflineTimestamp();
-            startLocalLivingLounge();
-          }
-        }, 180);
-      }
-      state.loungeFallbackTimer = setTimeout(() => {
-        if (!state.destroyed && !state.joined && (!state.conn || !state.conn.open)) {
-          markHostOfflineTimestamp();
-          const chip = q('#mJoinNetChip');
-          if (chip) {
-            chip.textContent = '🎪 โฮสต์ยังไม่เปิดแอป — กดเข้าเดินเล่นคุยกับบอท 8 ตัวได้เลย!';
-            chip.style.color = '#67e8f9';
-          }
-        }
-      }, 3500);
+    const wantsAutoJoin = Boolean(window._ptdLauncherPrefill && window._ptdLauncherPrefill.autoJoin);
+    window._ptdLauncherPrefill = null;
+    if (wantsAutoJoin) {
+      state.joinPending = true;
+      const autoJoinBtn = q('#mJoinBtn');
+      if (autoJoinBtn) { autoJoinBtn.disabled = true; autoJoinBtn.textContent = '⏳ กำลังรอ Host...'; }
     }
+    connectPeer();
   }
 
   const api = {
@@ -2419,7 +2368,12 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       }
     },
     onJoinAck(ack) {
-      if (!ack) return;
+      if (!ack || ack.roomCode !== state.roomCode || typeof ack.playerId !== 'string' || !ack.playerId || typeof ack.sessionToken !== 'string' || !ack.sessionToken || !(isEmbedded ? (simConn && simConn.open) : (state.conn && state.conn.open)) || (!state.joinPending && !state.joined)) {
+        if (typeof Diagnostics !== 'undefined') Diagnostics.log('JOIN_ACK_REJECT', 'ปฏิเสธ join_ack ที่ข้อมูลห้อง/เซสชันไม่ครบหรือไม่ตรง');
+        return;
+      }
+      clearJoinAckTimer();
+      state.joinPending = false;
       state.lastHostSeenAt = Date.now();
       if (ack.hostSessionId) state.hostSessionId = ack.hostSessionId;
       if (ack.playerId) { state.playerId = ack.playerId; api.playerId = ack.playerId; }
@@ -2708,7 +2662,10 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     },
     destroy() {
       state.destroyed = true;
+      state.connectionAttemptId += 1;
       clearReconnectTimer();
+      clearConnectionTimers();
+      clearJoinAckTimer();
       if (_liveResizeObserver) { try { _liveResizeObserver.disconnect(); } catch (e) {} _liveResizeObserver = null; }
       if (_liveResizeDebounce !== null) { clearTimeout(_liveResizeDebounce); _liveResizeDebounce = null; }
       if (state.liveRafId !== null) { cancelAnimationFrame(state.liveRafId); state.liveRafId = null; }

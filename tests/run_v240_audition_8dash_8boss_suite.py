@@ -31,14 +31,14 @@ def check(tid, desc, cond, detail=''):
 # 1. start.bat & FORCE_UP_GITHUB.bat mirror-clean old GitHub files without --force
 check('V240-BAT-01', 'start.bat & FORCE_UP_GITHUB.bat wipe obsolete GitHub files via robocopy /MIR and push safely without --force',
       '/MIR /COPY:DAT' in START_BAT and 'git push -u origin main' in START_BAT and '--force' not in START_BAT
-      and '/MIR /COPY:DAT' in FORCE_BAT and ('v2.5.1' in START_BAT or 'v2.5.0' in START_BAT))
+      and '/MIR /COPY:DAT' in FORCE_BAT and 'v2.5.2' in START_BAT)
 
-# 2. Version aligned to v2.5.1 (code 29)
-check('V240-VER-01', 'Version aligned to v2.5.1 (versionCode 29) across constants, Gradle, APK workflow & UI',
-      "APP_VERSION = '2.5.1-token-save-dance-fix'" in CONST
-      and 'versionName "2.5.1"' in GRADLE and 'versionCode 29' in GRADLE
-      and 'PuanThaluDan_v2.5.1_QA-debug.apk' in APK_YML
-      and 'MAD DASH • v2.5.1' in BODY)
+# 2. Version aligned to v2.5.2 (code 30)
+check('V240-VER-01', 'Version aligned to v2.5.2 (versionCode 30) across constants, Gradle, APK workflow & UI',
+      "APP_VERSION = '2.5.2-host-required-join-fix'" in CONST
+      and 'versionName "2.5.2"' in GRADLE and 'versionCode 30' in GRADLE
+      and 'PuanThaluDan_v2.5.2_QA-debug.apk' in APK_YML
+      and 'MAD DASH • v2.5.2' in BODY)
 
 # 3. Audition Spacebar/Beat timing bar + 15% extra round time + 6/8/10/12 rounds
 check('V240-DANCE-01', 'Audition rhythm beat bar, Spacebar/mobile beat tap (PERFECT/GREAT/GOOD/MISS), +15% timer & 6/8/10/12 rounds',

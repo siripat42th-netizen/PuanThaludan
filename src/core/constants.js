@@ -3,7 +3,7 @@
 // Product: ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — current project source
 // ============================================================================
 
-const APP_VERSION = '2.5.1-token-save-dance-fix';
+const APP_VERSION = '2.5.2-host-required-join-fix';
 const HOST_PLAYER_ID = 'host_local';
 const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 

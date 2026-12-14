@@ -1,4 +1,4 @@
-# ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — v2.5.1
+# ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — v2.5.2
 
 เกมปาร์ตี้แบบเล่นร่วมกัน: พิธีกรใช้คอมพิวเตอร์หรือจอใหญ่ควบคุมเกม ส่วนผู้เล่นเข้าร่วมห้องผ่าน QR Code หรือรหัสห้องบนมือถือ รองรับเว็บ GitHub Pages และแอป Android APK โดยมี 5 โหมดเกมหลักที่เปิดใช้งาน
 
@@ -33,7 +33,7 @@
 - เว็บ: https://siripat42th-netizen.github.io/PuanThaludan/
 - Repository: https://github.com/siripat42th-netizen/PuanThaludan
 - APK release: https://github.com/siripat42th-netizen/PuanThaludan/releases/latest
-- Android Gradle: `versionName 2.5.1`, `versionCode 29`
+- Android Gradle: `versionName 2.5.2`, `versionCode 30`
 - สร้างเว็บจากซอร์ส: `python3 build.py`
 
 ### อัปโหลดจาก Windows
@@ -59,19 +59,22 @@
 
 - Build จาก `build.py`: ผ่านและสร้างซ้ำได้ hash เดิม
 - JavaScript syntax: ผ่าน (`node --check` ทุกไฟล์ใน `src/`)
-- Regression: 47 suites / 308 assertions ผ่าน, 0 fail (รวมการตรวจตำแหน่งบอสก่อนเส้นชัย)
+- Regression: 49 suites / 335 assertions ผ่าน, 0 fail (รวมการตรวจตำแหน่งบอสและ Host-required User Join)
 - Browser E2E / P2P ข้ามอุปกรณ์: ยังไม่ยืนยันจาก sandbox นี้ (Chromium ถูกบล็อกการเปิด localhost/file URL)
 - Android APK build และติดตั้งบนอุปกรณ์จริง: ยังไม่ยืนยันจาก sandbox นี้
 - สถานะงานค้างและข้อจำกัด: ดู `Handoff/REMAINING_WORK_TH.md`
 - รายงานตรวจระบบและตำแหน่งบอสก่อนเส้นชัย: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
 
-## QA hotfix — User Join / Mobile Lounge (14 Dec 2026)
+## QA hotfix — Host-required User Join (14 Dec 2026)
 
-- Host QR now directs users to `?room=<roomCode>` (including `PTD1`).
-- User can enter the device-local Living Lounge without waiting for Host; chat/movement with the 8 local bots works on that device.
-- Local lounge status no longer gets overwritten by delayed PeerJS retry callbacks.
-- Compact header styles are applied on screens up to 420px wide.
+- Host QR directs users to `?room=<roomCode>` and opens the selected room directly.
+- User must wait for the Host's PeerJS room to become online; standalone/local lounge join and launcher shortcuts are disabled.
+- User retries Host discovery automatically with capped backoff; Host retries PeerJS signalling/library startup automatically.
+- Join requires a private `join_ack` on the live data channel with matching room code, player ID and session token.
+- Connection attempts have open/ack timeouts and stale Peer/Connection callbacks are invalidated before retry.
+- Compact header styles remain enabled on screens up to 420px wide.
 - Host page UI access code: `005162` (deploy `site-config.json` with `index.html`).
-- Verification: 49 test suites / 327 assertions passed; Android/browser physical-device and shared hostless multiplayer remain unverified/not included.
+- Embedded two-screen test mode is retained; it is not the standalone User live-room path.
+- Cross-device PeerJS/TURN connectivity and physical Android behavior still require testing on actual networks/devices.
 
-See `QA/QA_USER_JOIN_LOUNGE_UI_2026-12-14.md` for limitations and deployment notes.
+See `QA/QA_USER_JOIN_HOST_REQUIRED_2026-12-14.md` for test scope and known network limitations.

@@ -109,8 +109,8 @@ function openQrModal() {
     } else if (!isHttp) {
       warnEl.textContent = '⚠️ กำลังเปิดจากไฟล์ในเครื่อง — หากต้องการให้เพื่อนสแกนจากมือถือเครื่องอื่น กรุณาอัปขึ้นเว็บ (HTTPS) หรือตั้งค่าลิงก์เว็บในหน้าตั้งค่า';
       warnEl.classList.remove('hidden');
-    } else if (HOST.networkState === 'fallback' || HOST.networkState === 'failed') {
-      warnEl.textContent = '⚠️ ขณะนี้เชื่อมต่อระบบออนไลน์ไม่สำเร็จ — มือถือเครื่องอื่นอาจยังเข้าห้องไม่ได้จนกว่าอินเทอร์เน็ตจะพร้อม (ใช้โหมด 2 จอบนเครื่องนี้ได้ทันที)';
+    } else if (HOST.networkState !== 'connected') {
+      warnEl.textContent = '⏳ ห้องยังไม่พร้อมรับผู้เล่น — กรุณารอให้หน้า Host แสดงสถานะ “ออนไลน์พร้อมรับมือถือ” ก่อนให้ผู้เล่นสแกน QR หรือกดเข้าห้อง';
       warnEl.classList.remove('hidden');
     } else {
       warnEl.classList.add('hidden');
@@ -1450,23 +1450,3 @@ window.handleAndroidBackKey = function () {
   }
   return false;
 };
-
-
-function joinLivingLoungeFromLauncher() {
-  if (typeof MusicEngine !== 'undefined') MusicEngine.unlock();
-  const inp = document.getElementById('launcherRoomInput');
-  const typed = (inp ? inp.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  const code = typed.length >= 4 ? typed : 'LOUNGE';
-  const hub = document.getElementById('mobileEntryHub');
-  if (hub) hub.classList.add('hidden');
-  document.getElementById('hostApp').classList.add('hidden');
-  const mRoot = document.getElementById('mobileStandalone');
-  mRoot.classList.remove('hidden');
-  setReducedMotion(HOST.reducedMotion);
-  AssetLoader.preloadAll();
-  if (typeof initVisualViewportChatFix === 'function') initVisualViewportChatFix();
-  if (window.MOBILE_STANDALONE && typeof window.MOBILE_STANDALONE.destroy === 'function') {
-    window.MOBILE_STANDALONE.destroy();
-  }
-  window.MOBILE_STANDALONE = mountMobileController(mRoot, code, false);
-}

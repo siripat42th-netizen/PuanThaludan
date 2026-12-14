@@ -22,7 +22,7 @@ function loadExternalScriptOnce(url, onSuccess, onFail) {
     settled = true;
     if (timerId !== null) { clearTimeout(timerId); timerId = null; }
     if (ok) { if (typeof onSuccess === 'function') onSuccess(); }
-    else { if (typeof onFail === 'function') onFail(); }
+    else { _attemptedExternalScripts.delete(url); if (typeof onFail === 'function') onFail(); }
   };
   let timerId = setTimeout(() => done(false), 6000);
   try {
@@ -326,6 +326,55 @@ const NetworkAdapter = {
   hostHeartbeatTimer: null,
   hostIdRetryTimer: null,
   hostIdRetryCount: 0,
+  hostNetworkRetryTimer: null,
+  hostPeerOpenTimer: null,
+  hostPeerRecoveryTimer: null,
+  hostNetworkRetryCount: 0,
+  hostAttemptId: 0,
+
+  clearHostNetworkTimers() {
+    if (this.hostNetworkRetryTimer !== null) { clearTimeout(this.hostNetworkRetryTimer); this.hostNetworkRetryTimer = null; }
+    if (this.hostPeerOpenTimer !== null) { clearTimeout(this.hostPeerOpenTimer); this.hostPeerOpenTimer = null; }
+    if (this.hostPeerRecoveryTimer !== null) { clearTimeout(this.hostPeerRecoveryTimer); this.hostPeerRecoveryTimer = null; }
+  },
+
+  scheduleHostNetworkRetry(roomCode, reason) {
+    if (!HOST.initialized || this.hostNetworkRetryTimer !== null) return;
+    this.hostNetworkRetryCount = Math.min(1000000, this.hostNetworkRetryCount + 1);
+    const maxAttempts = 8;
+    const delay = this.hostNetworkRetryCount <= maxAttempts
+      ? Math.min(15000, Math.round(1200 * Math.pow(1.7, this.hostNetworkRetryCount - 1)))
+      : 30000;
+    this.setNetworkState('reconnecting', 'ช่องทางออนไลน์ขัดข้อง — กำลังเปิดห้อง ' + roomCode + ' ใหม่ (ลองครั้งที่ ' + this.hostNetworkRetryCount + ') ใน ' + Math.ceil(delay / 1000) + ' วินาที');
+    Diagnostics.log('HOST_RETRY', String(reason || 'network') + ' attempt=' + this.hostNetworkRetryCount);
+    this.hostNetworkRetryTimer = setTimeout(() => {
+      this.hostNetworkRetryTimer = null;
+      if (!HOST.initialized) return;
+      this._openPeer(roomCode);
+    }, delay);
+  },
+
+  scheduleHostLibraryRetry(roomCode, reason) {
+    if (!HOST.initialized || this.hostNetworkRetryTimer !== null) return;
+    this.hostNetworkRetryCount = Math.min(1000000, this.hostNetworkRetryCount + 1);
+    const delay = this.hostNetworkRetryCount <= 5 ? 5000 * this.hostNetworkRetryCount : 30000;
+    this.setNetworkState('reconnecting', 'โหลดระบบออนไลน์ไม่สำเร็จ — จะลองอีกครั้งอัตโนมัติใน ' + Math.ceil(delay / 1000) + ' วินาที');
+    Diagnostics.log('HOST_PEERJS_RETRY', String(reason || 'peerjs-load') + ' attempt=' + this.hostNetworkRetryCount);
+    this.hostNetworkRetryTimer = setTimeout(() => {
+      this.hostNetworkRetryTimer = null;
+      if (!HOST.initialized) return;
+      if (typeof window.Peer === 'function') {
+        this._openPeer(HOST.roomCode || roomCode);
+        return;
+      }
+      const fbUrl = (typeof EXTERNAL_DEPS !== 'undefined' && EXTERNAL_DEPS.peerjs) ? EXTERNAL_DEPS.peerjs.fallback : '';
+      if (!fbUrl) { this.scheduleHostLibraryRetry(roomCode, 'peerjs-url-missing'); return; }
+      loadExternalScriptOnce(fbUrl, () => {
+        if (typeof window.Peer === 'function') this._openPeer(HOST.roomCode || roomCode);
+        else this.scheduleHostLibraryRetry(roomCode, 'peerjs-global-missing');
+      }, () => this.scheduleHostLibraryRetry(roomCode, 'peerjs-cdn-failed'));
+    }, delay);
+  },
 
   clearHostRetryTimer() {
     if (this.hostIdRetryTimer !== null) {
@@ -506,6 +555,7 @@ const NetworkAdapter = {
   init(roomCode, preserveSessions = false) {
     this.cleanup(false, !preserveSessions);
     this.hostIdRetryCount = 0;
+    this.hostNetworkRetryCount = 0;
     try {
       HOST.hostSessionId = 'hs_' + generateSecureHex(6);
     } catch (e) {
@@ -523,11 +573,11 @@ const NetworkAdapter = {
           Diagnostics.log('CDN', 'โหลด PeerJS จากช่องทางสำรองสำเร็จ');
           this._openPeer(HOST.roomCode || roomCode);
         } else {
-          this.setNetworkState('fallback', 'โหลดระบบออนไลน์ไม่สำเร็จ — แสดงรหัสห้องและเล่นโหมด 2 จอบนเครื่องนี้ได้ทันที');
+          this.scheduleHostLibraryRetry(roomCode, 'peerjs-global-missing');
         }
       }, () => {
         Diagnostics.log('CDN', 'ไม่สามารถโหลด PeerJS ได้ (ออฟไลน์หรือถูกบล็อก CDN)');
-        this.setNetworkState('fallback', 'ไม่พบสัญญาณระบบออนไลน์ (CDN ไม่พร้อมใช้งาน) — แสดงรหัสห้องและเล่นโหมด 2 จอบนเครื่องนี้ได้ทันที');
+        this.scheduleHostLibraryRetry(roomCode, 'peerjs-cdn-failed');
       });
       return;
     }
@@ -549,6 +599,8 @@ const NetworkAdapter = {
   },
 
   _openPeer(roomCode) {
+    this.clearHostNetworkTimers();
+    const attemptId = ++this.hostAttemptId;
     if (HOST.peer) { try { HOST.peer.destroy(); } catch (e) {} HOST.peer = null; }
     this._openBroadcastChannel(roomCode);
     try {
@@ -556,41 +608,78 @@ const NetworkAdapter = {
         config: { iceServers: NETWORK_LIMITS.ICE_SERVERS }
       });
       HOST.peer = peer;
+      this.hostPeerOpenTimer = setTimeout(() => {
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+        this.hostPeerOpenTimer = null;
+        try { peer.destroy(); } catch (e) {}
+        if (HOST.peer === peer) HOST.peer = null;
+        this.scheduleHostNetworkRetry(roomCode, 'host-open-timeout');
+      }, 15000);
       peer.on('open', () => {
-        if (HOST.peer !== peer) return;
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+        if (this.hostPeerOpenTimer !== null) { clearTimeout(this.hostPeerOpenTimer); this.hostPeerOpenTimer = null; }
+        if (this.hostPeerRecoveryTimer !== null) { clearTimeout(this.hostPeerRecoveryTimer); this.hostPeerRecoveryTimer = null; }
         this.hostIdRetryCount = 0;
+        this.hostNetworkRetryCount = 0;
         this.clearHostRetryTimer();
+        if (this.hostNetworkRetryTimer !== null) { clearTimeout(this.hostNetworkRetryTimer); this.hostNetworkRetryTimer = null; }
         this.setNetworkState('connected', 'ออนไลน์พร้อมรับมือถือสแกนคิวอาร์ (ห้อง ' + roomCode + ')');
         if (typeof HostPersistence !== 'undefined') HostPersistence.save(true);
       });
       peer.on('connection', (conn) => {
-        if (HOST.peer !== peer) return;
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) { try { conn.close(); } catch (e) {} return; }
         conn.on('open', () => {
+          if (HOST.peer !== peer || attemptId !== this.hostAttemptId) { try { conn.close(); } catch (e) {} return; }
           HOST.conns.set(conn.peer, conn);
-          Diagnostics.log('PEER', 'เชื่อมต่อใหม่จาก ' + conn.peer.slice(0, 12));
+          Diagnostics.log('PEER', 'เชื่อมต่อใหม่จาก ' + String(conn.peer || '').slice(0, 12));
           sendStateToSingle(conn);
           sendLiveFrameToSingle(conn);
         });
-        conn.on('data', (data) => handleIncomingMessage(conn.peer, data, conn));
+        conn.on('data', (data) => {
+          if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+          handleIncomingMessage(conn.peer, data, conn);
+        });
         conn.on('close', () => this.onConnDrop(conn.peer));
         conn.on('error', () => this.onConnDrop(conn.peer));
       });
       peer.on('disconnected', () => {
-        if (HOST.peer !== peer) return;
-        this.setNetworkState('reconnecting', 'สัญญาณออนไลน์หลุดชั่วคราว กำลังพยายามเชื่อมใหม่...');
-        try { if (HOST.peer && !HOST.peer.destroyed) HOST.peer.reconnect(); } catch (e) {}
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+        this.setNetworkState('reconnecting', 'สัญญาณเซิร์ฟเวอร์กลางหลุด — กำลังเชื่อมช่องทาง Host กลับ');
+        try { if (!peer.destroyed) peer.reconnect(); } catch (e) {}
+        if (this.hostPeerRecoveryTimer !== null) clearTimeout(this.hostPeerRecoveryTimer);
+        this.hostPeerRecoveryTimer = setTimeout(() => {
+          this.hostPeerRecoveryTimer = null;
+          if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+          if (!peer.disconnected) {
+            this.setNetworkState('connected', 'ช่องทาง Host กลับมาออนไลน์แล้ว — พร้อมรับผู้เล่นห้อง ' + roomCode);
+            return;
+          }
+          try { peer.destroy(); } catch (e) {}
+          if (HOST.peer === peer) HOST.peer = null;
+          this.scheduleHostNetworkRetry(roomCode, 'host-signaling-disconnected');
+        }, 9000);
       });
       peer.on('error', (err) => {
-        if (HOST.peer !== peer) return;
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
         const errType = (err && err.type) ? String(err.type) : 'network';
+        if (this.hostPeerOpenTimer !== null) { clearTimeout(this.hostPeerOpenTimer); this.hostPeerOpenTimer = null; }
         if (errType === 'unavailable-id') {
           this.handleHostPeerConflict(roomCode);
           return;
         }
-        this.setNetworkState('fallback', 'เชื่อมต่อออนไลน์ไม่สำเร็จ (' + errType + ') — ใช้โหมด 2 จอบนเครื่องนี้ได้ทันที');
+        Diagnostics.log('HOST_PEER_ERROR', errType + (err && err.message ? ': ' + String(err.message).slice(0, 180) : ''));
+        try { peer.destroy(); } catch (e) {}
+        if (HOST.peer === peer) HOST.peer = null;
+        this.scheduleHostNetworkRetry(roomCode, errType);
+      });
+      peer.on('close', () => {
+        if (HOST.peer !== peer || attemptId !== this.hostAttemptId) return;
+        if (this.hostPeerOpenTimer !== null) { clearTimeout(this.hostPeerOpenTimer); this.hostPeerOpenTimer = null; }
+        HOST.peer = null;
+        this.scheduleHostNetworkRetry(roomCode, 'host-peer-closed');
       });
     } catch (e) {
-      this.setNetworkState('failed', 'ไม่สามารถเปิดช่องทางออนไลน์ได้ — ใช้โหมดทดสอบบนเครื่องนี้ได้ทันที');
+      this.scheduleHostNetworkRetry(roomCode, e && e.message ? e.message : 'host-peer-init');
     }
   },
 
@@ -613,6 +702,8 @@ const NetworkAdapter = {
   cleanup(notifyClients = true, clearSessions = true) {
     this.stopHostHeartbeatLoop();
     this.clearHostRetryTimer();
+    this.clearHostNetworkTimers();
+    this.hostAttemptId += 1;
     if (notifyClients) {
       const closeMsg = {
         type: 'room_closed',

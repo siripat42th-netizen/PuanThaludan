@@ -1,5 +1,15 @@
 # บันทึกการส่งมอบ — ป่วนทะลุด่าน
 
+## 2.5.2 — Host-required User Join (14 Dec 2026)
+
+- ปิด Hostless Living Lounge และ launcher shortcut; User ต้องรอ Host เปิดห้องออนไลน์จริงก่อนเข้าห้อง
+- QR ส่งไป `?room=<roomCode>` โดยตรง; ตรวจห้องและ route ตอนเปิด
+- เพิ่ม automatic retry แบบ backoff ต่อเนื่องฝั่ง User/Host, Peer/data-channel/join-ACK timeouts และ invalidation ของ stale callbacks
+- ตรวจ `join_ack` ว่าตรง roomCode, playerId, sessionToken และ transport ปัจจุบัน
+- ปรับ header มือถือแคบไม่ให้แถบควบคุมล้นจอ
+- 49 regression suites / 334 assertions PASS / 0 FAIL; P2P ข้ามอุปกรณ์และ TURN ยังต้องทดสอบบนเครือข่ายจริง
+
+
 ## Full System QA + AEIOU Boss Finish-Line Layout Fix — 14 ธันวาคม 2026
 
 - แก้ภาพบอส AEIOU ที่เดิมอยู่หลังเส้นชัย (`boss x=0.88`, finish line `x=0.76`) ให้ขอบ sprite อยู่ก่อนเส้นชัยพร้อม responsive clearance บนมือถือ/แท็บเล็ต/เดสก์ท็อป

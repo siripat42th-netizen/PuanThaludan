@@ -1,0 +1,252 @@
+{
+  "suites": 49,
+  "passed": 335,
+  "failed": 0,
+  "results": [
+    {
+      "suite": "run_boss_artwork_acceptance_suite.py",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "suite": "run_cinematic_gamefeel_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_dash_artwork_acceptance_suite.py",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "run_dash_transition_smoothness_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_m03_suite.py",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "suite": "run_m04_suite.py",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "run_mb_security_suite.py",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "run_mc_reconnect_suite.py",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "run_md_ci_deploy_suite.py",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "run_user_join_lounge_ui_suite.py",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "suite": "run_v04_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v06_guide_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v07_roster_bot_bgm_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v08_astral_ui_suite.py",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "suite": "run_v09_relic_rush_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_v10_fair_judgment_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_v1210_practice_mode_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v1210_release_blockers_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_v121_uiux_qa_suite.py",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "run_v122_audio_both_speakers_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v123_hotfix_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v125_fantasy_ui_fix_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v126_fantasy_art_chat_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v127_moba_audio_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v128_privacy_hardening_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_v129_web_switch_app_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v12_premium_apk_suite.py",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "run_v200_rebuild_suite.py",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "run_v210_living_lounge_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v220_ruumai_redesign_suite.py",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "suite": "run_v221_pipeline_ui_hotfix_suite.py",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "suite": "run_v222_fullscreen_dash_joystick_suite.py",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "suite": "run_v223_facing_bridge_trivia_suite.py",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "run_v224_offline10m_hostavatar_dance_suite.py",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "run_v225_facing_and_music_suite.py",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "run_v226_dance_glow_dim_suite.py",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "suite": "run_v227_dance_continue_8orbs_suite.py",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "suite": "run_v228_apk_ux_15bgm_minimal_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v229_apk_direct_clean_giantboss_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v230_audio_zero_vol_fix_suite.py",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "run_v240_audition_8dash_8boss_suite.py",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "run_v250_cloudflare_8bg_roomless_suite.py",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "suite": "run_v251_token_and_dance_fix_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v253_vfx_all_scenes_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v254_ultimate_polish_suite.py",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "run_v255_boss_enrage_8s_suite.py",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "suite": "run_v257_realistic_vfx_cleanup_suite.py",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "suite": "run_v258_epic_boss_dash_vfx_suite.py",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "suite": "run_v260_aeiou_boss_finish_line_layout_suite.py",
+      "passed": 8,
+      "failed": 0
+    }
+  ]
+}

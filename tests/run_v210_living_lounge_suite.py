@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Verification Suite — v2.1.0 (Hostless 24/7 Living Lounge, 8 Lifelike Bots, 1,000+ Thai Dialogues, In-Race Banter & 5-Min Bot Practice Unlock)."""
+"""Legacy v2.1 feature audit: social bot assets remain packaged, but standalone hostless joining is disabled by the current Host-required policy."""
 import os, sys, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,19 +16,20 @@ def check(tid, desc, cond, detail=''):
     results.append((tid, desc, st, detail))
     print(f"[{st}] {tid}: {desc}" + (f" ({detail})" if detail else ""))
 
-# 1. Hostless join/walk/chat works even when Host hasn't opened the app + 1-tap lounge launcher + auto-rejoin real Host
-check('V210-LOUNGE-01', 'Hostless Living Lounge allows walk/chat without Host online + 1-tap entry + background real-Host auto-rejoin',
-      all(k in MOB for k in [
-          'function startLocalLivingLounge()', 'function stopLocalLivingLounge(',
-          'spawnLivingLoungeBots(', 'loungeProbeTimer', 'mLoungeChatToast'
-      ])
-      and 'id="btnLauncherJoin"' in BODY
-      and 'function joinLivingLoungeFromLauncher()' in DIST)
+# 1. Hostless Live Lounge retired: users must wait for the real Host and use PeerJS join only
+check('V210-LOUNGE-01', 'Hostless lounge entry is disabled; Player can only wait for Host and connect over PeerJS',
+      'id=\"mJoinLoungeBtn\"' not in MOB
+      and 'function startLocalLivingLounge() {\n    state.loungeMode = false;' in MOB
+      and len(re.findall(r'(?<!function )startLocalLivingLounge\s*\(', MOB)) == 0
+      and 'function joinLivingLoungeFromLauncher()' not in DIST
+      and 'state.joinPending = true;' in MOB
+      and 'connectPeer();' in MOB
+      and 'Keep waiting for Host indefinitely' in MOB)
 
 # 2. At least 8 lifelike bots spawned in Hostless Lounge with easy-medium cap preserved
 m_cnt = re.search(r'const LOUNGE_DEFAULT_BOT_COUNT = (\d+);', BD)
 bot_n = int(m_cnt.group(1)) if m_cnt else 0
-check('V210-BOTS-01', 'Hostless Living Lounge spawns >= 8 lifelike human-like bots (capped easy-medium) with HostPersistence isolation',
+check('V210-BOTS-01', 'Existing bot catalog remains intact but cannot be used to bypass Host-required room joining',
       bot_n >= 8
       and 'HOST.isLocalLounge' in STATE
       and 'if (isStandaloneMobile || HOST.isLocalLounge || !HOST.roomCode) return false;' in STATE,
@@ -67,7 +68,7 @@ check('V210-DIALOG-01', 'Over 1,000 unique natural Thai dialogue lines + multi-t
       f"uniqueLines={total_lines}, threadLines={len(thread_lines)}")
 
 # 4. 5-Minute Host-Offline Practice Unlock (300,000 ms) + 5-game picker + zero real score impact
-check('V210-PRAC5M-01', '5-minute Host-offline timer unlocks practice competition against 8 bots across all 5 minigames',
+check('V210-PRAC5M-01', 'Legacy practice assets remain packaged but no standalone join entry is exposed',
       'const HOST_OFFLINE_PRACTICE_DELAY_MS = 5 * 60 * 1000;' in BD
       and 'id="mMobaLoungeBtn"' in MOB
       and 'id="mLoungePracticeMenu"' in MOB

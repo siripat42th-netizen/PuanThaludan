@@ -4,28 +4,31 @@
 
 ## Scope
 
-This package contains only PuanThaluDan project files. Separate project archives, unrelated Prompts, third-party project handoffs, old prototype bundles and obsolete QA archives have been removed.
+This delivery contains only PuanThaluDan project files needed to build, test and publish the application.
 
 ## Current source facts
 
 - Five active menu modes: Stage, Dance, AEIOU, Trivia Elimination and Dash.
 - Dash stage catalog: 8 entries.
-- Mascot manifest: 52 entries with 52 body sprites and 52 portraits.
-- Android app metadata: `versionName 2.5.1`, `versionCode 29`.
-- Media manifests currently identify version `2.5.2`; this mismatch is listed as an outstanding release task.
+- Mascot manifest: 52 entries with body sprites and portraits.
+- Android app metadata: `versionName 2.5.2`, `versionCode 30`.
+- Host page access code configured as SHA-256 for `005162`.
+- Standalone Hostless User Join is disabled; User must wait for the live Host.
 
 ## Checks performed for this package
 
-- `python3 build.py`: PASS; generated `index.html` matches the recorded reproducible output hash in `docs/BUILD_INFO.txt`.
-- Current roster and Dash-stage counts: checked against both manifests and source constants.
-- Package paths: checked for removed Source, Prompt and unrelated project handoff folders.
-- JavaScript syntax and regression suites: run by GitHub Actions before deployment; historical report records 43 suites / 268 assertions PASS. A fresh full-suite rerun during this packaging pass exceeded the execution time limit, so this report does not claim a new complete pass.
+- `python3 build.py`: PASS; deterministic `index.html` SHA-256 `ce46ec42da28dc42585a02506d5648af8db7e0879791bef3602d249de06805e1`.
+- JavaScript syntax: 25 source files and 2 generated inline script blocks PASS with `node --check`.
+- Regression: **49 suites / 335 assertions PASS / 0 FAIL**.
+- Join-specific suite: **20 checks PASS / 0 FAIL**; reconnect suite: **10 checks PASS / 0 FAIL**.
+- Asset references: 146 asset-manifest refs + 104 mascot-manifest refs, no missing files; case-collision check passed.
+- Android build workflow and Pages workflow are present; actual GitHub Actions run remains a publish-side verification step.
 
 ## Not verified in this environment
 
 - Browser E2E and real PeerJS/STUN multiplayer across physical devices.
 - Android APK compilation and installation on a physical device.
 - iOS Safari acceptance, real-device rotation and performance.
-- Visual acceptance of the outstanding 8-stage art redesign.
+- TURN relay; current ICE configuration contains public STUN servers only.
 
-See `Handoff/REMAINING_WORK_TH.md` for the remaining release gates.
+See `QA/QA_USER_JOIN_HOST_REQUIRED_2026-12-14.md`, `QA/DEVICE_TEST_MATRIX.md` and `Handoff/REMAINING_WORK_TH.md` for current limitations.

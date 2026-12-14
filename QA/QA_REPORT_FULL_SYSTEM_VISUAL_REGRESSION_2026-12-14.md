@@ -2,7 +2,7 @@
 
 **วันที่ตรวจ:** 14 ธันวาคม 2026  
 **โปรเจกต์:** ป่วนทะลุด่าน (PuanThaluDan / MAD DASH)  
-**Android metadata:** `versionName 2.5.1` / `versionCode 29`
+**Android metadata:** `versionName 2.5.2` / `versionCode 30`
 
 ## 1. จุดผิดปกติที่พบและแก้ไข
 
@@ -23,7 +23,7 @@
 
 ## 3. ผลตรวจอัตโนมัติ
 
-- **47 suites / 308 assertions PASS / 0 FAIL**
+- **49 suites / 335 assertions PASS / 0 FAIL**
 - JavaScript source syntax: PASS ทุกไฟล์ใน `src/`
 - Built inline JavaScript syntax: PASS
 - Reproducible build: PASS; สร้างซ้ำสองครั้งได้ SHA-256 เดียวกัน
@@ -33,7 +33,7 @@
 - Case-insensitive path collisions: 0
 - Android manifest XML: โครงสร้าง XML อ่านได้
 
-SHA-256 ของ `index.html` หลัง build: `9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62`
+SHA-256 ของ `index.html` หลัง build: `ce46ec42da28dc42585a02506d5648af8db7e0879791bef3602d249de06805e1`
 
 ## 4. ข้อจำกัดที่ยังไม่ถือว่าผ่าน
 
@@ -53,6 +53,9 @@ SHA-256 ของ `index.html` หลัง build: `9be0c03897b4650bb1ffabad83be
 
 ## 6. ข้อสังเกตที่ยังเปิดไว้
 
-- Android Gradle ใช้ `2.5.1` / code `29` แต่ media manifests ระบุ `2.5.2`; คงค่าเดิมไว้เพราะยังไม่ยืนยันว่า manifest version เป็น app release version เดียวกัน ไม่ปรับเลขรุ่นโดยคาดเดา
+- Android Gradle และ media manifests ใช้ version `2.5.2`; Android `versionCode 30` ใน build ปัจจุบัน
 - มี character asset จริง 52 ตัว; เป้าหมาย 116 ตัวใน metadata เก่ายังไม่ครบ
 - GitHub Pages เป็น static hosting; Host UI Gate เป็นเพียงการกั้นหน้า UI ไม่ใช่ authentication ฝั่ง server
+
+
+**การแก้ไข User Join หลังรายงานรอบแรก:** รุ่นปัจจุบันปิด Hostless Join และเพิ่มการรอ Host/retry/room-closed recovery แล้ว ดู `QA/QA_USER_JOIN_HOST_REQUIRED_2026-12-14.md` สำหรับผลทดสอบละเอียด 20 join checks และข้อจำกัด P2P/TURN.

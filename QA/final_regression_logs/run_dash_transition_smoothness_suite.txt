@@ -1,0 +1,13 @@
+[PASS] DASH-SMOOTH-01: Dash images have a dedicated decoded-stage preparation path
+[PASS] DASH-SMOOTH-02: Stage changes enter a guarded loading phase before activating a new scene
+[PASS] DASH-SMOOTH-03: A bounded watchdog prevents missing/corrupt images from trapping the game
+[PASS] DASH-SMOOTH-04: Upcoming background and soundtrack are warmed before the stage boundary
+[PASS] DASH-SMOOTH-05: Mobile clients receive the next stage id and prewarm local assets
+[PASS] DASH-SMOOTH-06: Stop/finish invalidates pending stage callbacks and clears the transition watchdog
+[PASS] DASH-ASSET-RUNTIME-01: Dash stage preparation waits for Image.decode() and reuses the decoded image
+[PASS] DASH-RUNTIME-01: real stage update/intermission loop completed stages 1–8 in order
+[PASS] DASH-RUNTIME-02: 1.6s watchdog prevents an indefinite stage-loading lock
+[PASS] DASH-RUNTIME-03: cancelled transition callback cannot revive a stopped game
+[PASS] DASH-RUNTIME: Runtime integration and transition watchdog simulation (node exit=0)
+
+SUMMARY: 7 PASS, 0 FAIL

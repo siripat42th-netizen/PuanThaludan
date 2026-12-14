@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title Upload GitHub - MAD DASH v2.5.1
+title Upload GitHub - MAD DASH v2.5.2
 
 rem Keep this batch file ASCII-only and CRLF to avoid Windows CMD encoding issues.
 set "SOURCE_DIR=%~dp0"
@@ -14,7 +14,7 @@ set "PYTHON_CMD="
 cd /d "%SOURCE_DIR%" || goto :FAIL_SOURCE
 
 echo ========================================================================
-echo MAD DASH v2.5.1 - CLEAN & SAFE GITHUB UPLOAD
+echo MAD DASH v2.5.2 - CLEAN & SAFE GITHUB UPLOAD
 echo Repository: %REPO_URL%
 echo ========================================================================
 echo.
@@ -53,7 +53,7 @@ if not exist "build.py" (
     goto :FAIL
 )
 
-echo [1/5] Building the web project (v2.5.1)...
+echo [1/5] Building the web project (v2.5.2)...
 rem Build command: python build.py (or py -3 build.py when the Python Launcher is installed).
 %PYTHON_CMD% build.py
 if errorlevel 1 (
@@ -96,7 +96,7 @@ if exist ".github\workflows" (
     )
 )
 
-echo [3/5] Cleaning old GitHub files and mirroring fresh v2.5.1 files...
+echo [3/5] Cleaning old GitHub files and mirroring fresh v2.5.2 files...
 echo Copy source: "%SOURCE_DIR%."
 echo Copy destination: "%WORK_DIR%"
 rem /MIR deletes ALL obsolete legacy files and folders in GitHub (except .git) before copying fresh files!
@@ -120,15 +120,15 @@ if not exist "assets\mascots\char_001.png" (
 git config --local user.name "siripat42th-netizen"
 git config --local user.email "siripat42th-netizen@users.noreply.github.com"
 
-echo [4/5] Creating a clean v2.5.1 commit...
+echo [4/5] Creating a clean v2.5.2 commit...
 git add -A
 if errorlevel 1 goto :FAIL
 git diff --cached --quiet
 if errorlevel 2 goto :FAIL
 if errorlevel 1 (
-    git commit -m "Release v2.5.1: clean old GitHub files, Audition Dance Beat, 8 Dash Stages, 8 AEIOU Bosses"
+    git commit -m "Release v2.5.2: clean old GitHub files, Audition Dance Beat, 8 Dash Stages, 8 AEIOU Bosses"
 ) else (
-    git commit --allow-empty -m "Trigger v2.5.1 Pages and Android APK rebuild"
+    git commit --allow-empty -m "Trigger v2.5.2 Pages and Android APK rebuild"
 )
 if errorlevel 1 goto :FAIL
 
@@ -143,7 +143,7 @@ if errorlevel 1 (
 
 echo.
 echo ========================================================================
-echo PUSH COMPLETED SUCCESSFULLY (v2.5.1)
+echo PUSH COMPLETED SUCCESSFULLY (v2.5.2)
 echo GitHub Pages: %PAGES_URL%
 echo Latest APK:   %RELEASE_URL%
 echo Actions:      %ACTIONS_URL%

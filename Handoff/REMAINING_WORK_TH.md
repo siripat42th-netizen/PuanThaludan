@@ -6,8 +6,8 @@
 
 - ยกระดับเอฟเฟกต์โจมตีและสถานะ Enrage ของบอส AEIOU ทั้ง 8 ตัวให้มีวัสดุ/สี/รูปทรงเอฟเฟกต์เฉพาะตัว
 - ยกระดับ atmospheric VFX ของ Dash ครบ 8 ด่าน และเพิ่ม pressure ring/เศษสะเก็ดตกแต่งเมื่อระเบิดในด่าน 4
-- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks (ตัวเลขนี้เป็น snapshot ก่อนตรวจรอบเต็มล่าสุด; ผลรวมปัจจุบัน 47 suites / 308 assertions ผ่าน, 0 fail)
-- Build `index.html` รอบตรวจล่าสุดซ้ำได้ SHA-256 เดียวกัน: `9be0c03897b4650bb1ffabad83be343b7f4a923bf862786a5d89db4754478c62`
+- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks (ตัวเลขนี้เป็น snapshot ก่อนตรวจรอบเต็มล่าสุด; ผลรวมปัจจุบัน 49 suites / 335 assertions ผ่าน, 0 fail)
+- Build `index.html` รอบตรวจล่าสุดซ้ำได้ SHA-256 เดียวกัน: `ce46ec42da28dc42585a02506d5648af8db7e0879791bef3602d249de06805e1`
 - ไม่แก้ `src/games/dash.js`, กติกา AEIOU, scoring, movement, collision, bot หรือ network gameplay
 
 - ตัดชุด Prototype/Handoff/Prompt และไฟล์สำรองที่เป็นงานอื่นหรือซ้ำกับโปรเจกต์หลัก
@@ -18,7 +18,7 @@
 ## จุดที่แก้เพิ่มจากการตรวจรอบ 14 ธันวาคม 2026
 
 - แก้บอส AEIOU ที่เดิมแสดงอยู่หลังเส้นชัย (บอส x=0.88 ขณะที่เส้นชัย x=0.76) ให้ขอบภาพบอสอยู่ก่อนเส้นชัยด้วย responsive clearance โดยไม่เปลี่ยน gameplay threshold หรือ scoring
-- เพิ่ม `tests/run_v260_aeiou_boss_finish_line_layout_suite.py`; regression ล่าสุดรวม 47 suites / 308 assertions ผ่าน, 0 fail
+- เพิ่ม `tests/run_v260_aeiou_boss_finish_line_layout_suite.py`; regression ล่าสุดรวม 49 suites / 335 assertions ผ่าน, 0 fail
 - ผลตรวจรายละเอียด: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
 
 ## งานที่ยังต้องทำ
@@ -44,7 +44,7 @@
 
 ### 4. จัดการ Version metadata
 
-Android Gradle ระบุ `2.5.1` / code `29` แต่ `assets/asset-manifest.json` และ `assets/mascots/manifest.json` ระบุ `2.5.2` ต้องยืนยัน release version ที่ถูกต้องแล้วปรับให้สอดคล้องก่อน tag รุ่นใหม่
+อัปเดต Android Gradle เป็น `2.5.2` / code `30` และใช้ metadata รุ่นนี้ใน workflow แล้ว
 
 ### 5. ทำ roster ให้ถึงเป้าหมาย (ถ้ายังต้องการ)
 
@@ -63,3 +63,12 @@ Full browser E2E และ Android acceptance ต้องทำในเคร�
 ### 6. ลบโค้ดโหมดเก่าที่ซ่อนอยู่ (เฉพาะกรณีต้องการ source ให้เหลือเฉพาะ active modes จริง ๆ)
 
 เมนูและคู่มือปัจจุบันเปิดใช้งาน 5 โหมดเท่านั้น แต่ซอร์สเดิมยังมีโมดูลโหมดเก่า 2 รายการและ state/controller/network compatibility branches ที่เกี่ยวข้องซึ่งถูกซ่อนจากผู้เล่นอยู่ การลบระดับ source ทั้งหมดต้อง refactor state, mobile controller, reconnect payload, host UI และ regression tests พร้อมกัน จึงยังคงไว้ในรอบ cleanup นี้เพื่อไม่ให้กระทบการเชื่อมต่อหรือ session เก่า หากต้องการตัดออกจนไม่เหลือโค้ด dormant ต้องทำเป็นงาน refactor แยกและทดสอบ Host/Player ใหม่
+
+
+## Host-required User Join — รอบตรวจ 14 ธันวาคม 2026
+
+- ปิดทางเข้าลานอิสระ/Hostless Join ทั้งหน้า Launcher และหน้า User; ผู้เล่นต้องรอ Host ออนไลน์จริง
+- QR มี `?room=<roomCode>` และ User เปิด Player route โดยตรง
+- User/Host retry PeerJS แบบอัตโนมัติ โดย backoff มีเพดานแต่ไม่หยุดรอหลังครบจำนวนครั้ง; มี timeout ของ Peer, DataConnection และ join acknowledgement
+- `join_ack` ต้องเป็นข้อมูลห้อง/ผู้เล่น/session ที่ถูกต้องบน data channel ปัจจุบัน
+- สิ่งที่ยังต้องยืนยัน: ทดสอบจริงบน Android/Chrome และข้ามเครือข่าย; ICE config ปัจจุบันมี STUN สาธารณะเท่านั้น ไม่มี TURN relay

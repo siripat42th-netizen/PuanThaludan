@@ -1,0 +1,10 @@
+[PASS] V260-BOSS-01: Boss is no longer rendered beyond the finish line at x=0.88
+[PASS] V260-BOSS-02: Boss sprite size is shared by the responsive layout and boss renderer
+[PASS] V260-BOSS-03: Boss right edge is mathematically separated from the checkered finish line
+[PASS] V260-BOSS-04: Finish line remains at the original x=0.76 and is drawn before the boss
+[PASS] V260-GAME-01: AEIOU finish threshold and gameplay module are unchanged
+[PASS] V260-GAME-02: Dash gameplay module remains unchanged by the visual boss placement fix
+[PASS] V260-BUILD-01: Built distribution includes the new boss placement helper and spacing logic
+[PASS] V260-GEO-01: Boss silhouette fits before finish line on phone/tablet/desktop/superwide viewports (8 viewport combinations)
+
+SUMMARY: 8 PASS, 0 FAIL

@@ -1,0 +1,11 @@
+[PASS] V250-URL-01: Default invite & QR URL points to https://puanthaludan.oatlnwza.workers.dev/
+[PASS] V250-DANCE-01: Nano Banana Beat Orb (256x256 RGBA) wired on Host & Mobile + extra +15% round & beat gauge time
+[PASS] V250-CHAT-01: Center-screen chat announcement triggers ONLY when Host speaks (non-host players only show head bubble)
+[PASS] V250-AEIOU-01: AEIOU 8-boss random gauntlet (all8_random) + all 8 unique 1600x900 boss backgrounds preloaded & rendered
+[PASS] V250-DASH-01: Dash defaults to all 8 stages (all8) in menu & party mode
+[PASS] V250-OAT-01: Host default character set to Oat (avatarId 110 / char_111)
+[PASS] V250-ORIENT-01: Fullscreen->landscape lock chained cleanly + dismissible portrait rotate hint wired
+[PASS] V250-ROOMLESS-01: Roomless direct join via fixed main room PTD1 + live in-lobby character/name change (update_profile)
+[PASS] V250-CLEAR-01: Clear All Players (clearAllNonHostPlayers) & Reset Scores buttons present & wired
+
+SUMMARY: 9 PASS, 0 FAIL

@@ -6419,6 +6419,3 @@ html.android-apk .dance-beat-bar-wrap {
   .m-more-menu { max-width: min(260px, calc(100vw - 16px)); }
 }
 
-.m-join-lounge-cta { width: 100%; margin-top: 7px; min-height: 42px; font-size: .88rem; }
-
-.m-lounge-note { color: #67e8f9; margin-top: 2px; }

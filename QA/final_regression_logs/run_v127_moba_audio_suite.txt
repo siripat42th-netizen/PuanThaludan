@@ -1,0 +1,6 @@
+[PASS] V127-MOBA-01: MOBA Landscape toggle button, floating HUD bar, fullscreen + orientation lock & CSS-rotated fallback wired
+[PASS] V127-MOBA-02: All 6 game modes & rotated/native/simulator MOBA CSS rules present in main.css
+[PASS] V127-AUD-01: AudioSession playback mode, shared primed HTML5 audio channel, non-permanent autoplay retry & gesture resume wired
+[PASS] V127-AUD-02: 1-tap mobile header speaker button & MOBA topbar speaker button wired with auto-unlock
+
+SUMMARY: 4 PASS, 0 FAIL

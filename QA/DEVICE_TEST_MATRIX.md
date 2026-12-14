@@ -3,7 +3,7 @@
 | Test Area | Status | Evidence / Remaining action |
 |---|---|---|
 | Build + source syntax | **PASS** | Deterministic `build.py`, all source JS and built bundle syntax |
-| Regression | **PASS** | 47 suites / 308 assertions / 0 failures |
+| Regression | **PASS** | 49 suites / 335 assertions / 0 failures |
 | Boss position before AEIOU finish line | **SOURCE PASS** | Geometry suite: 8 viewport combinations; still needs live visual confirmation |
 | Manifest assets | **PASS** | 146 asset-manifest refs + 104 mascot-manifest refs; zero missing files |
 | Desktop Host in real browser | **NOT VERIFIED** | Chromium navigation blocked by environment; capture after deploy |
@@ -14,3 +14,6 @@
 | FPS / thermal / DPR / safe-area | **NOT VERIFIED** | Measure on representative physical phone/tablet |
 
 Recommended viewport coverage: 360×800, 390×844, 430×932, 844×390, 932×430 and 820×1180. Check Launcher, Host drawer, each active game mode, Player join/controller, modals, keyboard, browser bars and safe areas.
+
+
+**Network limitation:** PeerJS signaling and STUN-based ICE traversal are covered by source-level tests only; physical cross-network P2P and TURN relay behavior are not verified in this environment.

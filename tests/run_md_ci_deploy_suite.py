@@ -95,7 +95,7 @@ deploy_doc = os.path.join(ROOT, 'docs/DEPLOY_GITHUB_PAGES_TH.md')
 readme_txt = open(os.path.join(ROOT, 'README.md'), 'r', encoding='utf-8').read()
 check('MD-DOC-01', 'Current project guide and five active modes are documented with accurate roster and Dash-stage counts',
       os.path.isfile(deploy_doc)
-      and '2.5.1' in readme_txt
+      and '2.5.2' in readme_txt
       and '5 โหมด' in readme_txt
       and '52 ตัว' in readme_txt
       and '8 ด่าน' in readme_txt
