@@ -6413,6 +6413,33 @@ html.android-apk .dance-beat-bar-wrap {
   padding-right: 2px;
 }
 
+
+
+/* --- Narrow phone header: keep score, connection, audio and menu inside viewport --- */
+@media (max-width: 420px) {
+  .mobile-header {
+    box-sizing: border-box; width: 100%; max-width: 100%;
+    padding: 6px 8px; gap: 5px; overflow: visible;
+  }
+  .m-head-id {
+    flex: 1 1 78px; min-width: 0; max-width: 108px; gap: 4px;
+    font-size: .78rem; overflow: hidden;
+  }
+  .m-head-id > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-head-id .m-head-avatar { width: 26px; height: 26px; flex: 0 0 26px; }
+  .m-head-right { flex: 0 1 auto; min-width: 0; gap: 4px; }
+  .m-head-score { flex: 0 0 auto; font-size: .70rem; white-space: nowrap; }
+  .m-conn-pill { min-width: 0; max-width: 66px; padding: 2px 5px; gap: 3px; font-size: .64rem; }
+  .m-conn-pill .m-conn-text { display: block; min-width: 0; max-width: 43px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-quick-sound-btn { width: 30px; min-width: 30px; height: 32px; min-height: 32px; padding: 0 3px; font-size: .82rem; }
+  .m-more-wrap { flex: 0 0 auto; }
+  .m-more-btn { width: 64px; min-width: 64px; max-width: 64px; min-height: 32px; padding: 3px 4px; font-size: .65rem; }
+  .m-more-menu { max-width: min(260px, calc(100vw - 16px)); }
+}
+
+.m-join-lounge-cta { width: 100%; margin-top: 7px; min-height: 42px; font-size: .88rem; }
+
+.m-lounge-note { color: #67e8f9; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -18590,7 +18617,8 @@ const DEFAULT_PUBLIC_PAGES_BASE = 'https://puanthaludan.oatlnwza.workers.dev/';
 
 function getJoinUrl() {
   const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
-  const suffix = (HOST.roomCode && HOST.roomCode !== mainRoom) ? ('?room=' + HOST.roomCode) : '';
+  const roomCode = String(HOST.roomCode || mainRoom).trim().toUpperCase();
+  const suffix = '?room=' + encodeURIComponent(roomCode);
   const customBase = getSavedCustomWebBase();
   if (customBase) return customBase + suffix;
   if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + suffix;
@@ -20394,6 +20422,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function scheduleReconnect(reasonPrefix = 'สัญญาณหลุด') {
     if (isEmbedded || state.destroyed || state.roomClosed) return;
+    // Local lounge is intentionally independent from the Host connection.
+    // Ignore stale PeerJS close/error callbacks so they cannot overwrite its UI state.
+    if (state.loungeMode) {
+      clearReconnectTimer();
+      stopClientHeartbeatAndWatchdog();
+      setMobileNetState('lounge', '');
+      return;
+    }
     if (state.joined && !state.loungeMode) {
       if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
       if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
@@ -20437,7 +20473,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function connectPeer() {
-    if (isEmbedded || state.destroyed || state.roomClosed) return;
+    if (isEmbedded || state.destroyed || state.roomClosed || state.loungeMode) return;
     if (typeof window.Peer !== 'function') {
       const fbUrl = (typeof EXTERNAL_DEPS !== 'undefined' && EXTERNAL_DEPS.peerjs) ? EXTERNAL_DEPS.peerjs.fallback : '';
       if (typeof loadExternalScriptOnce === 'function' && fbUrl) {
@@ -20462,7 +20498,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const peer = new Peer({ config: { iceServers: NETWORK_LIMITS.ICE_SERVERS } });
       state.peer = peer;
       peer.on('open', () => {
-        if (state.destroyed || state.roomClosed) return;
+        if (state.destroyed || state.roomClosed || state.loungeMode) return;
         const conn = peer.connect('PARTYGAME_' + targetRoom, { reliable: true });
         conn.on('open', () => {
           if (state.destroyed || state.roomClosed) return;
@@ -20645,7 +20681,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="hero-preview-card compact" id="mHeroInfoCard"></div>
         <div class="m-join-sticky-foot">
           <button type="button" class="btn gold m-join-cta" id="mJoinBtn">🚀 เข้าห้องเล่นสด!</button>
+          ${isEmbedded ? '' : '<button type="button" class="btn cyan m-join-lounge-cta" id="mJoinLoungeBtn">🎪 เข้าเดินเล่นทันที (ไม่ต้องรอ Host)</button>'}
           <div class="m-privacy-note">ใช้ชื่อเล่นเพื่อแสดงในห้องนี้เท่านั้น ไม่เก็บข้อมูลส่วนตัวอื่น</div>
+          <div class="m-privacy-note m-lounge-note">ลานอิสระเล่นและคุยกับบอท 8 ตัวบนเครื่องนี้ได้ โดยไม่ต้องรอ Host</div>
         </div>
       </div>
 
@@ -20828,16 +20866,20 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   const q = (sel) => container.querySelector(sel);
 
   function setMobileNetState(st, msg) {
+    // Ignore delayed network callbacks while in the device-local lounge.
+    // The lounge exits this guard only after a real Host connection is accepted.
+    if (state.loungeMode && st !== 'lounge') return;
     state.netState = st;
     const dot = q('#mConnDot');
     if (dot) {
-      dot.classList.toggle('online', st === 'connected');
+      dot.classList.toggle('online', st === 'connected' || st === 'lounge');
       dot.classList.toggle('warn', st === 'connecting' || st === 'reconnecting' || st === 'fallback');
     }
     const connLbl = q('#mConnLabel');
     if (connLbl) {
       const lblMap = {
         connected: isEmbedded ? '2 จอ' : 'ออนไลน์',
+        lounge: 'ลานอิสระ',
         connecting: 'เชื่อม...',
         reconnecting: 'เชื่อมใหม่',
         fallback: 'ออฟไลน์',
@@ -20850,6 +20892,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (chip) {
       const chipMap = {
         connected: ['● เชื่อมต่อห้องแล้ว', '#69EBD4'],
+        lounge: ['● ลานอิสระบนเครื่องนี้ (บอท 8 ตัว)', '#67e8f9'],
         connecting: ['◌ กำลังติดต่อห้อง...', 'var(--warning-amber)'],
         reconnecting: ['◌ กำลังเชื่อมใหม่...', 'var(--warning-amber)'],
         fallback: ['⚠️ ไม่พบระบบออนไลน์', 'var(--danger-coral)'],
@@ -20863,13 +20906,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const manualWrap = q('#mManualRoomWrap');
     if (manualWrap) {
       const isMainRoom = targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1');
-      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'connecting');
+      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'lounge' || st === 'connecting');
     }
     const banner = q('#mNetBanner');
     const txt = q('#mNetBannerText');
     const retryBtn = q('#mRetryBtn');
     if (!banner || !txt) return;
-    if (st === 'connected' || !msg) {
+    if (st === 'connected' || st === 'lounge' || !msg) {
       banner.classList.add('hidden');
     } else {
       txt.textContent = msg;
@@ -21638,6 +21681,18 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     syncControllerUi();
   }
 
+  const mJoinLoungeBtn = q('#mJoinLoungeBtn');
+  if (mJoinLoungeBtn) {
+    mJoinLoungeBtn.onclick = () => {
+      const raw = q('#mNameInput').value.trim();
+      state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
+      state.joinPending = true;
+      if (!isEmbedded) { MusicEngine.unlock(); playUserSfx('hit'); }
+      pulseHaptic(18);
+      startLocalLivingLounge();
+    };
+  }
+
   q('#mJoinBtn').onclick = () => {
     const raw = q('#mNameInput').value.trim();
     state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
@@ -22336,7 +22391,12 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function startLocalLivingLounge() {
     if (isEmbedded || state.destroyed || state.loungeMode) return;
+    clearReconnectTimer();
+    stopClientHeartbeatAndWatchdog();
     state.loungeMode = true;
+    // Close an already-open Host data channel: this choice is a local lounge,
+    // not a parallel live-room session. Keep PeerJS signalling alive for probes.
+    if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
     markHostOfflineTimestamp();
 
     // Cleanly boot isolated local world on player's device (never touches HostPersistence or Host PeerJS ID)
@@ -22373,9 +22433,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (hp && typeof BotDialogueEngine !== 'undefined') BotDialogueEngine.greetHumanPlayer(hp);
     }, 350);
 
-    setMobileNetState('connected', '');
-    const connLbl = q('#mConnLabel');
-    if (connLbl) connLbl.textContent = 'ลานรอโฮสต์';
+    setMobileNetState('lounge', '');
 
     window.onLocalLoungePracticeEnded = (opts) => {
       if (!state.loungeMode || state.destroyed) return;
@@ -22891,7 +22949,7 @@ const PRIVACY_GATE_DEFAULTS = {
   siteEnabled: true,
   maintenanceMessage: 'ขออภัย ระบบปิดปรับปรุงชั่วคราว กรุณาติดต่อผู้จัดกิจกรรม',
   hostLockEnabled: true,
-  hostPassHashSha256: '55a19820a615595063e5208583e8a6a3793d80b2a14c1d1820b3e3db94ce2123',
+  hostPassHashSha256: '7cd681c8bb82407b8c84a6edeb71d9936ca14d76bb5803cd3dd9a010a5f3b1f0',
   maxFailedAttempts: 10,
   lockoutHours: 48
 };

@@ -322,7 +322,7 @@ SUMMARY: 9 PASS, 0 FAIL
 [PASS] V222-FS-01: Player fullscreen overrides legacy 54% split width and uses proportional playfield viewport
 [PASS] V222-DANCE-01: Dance Cross D-Pad resets top/left auto so buttons stay cleanly positioned
 [PASS] V222-DASH-01: Dash uses 360° joystick on player & host touch, removes mDashRun/mDashUp/mDashDown, and draws clean broken bridge gaps
-[PASS] V222-AUTH-01: Host passcode 005161 SHA-256 hash enabled in site-config.json and PrivacyGate defaults
+[PASS] V222-AUTH-01: Host passcode 005162 SHA-256 hash enabled in site-config.json and PrivacyGate defaults
 [PASS] V222-HUD-01: Top-3 score dashboard removed and 🔴 LIVE / • removed from player stage badges
 
 SUMMARY: 5 PASS, 0 FAIL

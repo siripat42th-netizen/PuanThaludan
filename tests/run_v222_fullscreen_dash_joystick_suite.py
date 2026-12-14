@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Verification Suite — v2.2.2 (True 100% Player Fullscreen, Dance Cross D-Pad Bottom-Right Lock, Dash 360° Joystick, Clean Bridge Planks, Passcode 005161, No Top-3 & No 🔴 LIVE / Bullets)."""
+"""Automated Verification Suite — v2.2.2 (True 100% Player Fullscreen, Dance Cross D-Pad Bottom-Right Lock, Dash 360° Joystick, Clean Bridge Planks, Passcode 005162, No Top-3 & No 🔴 LIVE / Bullets)."""
 import os, sys, json, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,8 +46,8 @@ check('V222-DASH-01', 'Dash uses 360° joystick on player & host touch, removes 
       and "this.dispatch({ type: 'dash_move'" in HOST_IN
       and 'rgba(3, 7, 18, 0.86)' not in REND)
 
-expected_hash = hashlib.sha256(b'005161').hexdigest()
-check('V222-AUTH-01', 'Host passcode 005161 SHA-256 hash enabled in site-config.json and PrivacyGate defaults',
+expected_hash = hashlib.sha256(b'005162').hexdigest()
+check('V222-AUTH-01', 'Host passcode 005162 SHA-256 hash enabled in site-config.json and PrivacyGate defaults',
       CFG.get('hostLockEnabled') is True
       and CFG.get('hostPassHashSha256') == expected_hash
       and expected_hash in PG)

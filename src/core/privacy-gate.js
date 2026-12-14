@@ -8,7 +8,7 @@ const PRIVACY_GATE_DEFAULTS = {
   siteEnabled: true,
   maintenanceMessage: 'ขออภัย ระบบปิดปรับปรุงชั่วคราว กรุณาติดต่อผู้จัดกิจกรรม',
   hostLockEnabled: true,
-  hostPassHashSha256: '55a19820a615595063e5208583e8a6a3793d80b2a14c1d1820b3e3db94ce2123',
+  hostPassHashSha256: '7cd681c8bb82407b8c84a6edeb71d9936ca14d76bb5803cd3dd9a010a5f3b1f0',
   maxFailedAttempts: 10,
   lockoutHours: 48
 };

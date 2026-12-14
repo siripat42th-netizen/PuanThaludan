@@ -213,6 +213,14 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function scheduleReconnect(reasonPrefix = 'สัญญาณหลุด') {
     if (isEmbedded || state.destroyed || state.roomClosed) return;
+    // Local lounge is intentionally independent from the Host connection.
+    // Ignore stale PeerJS close/error callbacks so they cannot overwrite its UI state.
+    if (state.loungeMode) {
+      clearReconnectTimer();
+      stopClientHeartbeatAndWatchdog();
+      setMobileNetState('lounge', '');
+      return;
+    }
     if (state.joined && !state.loungeMode) {
       if (!state.offlineSinceAt) state.offlineSinceAt = Date.now();
       if ((Date.now() - state.offlineSinceAt) >= offlineExpireMs) {
@@ -256,7 +264,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   }
 
   function connectPeer() {
-    if (isEmbedded || state.destroyed || state.roomClosed) return;
+    if (isEmbedded || state.destroyed || state.roomClosed || state.loungeMode) return;
     if (typeof window.Peer !== 'function') {
       const fbUrl = (typeof EXTERNAL_DEPS !== 'undefined' && EXTERNAL_DEPS.peerjs) ? EXTERNAL_DEPS.peerjs.fallback : '';
       if (typeof loadExternalScriptOnce === 'function' && fbUrl) {
@@ -281,7 +289,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       const peer = new Peer({ config: { iceServers: NETWORK_LIMITS.ICE_SERVERS } });
       state.peer = peer;
       peer.on('open', () => {
-        if (state.destroyed || state.roomClosed) return;
+        if (state.destroyed || state.roomClosed || state.loungeMode) return;
         const conn = peer.connect('PARTYGAME_' + targetRoom, { reliable: true });
         conn.on('open', () => {
           if (state.destroyed || state.roomClosed) return;
@@ -464,7 +472,9 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
         <div class="hero-preview-card compact" id="mHeroInfoCard"></div>
         <div class="m-join-sticky-foot">
           <button type="button" class="btn gold m-join-cta" id="mJoinBtn">🚀 เข้าห้องเล่นสด!</button>
+          ${isEmbedded ? '' : '<button type="button" class="btn cyan m-join-lounge-cta" id="mJoinLoungeBtn">🎪 เข้าเดินเล่นทันที (ไม่ต้องรอ Host)</button>'}
           <div class="m-privacy-note">ใช้ชื่อเล่นเพื่อแสดงในห้องนี้เท่านั้น ไม่เก็บข้อมูลส่วนตัวอื่น</div>
+          <div class="m-privacy-note m-lounge-note">ลานอิสระเล่นและคุยกับบอท 8 ตัวบนเครื่องนี้ได้ โดยไม่ต้องรอ Host</div>
         </div>
       </div>
 
@@ -647,16 +657,20 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
   const q = (sel) => container.querySelector(sel);
 
   function setMobileNetState(st, msg) {
+    // Ignore delayed network callbacks while in the device-local lounge.
+    // The lounge exits this guard only after a real Host connection is accepted.
+    if (state.loungeMode && st !== 'lounge') return;
     state.netState = st;
     const dot = q('#mConnDot');
     if (dot) {
-      dot.classList.toggle('online', st === 'connected');
+      dot.classList.toggle('online', st === 'connected' || st === 'lounge');
       dot.classList.toggle('warn', st === 'connecting' || st === 'reconnecting' || st === 'fallback');
     }
     const connLbl = q('#mConnLabel');
     if (connLbl) {
       const lblMap = {
         connected: isEmbedded ? '2 จอ' : 'ออนไลน์',
+        lounge: 'ลานอิสระ',
         connecting: 'เชื่อม...',
         reconnecting: 'เชื่อมใหม่',
         fallback: 'ออฟไลน์',
@@ -669,6 +683,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     if (chip) {
       const chipMap = {
         connected: ['● เชื่อมต่อห้องแล้ว', '#69EBD4'],
+        lounge: ['● ลานอิสระบนเครื่องนี้ (บอท 8 ตัว)', '#67e8f9'],
         connecting: ['◌ กำลังติดต่อห้อง...', 'var(--warning-amber)'],
         reconnecting: ['◌ กำลังเชื่อมใหม่...', 'var(--warning-amber)'],
         fallback: ['⚠️ ไม่พบระบบออนไลน์', 'var(--danger-coral)'],
@@ -682,13 +697,13 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     const manualWrap = q('#mManualRoomWrap');
     if (manualWrap) {
       const isMainRoom = targetRoom === (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined' ? DEFAULT_MAIN_ROOM_CODE : 'PTD1');
-      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'connecting');
+      manualWrap.classList.toggle('hidden', isMainRoom || st === 'connected' || st === 'lounge' || st === 'connecting');
     }
     const banner = q('#mNetBanner');
     const txt = q('#mNetBannerText');
     const retryBtn = q('#mRetryBtn');
     if (!banner || !txt) return;
-    if (st === 'connected' || !msg) {
+    if (st === 'connected' || st === 'lounge' || !msg) {
       banner.classList.add('hidden');
     } else {
       txt.textContent = msg;
@@ -1457,6 +1472,18 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     syncControllerUi();
   }
 
+  const mJoinLoungeBtn = q('#mJoinLoungeBtn');
+  if (mJoinLoungeBtn) {
+    mJoinLoungeBtn.onclick = () => {
+      const raw = q('#mNameInput').value.trim();
+      state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
+      state.joinPending = true;
+      if (!isEmbedded) { MusicEngine.unlock(); playUserSfx('hit'); }
+      pulseHaptic(18);
+      startLocalLivingLounge();
+    };
+  }
+
   q('#mJoinBtn').onclick = () => {
     const raw = q('#mNameInput').value.trim();
     state.name = raw || ('ผู้เล่น ' + Math.floor(10 + Math.random() * 89));
@@ -2155,7 +2182,12 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
 
   function startLocalLivingLounge() {
     if (isEmbedded || state.destroyed || state.loungeMode) return;
+    clearReconnectTimer();
+    stopClientHeartbeatAndWatchdog();
     state.loungeMode = true;
+    // Close an already-open Host data channel: this choice is a local lounge,
+    // not a parallel live-room session. Keep PeerJS signalling alive for probes.
+    if (state.conn) { try { state.conn.close(); } catch (e) {} state.conn = null; }
     markHostOfflineTimestamp();
 
     // Cleanly boot isolated local world on player's device (never touches HostPersistence or Host PeerJS ID)
@@ -2192,9 +2224,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
       if (hp && typeof BotDialogueEngine !== 'undefined') BotDialogueEngine.greetHumanPlayer(hp);
     }, 350);
 
-    setMobileNetState('connected', '');
-    const connLbl = q('#mConnLabel');
-    if (connLbl) connLbl.textContent = 'ลานรอโฮสต์';
+    setMobileNetState('lounge', '');
 
     window.onLocalLoungePracticeEnded = (opts) => {
       if (!state.loungeMode || state.destroyed) return;

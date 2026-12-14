@@ -64,3 +64,14 @@
 - Android APK build และติดตั้งบนอุปกรณ์จริง: ยังไม่ยืนยันจาก sandbox นี้
 - สถานะงานค้างและข้อจำกัด: ดู `Handoff/REMAINING_WORK_TH.md`
 - รายงานตรวจระบบและตำแหน่งบอสก่อนเส้นชัย: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
+
+## QA hotfix — User Join / Mobile Lounge (14 Dec 2026)
+
+- Host QR now directs users to `?room=<roomCode>` (including `PTD1`).
+- User can enter the device-local Living Lounge without waiting for Host; chat/movement with the 8 local bots works on that device.
+- Local lounge status no longer gets overwritten by delayed PeerJS retry callbacks.
+- Compact header styles are applied on screens up to 420px wide.
+- Host page UI access code: `005162` (deploy `site-config.json` with `index.html`).
+- Verification: 49 test suites / 327 assertions passed; Android/browser physical-device and shared hostless multiplayer remain unverified/not included.
+
+See `QA/QA_USER_JOIN_LOUNGE_UI_2026-12-14.md` for limitations and deployment notes.

@@ -14,3 +14,11 @@
 ## กฎการจัดการผู้เล่นออฟไลน์
 
 ผู้เล่นที่ออฟไลน์ต่อเนื่องเกิน **10 นาที** จะถูกเคลียร์ออกจากห้องและต้องเข้าร่วมใหม่ (`HOST_PLAYER_OFFLINE_EXPIRE_MS = 600000`).
+
+## เพิ่มเติมจาก QA User Join — 14 ธันวาคม 2026
+
+9. **Direct QR Join — SOURCE FIXED:** QR ของ Host สร้าง URL พร้อม `?room=<roomCode>` รวมถึง PTD1; ต้อง deploy `index.html` รุ่นใหม่เพื่อให้ QR ที่สร้างใหม่เปลี่ยนตาม
+10. **Living Lounge — LOCAL ONLY:** User เปิดลานอิสระ เดิน/แชตกับบอท 8 ตัวได้โดยไม่รอ Host และ callback network เก่าจะไม่เขียนทับสถานะ แต่แต่ละอุปกรณ์เป็นโลกแยกกัน ไม่ใช่ shared multiplayer
+11. **Hostless shared multiplayer — NOT IMPLEMENTED:** ต้องเพิ่ม Cloudflare Worker + Durable Object/WebSocket room coordinator และตั้ง binding/route ฝั่ง Cloudflare ก่อน
+12. **Host page code:** ค่า client-side Host page gate เปลี่ยนเป็น 005162; ต้อง deploy `site-config.json` พร้อม `index.html`; ไม่ใช่ server-side API authentication
+13. **Narrow mobile header — SOURCE FIXED:** เพิ่ม CSS breakpoint ที่ 420px; ยังต้องยืนยันภาพบน Chrome Android จริง

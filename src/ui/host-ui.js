@@ -68,7 +68,8 @@ const DEFAULT_PUBLIC_PAGES_BASE = 'https://puanthaludan.oatlnwza.workers.dev/';
 
 function getJoinUrl() {
   const mainRoom = (typeof DEFAULT_MAIN_ROOM_CODE !== 'undefined') ? DEFAULT_MAIN_ROOM_CODE : 'PTD1';
-  const suffix = (HOST.roomCode && HOST.roomCode !== mainRoom) ? ('?room=' + HOST.roomCode) : '';
+  const roomCode = String(HOST.roomCode || mainRoom).trim().toUpperCase();
+  const suffix = '?room=' + encodeURIComponent(roomCode);
   const customBase = getSavedCustomWebBase();
   if (customBase) return customBase + suffix;
   if (Boolean(window.PTD_ANDROID_APK)) return DEFAULT_PUBLIC_PAGES_BASE + suffix;
