@@ -397,7 +397,7 @@ function switchMode(newMode, fromParty = false) {
     document.getElementById('modeHintHud').textContent = 'เกม 2: เออีไอโอยู — กดค้างเพื่อย่องเข้าเส้นชัย อย่าขยับตอนสัตว์ประหลาดหันมา!';
     if (kbdBar) kbdBar.textContent = GAME_CATALOG.aeiou.hostKeys;
   } else if (newMode === 'dash') {
-    document.getElementById('modeHintHud').textContent = 'เกม 3: วิ่งฝ่าด่านข้ามฟาก 4 ด่าน — กดรัวเพื่อเร่งความเร็ว และหลบขึ้น–ลง!';
+    document.getElementById('modeHintHud').textContent = 'เกม 3: วิ่งฝ่าด่าน 8 ด่าน — กดรัวเพื่อเร่งความเร็ว และหลบขึ้น–ลง!';
     if (kbdBar) kbdBar.textContent = GAME_CATALOG.dash.hostKeys;
   } else if (newMode === 'relic_rush') {
     document.getElementById('modeHintHud').textContent = 'เกม 4: ชิงผลึกข้ามมิติ (60 วิ) — เก็บผลึกแล้วนำกลับแท่นฝากซ้าย–ขวา พุ่งชนแย่งผลึกทองได้!';

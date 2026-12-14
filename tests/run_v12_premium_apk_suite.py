@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Verification Suite — v1.2.0 (QA Audit Fixes, Illustrated Relic/Fair BGs, Premium Host+Player Buttons, Android APK & Force UP)."""
+"""Verification Suite — current PuanThaluDan host UI, app icon, APK & upload pipeline."""
 import os, sys
 from PIL import Image
 
@@ -18,23 +18,16 @@ pages_yml = open(os.path.join(ROOT, '.github/workflows/deploy-pages.yml'), encod
 check('V12-AUDIT-01', 'deploy-pages.yml triggers on both main and master branches',
       'branches: ["main", "master"]' in pages_yml)
 
-# 2. QA Audit UI/UX: 3-tier Host header + collapsible utility menu + Fair 60/75/90s + 70/30 note
-check('V12-UI-01', '3-tier Host header, collapsible utility menu, Fair 60/75/90s timer & 70/30 note wired',
+# 2. Current UI: host header + collapsible utility menu + active-game scoring note
+check('V12-UI-01', 'Current Host header, utility menu and five active game modes are wired',
       all(k in DIST for k in [
           'class="host-header-shell"', 'class="mode-nav-bar"', 'id="btnUtilityMenu"',
-          'function toggleUtilityMenu()', 'id="fairTimeSelect"', '70% คะแนนทีม',
-          'คูลดาวน์ 2.2 วินาที'
+          'function toggleUtilityMenu()', '🎤 เวทีอิสระ', '🎵 เต้นตามจังหวะ',
+          '🐱 เออีไอโอยู', '🏃 วิ่งฝ่าด่าน', '❓ รู้มั้ย?'
       ]))
 
-# 3. Illustrated Relic Rush & Fair Judgment HD backgrounds + RGBA sprites + App Icon
-img_files = [
-    ('assets/backgrounds/relic_rush_arena.jpg', (1600, 900)),
-    ('assets/backgrounds/fair_judgment_hall.jpg', (1600, 900)),
-    ('assets/obstacles/relic_crystal_normal.png', (128, 128)),
-    ('assets/obstacles/relic_crystal_rare.png', (128, 128)),
-    ('assets/obstacles/relic_guardian_orb.png', (128, 128)),
-    ('assets/ui/app_icon_512.png', (512, 512)),
-]
+# 3. Current game app icon (retired minigame-specific art is not a release requirement)
+img_files = [('assets/ui/app_icon_512.png', (512, 512))]
 art_ok = True
 for rel, exp_sz in img_files:
     p = os.path.join(ROOT, rel)
@@ -45,15 +38,13 @@ for rel, exp_sz in img_files:
     with Image.open(p) as im:
         if im.size != exp_sz:
             art_ok = False; break
-check('V12-ART-01', 'Illustrated Relic Rush & Fair Judgment HD BGs (1600x900), 3 RGBA sprites & 512px App Icon valid & wired',
-      art_ok and all(k in DIST for k in ['bg_relic_rush', 'bg_fair_judgment', 'relic_crystal_normal', 'relic_crystal_rare', 'relic_guardian_orb']))
+check('V12-ART-01', '512px PuanThaluDan app icon is present and valid', art_ok)
 
 # 4. Premium sculpted buttons & eye-friendly Thai typography across BOTH Host & ALL 6 Player controllers
 check('V12-BTN-01', 'Premium sculpted buttons & Thai typography applied to Host and ALL 6 Player controllers',
       all(k in CSS for k in [
           'Sarabun', '.btn.party-start', '.big-action.cyan', '.dance-btn.arrow-up',
-          '.hold-btn', '.dash-run-btn', '.relic-dash-btn', '.m-fj-choice-btn.selected',
-          '.joystick-base::before', '.m-join-crest'
+          '.hold-btn', '.dash-run-btn', '.joystick-base::before', '.m-join-crest'
       ]))
 
 # 5. Dual-mode Mobile / Android APK Entry Launcher & WakeLock

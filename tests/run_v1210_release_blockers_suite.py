@@ -66,7 +66,7 @@ for idx in range(47, 53):
 mf = json.load(open(os.path.join(ROOT, 'assets/mascots/manifest.json'), encoding='utf-8'))
 hero_cnt = sum(1 for m in mf.get('mascots', []) if m.get('region') == 'HERO')
 tm_cnt = sum(1 for m in mf.get('mascots', []) if m.get('region') == 'TROUBLEMAKER')
-check('V1210-HERO-01', 'All 6 new HERO characters (char_111..char_116) valid RGBA (200x224 & 128x128), zero EXIF & registered (total 116: TROUBLEMAKER 6 + BEAST 10 + ANIME 50 + HERO 50)',
+check('V1210-HERO-01', 'All 6 final roster entries (char_047..char_052) valid RGBA (200x224 & 128x128), zero EXIF & registered (current total 52)',
       heroes_ok and len(mf.get('mascots', [])) == 52 and hero_cnt == 22 and tm_cnt == 6 and 'char_052.png' in DIST,
       f"total={len(mf.get('mascots', []))}, HERO={hero_cnt}")
 

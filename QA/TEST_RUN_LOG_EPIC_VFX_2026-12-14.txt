@@ -1,0 +1,58 @@
+QA regression log — PuanThaluDan Epic Boss + Dash VFX — 2026-12-14
+
+Each suite was run with python3; the result below is from the final rerun after documentation updates.
+
+PASS SUITE tests/run_cinematic_gamefeel_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_dash_artwork_acceptance_suite.py: SUMMARY: 8 PASS, 0 FAIL
+PASS SUITE tests/run_m03_suite.py: SUMMARY: 23 PASS, 0 FAIL
+PASS SUITE tests/run_m04_suite.py: SUMMARY: 10 PASS, 0 FAIL
+PASS SUITE tests/run_mb_security_suite.py: SUMMARY: 10 PASS, 0 FAIL
+PASS SUITE tests/run_mc_reconnect_suite.py: SUMMARY: 10 PASS, 0 FAIL
+PASS SUITE tests/run_md_ci_deploy_suite.py: SUMMARY: 8 PASS, 0 FAIL
+PASS SUITE tests/run_v04_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v06_guide_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v07_roster_bot_bgm_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v08_astral_ui_suite.py: SUMMARY: 5 PASS, 0 FAIL
+PASS SUITE tests/run_v09_relic_rush_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_v10_fair_judgment_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_v1210_practice_mode_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v1210_release_blockers_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_v121_uiux_qa_suite.py: SUMMARY: 10 PASS, 0 FAIL
+PASS SUITE tests/run_v122_audio_both_speakers_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v123_hotfix_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v125_fantasy_ui_fix_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v126_fantasy_art_chat_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v127_moba_audio_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v128_privacy_hardening_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_v129_web_switch_app_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v12_premium_apk_suite.py: SUMMARY: 8 PASS, 0 FAIL
+PASS SUITE tests/run_v200_rebuild_suite.py: SUMMARY: 8 PASS, 0 FAIL
+PASS SUITE tests/run_v210_living_lounge_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v220_ruumai_redesign_suite.py: SUMMARY: 7 PASS, 0 FAIL
+PASS SUITE tests/run_v221_pipeline_ui_hotfix_suite.py: SUMMARY: 9 PASS, 0 FAIL
+PASS SUITE tests/run_v222_fullscreen_dash_joystick_suite.py: SUMMARY: 5 PASS, 0 FAIL
+PASS SUITE tests/run_v223_facing_bridge_trivia_suite.py: SUMMARY: 3 PASS, 0 FAIL
+PASS SUITE tests/run_v224_offline10m_hostavatar_dance_suite.py: SUMMARY: 3 PASS, 0 FAIL
+PASS SUITE tests/run_v225_facing_and_music_suite.py: SUMMARY: 3 PASS, 0 FAIL
+PASS SUITE tests/run_v226_dance_glow_dim_suite.py: SUMMARY: 2 PASS, 0 FAIL
+PASS SUITE tests/run_v227_dance_continue_8orbs_suite.py: SUMMARY: 2 PASS, 0 FAIL
+PASS SUITE tests/run_v228_apk_ux_15bgm_minimal_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v229_apk_direct_clean_giantboss_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v230_audio_zero_vol_fix_suite.py: SUMMARY: 3 PASS, 0 FAIL
+PASS SUITE tests/run_v240_audition_8dash_8boss_suite.py: SUMMARY: 6 PASS, 0 FAIL
+PASS SUITE tests/run_v250_cloudflare_8bg_roomless_suite.py: SUMMARY: 9 PASS, 0 FAIL
+PASS SUITE tests/run_v251_token_and_dance_fix_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v253_vfx_all_scenes_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v254_ultimate_polish_suite.py: SUMMARY: 4 PASS, 0 FAIL
+PASS SUITE tests/run_v255_boss_enrage_8s_suite.py: SUMMARY: 2 PASS, 0 FAIL
+PASS SUITE tests/run_v257_realistic_vfx_cleanup_suite.py: SUMMARY: 9 PASS, 0 FAIL
+PASS SUITE tests/run_v258_epic_boss_dash_vfx_suite.py: SUMMARY: 12 PASS, 0 FAIL
+
+TOTAL suites=45 assertions_pass=288 assertions_fail=0 failed_suites=0
+
+
+SOURCE SYNTAX: PASS (node --check for every src/**/*.js module)
+DETERMINISTIC BUILD: PASS (two consecutive python3 build.py runs produced identical output)
+INDEX SHA-256: 90fc6218027ff1e34ad495f83ff8c25317e79107ef3651341be9305453f71b81
+BROWSER E2E: NOT VERIFIED (Chromium localhost navigation blocked by sandbox policy)
+ANDROID APK / DEVICE: NOT VERIFIED (Android SDK/ADB unavailable)

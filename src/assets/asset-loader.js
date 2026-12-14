@@ -1,6 +1,6 @@
 // ============================================================================
 // Module: src/assets/asset-loader.js
-// Smart Preloader (7 HD BGs + 4 Monsters + 8 Obstacles + On-Demand 110 Characters)
+// Smart Preloader (scene art + 7 active Dash obstacles + on-demand mascot bodies)
 // ============================================================================
 
 const AssetLoader = {
@@ -63,7 +63,8 @@ const AssetLoader = {
     this.loadImage('bg_relic_rush', 'assets/backgrounds/relic_rush_arena.jpg');
     this.loadImage('bg_fair_judgment', 'assets/backgrounds/fair_judgment_hall.jpg');
     this.loadImage('bg_trivia', 'assets/backgrounds/trivia_arena.jpg');
-    this.loadImage('bg_login_mmorpg', 'assets/backgrounds/mmorpg_login_bg.jpg');
+    // Single atlas replaces primitive footstep, boss attack and bomb impact effects.
+    this.loadImage('fx_vfx_atlas', 'assets/fx/vfx_atlas.png');
     this.loadImage('trivia_choice_a', 'assets/ui/trivia_choice_a.png');
     this.loadImage('trivia_choice_b', 'assets/ui/trivia_choice_b.png');
     this.loadImage('trivia_choice_c', 'assets/ui/trivia_choice_c.png');

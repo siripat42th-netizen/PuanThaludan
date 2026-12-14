@@ -953,7 +953,7 @@ function mountMobileController(container, targetRoom, isEmbedded = false) {
     };
   }
 
-  // Data-driven Character Picker (110 characters + category filters + instant search)
+  // Data-driven Character Picker (52 current characters + category filters + instant search)
   const avGrid = q('#mAvatarGrid');
   function renderMobileHeroGrid() {
     avGrid.innerHTML = '';

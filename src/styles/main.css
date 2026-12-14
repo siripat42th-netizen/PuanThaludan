@@ -2684,7 +2684,7 @@ body.ptd-moba-active {
   opacity: 0.94;
 }
 
-/* 3) Dash 4 Stages — MOBA Left Up/Down Dodge Pads + Right Giant Run Attack Orb */
+/* 3) Dash 8 Stages — MOBA Left Up/Down Dodge Pads + Right Giant Run Attack Orb */
 .mobile-shell.moba-mode #mModeDash:not(.hidden) {
   position: absolute !important;
   inset: 0 !important;

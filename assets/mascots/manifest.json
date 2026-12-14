@@ -1,6 +1,6 @@
 {
   "version": "2.5.2",
-  "mode": "custom_116_roster",
+  "mode": "custom_52_roster",
   "mascots": [
     {
       "id": "char_001",
@@ -1057,9 +1057,16 @@
   ],
   "categories": {
     "TROUBLEMAKER": 6,
+    "BEAST": 12,
+    "ANIME": 12,
+    "HERO": 22
+  },
+  "totalCount": 52,
+  "targetCategories": {
+    "TROUBLEMAKER": 6,
     "BEAST": 10,
     "ANIME": 50,
     "HERO": 50
   },
-  "totalCount": 52
+  "targetTotalCount": 116
 }

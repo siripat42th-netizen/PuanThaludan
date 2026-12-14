@@ -93,12 +93,13 @@ check('MD-URL-02', 'URL normalization edge cases (Pages subpath, index.html, que
 # 7. Deployment guide & updated README present
 deploy_doc = os.path.join(ROOT, 'docs/DEPLOY_GITHUB_PAGES_TH.md')
 readme_txt = open(os.path.join(ROOT, 'README.md'), 'r', encoding='utf-8').read()
-check('MD-DOC-01', 'Deployment guide present & README updated to v1.1.0 with all 6 modes',
+check('MD-DOC-01', 'Current project guide and five active modes are documented with accurate roster and Dash-stage counts',
       os.path.isfile(deploy_doc)
-      and any(v in readme_txt for v in ('2.5.1', '2.5.0', '2.4.0', '2.3.0', '2.2.0', '2.1.0', '2.0.0'))
-      and 'ชิงผลึกข้ามมิติ' in readme_txt
-      and 'ตัดสินอย่างเป็นธรรม' in readme_txt
-      and ('116 ตัวละคร' in readme_txt or '110 ตัวละคร' in readme_txt))
+      and '2.5.1' in readme_txt
+      and '5 โหมด' in readme_txt
+      and '52 ตัว' in readme_txt
+      and '8 ด่าน' in readme_txt
+      and 'Relic Rush' not in readme_txt and 'Fair Judgment' not in readme_txt)
 
 # 8. Root static structure clean (index.html + assets/ + .nojekyll ready for GitHub Pages)
 check('MD-ROOT-01', 'Root static deployment structure ready (index.html, .nojekyll, assets/)',

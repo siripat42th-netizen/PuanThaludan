@@ -54,9 +54,10 @@ check('V221-GIT-04', 'Robocopy source argument avoids a quoted trailing backslas
 
 readme = read('README.md')
 uiux = read('docs/UIUX_IMPLEMENTATION_NOTES_TH.md')
-check('V221-DOC-01', 'Current docs correctly report five active v2.2.0 modes and note the two retired modes',
-      ('เปิดใช้งานใน v2.5.1 (5 โหมด)' in readme or 'เปิดใช้งานใน v2.5.0 (5 โหมด)' in readme) and 'Relic Rush' in readme and 'Fair Judgment' in readme
-      and 'เปิดใช้งาน (5 โหมด)' in uiux)
+check('V221-DOC-01', 'Current docs report the five active modes and contain no retired-mode promotional copy',
+      '5 โหมด' in readme and '52 ตัว' in readme and '8 ด่าน' in readme
+      and '5 โหมด' in uiux and '52 ตัว' in uiux
+      and 'Relic Rush' not in readme and 'Fair Judgment' not in readme)
 
 workflows = read('.github/workflows/reusable-verify.yml')
 check('V221-CI-01', 'Both deploy and APK workflows use a reusable gate with Python suite and bundled JavaScript syntax validation',

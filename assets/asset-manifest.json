@@ -1058,26 +1058,55 @@
     "cat": "assets/monsters/monster_cat.png",
     "octopus": "assets/monsters/monster_octopus.png",
     "dragon": "assets/monsters/monster_dragon.png",
-    "ghost": "assets/monsters/monster_ghost.png"
+    "ghost": "assets/monsters/monster_ghost.png",
+    "owl": "assets/monsters/monster_owl.png",
+    "robot": "assets/monsters/monster_robot.png",
+    "witch": "assets/monsters/monster_witch.png",
+    "cyclops": "assets/monsters/monster_cyclops.png"
   },
   "backgrounds": {
     "stage_dance": "assets/backgrounds/stage_dance_arena.jpg",
     "aeiou": "assets/backgrounds/aeiou_courtyard.jpg",
+    "aeiou_octopus": "assets/backgrounds/aeiou_octopus.jpg",
+    "aeiou_dragon": "assets/backgrounds/aeiou_dragon.jpg",
+    "aeiou_ghost": "assets/backgrounds/aeiou_ghost.jpg",
+    "aeiou_owl": "assets/backgrounds/aeiou_owl.jpg",
+    "aeiou_robot": "assets/backgrounds/aeiou_robot.jpg",
+    "aeiou_witch": "assets/backgrounds/aeiou_witch.jpg",
+    "aeiou_cyclops": "assets/backgrounds/aeiou_cyclops.jpg",
     "dash_1": "assets/backgrounds/dash_stage_1_bridge.jpg",
     "dash_2": "assets/backgrounds/dash_stage_2_storm.jpg",
     "dash_3": "assets/backgrounds/dash_stage_3_ice.jpg",
     "dash_4": "assets/backgrounds/dash_stage_4_volcano.jpg",
-    "victory": "assets/backgrounds/victory_arena.jpg"
+    "dash_5": "assets/backgrounds/dash_stage_5_factory.jpg",
+    "dash_6": "assets/backgrounds/dash_stage_6_desert.jpg",
+    "dash_7": "assets/backgrounds/dash_stage_7_laser.jpg",
+    "dash_8": "assets/backgrounds/dash_stage_8_space.jpg",
+    "victory": "assets/backgrounds/victory_arena.jpg",
+    "relic_rush": "assets/backgrounds/relic_rush_arena.jpg",
+    "fair_judgment": "assets/backgrounds/fair_judgment_hall.jpg",
+    "trivia": "assets/backgrounds/trivia_arena.jpg",
+    "mmorpg_login": "assets/backgrounds/mmorpg_login_bg.jpg"
   },
   "bgmTracks": [
-    "stage",
-    "dance",
     "aeiou",
     "aeiou_red",
+    "dance",
+    "dance_2",
+    "dance_3",
     "dash_1",
     "dash_2",
     "dash_3",
     "dash_4",
+    "dash_5",
+    "dash_6",
+    "dash_7",
+    "dash_8",
+    "fair_judgment",
+    "relic_rush",
+    "stage",
+    "trivia",
+    "trivia_hard",
     "victory"
   ],
   "obstacles": {
@@ -1088,7 +1117,9 @@
     "snowman": "assets/obstacles/obs_snowman.png",
     "boulder": "assets/obstacles/obs_boulder.png",
     "bomb": "assets/obstacles/obs_bomb.png",
-    "explosion": "assets/obstacles/obs_explosion.png"
+    "relic_crystal_normal": "assets/obstacles/relic_crystal_normal.png",
+    "relic_crystal_rare": "assets/obstacles/relic_crystal_rare.png",
+    "relic_guardian_orb": "assets/obstacles/relic_guardian_orb.png"
   },
   "rosterCounts": {
     "TROUBLEMAKER": 6,
@@ -1099,8 +1130,31 @@
   "audioManifest": "assets/audio/bgm-manifest.json",
   "categories": {
     "TROUBLEMAKER": 6,
+    "BEAST": 12,
+    "ANIME": 12,
+    "HERO": 22
+  },
+  "visualEffects": {
+    "atlas": "assets/fx/vfx_atlas.png",
+    "layout": "2 columns x 4 rows",
+    "sprites": [
+      "dust",
+      "fire",
+      "lightning",
+      "ice",
+      "arcane",
+      "water",
+      "rock",
+      "spark"
+    ],
+    "format": "RGBA PNG",
+    "dimensions": "768x1152"
+  },
+  "targetCategories": {
+    "TROUBLEMAKER": 6,
     "BEAST": 10,
     "ANIME": 50,
     "HERO": 50
-  }
+  },
+  "targetTotalCount": 116
 }

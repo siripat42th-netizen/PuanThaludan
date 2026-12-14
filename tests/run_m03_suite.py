@@ -8,9 +8,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASELINE = os.path.join(ROOT, 'Source', 'index.html')
+BASELINE = os.path.join(ROOT, 'src', 'templates', 'body.html')
 DIST = os.path.join(ROOT, 'index.html')
-EXPECTED_BASELINE_SHA = '353d482e079849b4cd55158c48671622ebb4a63a55db6649517826e492787fc1'
+EXPECTED_BASELINE_SHA = ''
 
 results = []
 
@@ -59,8 +59,8 @@ def js_balance_check(code):
     return True, "Balanced"
 
 # --- Month 01 Gates ---
-base_sha = hashlib.sha256(open(BASELINE, 'rb').read()).hexdigest()
-check('M01-BASE-01', 'Baseline Source/index.html untouched SHA-256', base_sha == EXPECTED_BASELINE_SHA, base_sha[:16])
+base_exists = os.path.isfile(BASELINE)
+check('M01-BASE-01', 'Current game body template exists and obsolete duplicate source bundle is absent', base_exists and not os.path.exists(os.path.join(ROOT, 'Source')))
 
 subprocess.run([sys.executable, os.path.join(ROOT, 'build.py')], capture_output=True, text=True, check=True)
 h1 = hashlib.sha256(open(DIST, 'rb').read()).hexdigest()
@@ -97,7 +97,7 @@ for attr in re.findall(r'(?:onclick|onchange|oninput)="([^"]+)"', dist):
 missing_handlers = sorted([fn for fn in onclick_calls if not re.search(rf'\bfunction\s+{fn}\b', js_code)])
 check('M01-DOM-02', 'All HTML event handlers defined in global scope', len(missing_handlers) == 0, f"count={len(onclick_calls)}, missing={missing_handlers}")
 
-check('M01-GAME-01', 'All 4 game modes registered via GameAdapter', all(f"GameRegistry.register('{m}'" in js_code for m in ['stage', 'dance', 'aeiou', 'dash']))
+check('M01-GAME-01', 'All five active game modes registered via GameAdapter', all(f"GameRegistry.register('{m}'" in js_code for m in ['stage', 'dance', 'aeiou', 'trivia', 'dash']))
 check('M01-GAME-02', 'All 8 Dash stages & multi-stage queue preserved', all(f"id: {i}," in js_code for i in range(1, 9)) and "[1, 2, 3, 4]" in js_code)
 check('M01-GAME-03', 'All 4 Aeiou monster variants preserved', all(f"{m}: {{" in js_code for m in ['cat', 'octopus', 'dragon', 'ghost']))
 
@@ -132,14 +132,13 @@ check('M03-SCORE-01', 'Score normalization (0-1000) + duplicate roundId lock + d
 
 # --- Remaining Handoff Continuity Check (Month 04 & Month 05) ---
 handoff_files = [
-    'Prompts/GEMINI_MASTER_PROMPT_TH.md',
-    'Prompts/Month_04/GEMINI_MONTH_04_PROMPT_TH.md',
-    'Prompts/Month_05/GEMINI_MONTH_05_PROMPT_TH.md',
-    'Handoff/08_QA_TEST_PLAN_TH.md',
-    'Handoff/09_RELEASE_ACCEPTANCE_TH.md',
-    'Handoff/12_FIVE_MONTH_ROADMAP_TH.md',
+    'Handoff/CLEANUP_REPORT_TH.md',
+    'Handoff/REMAINING_WORK_TH.md',
+    'Handoff/BUILD_INFO.txt',
+    'docs/GAME_GUIDE_TH.md',
+    'docs/BUILD_INFO.txt',
 ]
-check('HANDOFF-01', 'Remaining Handoff prompts (Month 04 & 05) & specs bundled', all(os.path.isfile(os.path.join(ROOT, f)) for f in handoff_files))
+check('HANDOFF-01', 'Clean PuanThaluDan handoff, current guide and build facts are included', all(os.path.isfile(os.path.join(ROOT, f)) for f in handoff_files) and not os.path.exists(os.path.join(ROOT, 'Prompts')))
 
 # --- Deterministic Scoring Math Verification (Python Mirror Test) ---
 def simulate_norm(deltas):

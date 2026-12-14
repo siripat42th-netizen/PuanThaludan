@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verification Suite for v0.4.0+ — 110 Custom Characters, Skill/Persona Bots, Per-Stage BGM, Real-Time Mobile Stage."""
+"""Verification Suite for v0.4.0+ — 52 Current Characters, Skill/Persona Bots, Per-Stage BGM, Real-Time Mobile Stage."""
 import os, json, sys
 from PIL import Image
 
@@ -24,11 +24,11 @@ for i in range(1, 53):
     im_p = Image.open(pp)
     if im_p.size != (128, 128) or im_p.mode != 'RGBA': ports_ok = False; break
 
-check('V04-HERO-01', 'All 110 custom full-body RGBA PNGs (200x224) present', bodies_ok)
-check('V04-HERO-02', 'All 110 custom portrait RGBA PNGs (128x128) present', ports_ok)
+check('V04-HERO-01', 'All 52 custom full-body RGBA PNGs (200x224) present', bodies_ok)
+check('V04-HERO-02', 'All 52 custom portrait RGBA PNGs (128x128) present', ports_ok)
 
 manifest = json.load(open(os.path.join(ROOT, 'assets/mascots/manifest.json'), 'r', encoding='utf-8'))
-check('V04-HERO-03', 'Manifest registers all 110 characters (10 BEAST + 50 ANIME + 50 HERO)',
+check('V04-HERO-03', 'Manifest registers all 52 current characters (12 BEAST + 12 ANIME + 22 HERO)',
       len(manifest.get('mascots', [])) == 52
       and sum(1 for m in manifest['mascots'] if m.get('region') == 'BEAST') == 12
       and sum(1 for m in manifest['mascots'] if m.get('region') == 'ANIME') == 12
@@ -38,8 +38,8 @@ check('V04-HERO-03', 'Manifest registers all 110 characters (10 BEAST + 50 ANIME
 check('V04-BOT-01', 'Bot difficulty catalog (easy/medium/hard) & controls present',
       all(k in DIST for k in ['BOT_DIFFICULTIES', 'botDifficultySelect', 'botCountSelect', 'addConfiguredBots', 'setBotDifficulty', 'getBotProfile']))
 
-bgm_keys = ['stage:', 'dance:', 'aeiou:', 'aeiou_red:', 'dash_1:', 'dash_2:', 'dash_3:', 'dash_4:', 'victory:']
-check('V04-BGM-01', 'Enhanced BGM tracks for every mode & all 4 Dash stages + toggle',
+bgm_keys = ['stage:', 'dance:', 'aeiou:', 'aeiou_red:', 'dash_1:', 'dash_2:', 'dash_3:', 'dash_4:', 'dash_5:', 'dash_6:', 'dash_7:', 'dash_8:', 'victory:']
+check('V04-BGM-01', 'Enhanced BGM tracks for active modes & all 8 Dash stages + toggle',
       all(k in DIST for k in bgm_keys) and 'const MusicEngine =' in DIST and 'function toggleMusic()' in DIST)
 
 live_tokens = ['buildLiveFramePayload', 'broadcastLiveFrameNow', 'broadcastLiveFrameTick', 'renderWorldToCanvas', 'mLiveCanvas', 'mLiveStageWrap', 'onLiveFrame', 'decodeLiveFrame']

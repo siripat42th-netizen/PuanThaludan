@@ -24,7 +24,7 @@ check('V253-DASH-VFX-01', 'All 8 dash stages have dedicated lightweight atmosphe
 check('V253-CHAR-VFX-01', 'Character running dust puffs, dance beat ripple rings, leader shimmer & climax vignette wired',
       'drawVictoryConfettiTo(' in REND
       and 'drawClimaxVignetteTo(' in REND
-      and 'Running footstep dust puffs' in REND
+      and 'One textured ground-contact puff per footstep' in REND
       and 'Dance beat ripple ring' in REND)
 
 check('V253-PERF-01', 'All new VFX respect reducedMotion & lowFx and compiled into index.html',

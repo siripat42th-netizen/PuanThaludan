@@ -88,9 +88,9 @@ check('V121-QA06', 'Viewport meta preserves pinch-zoom accessibility (no user-sc
 # 8. QA-07: Current-state docs updated & clean UTF-8 + ASCII upload guides
 uiux_notes = open(os.path.join(ROOT, 'docs/UIUX_IMPLEMENTATION_NOTES_TH.md'), encoding='utf-8').read()
 deps_doc = open(os.path.join(ROOT, 'docs/DEPENDENCIES_AND_LICENSES_TH.md'), encoding='utf-8').read()
-check('V121-QA07', 'Current-state docs aligned to v2.2.0/5 active modes & clean UTF-8 + ASCII upload guides present',
-      '2.2.0' in uiux_notes and 'เปิดใช้งาน (5 โหมด)' in uiux_notes
-      and '2.2.0' in deps_doc and 'Debug APK' in deps_doc
+check('V121-QA07', 'Current-state docs aligned to v2.5.1, five active modes and actual roster count; upload guide present',
+      '2.5.1' in uiux_notes and '5 โหมด' in uiux_notes and '52 ตัว' in uiux_notes
+      and '2.5.1' in deps_doc and 'PeerJS' in deps_doc
       and not os.path.exists(os.path.join(ROOT, 'วิธีอัปขึ้นเว็บและโหลดAPK_กดครั้งเดียว.txt'))
       and os.path.isfile(os.path.join(ROOT, 'UPLOAD_AND_APK_GUIDE_TH.txt'))
       and not any('α╕' in f for f in os.listdir(ROOT)))
@@ -101,12 +101,12 @@ check('V121-STACK-01', 'Zero prohibited Game Engines, UI frameworks or extra CDN
       all(w not in DIST.lower() for w in forbidden))
 
 # 10. Delivery protocol artifacts present
-check('V121-DELIV-01', 'Delivery protocol artifacts present with honest BLOCKED / NOT VERIFIED status',
+check('V121-DELIV-01', 'Clean package report, remaining-work handoff and current UI screenshots are present',
       all(os.path.isfile(os.path.join(ROOT, p)) for p in [
-          'QA/QA_AUDIT_2026-12-11_v1.2.1_TH.md',
-          'QA/UIUX_CHANGELOG_2026-12-11.md',
+          'QA/QA_REPORT_CLEAN_PACKAGE_2026-12-14.md',
           'QA/screenshots/SCREENSHOTS_README.md',
-          'Handoff/IMPLEMENTATION_NOTES_2026-12-11.md'
+          'Handoff/CLEANUP_REPORT_TH.md',
+          'Handoff/REMAINING_WORK_TH.md'
       ]))
 
 passed = sum(1 for r in results if r[2] == 'PASS')

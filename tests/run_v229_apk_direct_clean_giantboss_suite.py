@@ -40,11 +40,11 @@ check('V229-TRIVIA-01', 'Trivia board removes choice player counts (tc-count) an
 boss_ok = True
 for fn in ['monster_cat.png', 'monster_dragon.png', 'monster_ghost.png', 'monster_octopus.png']:
     im = Image.open(os.path.join(ROOT, 'assets/monsters', fn))
-    if im.size != (384, 384) or im.mode != 'RGBA' or (im.getexif() and len(im.getexif()) > 0):
+    if im.size != (1024, 1024) or im.mode != 'RGBA' or (im.getexif() and len(im.getexif()) > 0):
         boss_ok = False; break
-check('V229-BOSS-01', 'All 4 boss sprites repaired (384x384 RGBA, zero EXIF) and enlarged in drawGiantMonsterTo',
+check('V229-BOSS-01', 'All 4 boss sprites upgraded (1024x1024 RGBA, zero EXIF) and enlarged in drawGiantMonsterTo',
       boss_ok
-      and 'const sz = Math.min(w * 0.26, h * 0.62, isMobile ? 200 : 340);' in REND
+      and 'w * (isMobile ? 0.42 : 0.40)' in REND and 'isMobile ? 256 : 480' in REND
       and 'const finishX = 0.76;' in AEIOU)
 
 check('V229-BANNER-01', 'Dash & AEIOU banners condensed into slim single-line top pills without blocking stage',

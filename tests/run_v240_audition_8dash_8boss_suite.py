@@ -49,16 +49,16 @@ check('V240-DANCE-01', 'Audition rhythm beat bar, Spacebar/mobile beat tap (PERF
       and 'id="hMobaDanceBeatBtn"' in BODY
       and '<option value="12">12 รอบ</option>' in BODY)
 
-# 4. 8 AEIOU Bosses (4 old upgraded + 4 new 384x384 RGBA zero EXIF, zero border cut)
+# 4. 8 AEIOU Bosses (all 1024x1024 RGBA zero EXIF, transparent edges)
 boss_ids = ['cat', 'octopus', 'dragon', 'ghost', 'owl', 'robot', 'witch', 'cyclops']
 boss_art_ok = True
 for b in boss_ids:
     p = os.path.join(ROOT, f'assets/monsters/monster_{b}.png')
     if not os.path.isfile(p): boss_art_ok = False; break
     with Image.open(p) as im:
-        if im.size != (384, 384) or im.mode != 'RGBA' or (im.getexif() and len(im.getexif()) > 0):
+        if im.size != (1024, 1024) or im.mode != 'RGBA' or (im.getexif() and len(im.getexif()) > 0):
             boss_art_ok = False; break
-check('V240-AEIOU-01', 'All 8 AEIOU bosses (384x384 RGBA zero EXIF) wired with unique gimmicks on both old & new bosses',
+check('V240-AEIOU-01', 'All 8 AEIOU bosses (1024x1024 RGBA zero EXIF) wired with unique gimmicks',
       boss_art_ok
       and all(f"id: '{b}'" in CONST for b in boss_ids)
       and 'buildAeiouBossHazards' in AEIOU

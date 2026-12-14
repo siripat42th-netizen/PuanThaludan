@@ -1,18 +1,24 @@
-# TEST REPORT — ป่วนทะลุด่าน (MAD DASH) v2.2.0 — Hotfix 2026-12-12
+# รายงานการตรวจระบบ — ป่วนทะลุด่าน
 
-- **Date:** 2026-12-12
-- **Android metadata:** `versionName 2.2.0` / `versionCode 25`
-- **Build:** `python3 build.py` — PASS
-- **Built `index.html` SHA-256:** `6d007a847e5e1918e6fbacb76d74dcb5e7e6f862db21f8c5af3eb137bd26cfd5`
-- **Source baseline SHA-256:** `353d482e079849b4cd55158c48671622ebb4a63a55db6649517826e492787fc1` (unchanged)
-- **JavaScript syntax:** 25/25 source modules PASS; one built inline script PASS.
-- **Automated regression:** **26 suites / 189 PASS / 0 FAIL**. See `QA/TEST_RUN_LOG_2026-12-12_TH.txt`.
-- **GitHub workflow YAML:** 4/4 files parse successfully.
-- **Known reproduced blocker in original ZIP:** duplicate `else` in `src/games/aeiou.js`, producing `SyntaxError: Unexpected token 'else'` in the generated inline bundle. Fixed in this package.
-- **Git upload:** uploader now preserves remote Git history, prunes only obsolete workflow YAML files absent from this package, and never force-pushes.
-- **UI/UX:** short-landscape launcher compact rules added; screenshots in `QA/screenshots/` are reference captures, not a complete post-hotfix E2E matrix.
-- **Browser runtime E2E:** **BLOCKED** by environment policy (`ERR_BLOCKED_BY_ADMINISTRATOR` on local browser navigation).
-- **Android APK compile / install:** **NOT VERIFIED**; no Android SDK or Gradle executable is available locally. GitHub Actions `assembleDebug` and physical-device install remain required.
-- **Live multiplayer / P2P:** **NOT VERIFIED** on a real network / multiple devices.
+**วันที่ชุดส่งมอบ:** 14 ธันวาคม 2026  
+**Android metadata:** `versionName 2.5.1` / `versionCode 29`  
+**Build:** `python3 build.py` ผ่านและสร้างซ้ำได้ hash เดิม โดย SHA-256 `90fc6218027ff1e34ad495f83ff8c25317e79107ef3651341be9305453f71b81`
 
-See `QA/PIPELINE_FIX_AUDIT_2026-12-12_TH.md` for root-cause detail, changes, remaining limitations and upload instructions.
+## สถานะที่มีหลักฐาน
+
+- Source เป็น HTML/CSS/JavaScript แบบ Vanilla และ Android WebView wrapper
+- เมนูมีโหมดที่เปิดใช้งาน 5 โหมด
+- Dash มี stage catalog 8 รายการ
+- Manifest มีมาสคอต 52 รายการ พร้อมภาพเต็มตัวและ portrait
+- GitHub workflows มี reusable verification สำหรับ JavaScript, build และ regression suite
+- Regression suite รอบส่งมอบนี้ผ่าน 45 suites / 288 assertions รวม Dash artwork acceptance 8 checks
+- JavaScript source modules ทุกไฟล์ผ่าน `node --check`
+- Dash artwork acceptance: 8 PASS / 0 FAIL; ตรวจรูปแบบภาพ, manifest, preload, viewport-aware render และการแยก hazard ออกจากพื้นหลัง
+- Epic Boss + Dash Atmosphere VFX: 12 PASS / 0 FAIL; บอส 8 ตัวและบรรยากาศ 8 ด่าน; รวม regression 45 suites / 288 assertions ผ่าน
+- Boss/Dash VFX เป็น renderer-only; ไม่เปลี่ยนเกมเพลย์, collision, timing, scoring หรือ networking; รองรับ Reduced Motion / Low FX
+
+## ข้อจำกัดของการตรวจรอบนี้
+
+การตรวจรอบนี้ครอบคลุม static/source regression และ browser navigation smoke attempt เท่านั้น ไม่ได้แทนการทดสอบ Browser E2E, P2P ข้ามอุปกรณ์ หรือ Android APK/device acceptance ซึ่งยังไม่ยืนยันใน environment นี้ (Chromium ถูกบล็อกเมื่อเปิด localhost; ไม่มี Android SDK/ADB)
+
+รายละเอียดงานค้างอยู่ใน `Handoff/REMAINING_WORK_TH.md` และผลตรวจฉาก Dash อยู่ใน `docs/DASH_ARTWORK_ACCEPTANCE_TH.md`

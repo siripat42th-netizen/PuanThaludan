@@ -1,11 +1,15 @@
-# KNOWN ISSUES & PENDING VERIFICATION — v2.2.0
+# สถานะข้อจำกัดและงานตรวจที่ยังไม่ยืนยัน — ป่วนทะลุด่าน
 
-1. **Real-Device Runtime & Visual Acceptance (`NOT VERIFIED` in sandbox):** ยังต้องทดสอบบนมือถือจริง Android Chrome + iOS Safari ผ่าน HTTPS และเก็บภาพหน้าจอจาก runtime จริงตาม `QA/DEVICE_TEST_MATRIX.md`
-2. **Android APK Compile & Upgrade Install (`NOT VERIFIED` in sandbox):** ไม่มีไฟล์ `.apk` ที่คอมไพล์แล้วใน ZIP นี้ ต้องส่งขึ้น GitHub เพื่อให้ `.github/workflows/build-apk.yml` สร้างและทดสอบติดตั้งอัปเกรดทับเวอร์ชันเก่าบนเครื่อง Android จริง
-3. **Static Hosting Trust Boundary (GitHub Pages):** หน้าเว็บนี้เป็น static site สาธารณะ หน้าล็อกพิธีกร (`PrivacyGate`) และ `robots.txt`/`noindex` เป็นเพียง **Host UI Gate / แนวกั้นเบื้องต้น** ไม่ใช่ระบบยืนยันตัวตนฝั่งเซิร์ฟเวอร์
-4. **STUN-Only Default:** ใช้ Google STUN สาธารณะ (ไม่มี TURN secret ฝังในโค้ด) เครือข่ายที่บล็อก UDP/P2P เข้มงวดอาจต้องใช้โหมด 2 จอหรือเครือข่ายอื่น
+อัปเดต 14 ธันวาคม 2026
 
-## กฎระบบและบันทึกการอัปเดต v2.2.4 (2026-12-12)
-- **กฎเคลียร์ผู้เล่นออฟไลน์เกิน 10 นาที (Offline Auto-Purge 10 min):** ผู้เล่นที่หลุดการเชื่อมต่อหรือออฟไลน์ต่อเนื่องเกิน **10 นาที** (`HOST_PLAYER_OFFLINE_EXPIRE_MS = 600,000 ms`) จะถูกเคลียร์ออกจากห้องและล้างเซสชันอัตโนมัติทั้งฝั่งพิธีกรและฝั่งมือถือ และต้องเข้าห้องใหม่ทั้งหมด
-- **ซิงก์ตัวละครพิธีกรจากหน้าแรก (Host Entry Avatar Sync):** เมื่อเลือกตัวละครที่หน้าจอก่อนเข้าฝั่งพิธีกร ตัวละครที่เลือกจะถูกนำไปใช้เป็นตัวละครของพิธีกรทันทีโดยไม่รีเซ็ตกลับเป็นมังกรค่าเริ่มต้น
-- **จัดระเบียบหน้าจอด่านเต้น:** ซ่อนแถบแชทลอยระหว่างด่านเต้นและด่านทายคำถามไม่ให้ทับลูกศรโจทย์ และย้ายแถบตัวเลขลำดับ 1–4 ลงมุมซ้ายล่างไม่บังตัวละคร
+1. **Browser E2E — NOT VERIFIED:** สภาพแวดล้อมตรวจนี้ไม่สามารถเปิด Chromium ไปยัง local HTTP/file URL ได้ จึงยังไม่มีผลทดสอบ flow ผู้เล่นจริงใน browser
+2. **Multiplayer/P2P — NOT VERIFIED:** ต้องทดสอบ PeerJS/STUN ระหว่างอุปกรณ์จริงและเครือข่ายต่างชนิด เครือข่ายที่บล็อก UDP/P2P อาจเชื่อมต่อไม่ได้ เนื่องจากชุดนี้ไม่ได้ตั้งค่า TURN relay
+3. **Android APK / Device — NOT VERIFIED:** ต้องรัน GitHub Actions Build APK และติดตั้งทดสอบบนอุปกรณ์ Android จริง รวมทั้งตรวจ upgrade install และการหมุนจอ
+4. **Static-host security boundary:** GitHub Pages เป็น static hosting; Host UI Gate เป็นการกั้นหน้า UI ไม่ใช่การยืนยันตัวตนฝั่งเซิร์ฟเวอร์
+5. **Character roster:** มีไฟล์ตัวละครจริง 52 ตัว; การขยาย roster เพิ่มยังเป็นงานที่ยังไม่เสร็จ
+6. **Version metadata:** Android Gradle ระบุ 2.5.1 / code 29 แต่ manifest สื่อและมาสคอตระบุ 2.5.2 ต้องกำหนดเลขเวอร์ชันกลางก่อนปล่อยรุ่นถัดไป
+7. **Dash art / VFX runtime:** Asset/Source Acceptance ของฉาก 8 ด่านและ regression สำหรับ VFX บอส/บรรยากาศ Dash ผ่านแล้ว (45 suites / 288 assertions) และ Renderer รองรับ viewport สำหรับ portrait/superwide แต่ภาพที่แสดงจริง, safe-area, DPR และ performance ยัง NOT VERIFIED บน Browser/มือถือจริง
+
+## กฎการจัดการผู้เล่นออฟไลน์
+
+ผู้เล่นที่ออฟไลน์ต่อเนื่องเกิน **10 นาที**จะถูกเคลียร์ออกจากห้องและต้องเข้าร่วมใหม่ (`HOST_PLAYER_OFFLINE_EXPIRE_MS = 600000`).

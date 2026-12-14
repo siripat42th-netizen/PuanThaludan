@@ -43,13 +43,12 @@ obs_files = [
     'assets/obstacles/obs_snowman.png',
     'assets/obstacles/obs_boulder.png',
     'assets/obstacles/obs_bomb.png',
-    'assets/obstacles/obs_explosion.png',
 ]
 obs_ok = all(os.path.isfile(os.path.join(ROOT, f)) and Image.open(os.path.join(ROOT, f)).mode == 'RGBA' for f in obs_files)
 vic_path = os.path.join(ROOT, 'assets/backgrounds/victory_arena.jpg')
 vic_ok = os.path.isfile(vic_path) and os.path.getsize(vic_path) > 20000
-check('M04-ART-01', 'All 8 transparent Dash obstacle PNGs present & wired in renderer',
-      obs_ok and all(k in DIST for k in ['obs_plank_solid', 'obs_shelter_rock', 'obs_ice_crystal', 'obs_boulder', 'obs_bomb', 'obs_explosion']))
+check('M04-ART-01', 'All 7 active Dash obstacle PNGs plus the new texture VFX atlas are present & wired',
+      obs_ok and all(k in DIST for k in ['obs_plank_solid', 'obs_shelter_rock', 'obs_ice_crystal', 'obs_boulder', 'obs_bomb', 'fx_vfx_atlas', 'drawVfxSprite']))
 check('M04-ART-02', 'Victory Celebration Arena backdrop present & wired',
       vic_ok and "AssetLoader.getReady('bg_victory')" in DIST)
 

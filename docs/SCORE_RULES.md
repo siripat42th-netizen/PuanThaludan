@@ -1,22 +1,25 @@
-# Score Normalization & Deterministic Tie-Break Rules — Month 03
+# กติกาคะแนน — ป่วนทะลุด่าน
 
-## Per-Game Normalization (0–1000 Scale)
-Because raw points differ across minigames (Dance rounds vs Aeiou finish bonus vs 4-stage Dash), each completed game in Party Mode is normalized upon entering `ROUND_RESULTS`:
-- Compute raw delta gained during that game (`delta = currentRaw - snapshotAtGameStart`).
-- If `delta > 0` and `maxDelta > 0`:
-  - `Performance Portion (60%) = (delta / maxDelta) * 600`
-  - `Rank Portion (40%) = (1 - rankIndex / max(1, count - 1)) * 400`
-  - `Normalized Game Points = round(Performance Portion + Rank Portion)` (Top performer = 1,000 pts)
-- Participation floor when `delta === 0`: `100` pts.
-- Duplicate Protection: `ScoringService.finalizedRounds` locks each unique `roundId` so points can never be double-awarded.
+เอกสารนี้สรุปภาพรวมการให้คะแนนของโหมดที่เปิดใช้งาน โดยรายละเอียดการคิดคะแนนจริงให้ยึด implementation ใน `src/core/scoring.js` และแต่ละไฟล์เกมเป็นหลัก
 
-## Deterministic Tie-Break Order
-1. Highest Total Normalized Party Score (`partyScore`)
-2. Most 1st-place minigame wins (`wins`)
-3. Highest single-game normalized score (`bestGameScore`)
-4. Highest cumulative raw score (`score`)
-5. Thai alphabetical player name (`localeCompare('th')`)
-6. Unique `playerId`
+## คะแนนแต่ละโหมด
 
-## Bot Exclusion Policy
-When `excludeBotsInParty` is checked (default ON) and at least one real player (Host or Mobile) is present, simulation bots are excluded from the Party Podium.
+- **เวทีอิสระ:** พื้นที่วอร์มอัพและทักทาย ไม่ใช้เป็นตัวตัดสินผู้ชนะการแข่งขันหลัก
+- **เต้นตามจังหวะ:** คะแนนมาจากการกดชุดทิศทางให้ถูก ความเร็ว ความแม่นยำ และโบนัสคอมโบ
+- **เออีไอโอยู:** คะแนนอิงอันดับเข้าเส้นชัย และผลงานของผู้เล่นที่ยังอยู่ในสนาม
+- **รู้มั้ย?:** ตอบถูกได้คะแนนพื้นฐาน 120 แต้ม บวกโบนัสความเร็วสูงสุด 90 แต้ม แล้วคูณระดับความยาก (ง่าย 1.0 / กลาง 1.25 / ยาก 1.5); ผู้รอดชีวิตคนสุดท้ายได้รับโบนัส 250 แต้มตามเงื่อนไขในโค้ด
+- **วิ่งฝ่าด่าน:** คะแนนอิงอันดับเข้าเส้นชัยในแต่ละด่าน หรือระยะทางเมื่อไม่ถึงเส้นชัย
+
+## คะแนนรวมปาร์ตี้
+
+ระบบ `ScoringService` ปรับคะแนนของแต่ละเกมให้อยู่ในฐานเปรียบเทียบเดียวกัน พร้อมป้องกันการให้คะแนนซ้ำด้วย `roundId` และใช้ลำดับตัดสินคะแนนเสมอที่กำหนดใน source
+
+## ลำดับตัดสินคะแนนเสมอ
+
+1. คะแนนรวมมาตรฐานปาร์ตี้
+2. จำนวนครั้งที่ได้อันดับ 1
+3. คะแนนสูงสุดในเกมเดียว
+4. คะแนนดิบสะสม
+5. ชื่อผู้เล่นและรหัสผู้เล่นเพื่อให้ผลลัพธ์คงที่
+
+> หมายเหตุ: อย่าใช้ตัวเลขในเอกสารนี้แทนการตรวจ source เมื่อเปลี่ยนกติกา ให้ปรับคู่มือและ regression tests ไปพร้อมกัน
