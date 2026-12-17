@@ -1,0 +1,11 @@
+[PASS] V257-VFX-01: 2x4 transparent high-detail VFX atlas exists with expected dimensions
+[PASS] V257-VFX-02: All eight atlas cells have renderer mappings (dust,fire,lightning,ice,arcane,water,rock,spark)
+[PASS] V257-VFX-03: Atlas is preloaded once through the existing asset cache
+[PASS] V257-VFX-04: Boss attack, enrage, cheer, footsteps and bomb impacts use textured effects
+[PASS] V257-VFX-05: VFX remain visual-only and respect Reduced Motion / Low FX paths
+[PASS] V257-CLEAN-01: Confirmed orphan/obsolete image resources are removed (count=5)
+[PASS] V257-CLEAN-02: No runtime source points to deleted image resources
+[PASS] V257-CLEAN-03: Legacy assets needed by live UI remain present
+[PASS] V257-CLEAN-04: Asset manifest lists all 8 bosses, all 8 Dash backgrounds and the new Atlas without stale explosion entry
+
+SUMMARY: 9 PASS, 0 FAIL

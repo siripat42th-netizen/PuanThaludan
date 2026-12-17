@@ -1,0 +1,56 @@
+# Full regression summary — v2.5.6 (14 Dec 2026)
+
+- Suites: 49/49 completed
+- Assertions: 339 PASS / 0 FAIL
+- All 49 suite logs are stored in `QA/current_v256_regression_logs/`
+- Suites were run in batches; this is not a claim that GitHub Actions or device-level E2E was executed.
+
+- `run_boss_artwork_acceptance_suite.log` — 12 PASS / 0 FAIL
+- `run_cinematic_gamefeel_suite.log` — 7 PASS / 0 FAIL
+- `run_dash_artwork_acceptance_suite.log` — 8 PASS / 0 FAIL
+- `run_dash_transition_smoothness_suite.log` — 7 PASS / 0 FAIL
+- `run_m03_suite.log` — 23 PASS / 0 FAIL
+- `run_m04_suite.log` — 10 PASS / 0 FAIL
+- `run_mb_security_suite.log` — 10 PASS / 0 FAIL
+- `run_mc_reconnect_suite.log` — 10 PASS / 0 FAIL
+- `run_md_ci_deploy_suite.log` — 8 PASS / 0 FAIL
+- `run_user_join_lounge_ui_suite.log` — 20 PASS / 0 FAIL
+- `run_v04_suite.log` — 6 PASS / 0 FAIL
+- `run_v06_guide_suite.log` — 6 PASS / 0 FAIL
+- `run_v07_roster_bot_bgm_suite.log` — 6 PASS / 0 FAIL
+- `run_v08_astral_ui_suite.log` — 5 PASS / 0 FAIL
+- `run_v09_relic_rush_suite.log` — 7 PASS / 0 FAIL
+- `run_v10_fair_judgment_suite.log` — 7 PASS / 0 FAIL
+- `run_v1210_practice_mode_suite.log` — 4 PASS / 0 FAIL
+- `run_v1210_release_blockers_suite.log` — 7 PASS / 0 FAIL
+- `run_v121_uiux_qa_suite.log` — 10 PASS / 0 FAIL
+- `run_v122_audio_both_speakers_suite.log` — 6 PASS / 0 FAIL
+- `run_v123_hotfix_suite.log` — 6 PASS / 0 FAIL
+- `run_v125_fantasy_ui_fix_suite.log` — 4 PASS / 0 FAIL
+- `run_v126_fantasy_art_chat_suite.log` — 4 PASS / 0 FAIL
+- `run_v127_moba_audio_suite.log` — 4 PASS / 0 FAIL
+- `run_v128_privacy_hardening_suite.log` — 7 PASS / 0 FAIL
+- `run_v129_web_switch_app_suite.log` — 4 PASS / 0 FAIL
+- `run_v12_premium_apk_suite.log` — 8 PASS / 0 FAIL
+- `run_v200_rebuild_suite.log` — 8 PASS / 0 FAIL
+- `run_v210_living_lounge_suite.log` — 4 PASS / 0 FAIL
+- `run_v220_ruumai_redesign_suite.log` — 7 PASS / 0 FAIL
+- `run_v221_pipeline_ui_hotfix_suite.log` — 9 PASS / 0 FAIL
+- `run_v222_fullscreen_dash_joystick_suite.log` — 5 PASS / 0 FAIL
+- `run_v223_facing_bridge_trivia_suite.log` — 3 PASS / 0 FAIL
+- `run_v224_offline10m_hostavatar_dance_suite.log` — 3 PASS / 0 FAIL
+- `run_v225_facing_and_music_suite.log` — 3 PASS / 0 FAIL
+- `run_v226_dance_glow_dim_suite.log` — 2 PASS / 0 FAIL
+- `run_v227_dance_continue_8orbs_suite.log` — 2 PASS / 0 FAIL
+- `run_v228_apk_ux_15bgm_minimal_suite.log` — 6 PASS / 0 FAIL
+- `run_v229_apk_direct_clean_giantboss_suite.log` — 6 PASS / 0 FAIL
+- `run_v230_audio_zero_vol_fix_suite.log` — 3 PASS / 0 FAIL
+- `run_v240_audition_8dash_8boss_suite.log` — 6 PASS / 0 FAIL
+- `run_v250_cloudflare_8bg_roomless_suite.log` — 9 PASS / 0 FAIL
+- `run_v251_token_and_dance_fix_suite.log` — 4 PASS / 0 FAIL
+- `run_v253_vfx_all_scenes_suite.log` — 4 PASS / 0 FAIL
+- `run_v254_ultimate_polish_suite.log` — 4 PASS / 0 FAIL
+- `run_v255_boss_enrage_8s_suite.log` — 2 PASS / 0 FAIL
+- `run_v257_realistic_vfx_cleanup_suite.log` — 9 PASS / 0 FAIL
+- `run_v259_epic_boss_dash_vfx_suite.log` — 12 PASS / 0 FAIL
+- `run_v260_aeiou_boss_finish_line_layout_suite.log` — 12 PASS / 0 FAIL

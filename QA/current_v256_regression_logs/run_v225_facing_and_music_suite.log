@@ -1,0 +1,5 @@
+[PASS] V225-FACE-01: renderer.js normalizes facing using av.mascotId (fixes char_005/006/010/111/112/113/115/116 walking backwards)
+[PASS] V225-BGM-01: All 12 distinct CC0 royalty-free scene BGM WAV tracks exist, unique & loud (RMS >= 0.18) (unique=12/12, min_rms=0.210)
+[PASS] V225-BGM-02: Dedicated trivia track, race-free _primeHtmlAudio & Host init/splash BGM auto-start wired
+
+SUMMARY: 3 PASS, 0 FAIL

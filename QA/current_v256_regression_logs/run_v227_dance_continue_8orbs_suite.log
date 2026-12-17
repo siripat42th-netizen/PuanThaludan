@@ -1,0 +1,4 @@
+[PASS] V227-DANCE-01: Wrong press dims orb and advances to next arrow without locking out player, awarding proportional score
+[PASS] V227-DANCE-02: Round duration cut 30% with 3.5s minimum floor & arrow count scales 5..8 orbs max
+
+SUMMARY: 2 PASS, 0 FAIL

@@ -88,9 +88,9 @@ check('V121-QA06', 'Viewport meta preserves pinch-zoom accessibility (no user-sc
 # 8. QA-07: Current-state docs updated & clean UTF-8 + ASCII upload guides
 uiux_notes = open(os.path.join(ROOT, 'docs/UIUX_IMPLEMENTATION_NOTES_TH.md'), encoding='utf-8').read()
 deps_doc = open(os.path.join(ROOT, 'docs/DEPENDENCIES_AND_LICENSES_TH.md'), encoding='utf-8').read()
-check('V121-QA07', 'Current-state docs aligned to v2.5.3, five active modes and actual roster count; upload guide present',
-      '2.5.3' in uiux_notes and '5 โหมด' in uiux_notes and '52 ตัว' in uiux_notes
-      and '2.5.3' in deps_doc and 'PeerJS' in deps_doc
+check('V121-QA07', 'Current-state docs aligned to v2.5.9, five active modes and actual roster count; upload guide present',
+      '2.5.9' in uiux_notes and '5 โหมด' in uiux_notes and '52 ตัว' in uiux_notes
+      and '2.5.9' in deps_doc and 'PeerJS' in deps_doc
       and not os.path.exists(os.path.join(ROOT, 'วิธีอัปขึ้นเว็บและโหลดAPK_กดครั้งเดียว.txt'))
       and os.path.isfile(os.path.join(ROOT, 'UPLOAD_AND_APK_GUIDE_TH.txt'))
       and not any('α╕' in f for f in os.listdir(ROOT)))

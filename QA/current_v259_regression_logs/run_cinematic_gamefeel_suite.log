@@ -1,0 +1,9 @@
+[PASS] CGF-01: Character cheer pose receives a cosmetic celebration aura and orbiting stars
+[PASS] CGF-02: Boss enrage state receives orbiting rune shards on both render targets
+[PASS] CGF-03: Dash final ten seconds receive edge streaks without changing game state
+[PASS] CGF-04: Trivia answer reveal receives a visual burst around the correct answer
+[PASS] CGF-05: Victory/results scene receives warm spotlights behind existing confetti
+[PASS] CGF-06: New effects respect reduced-motion and low-effects rendering paths
+[PASS] CGF-07: Generated distribution includes all new visual-only effects
+
+SUMMARY: 7 PASS, 0 FAIL

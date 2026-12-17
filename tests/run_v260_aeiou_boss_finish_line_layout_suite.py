@@ -1,74 +1,67 @@
 #!/usr/bin/env python3
-"""Regression checks for shared AEIOU boss geometry across Host web, APK and User Join."""
+"""Static wiring checks for the AEIOU post-finish boss placement fix."""
 from pathlib import Path
+import re
 import sys
-
-ROOT = Path(__file__).resolve().parents[1]
-RENDERER = (ROOT / 'src/render/renderer.js').read_text(encoding='utf-8')
-AEIOU = (ROOT / 'src/games/aeiou.js').read_text(encoding='utf-8')
-DASH = (ROOT / 'src/games/dash.js').read_text(encoding='utf-8')
-DIST = (ROOT / 'index.html').read_text(encoding='utf-8')
-GRADLE = (ROOT / 'android/app/build.gradle').read_text(encoding='utf-8')
-
-results = []
-def check(tid, label, ok, detail=''):
-    status = 'PASS' if ok else 'FAIL'
-    results.append((tid, status))
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]
+RENDERER=(ROOT/'src/render/renderer.js').read_text(encoding='utf-8')
+MOBILE=(ROOT/'src/ui/mobile-controller.js').read_text(encoding='utf-8')
+CONST=(ROOT/'src/core/constants.js').read_text(encoding='utf-8')
+GRADLE=(ROOT/'android/app/build.gradle').read_text(encoding='utf-8')
+WORKFLOW=(ROOT/'.github/workflows/build-apk.yml').read_text(encoding='utf-8')
+QA=(ROOT/'QA/run_boss_visual_envelope_acceptance.py').read_text(encoding='utf-8')
+results=[]
+def check(tid,label,ok,detail=''):
+    status='PASS' if ok else 'FAIL'; results.append((tid,status))
     print(f'[{status}] {tid}: {label}' + (f' ({detail})' if detail else ''))
 
-check('V261-BOSS-01', 'Boss center is anchored to the AEIOU finish marker x=0.76',
-      'const finishLineNormX = 0.76;' in RENDERER and 'Math.min(finishLineNormX * w, w - bossSize * maxLungeScale * 0.5 - edgeSafety)' in RENDERER)
-check('V261-BOSS-02', 'Boss sizing is unified across Host web/APK and User Join mobile rendering',
-      'function getGiantMonsterSize(w, h)' in RENDERER and 'Math.min(w * 0.36, h * 0.76, 480)' in RENDERER
-      and 'getGiantMonsterSize(w, h, isMobile)' not in RENDERER)
-check('V261-BOSS-03', 'Renderer reserves the complete red+enrage scale when clamping visual bounds',
-      'const maxLungeScale = 1.06 * 1.06;' in RENDERER and 'const safeSz = sz * 1.14;' in RENDERER)
-check('V261-BOSS-04', 'Host and User Join share the same central renderer and finish-line constant',
-      'renderWorldToCanvas(ctx, cw, ch, buildLocalWorldView()' in RENDERER
-      and 'renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld' in (ROOT / 'src/ui/mobile-controller.js').read_text(encoding='utf-8')
-      and 'drawFinishLineTo(c, w, h, finishLineNormX, isMobile);' in RENDERER)
-check('V261-BOSS-05', 'Built web bundle contains the same shared boss geometry as source',
-      'function getGiantMonsterSize(w, h)' in DIST and 'const maxLungeScale = 1.06 * 1.06;' in DIST
-      and 'const bossCenterX = Math.max(' in DIST)
-check('V261-BOSS-06', 'Android APK build consumes the same generated index.html bundle',
-      'python3 build.py' in (ROOT / '.github/workflows/build-apk.yml').read_text(encoding='utf-8')
-      and 'cp index.html android/app/src/main/assets/www/' in (ROOT / '.github/workflows/build-apk.yml').read_text(encoding='utf-8')
-      and 'versionName "2.5.3"' in GRADLE and 'versionCode 31' in GRADLE)
-check('V261-GAME-01', 'AEIOU finish threshold and scoring are unchanged',
-      'const finishX = 0.76;' in AEIOU and 'if (p.x >= finishX)' in AEIOU
-      and 'const rawPts = Math.max(80, 320 - (p.finishRank - 1) * 35);' in AEIOU)
-check('V261-GAME-02', 'Dash gameplay module remains unchanged by the visual boss placement fix',
-      'const finishX = 0.88;' in DASH and 'const rawPts = Math.max(60, 260 - (p.finishRank - 1) * 25);' in DASH)
+check('V270-01','Layout places the complete boss envelope to the RIGHT of the finish marker',
+      'const centerX = finishEdge + clearGap + motion + spriteHalfExtent;' in RENDERER and 'finishLineX: 0.76' in RENDERER and 'BOSS_SPRITE_ALPHA_BOUNDS' in RENDERER)
+check('V270-02','Responsive boss sizing uses remaining post-finish space and both motion margins',
+      'const postFinishSpace = w - finishEdge - clearGap - (motion * 2) - minEdge;' in RENDERER and 'postFinishSpace / visibleWidthScale' in RENDERER and 'getBossSpriteHalfExtentRatio(monsterKey)' in RENDERER)
+check('V270-03','Measured sprite alpha bounds and peak lunge determine the safety envelope; aura does not shrink the boss',
+      'actual alpha silhouette edge (including tail/protrusions)' in RENDERER and 'maxLungeScale: 1.06 * 1.06' in RENDERER and 'maxSizePx: 350' in RENDERER and 'finishGapWidthRatio: 0.015' in RENDERER)
+check('V270-04','Finish-line thickness is included when calculating post-line clearance',
+      'finishLineHalfWidthMobile: 5' in RENDERER and 'finishLineHalfWidthDesktop: 8' in RENDERER and 'const finishEdge =' in RENDERER)
+check('V270-05','Warning shake, camera shake and rasterization are reserved in layout',
+      'function getAeiouBossMotionAllowance(isMobile)' in RENDERER and '(isMobile ? 3 : 5) + (isMobile ? 2.2 : 4) + 2' in RENDERER)
+check('V270-06','Safe clamp keeps the rendered boss inside the right viewport edge',
+      'const safeVisualExtent = sz * getBossSpriteHalfExtentRatio(m.id) * AEIOU_BOSS_LAYOUT.maxLungeScale;' in RENDERER and 'Math.min(mx, w - safeVisualExtent - AEIOU_BOSS_LAYOUT.minViewportEdgePx)' in RENDERER)
+check('V270-07','Host Web, Android WebView and User Join share the production world renderer',
+      'function renderWorldToCanvas(c, w, h, world, opts = {})' in RENDERER and 'renderWorldToCanvas(liveCtx, liveW, liveH, state.liveWorld' in MOBILE)
+check('V270-08','Android release metadata and GitHub APK artifact names match v2.5.9 / code 37',
+      'versionName "2.5.9"' in GRADLE and 'versionCode 37' in GRADLE and 'PuanThaluDan_v2.5.9_QA-debug.apk' in WORKFLOW)
+check('V270-09','Gameplay finish threshold and points logic remain unchanged',
+      "const finishX = 0.76;" in (ROOT/'src/games/aeiou.js').read_text(encoding='utf-8') and 'if (p.x >= finishX)' in (ROOT/'src/games/aeiou.js').read_text(encoding='utf-8'))
+check('V270-10','Visual acceptance scans exact rendered sprite alpha (including tail) and full boss envelope',
+      'window.__qaCaptureBossSprite=true' in QA and 'window.__qaSpriteAlphaBounds=alphaBounds(__spriteOnlyCanvas)' in QA and 'window.__qaVisualAlphaBounds=alphaBounds(__bossMeasureCanvas)' in QA)
+check('V270-11','Visual acceptance verifies left-of-body clearance and right viewport margin for all 8 bosses and phases',
+      "BOSSES = ['cat', 'octopus', 'dragon', 'ghost', 'owl', 'robot', 'witch', 'cyclops']" in QA and "'green'" in QA and "'warn'" in QA and "'red'" in QA and 'spriteGap>=requiredGap-1&&spriteRightMargin>=rightRequired-1' in QA)
+check('V270-12','Release branding uses the post-finish boss placement build identifier',
+      "APP_VERSION = '2.5.9-boss-alpha-measured-post-finish'" in CONST)
 
-# Approximate computePlayfieldViewport output for representative device canvases.
-def viewport(w, h):
-    ar=w/max(1,h)
-    if ar > 1.92:
-        vw=round(h*1.88); return (round((w-vw)/2),0,vw,h)
-    if ar < 1.25:
-        max_h=round(h*0.58) if h>w*1.22 else h
-        vh=max(150,round(min(max_h,w/1.42)))
-        vy=max(54,round((h-vh)*0.36)) if h>w*1.22 else round((h-vh)/2)
-        return (0,vy,w,vh)
-    return (0,0,w,h)
+check('V271-13','Per-monster alpha bounds for all 8 source PNGs are encoded',
+      all(token in RENDERER for token in ['cat: Object.freeze({ width: 1024, left: 30, right: 1006 })', 'cyclops: Object.freeze({ width: 1024, left: 96, right: 929 })', 'dragon: Object.freeze({ width: 1024, left: 70, right: 951 })', 'ghost: Object.freeze({ width: 1024, left: 144, right: 876 })', 'octopus: Object.freeze({ width: 1024, left: 68, right: 956 })', 'owl: Object.freeze({ width: 1024, left: 69, right: 954 })', 'robot: Object.freeze({ width: 1024, left: 105, right: 918 })', 'witch: Object.freeze({ width: 1024, left: 141, right: 882 })']))
+check('V271-14','Layout receives selected boss identity and uses per-sprite bounds',
+      "getAeiouBossLayout(w, h, isMobile, a.monsterKey || 'cat')" in RENDERER and 'getGiantMonsterSize(w, h, isMobile, monsterKey)' in RENDERER)
+expected_alpha = {
+    'cat': (30, 34, 1006, 987), 'cyclops': (96, 70, 929, 954),
+    'dragon': (70, 81, 951, 944), 'ghost': (144, 62, 876, 952),
+    'octopus': (68, 81, 956, 941), 'owl': (69, 163, 954, 861),
+    'robot': (105, 69, 918, 954), 'witch': (141, 71, 882, 951),
+}
+actual_alpha = {}
+for boss, expected_bbox in expected_alpha.items():
+    with Image.open(ROOT / 'assets' / 'monsters' / f'monster_{boss}.png').convert('RGBA') as im:
+        actual_alpha[boss] = im.getchannel('A').getbbox()
+        if im.size != (1024, 1024):
+            actual_alpha[boss] = None
+        if actual_alpha[boss] != expected_bbox:
+            actual_alpha[boss] = None
+check('V271-15','Encoded alpha bounds match all 8 actual source PNG alpha masks',
+      all(actual_alpha[b] is not None for b in expected_alpha))
 
-samples=[(320,568),(360,800),(390,844),(430,932),(820,1180),(844,390),(932,430),(1280,720),(1920,1080),(2560,1080)]
-geometry_ok=True
-for sw,sh in samples:
-    _,_,w,h=viewport(sw,sh)
-    size=min(w*0.36,h*0.76,480)
-    center=w*0.76
-    lunge=1.06*1.06
-    # The two runtime paths use this same equation; mobile flag only changes detail effects.
-    host=(size,center)
-    user=(size,center)
-    right=center+size*lunge*0.5+5
-    edge_safety=max(6,w*0.012)
-    geometry_ok &= host==user and center-size*lunge*0.5>=0 and right<=w-edge_safety+1e-6
-check('V261-GEO-01', 'Shared boss geometry stays aligned and within the playfield on phone/tablet/desktop/superwide',
-      geometry_ok, f'{len(samples)} viewport combinations; Host/User size+anchor match')
-
-passed=sum(1 for _,status in results if status=='PASS')
-failed=len(results)-passed
+passed=sum(1 for _,s in results if s=='PASS'); failed=len(results)-passed
 print(f'\nSUMMARY: {passed} PASS, {failed} FAIL')
 sys.exit(1 if failed else 0)

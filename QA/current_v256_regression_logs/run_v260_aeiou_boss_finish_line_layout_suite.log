@@ -1,0 +1,14 @@
+[PASS] V260-01: One shared boss layout reserves a full visual envelope and visible gap
+[PASS] V260-02: Peak lunge, warning shake and camera shake are included in motion allowance
+[PASS] V260-03: Responsive size is clamped to available finish-line clearance
+[PASS] V260-04: Actual calculated size and anchor are passed to the boss drawing routine
+[PASS] V260-05: Symmetric viewport clamp cannot move the right visual edge past the finish marker
+[PASS] V260-06: Finish marker is painted after the complete boss and its VFX
+[PASS] V260-07: Host Web, Android WebView and User Join share the production world renderer
+[PASS] V260-08: Android release metadata and GitHub artifact names match v2.5.6 / code 34
+[PASS] V260-09: Gameplay finish threshold and points logic remain unchanged
+[PASS] V260-10: Visual acceptance test calls production renderer and scans actual Canvas alpha pixels
+[PASS] V260-11: Visual acceptance covers every boss and both active phases on all viewport profiles
+[PASS] V260-12: Release branding uses the new visual-envelope build identifier
+
+SUMMARY: 12 PASS, 0 FAIL

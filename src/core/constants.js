@@ -3,7 +3,7 @@
 // Product: ป่วนทะลุด่าน (PuanThaluDan / MAD DASH) — current project source
 // ============================================================================
 
-const APP_VERSION = '2.5.3-boss-finish-anchor-fix';
+const APP_VERSION = '2.5.9-boss-alpha-measured-post-finish';
 const HOST_PLAYER_ID = 'host_local';
 const DEFAULT_MAIN_ROOM_CODE = 'PTD1';
 

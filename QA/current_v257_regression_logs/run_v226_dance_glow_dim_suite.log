@@ -1,0 +1,4 @@
+[PASS] V226-DANCE-01: Mobile & Host dance orbs show warm soft glow on correct, target ring on next, dimmed light-off + shake on miss, zero checkmarks
+[PASS] V226-DANCE-02: Numbered 1-4 dance progress bar hidden cleanly while preserving DOM anchor compatibility
+
+SUMMARY: 2 PASS, 0 FAIL

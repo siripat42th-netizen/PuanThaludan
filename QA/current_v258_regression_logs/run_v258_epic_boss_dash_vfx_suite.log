@@ -1,0 +1,14 @@
+[PASS] V258-BOSS-01: All eight bosses retain distinct attack-effect branches
+[PASS] V258-BOSS-02: Boss aura and enrage accents are color-coded by boss identity
+[PASS] V258-BOSS-03: Boss attacks include layered material cues (heat, beams, spectral rings, frost, scans, water and shockwaves)
+[PASS] V258-BOSS-04: Boss effects keep Reduced Motion and Low FX rendering paths
+[PASS] V258-DASH-01: All eight Dash stages have dedicated atmospheric VFX branches
+[PASS] V258-DASH-02: Storm and ice stages render richer weather layers
+[PASS] V258-DASH-03: Volcano, factory and desert render distinct heat/steam/sand atmospheres
+[PASS] V258-DASH-04: Laser castle and space bridge use distinct energy/cosmic ambience
+[PASS] V258-DASH-05: Stage-four bomb impact adds cosmetic pressure ring and debris
+[PASS] V258-PERF-01: Atmospheric loops are capped for mobile/Low FX and skipped for Reduced Motion
+[PASS] V258-SAFE-01: Dash gameplay and scoring modules remain unchanged in scope
+[PASS] V258-BUILD-01: Generated distribution contains the updated boss and Dash effect implementation
+
+SUMMARY: 12 PASS, 0 FAIL

@@ -1,0 +1,17 @@
+[PASS] V270-01: Layout places the complete boss envelope to the RIGHT of the finish marker
+[PASS] V270-02: Responsive boss sizing uses remaining post-finish space and both motion margins
+[PASS] V270-03: Measured sprite alpha bounds and peak lunge determine the safety envelope; aura does not shrink the boss
+[PASS] V270-04: Finish-line thickness is included when calculating post-line clearance
+[PASS] V270-05: Warning shake, camera shake and rasterization are reserved in layout
+[PASS] V270-06: Safe clamp keeps the rendered boss inside the right viewport edge
+[PASS] V270-07: Host Web, Android WebView and User Join share the production world renderer
+[PASS] V270-08: Android release metadata and GitHub APK artifact names match v2.5.9 / code 37
+[PASS] V270-09: Gameplay finish threshold and points logic remain unchanged
+[PASS] V270-10: Visual acceptance scans exact rendered sprite alpha (including tail) and full boss envelope
+[PASS] V270-11: Visual acceptance verifies left-of-body clearance and right viewport margin for all 8 bosses and phases
+[PASS] V270-12: Release branding uses the post-finish boss placement build identifier
+[PASS] V271-13: Per-monster alpha bounds for all 8 source PNGs are encoded
+[PASS] V271-14: Layout receives selected boss identity and uses per-sprite bounds
+[PASS] V271-15: Encoded alpha bounds match all 8 actual source PNG alpha masks
+
+SUMMARY: 15 PASS, 0 FAIL

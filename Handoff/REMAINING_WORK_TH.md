@@ -6,7 +6,7 @@
 
 - ยกระดับเอฟเฟกต์โจมตีและสถานะ Enrage ของบอส AEIOU ทั้ง 8 ตัวให้มีวัสดุ/สี/รูปทรงเอฟเฟกต์เฉพาะตัว
 - ยกระดับ atmospheric VFX ของ Dash ครบ 8 ด่าน และเพิ่ม pressure ring/เศษสะเก็ดตกแต่งเมื่อระเบิดในด่าน 4
-- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks (ตัวเลขนี้เป็น snapshot ก่อนตรวจรอบเต็มล่าสุด; ผลรวมปัจจุบัน 49 suites / 336 assertions ผ่าน, 0 fail)
+- เพิ่ม regression suite สำหรับ VFX ใหม่ 12 checks (ตัวเลขนี้เป็น snapshot ก่อนตรวจรอบเต็มล่าสุด; ผลรวมปัจจุบัน 49 suites / 339 assertions ผ่าน, 0 fail)
 - Build `index.html` รอบตรวจล่าสุดซ้ำได้ SHA-256 เดียวกัน: `a2acdfad6fbcf6623c8b30768aec770a15f7cf06ff8ffb3fa6258bb27b9ea852`
 - ไม่แก้ `src/games/dash.js`, กติกา AEIOU, scoring, movement, collision, bot หรือ network gameplay
 
@@ -17,8 +17,8 @@
 
 ## จุดที่แก้เพิ่มจากการตรวจรอบ 14 ธันวาคม 2026
 
-- แก้ geometry บอส AEIOU ให้ Host Web, Android APK และ User Join ใช้ขนาดเดียวกัน และยึดจุดกึ่งกลางบอสที่แนวเส้นชัย x=0.76 เพื่อให้ภาพคร่อมแนวเส้นชัย ไม่ใช่อยู่ก่อนเส้นชัยทั้งตัว; เผื่อ peak lunge/enrage และไม่เปลี่ยน gameplay threshold หรือ scoring
-- เพิ่ม `tests/run_v260_aeiou_boss_finish_line_layout_suite.py`; regression ล่าสุดรวม 49 suites / 336 assertions ผ่าน, 0 fail
+- แก้ geometry บอส AEIOU ให้ Host Web, Android APK และ User Join ใช้ขนาดและ visual envelope เดียวกัน โดยให้ตัวบอสและปลายหางอยู่หลังเส้นชัยพร้อมช่องว่าง; เผื่อ peak lunge/enrage, warning shake และ camera shake โดยไม่เปลี่ยน gameplay threshold หรือ scoring
+- เพิ่ม `tests/run_v260_aeiou_boss_finish_line_layout_suite.py` และ pixel-level Chromium harness; regression ล่าสุดรวม 49 suites / 339 assertions ผ่าน, 0 fail; วัดขอบพิกเซลจริงผ่าน 280 scenarios
 - ผลตรวจรายละเอียด: `QA/QA_REPORT_FULL_SYSTEM_VISUAL_REGRESSION_2026-12-14.md`
 
 ## งานที่ยังต้องทำ
@@ -44,7 +44,7 @@
 
 ### 4. จัดการ Version metadata
 
-อัปเดต Android Gradle เป็น `2.5.3` / code `31` และใช้ metadata รุ่นนี้ใน workflow แล้ว
+อัปเดต Android Gradle เป็น `2.5.7` / code `35` และใช้ metadata รุ่นนี้ใน workflow แล้ว
 
 ### 5. ทำ roster ให้ถึงเป้าหมาย (ถ้ายังต้องการ)
 

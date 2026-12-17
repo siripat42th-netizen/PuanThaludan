@@ -1,0 +1,38 @@
+{
+  "release": "2.5.5",
+  "target": "AEIOU boss must stay completely before finish marker",
+  "targeted_suites": [
+    {
+      "suite": "run_v260_aeiou_boss_finish_line_layout_suite.py",
+      "status": "PASS",
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "viewport_combinations": 12,
+      "min_sprite_clearance_px": 17.0,
+      "max_sprite_clearance_px": 37.5
+    },
+    {
+      "suite": "run_user_join_lounge_ui_suite.py",
+      "status": "PASS",
+      "checks_passed": 20,
+      "checks_failed": 0
+    },
+    {
+      "suite": "run_v240_audition_8dash_8boss_suite.py",
+      "status": "PASS",
+      "checks_passed": 6,
+      "checks_failed": 0
+    }
+  ],
+  "targeted_checks_passed": 34,
+  "targeted_checks_failed": 0,
+  "chromium_visual_harness": "PASS (3 landscape layouts; real boss/background assets; 24–29 px visible sprite clearance)",
+  "full_regression_batch": {
+    "total_suites": 49,
+    "completed_suites": 39,
+    "completed_suite_failures": 0,
+    "status": "PARTIAL_TIMEOUT_DURING_SUITE_40"
+  },
+  "android_apk_compile_install": "NOT RUN",
+  "github_pages_deploy_p2p": "NOT RUN"
+}

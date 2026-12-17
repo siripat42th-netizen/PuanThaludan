@@ -1,0 +1,6 @@
+[PASS] V251-TOK-01: Switch token persists in localStorage, auto-saves on paste/Enter/ON-OFF, with clear button
+[PASS] V251-DANCE-BAR-01: Mobile Dance beat bar uses rounded clip, clean spacing, instant grade badge & zero timer jump in result phase
+[PASS] V251-DANCE-TAP-01: Mobile beat tap locks ball immediately, stops snap-back jitter during result phase & sends fair client beatPos
+[PASS] V251-DANCE-CSS-01: Legacy orange circle background removed from .m-dance-beat-btn.beat-ready
+
+SUMMARY: 4 PASS, 0 FAIL

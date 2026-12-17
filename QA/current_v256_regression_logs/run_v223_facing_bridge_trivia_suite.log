@@ -1,0 +1,5 @@
+[PASS] V223-FACE-01: Left-facing mascots normalized via LEFT_FACING_AVATAR_IDS and applied across all modes
+[PASS] V223-BRIDGE-01: Dash Stage 1 bridge clamps Y inside deck and checks solid plank support (blocks bottom/top edge & seam exploits)
+[PASS] V223-TRIVIA-01: Player fullscreen Trivia uses compact top-docked 4-column bar in landscape so lower arena & characters stay visible
+
+SUMMARY: 3 PASS, 0 FAIL

@@ -24,11 +24,11 @@ m_vn = re.search(r'versionName\s+"([^"]+)"', GRADLE)
 m_vc = re.search(r'versionCode\s+(\d+)', GRADLE)
 vn = m_vn.group(1) if m_vn else ''
 vc = int(m_vc.group(1)) if m_vc else 0
-check('V1210-REL-01', 'Current release metadata aligned to 2.5.3 (versionCode >= 30) across Gradle, APK workflow, README & BUILD_INFO',
-      vn == '2.5.3' and vc >= 30
-      and 'PuanThaluDan_v2.5.3_QA-debug.apk' in APK_YML
-      and 'v2.5.3' in README
-      and '2.5.3' in BUILD_INFO
+check('V1210-REL-01', 'Current release metadata aligned to 2.5.9 (versionCode >= 30) across Gradle, APK workflow, README & BUILD_INFO',
+      vn == '2.5.9' and vc >= 30
+      and 'PuanThaluDan_v2.5.9_QA-debug.apk' in APK_YML
+      and 'v2.5.9' in README
+      and '2.5.9' in BUILD_INFO
       and '1.2.4' not in APK_YML,
       f"versionName={vn}, versionCode={vc}")
 
@@ -49,7 +49,7 @@ check('V1210-REL-04', 'Reusable CI test gate wired to Pages & APK workflows (no 
       and 'needs: verify' in PAGES_YML
       and 'tests/run_*.py' in REUSABLE_YML
       and 'node --check' in REUSABLE_YML
-      and 'PuanThaluDan_v2.5.3_Release-signed.apk' in APK_YML
+      and 'PuanThaluDan_v2.5.9_Release-signed.apk' in APK_YML
       and 'ANDROID_KEYSTORE_BASE64' in APK_YML)
 
 heroes_ok = True

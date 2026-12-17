@@ -1,0 +1,10 @@
+[PASS] V12-AUDIT-01: deploy-pages.yml triggers on both main and master branches
+[PASS] V12-UI-01: Current Host header, utility menu and five active game modes are wired
+[PASS] V12-ART-01: 512px PuanThaluDan app icon is present and valid
+[PASS] V12-BTN-01: Premium sculpted buttons & Thai typography applied to Host and ALL 6 Player controllers
+[PASS] V12-MOB-01: Mobile & Android APK Entry Launcher, WakeLock & APK QR notice wired
+[PASS] V12-APK-01: Complete Android APK Gradle project with WebViewAssetLoader HTTPS context & launcher icons
+[PASS] V12-APK-02: GitHub Actions build-apk.yml builds & uploads downloadable Android APK artifact
+[PASS] V12-UP-01: Single unified FORCE_UP_GITHUB.bat clones the target repo and pushes without rewriting history
+
+SUMMARY: 8 PASS, 0 FAIL

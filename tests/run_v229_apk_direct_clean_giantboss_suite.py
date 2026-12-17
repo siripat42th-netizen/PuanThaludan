@@ -44,7 +44,8 @@ for fn in ['monster_cat.png', 'monster_dragon.png', 'monster_ghost.png', 'monste
         boss_ok = False; break
 check('V229-BOSS-01', 'Boss sprites retain 1024x1024 RGBA quality and shared cross-platform sizing',
       boss_ok
-      and 'function getGiantMonsterSize(w, h)' in REND and 'Math.min(w * 0.36, h * 0.76, 480)' in REND
+      and "function getGiantMonsterSize(w, h, isMobile = false, monsterKey = 'cat')" in REND and 'widthRatio: 0.25' in REND and 'heightRatio: 0.48' in REND and 'maxSizePx: 350' in REND
+      and 'BOSS_SPRITE_ALPHA_BOUNDS' in REND and "function getAeiouBossLayout(w, h, isMobile = false, monsterKey = 'cat')" in REND
       and 'const finishX = 0.76;' in AEIOU)
 
 check('V229-BANNER-01', 'Dash & AEIOU banners condensed into slim single-line top pills without blocking stage',

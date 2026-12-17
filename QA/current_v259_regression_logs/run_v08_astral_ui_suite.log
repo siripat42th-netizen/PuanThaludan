@@ -1,0 +1,7 @@
+[PASS] V08-TOKEN-01: All Astral Carnival design tokens, tabular numbers, focus-visible & dvh present
+[PASS] V08-HOST-01: Host collapsible side roster rail, empty lobby invite card & toast notifications wired
+[PASS] V08-HOST-02: Tabbed Host Settings, 110-char search & fullscreen QR toggle wired
+[PASS] V08-MOB-01: Mobile truthful connection status, pending join ack, manual room fallback, search & haptic toggle
+[PASS] V08-SAFE-01: Milestone B security preserved, Astral UI intact & implementation notes documented
+
+SUMMARY: 5 PASS, 0 FAIL

@@ -1,0 +1,12 @@
+[PASS] MB-SEC-01: Web Crypto crypto.getRandomValues used for tokens & IDs with zero Math.random fallback
+[PASS] MB-SEC-02: Authoritative conn.peer <-> playerId <-> sessionToken binding present
+[PASS] MB-SEC-03: Fail-closed private unicast for join_ack & player_feedback (no broadcast fallback)
+[PASS] MB-SEC-04: Session token excluded from live_frame & host_state payloads
+[PASS] MB-SEC-05: Gameplay messages reject both missing roundId and stale roundId
+[PASS] MB-SEC-06: Monotonic SequenceGuard & MsgIdDeduper enforced on incoming messages
+[PASS] MB-SEC-07: Rate limiter keyed by transport connection ID and authenticated player ID
+[PASS] MB-SEC-08: Payload size limit, roomCode match, strict numeric types & phase guard present
+[PASS] MB-SEC-09: Mobile controller tags roomCode/seq/msgId and uses private connection path
+[PASS] MB-SEC-10: Security matrix (spoof/leak/missing-stale round/replay/dedupe/oversize/flood) verified
+
+SUMMARY: 10 PASS, 0 FAIL

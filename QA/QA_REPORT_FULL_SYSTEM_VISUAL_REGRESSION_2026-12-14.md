@@ -1,3 +1,5 @@
+> Historical baseline report for release 2.5.3. Current 2.5.7 boss post-finish regression results are in `QA/QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md` and `QA/current_v257_regression_summary.txt`.
+
 # QA Report — Full System & Visual Regression (v2.5.3)
 
 **วันที่ตรวจ:** 14 ธันวาคม 2026  

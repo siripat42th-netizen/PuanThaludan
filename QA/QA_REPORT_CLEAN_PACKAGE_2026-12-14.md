@@ -1,3 +1,5 @@
+> Historical baseline report for release 2.5.3. The current package is 2.5.7; see `QA/QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md` and `docs/TEST_REPORT.md` for current boss geometry and release metadata.
+
 # QA Summary — Clean PuanThaluDan Package
 
 **Date:** 2026-12-14

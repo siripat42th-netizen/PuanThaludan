@@ -38,8 +38,8 @@ check('Host QR explicitly warns while the room is not online', "HOST.networkStat
 check('Mobile narrow header keeps right-side controls inside the viewport', '@media (max-width: 420px)' in CSS and '.m-head-right { flex: 0 1 auto; min-width: 0; gap: 4px; }' in CSS and '.m-more-btn { width: 64px;' in CSS)
 check('Host-only access hash matches requested page password 005162', CFG.get('hostLockEnabled') is True and CFG.get('hostPassHashSha256') == expected and expected in PG and 'if (initialRouteInfo.route === \'host\')' in MAIN)
 check('Two-screen embedded test mode remains isolated and functional', "if (isEmbedded) {\n    simConn = {" in MOB and 'handleIncomingMessage(simConn.peer, payload, simConn)' in MOB)
-check('Generated index includes current version, Host-required flow and no local lounge CTA', "2.5.3-boss-finish-anchor-fix" in DIST and 'การเข้าห้องต้องรอ Host เปิดห้องออนไลน์เท่านั้น' in DIST and 'id="mJoinLoungeBtn"' not in DIST)
-check('Android build metadata is advanced consistently for this package', 'versionName "2.5.3"' in GRADLE and 'versionCode 31' in GRADLE and "APP_VERSION = '2.5.3-boss-finish-anchor-fix'" in CONST)
+check('Generated index includes current version, Host-required flow and no local lounge CTA', "2.5.9-boss-alpha-measured-post-finish" in DIST and 'การเข้าห้องต้องรอ Host เปิดห้องออนไลน์เท่านั้น' in DIST and 'id="mJoinLoungeBtn"' not in DIST)
+check('Android build metadata is advanced consistently for this package', 'versionName "2.5.9"' in GRADLE and 'versionCode 37' in GRADLE and "APP_VERSION = '2.5.9-boss-alpha-measured-post-finish'" in CONST)
 
 passed=sum(1 for _,ok in checks if ok); failed=len(checks)-passed
 print(f'\nSUMMARY: {passed} PASS, {failed} FAIL')

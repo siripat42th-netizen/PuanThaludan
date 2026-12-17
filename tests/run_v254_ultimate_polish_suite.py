@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Verification Suite — v2.5.4 (All 9 Facing Fixes, Lively Squash&Stretch, 6 Troublemaker Racial Trails, Parallax Depth, Boss Phase 2 Enrage, Boss SFX, Crowd Cheer & 10s Climax BGM)."""
+"""Automated Verification Suite — v2.5.5 (All 9 Facing Fixes, Lively Squash&Stretch, 6 Troublemaker Racial Trails, Parallax Depth, Boss Phase 2 Enrage, Boss SFX, Crowd Cheer & 10s Climax BGM)."""
 import os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

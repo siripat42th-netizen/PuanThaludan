@@ -1,0 +1,6 @@
+[PASS] V126-CHAT-01: Host & Mobile Chat + Emoji inputs, buttons, speech bubble renderer & Sarabun readable font wired
+[PASS] V126-CHAT-02: chat_msg protected by Milestone B allowlist, msgId dedupe, rate limit & text sanitization
+[PASS] V126-ART-01: All 12 runtime fantasy UI PNG assets valid RGBA & wired in index.html (unused shield asset removed) (count=12)
+[PASS] V126-ART-02: All 9 HD backgrounds (1600x900) & 4 upgraded RGBA bosses (1024x1024) verified
+
+SUMMARY: 4 PASS, 0 FAIL

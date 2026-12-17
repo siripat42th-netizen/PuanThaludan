@@ -1,0 +1,9 @@
+[PASS] V128-PRIV-01: robots.txt (Disallow: /) & noindex/nofollow meta tags present & staged by deploy-pages.yml
+[PASS] V128-PRIV-02: site-config.json configured with maintenance flag, SHA-256 hash (64 hex), 10-fail/48h lockout & staged to APK
+[PASS] V128-PRIV-03: PrivacyGate (SHA-256 + 48h lockout), Maintenance Overlay & Security Settings tab wired in index.html
+[PASS] V128-PRIV-04: Zero local user paths, real surname, or plaintext Host password in repository files (leaks=[])
+[PASS] V128-PRIV-05: Zero EXIF metadata across all media & launcher images (exif=0)
+[PASS] V128-PRIV-06: FORCE_UP_GITHUB.bat enforces local noreply email on every run
+[PASS] V128-PRIV-07: SWITCH_WEB_ON_OFF.bat present, toggles siteEnabled in site-config.json, enforces noreply email & pushes
+
+SUMMARY: 7 PASS, 0 FAIL

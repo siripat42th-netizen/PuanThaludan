@@ -1,40 +1,37 @@
-# QA Report — AEIOU Boss Layout Cross-platform Fix
+# QA Report — AEIOU Boss Post-Finish Placement
 
-**วันที่ตรวจ:** 14 ธันวาคม 2026  
-**Release:** `2.5.3` (`versionCode 31`)  
-**Build SHA-256:** `a2acdfad6fbcf6623c8b30768aec770a15f7cf06ff8ffb3fa6258bb27b9ea852`
+**Release:** `2.5.7` (`versionCode 35`)  
+**Scope:** Host Web/GitHub Pages, Android APK WebView and User Join live canvas.
 
-## ปัญหาที่แก้
+## Root cause
+The previous renderer positioned the boss to the LEFT of the finish line. That was the opposite of the requested layout. The correction now anchors the boss on the far side of the finish marker and explicitly checks the leftmost alpha pixel of the sprite, including the tail.
 
-- ก่อนแก้ Host Web/APK ใช้ขนาดบอสแบบ desktop ขณะที่ User Join ใช้ตัวคูณและเพดาน 256 px ทำให้ขนาดภาพบอสไม่สัมพันธ์กันเมื่อเทียบกันบน canvas ที่มี viewport ใกล้เคียงกัน
-- สูตรเดิมหักครึ่งขนาด sprite และ clearance ออกจากตำแหน่ง x=0.76 จึงบังคับให้ตัวบอสทั้งตัวอยู่ก่อนเส้นชัย
-- safe bound เดิมสำรองเพียง 1.10× ขณะที่จังหวะโจมตีพร้อม Enrage สามารถขยายเป็น 1.1236×
+## Current implementation
+- One shared `getAeiouBossLayout()` calculates the post-finish position for Host Web, Android WebView and User Join.
+- The layout accounts for the finish marker's half-width, clearance after the line, warning shake, camera shake, rasterization and the right playfield edge.
+- The visual envelope includes the sprite at peak lunge, aura, enrage glow/runes, warning ring, ground shadow and name label. The aura/ring radii and name-label font are tuned to fit after the line.
+- The sprite's actual alpha pixels (including tail) and the complete non-directional boss envelope must stay to the RIGHT of the marker. The rightmost envelope pixels must remain inside the playfield.
+- Directional attack beams remain directed back toward players and are deliberately treated as attacks rather than part of the boss body silhouette. The checker marker is drawn last so it stays visible.
+- Gameplay finish threshold remains `x=0.76`; movement, timing, collision, scoring and winner rules are unchanged.
 
-## การแก้ไข
+## Production renderer verification
+`QA/run_boss_visual_envelope_acceptance.py` loads the actual project sprites/backgrounds/VFX in Chromium, calls production `renderWorldToCanvas()` and `drawGiantMonsterTo()`, draws the production boss routine onto a transparent Canvas2D, separately captures the exact sprite alpha pixels, and scans both alpha bounds against the finish marker and playfield edge.
 
-1. รวมขนาดบอสเป็นสูตรเดียว `min(36% ของความกว้างสนาม, 76% ของความสูงสนาม, 480 px)` ไม่ขึ้นกับ Host/User Join หรือ mobile-detail flag
-2. ยึดจุดกึ่งกลางบอสกับแนวเส้นชัย `x=0.76` ให้บอสคร่อมแนวเส้นชัย แทนการวางทั้งตัวอยู่ก่อนเส้น
-3. เผื่อขอบตามสเกลสูงสุด 1.1236× พร้อมระยะปลอดภัยจากขอบขวา และใช้ขนาด helper เดียวกันทั้งตอนคำนวณ/วาดจริง
-4. ไม่แตะ `src/games/aeiou.js` หรือ `src/games/dash.js`; finish threshold, movement, timing, collision, scoring, bots และ network protocol คงเดิม
+- Scenarios: **280** (8 bosses × 7 viewport profiles × green/warn/red phases with animation-time samples)
+- Passed: **280**
+- Failed: **0**
+- Minimum sprite/tail clearance from finish marker: **25.44 px**
+- Minimum full boss-envelope clearance from finish marker: **11.44 px**
+- Minimum right playfield-edge margin: **12.16 px**
+- Smallest responsive boss size: **32.18 px** (narrow portrait profile)
+- Hero preview: `QA/boss_after_finish_tiger_preview_v2.5.7.png`
+- Eight-boss contact sheet: `QA/boss_after_finish_all_8_preview_v2.5.7.png`
+- Machine-readable evidence: `QA/boss_after_finish_actual_renderer_summary_v2.5.7.json`
 
-## ตรวจทั้งสามช่องทาง
+## Cross-platform wiring
+- Host Web uses `renderWorldToCanvas()` from `src/render/renderer.js`.
+- User Join uses the same function from `src/ui/mobile-controller.js`.
+- Android workflow regenerates `index.html` from the same renderer and copies it into WebView assets.
 
-| ช่องทาง | เส้นทางแสดงผล | การแก้ที่ได้รับ |
-|---|---|---|
-| GitHub Pages Host | `resizeStage()` → `renderWorldToCanvas()` | Shared renderer + shared geometry |
-| Android APK Host | Android WebView โหลด generated `index.html` จาก asset bundle ที่ workflow สร้างจาก `build.py` | Shared renderer + shared geometry; version 2.5.3/code31 |
-| User Join | live frame → `decodeLiveFrame()` → `renderWorldToCanvas(liveCtx,...)` | Shared renderer + ไม่มี mobile boss size override |
-
-## ผลตรวจ
-
-- **Regression:** 49 suites / 336 assertions PASS / 0 FAIL
-- **Boss layout suite:** 9 checks PASS / 0 FAIL
-- **Geometry:** 10 viewport combinations PASS; Host/User size และ anchor เท่ากันเมื่อ viewport เท่ากัน
-- **Runtime harness:** โหลด application inline script ใน Chromium และเรียก Renderer จริงด้วย Canvas context สำหรับ phone portrait, phone landscape, tablet portrait, desktop และ superwide; render call ผ่านและ helper คืนค่าที่ตรงกัน
-- **Build:** `build.py` ผ่าน; hash ข้างต้นเป็น generated `index.html`
-
-## ข้อจำกัด
-
-- Chromium navigation ไป localhost/file ถูก environment block; ใช้ inline runtime harness แทนการเปิดเว็บจริง จึงยังไม่ถือว่า deployed GitHub Pages E2E ผ่าน
-- ไม่มี Android SDK/ADB จึงยังไม่ได้ compile/install APK หรือทดสอบ Android WebView บนอุปกรณ์จริง
-- ยังไม่ได้ทดสอบการหมุนจอจริง, safe-area, frame rate, PeerJS join และ P2P ข้ามเครือข่ายจริง
+## Limits
+This verifies the production renderer and assets with headless Chromium at seven representative viewport profiles. It does **not** claim that GitHub Pages has been deployed, that a newly compiled APK has been installed, or that PeerJS/P2P has been tested across physical devices/networks.

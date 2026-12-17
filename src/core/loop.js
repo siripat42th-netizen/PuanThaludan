@@ -66,7 +66,7 @@ function hostStep(dt, isBackground = false) {
   if (typeof Diagnostics !== 'undefined') Diagnostics.recordFrame(dt);
   if (!isBackground) HostInputAdapter.pollGamepad();
   if (PartyDirector.paused) {
-    if (!isBackground && !HOST.isLocalLounge)   // v2.5.4: Automatic 10s climax BGM tempo boost across Dash, AEIOU & Trivia
+    if (!isBackground && !HOST.isLocalLounge)   // Existing feature: Automatic 10s climax BGM tempo boost across Dash, AEIOU & Trivia
   if (typeof BGM !== 'undefined' && BGM.currentTrack && typeof BGM.setTrack === 'function') {
     const isUrgent = (HOST.mode === 'dash' && HOST.dash.active && HOST.dash.phase === 'running' && HOST.dash.timer > 0 && HOST.dash.timer <= 10)
       || (HOST.mode === 'aeiou' && HOST.aeiou.active && HOST.aeiou.totalTime > 0 && HOST.aeiou.totalTime <= 10)

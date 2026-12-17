@@ -1,0 +1,4 @@
+[PASS] V255-ENRAGE-01: AEIOU tracks elapsed time and triggers boss enrage mode at >= 8 seconds
+[PASS] V255-ENRAGE-02: Renderer Phase 2 visual enrage & Mobile frame snapshot sync a.enraged at >= 8s
+
+SUMMARY: 2 PASS, 0 FAIL

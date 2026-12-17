@@ -1,0 +1,282 @@
+Host Web landscape | cat | green@0.4100 | sprite-tail gap=87.7px | full-envelope gap=85.7px | right margin=62.0px | PASS
+Host Web landscape | cat | warn@0.0304 | sprite-tail gap=88.8px | full-envelope gap=57.8px | right margin=22.9px | PASS
+Host Web landscape | cat | warn@0.0913 | sprite-tail gap=79.1px | full-envelope gap=49.1px | right margin=31.7px | PASS
+Host Web landscape | cat | red@0.0304 | sprite-tail gap=81.8px | full-envelope gap=52.8px | right margin=27.9px | PASS
+Host Web landscape | cat | red@0.0913 | sprite-tail gap=82.1px | full-envelope gap=53.1px | right margin=27.7px | PASS
+Host Web landscape | octopus | green@0.4100 | sprite-tail gap=93.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | octopus | warn@0.0304 | sprite-tail gap=93.8px | full-envelope gap=65.8px | right margin=30.9px | PASS
+Host Web landscape | octopus | warn@0.0913 | sprite-tail gap=85.1px | full-envelope gap=57.1px | right margin=39.7px | PASS
+Host Web landscape | octopus | red@0.0304 | sprite-tail gap=86.8px | full-envelope gap=60.8px | right margin=35.9px | PASS
+Host Web landscape | octopus | red@0.0913 | sprite-tail gap=87.1px | full-envelope gap=61.1px | right margin=35.7px | PASS
+Host Web landscape | dragon | green@0.4100 | sprite-tail gap=94.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | dragon | warn@0.0304 | sprite-tail gap=93.8px | full-envelope gap=68.8px | right margin=35.9px | PASS
+Host Web landscape | dragon | warn@0.0913 | sprite-tail gap=85.1px | full-envelope gap=59.1px | right margin=44.7px | PASS
+Host Web landscape | dragon | red@0.0304 | sprite-tail gap=87.8px | full-envelope gap=63.8px | right margin=40.9px | PASS
+Host Web landscape | dragon | red@0.0913 | sprite-tail gap=87.1px | full-envelope gap=63.1px | right margin=40.7px | PASS
+Host Web landscape | ghost | green@0.4100 | sprite-tail gap=104.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | ghost | warn@0.0304 | sprite-tail gap=104.8px | full-envelope gap=67.8px | right margin=31.9px | PASS
+Host Web landscape | ghost | warn@0.0913 | sprite-tail gap=96.1px | full-envelope gap=59.1px | right margin=41.7px | PASS
+Host Web landscape | ghost | red@0.0304 | sprite-tail gap=97.8px | full-envelope gap=62.8px | right margin=36.9px | PASS
+Host Web landscape | ghost | red@0.0913 | sprite-tail gap=98.1px | full-envelope gap=63.1px | right margin=37.7px | PASS
+Host Web landscape | owl | green@0.4100 | sprite-tail gap=94.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | owl | warn@0.0304 | sprite-tail gap=93.8px | full-envelope gap=68.8px | right margin=35.9px | PASS
+Host Web landscape | owl | warn@0.0913 | sprite-tail gap=85.1px | full-envelope gap=59.1px | right margin=44.7px | PASS
+Host Web landscape | owl | red@0.0304 | sprite-tail gap=87.8px | full-envelope gap=63.8px | right margin=40.9px | PASS
+Host Web landscape | owl | red@0.0913 | sprite-tail gap=87.1px | full-envelope gap=63.1px | right margin=40.7px | PASS
+Host Web landscape | robot | green@0.4100 | sprite-tail gap=99.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | robot | warn@0.0304 | sprite-tail gap=99.8px | full-envelope gap=64.8px | right margin=29.9px | PASS
+Host Web landscape | robot | warn@0.0913 | sprite-tail gap=90.1px | full-envelope gap=56.1px | right margin=38.7px | PASS
+Host Web landscape | robot | red@0.0304 | sprite-tail gap=92.8px | full-envelope gap=59.8px | right margin=34.9px | PASS
+Host Web landscape | robot | red@0.0913 | sprite-tail gap=93.1px | full-envelope gap=60.1px | right margin=34.7px | PASS
+Host Web landscape | witch | green@0.4100 | sprite-tail gap=103.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | witch | warn@0.0304 | sprite-tail gap=104.8px | full-envelope gap=67.8px | right margin=32.9px | PASS
+Host Web landscape | witch | warn@0.0913 | sprite-tail gap=96.1px | full-envelope gap=59.1px | right margin=41.7px | PASS
+Host Web landscape | witch | red@0.0304 | sprite-tail gap=97.8px | full-envelope gap=62.8px | right margin=37.9px | PASS
+Host Web landscape | witch | red@0.0913 | sprite-tail gap=98.1px | full-envelope gap=63.1px | right margin=37.7px | PASS
+Host Web landscape | cyclops | green@0.4100 | sprite-tail gap=97.7px | full-envelope gap=87.7px | right margin=65.0px | PASS
+Host Web landscape | cyclops | warn@0.0304 | sprite-tail gap=97.8px | full-envelope gap=68.8px | right margin=33.9px | PASS
+Host Web landscape | cyclops | warn@0.0913 | sprite-tail gap=89.1px | full-envelope gap=59.1px | right margin=43.7px | PASS
+Host Web landscape | cyclops | red@0.0304 | sprite-tail gap=90.8px | full-envelope gap=63.8px | right margin=38.9px | PASS
+Host Web landscape | cyclops | red@0.0913 | sprite-tail gap=91.1px | full-envelope gap=63.1px | right margin=39.7px | PASS
+Android APK landscape | cat | green@0.4100 | sprite-tail gap=93.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | cat | warn@0.0304 | sprite-tail gap=93.3px | full-envelope gap=63.3px | right margin=25.9px | PASS
+Android APK landscape | cat | warn@0.0913 | sprite-tail gap=84.5px | full-envelope gap=54.5px | right margin=34.7px | PASS
+Android APK landscape | cat | red@0.0304 | sprite-tail gap=86.3px | full-envelope gap=58.3px | right margin=30.9px | PASS
+Android APK landscape | cat | red@0.0913 | sprite-tail gap=86.5px | full-envelope gap=58.5px | right margin=30.7px | PASS
+Android APK landscape | octopus | green@0.4100 | sprite-tail gap=100.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | octopus | warn@0.0304 | sprite-tail gap=99.3px | full-envelope gap=72.3px | right margin=34.9px | PASS
+Android APK landscape | octopus | warn@0.0913 | sprite-tail gap=90.5px | full-envelope gap=62.5px | right margin=43.7px | PASS
+Android APK landscape | octopus | red@0.0304 | sprite-tail gap=92.3px | full-envelope gap=67.3px | right margin=38.9px | PASS
+Android APK landscape | octopus | red@0.0913 | sprite-tail gap=92.5px | full-envelope gap=67.5px | right margin=39.7px | PASS
+Android APK landscape | dragon | green@0.4100 | sprite-tail gap=101.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | dragon | warn@0.0304 | sprite-tail gap=100.3px | full-envelope gap=72.3px | right margin=36.9px | PASS
+Android APK landscape | dragon | warn@0.0913 | sprite-tail gap=90.5px | full-envelope gap=62.5px | right margin=45.7px | PASS
+Android APK landscape | dragon | red@0.0304 | sprite-tail gap=93.3px | full-envelope gap=67.3px | right margin=41.9px | PASS
+Android APK landscape | dragon | red@0.0913 | sprite-tail gap=92.5px | full-envelope gap=67.5px | right margin=41.7px | PASS
+Android APK landscape | ghost | green@0.4100 | sprite-tail gap=111.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | ghost | warn@0.0304 | sprite-tail gap=111.3px | full-envelope gap=72.3px | right margin=35.9px | PASS
+Android APK landscape | ghost | warn@0.0913 | sprite-tail gap=101.5px | full-envelope gap=62.5px | right margin=45.7px | PASS
+Android APK landscape | ghost | red@0.0304 | sprite-tail gap=104.3px | full-envelope gap=67.3px | right margin=40.9px | PASS
+Android APK landscape | ghost | red@0.0913 | sprite-tail gap=104.5px | full-envelope gap=67.5px | right margin=40.7px | PASS
+Android APK landscape | owl | green@0.4100 | sprite-tail gap=100.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | owl | warn@0.0304 | sprite-tail gap=100.3px | full-envelope gap=72.3px | right margin=36.9px | PASS
+Android APK landscape | owl | warn@0.0913 | sprite-tail gap=90.5px | full-envelope gap=62.5px | right margin=45.7px | PASS
+Android APK landscape | owl | red@0.0304 | sprite-tail gap=93.3px | full-envelope gap=67.3px | right margin=41.9px | PASS
+Android APK landscape | owl | red@0.0913 | sprite-tail gap=92.5px | full-envelope gap=67.5px | right margin=41.7px | PASS
+Android APK landscape | robot | green@0.4100 | sprite-tail gap=105.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | robot | warn@0.0304 | sprite-tail gap=105.3px | full-envelope gap=71.3px | right margin=32.9px | PASS
+Android APK landscape | robot | warn@0.0913 | sprite-tail gap=96.5px | full-envelope gap=61.5px | right margin=42.7px | PASS
+Android APK landscape | robot | red@0.0304 | sprite-tail gap=98.3px | full-envelope gap=66.3px | right margin=37.9px | PASS
+Android APK landscape | robot | red@0.0913 | sprite-tail gap=98.5px | full-envelope gap=65.5px | right margin=38.7px | PASS
+Android APK landscape | witch | green@0.4100 | sprite-tail gap=111.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | witch | warn@0.0304 | sprite-tail gap=111.3px | full-envelope gap=72.3px | right margin=36.9px | PASS
+Android APK landscape | witch | warn@0.0913 | sprite-tail gap=101.5px | full-envelope gap=62.5px | right margin=45.7px | PASS
+Android APK landscape | witch | red@0.0304 | sprite-tail gap=104.3px | full-envelope gap=67.3px | right margin=41.9px | PASS
+Android APK landscape | witch | red@0.0913 | sprite-tail gap=104.5px | full-envelope gap=67.5px | right margin=41.7px | PASS
+Android APK landscape | cyclops | green@0.4100 | sprite-tail gap=104.2px | full-envelope gap=93.2px | right margin=68.0px | PASS
+Android APK landscape | cyclops | warn@0.0304 | sprite-tail gap=103.3px | full-envelope gap=72.3px | right margin=36.9px | PASS
+Android APK landscape | cyclops | warn@0.0913 | sprite-tail gap=94.5px | full-envelope gap=62.5px | right margin=45.7px | PASS
+Android APK landscape | cyclops | red@0.0304 | sprite-tail gap=96.3px | full-envelope gap=67.3px | right margin=41.9px | PASS
+Android APK landscape | cyclops | red@0.0913 | sprite-tail gap=96.5px | full-envelope gap=67.5px | right margin=41.7px | PASS
+User Join wide mobile | cat | green@0.4100 | sprite-tail gap=87.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | cat | warn@0.0304 | sprite-tail gap=85.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | cat | warn@0.0913 | sprite-tail gap=80.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | cat | red@0.0304 | sprite-tail gap=80.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | cat | red@0.0913 | sprite-tail gap=80.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | octopus | green@0.4100 | sprite-tail gap=93.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | octopus | warn@0.0304 | sprite-tail gap=91.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | octopus | warn@0.0913 | sprite-tail gap=86.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | octopus | red@0.0304 | sprite-tail gap=86.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | octopus | red@0.0913 | sprite-tail gap=86.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | dragon | green@0.4100 | sprite-tail gap=95.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | dragon | warn@0.0304 | sprite-tail gap=92.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | dragon | warn@0.0913 | sprite-tail gap=86.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | dragon | red@0.0304 | sprite-tail gap=87.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | dragon | red@0.0913 | sprite-tail gap=87.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | ghost | green@0.4100 | sprite-tail gap=105.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | ghost | warn@0.0304 | sprite-tail gap=103.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | ghost | warn@0.0913 | sprite-tail gap=97.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | ghost | red@0.0304 | sprite-tail gap=98.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | ghost | red@0.0913 | sprite-tail gap=98.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | owl | green@0.4100 | sprite-tail gap=94.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | owl | warn@0.0304 | sprite-tail gap=92.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | owl | warn@0.0913 | sprite-tail gap=86.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | owl | red@0.0304 | sprite-tail gap=87.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | owl | red@0.0913 | sprite-tail gap=87.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | robot | green@0.4100 | sprite-tail gap=99.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | robot | warn@0.0304 | sprite-tail gap=97.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | robot | warn@0.0913 | sprite-tail gap=92.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | robot | red@0.0304 | sprite-tail gap=92.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | robot | red@0.0913 | sprite-tail gap=92.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | witch | green@0.4100 | sprite-tail gap=104.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | witch | warn@0.0304 | sprite-tail gap=103.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | witch | warn@0.0913 | sprite-tail gap=97.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | witch | red@0.0304 | sprite-tail gap=98.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | witch | red@0.0913 | sprite-tail gap=98.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | cyclops | green@0.4100 | sprite-tail gap=97.3px | full-envelope gap=87.3px | right margin=64.0px | PASS
+User Join wide mobile | cyclops | warn@0.0304 | sprite-tail gap=95.2px | full-envelope gap=64.2px | right margin=35.2px | PASS
+User Join wide mobile | cyclops | warn@0.0913 | sprite-tail gap=90.2px | full-envelope gap=59.2px | right margin=40.2px | PASS
+User Join wide mobile | cyclops | red@0.0304 | sprite-tail gap=90.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join wide mobile | cyclops | red@0.0913 | sprite-tail gap=90.2px | full-envelope gap=61.2px | right margin=38.2px | PASS
+User Join tablet landscape | cat | green@0.4100 | sprite-tail gap=52.9px | full-envelope gap=50.9px | right margin=42.0px | PASS
+User Join tablet landscape | cat | warn@0.0304 | sprite-tail gap=53.8px | full-envelope gap=35.8px | right margin=19.2px | PASS
+User Join tablet landscape | cat | warn@0.0913 | sprite-tail gap=47.8px | full-envelope gap=29.8px | right margin=25.2px | PASS
+User Join tablet landscape | cat | red@0.0304 | sprite-tail gap=49.8px | full-envelope gap=32.8px | right margin=22.2px | PASS
+User Join tablet landscape | cat | red@0.0913 | sprite-tail gap=49.8px | full-envelope gap=32.8px | right margin=22.2px | PASS
+User Join tablet landscape | octopus | green@0.4100 | sprite-tail gap=56.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | octopus | warn@0.0304 | sprite-tail gap=56.8px | full-envelope gap=39.8px | right margin=24.2px | PASS
+User Join tablet landscape | octopus | warn@0.0913 | sprite-tail gap=51.8px | full-envelope gap=34.8px | right margin=29.2px | PASS
+User Join tablet landscape | octopus | red@0.0304 | sprite-tail gap=52.8px | full-envelope gap=36.8px | right margin=27.2px | PASS
+User Join tablet landscape | octopus | red@0.0913 | sprite-tail gap=52.8px | full-envelope gap=36.8px | right margin=27.2px | PASS
+User Join tablet landscape | dragon | green@0.4100 | sprite-tail gap=56.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | dragon | warn@0.0304 | sprite-tail gap=56.8px | full-envelope gap=41.8px | right margin=27.2px | PASS
+User Join tablet landscape | dragon | warn@0.0913 | sprite-tail gap=51.8px | full-envelope gap=36.8px | right margin=32.2px | PASS
+User Join tablet landscape | dragon | red@0.0304 | sprite-tail gap=52.8px | full-envelope gap=38.8px | right margin=30.2px | PASS
+User Join tablet landscape | dragon | red@0.0913 | sprite-tail gap=52.8px | full-envelope gap=38.8px | right margin=30.2px | PASS
+User Join tablet landscape | ghost | green@0.4100 | sprite-tail gap=62.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | ghost | warn@0.0304 | sprite-tail gap=62.8px | full-envelope gap=40.8px | right margin=25.2px | PASS
+User Join tablet landscape | ghost | warn@0.0913 | sprite-tail gap=57.8px | full-envelope gap=35.8px | right margin=30.2px | PASS
+User Join tablet landscape | ghost | red@0.0304 | sprite-tail gap=58.8px | full-envelope gap=37.8px | right margin=28.2px | PASS
+User Join tablet landscape | ghost | red@0.0913 | sprite-tail gap=58.8px | full-envelope gap=37.8px | right margin=28.2px | PASS
+User Join tablet landscape | owl | green@0.4100 | sprite-tail gap=56.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | owl | warn@0.0304 | sprite-tail gap=56.8px | full-envelope gap=41.8px | right margin=27.2px | PASS
+User Join tablet landscape | owl | warn@0.0913 | sprite-tail gap=51.8px | full-envelope gap=36.8px | right margin=32.2px | PASS
+User Join tablet landscape | owl | red@0.0304 | sprite-tail gap=52.8px | full-envelope gap=38.8px | right margin=30.2px | PASS
+User Join tablet landscape | owl | red@0.0913 | sprite-tail gap=52.8px | full-envelope gap=38.8px | right margin=30.2px | PASS
+User Join tablet landscape | robot | green@0.4100 | sprite-tail gap=59.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | robot | warn@0.0304 | sprite-tail gap=59.8px | full-envelope gap=39.8px | right margin=23.2px | PASS
+User Join tablet landscape | robot | warn@0.0913 | sprite-tail gap=54.8px | full-envelope gap=33.8px | right margin=29.2px | PASS
+User Join tablet landscape | robot | red@0.0304 | sprite-tail gap=55.8px | full-envelope gap=36.8px | right margin=26.2px | PASS
+User Join tablet landscape | robot | red@0.0913 | sprite-tail gap=55.8px | full-envelope gap=36.8px | right margin=26.2px | PASS
+User Join tablet landscape | witch | green@0.4100 | sprite-tail gap=62.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | witch | warn@0.0304 | sprite-tail gap=62.8px | full-envelope gap=41.8px | right margin=25.2px | PASS
+User Join tablet landscape | witch | warn@0.0913 | sprite-tail gap=57.8px | full-envelope gap=35.8px | right margin=30.2px | PASS
+User Join tablet landscape | witch | red@0.0304 | sprite-tail gap=58.8px | full-envelope gap=38.8px | right margin=28.2px | PASS
+User Join tablet landscape | witch | red@0.0913 | sprite-tail gap=58.8px | full-envelope gap=38.8px | right margin=28.2px | PASS
+User Join tablet landscape | cyclops | green@0.4100 | sprite-tail gap=58.9px | full-envelope gap=52.9px | right margin=44.0px | PASS
+User Join tablet landscape | cyclops | warn@0.0304 | sprite-tail gap=58.8px | full-envelope gap=41.8px | right margin=26.2px | PASS
+User Join tablet landscape | cyclops | warn@0.0913 | sprite-tail gap=53.8px | full-envelope gap=36.8px | right margin=31.2px | PASS
+User Join tablet landscape | cyclops | red@0.0304 | sprite-tail gap=54.8px | full-envelope gap=38.8px | right margin=29.2px | PASS
+User Join tablet landscape | cyclops | red@0.0913 | sprite-tail gap=54.8px | full-envelope gap=38.8px | right margin=29.2px | PASS
+User Join portrait | cat | green@0.4100 | sprite-tail gap=28.6px | full-envelope gap=16.6px | right margin=17.0px | PASS
+User Join portrait | cat | warn@0.0304 | sprite-tail gap=31.4px | full-envelope gap=17.4px | right margin=12.2px | PASS
+User Join portrait | cat | warn@0.0913 | sprite-tail gap=25.4px | full-envelope gap=11.4px | right margin=17.2px | PASS
+User Join portrait | cat | red@0.0304 | sprite-tail gap=27.4px | full-envelope gap=14.4px | right margin=15.2px | PASS
+User Join portrait | cat | red@0.0913 | sprite-tail gap=27.4px | full-envelope gap=14.4px | right margin=15.2px | PASS
+User Join portrait | octopus | green@0.4100 | sprite-tail gap=30.6px | full-envelope gap=19.6px | right margin=20.0px | PASS
+User Join portrait | octopus | warn@0.0304 | sprite-tail gap=32.4px | full-envelope gap=20.4px | right margin=14.2px | PASS
+User Join portrait | octopus | warn@0.0913 | sprite-tail gap=26.4px | full-envelope gap=14.4px | right margin=20.2px | PASS
+User Join portrait | octopus | red@0.0304 | sprite-tail gap=28.4px | full-envelope gap=17.4px | right margin=17.2px | PASS
+User Join portrait | octopus | red@0.0913 | sprite-tail gap=28.4px | full-envelope gap=17.4px | right margin=17.2px | PASS
+User Join portrait | dragon | green@0.4100 | sprite-tail gap=30.6px | full-envelope gap=21.6px | right margin=23.0px | PASS
+User Join portrait | dragon | warn@0.0304 | sprite-tail gap=32.4px | full-envelope gap=22.4px | right margin=17.2px | PASS
+User Join portrait | dragon | warn@0.0913 | sprite-tail gap=26.4px | full-envelope gap=17.4px | right margin=22.2px | PASS
+User Join portrait | dragon | red@0.0304 | sprite-tail gap=28.4px | full-envelope gap=20.4px | right margin=20.2px | PASS
+User Join portrait | dragon | red@0.0913 | sprite-tail gap=28.4px | full-envelope gap=20.4px | right margin=20.2px | PASS
+User Join portrait | ghost | green@0.4100 | sprite-tail gap=32.6px | full-envelope gap=19.6px | right margin=21.0px | PASS
+User Join portrait | ghost | warn@0.0304 | sprite-tail gap=34.4px | full-envelope gap=20.4px | right margin=15.2px | PASS
+User Join portrait | ghost | warn@0.0913 | sprite-tail gap=29.4px | full-envelope gap=15.4px | right margin=20.2px | PASS
+User Join portrait | ghost | red@0.0304 | sprite-tail gap=31.4px | full-envelope gap=17.4px | right margin=18.2px | PASS
+User Join portrait | ghost | red@0.0913 | sprite-tail gap=31.4px | full-envelope gap=17.4px | right margin=18.2px | PASS
+User Join portrait | owl | green@0.4100 | sprite-tail gap=30.6px | full-envelope gap=21.6px | right margin=23.0px | PASS
+User Join portrait | owl | warn@0.0304 | sprite-tail gap=32.4px | full-envelope gap=22.4px | right margin=17.2px | PASS
+User Join portrait | owl | warn@0.0913 | sprite-tail gap=26.4px | full-envelope gap=17.4px | right margin=22.2px | PASS
+User Join portrait | owl | red@0.0304 | sprite-tail gap=28.4px | full-envelope gap=20.4px | right margin=20.2px | PASS
+User Join portrait | owl | red@0.0913 | sprite-tail gap=28.4px | full-envelope gap=20.4px | right margin=20.2px | PASS
+User Join portrait | robot | green@0.4100 | sprite-tail gap=31.6px | full-envelope gap=18.6px | right margin=20.0px | PASS
+User Join portrait | robot | warn@0.0304 | sprite-tail gap=33.4px | full-envelope gap=19.4px | right margin=14.2px | PASS
+User Join portrait | robot | warn@0.0913 | sprite-tail gap=28.4px | full-envelope gap=14.4px | right margin=19.2px | PASS
+User Join portrait | robot | red@0.0304 | sprite-tail gap=30.4px | full-envelope gap=16.4px | right margin=17.2px | PASS
+User Join portrait | robot | red@0.0913 | sprite-tail gap=30.4px | full-envelope gap=16.4px | right margin=17.2px | PASS
+User Join portrait | witch | green@0.4100 | sprite-tail gap=32.6px | full-envelope gap=19.6px | right margin=21.0px | PASS
+User Join portrait | witch | warn@0.0304 | sprite-tail gap=34.4px | full-envelope gap=21.4px | right margin=15.2px | PASS
+User Join portrait | witch | warn@0.0913 | sprite-tail gap=29.4px | full-envelope gap=15.4px | right margin=21.2px | PASS
+User Join portrait | witch | red@0.0304 | sprite-tail gap=31.4px | full-envelope gap=18.4px | right margin=18.2px | PASS
+User Join portrait | witch | red@0.0913 | sprite-tail gap=31.4px | full-envelope gap=18.4px | right margin=18.2px | PASS
+User Join portrait | cyclops | green@0.4100 | sprite-tail gap=31.6px | full-envelope gap=19.6px | right margin=22.0px | PASS
+User Join portrait | cyclops | warn@0.0304 | sprite-tail gap=33.4px | full-envelope gap=21.4px | right margin=16.2px | PASS
+User Join portrait | cyclops | warn@0.0913 | sprite-tail gap=27.4px | full-envelope gap=16.4px | right margin=22.2px | PASS
+User Join portrait | cyclops | red@0.0304 | sprite-tail gap=29.4px | full-envelope gap=18.4px | right margin=19.2px | PASS
+User Join portrait | cyclops | red@0.0913 | sprite-tail gap=29.4px | full-envelope gap=18.4px | right margin=19.2px | PASS
+Desktop 16:9 | cat | green@0.4100 | sprite-tail gap=138.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | cat | warn@0.0304 | sprite-tail gap=135.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | cat | warn@0.0913 | sprite-tail gap=126.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | cat | red@0.0304 | sprite-tail gap=126.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | cat | red@0.0913 | sprite-tail gap=127.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | octopus | green@0.4100 | sprite-tail gap=148.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | octopus | warn@0.0304 | sprite-tail gap=144.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | octopus | warn@0.0913 | sprite-tail gap=136.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | octopus | red@0.0304 | sprite-tail gap=136.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | octopus | red@0.0913 | sprite-tail gap=137.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | dragon | green@0.4100 | sprite-tail gap=150.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | dragon | warn@0.0304 | sprite-tail gap=145.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | dragon | warn@0.0913 | sprite-tail gap=136.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | dragon | red@0.0304 | sprite-tail gap=136.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | dragon | red@0.0913 | sprite-tail gap=137.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | ghost | green@0.4100 | sprite-tail gap=166.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | ghost | warn@0.0304 | sprite-tail gap=163.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | ghost | warn@0.0913 | sprite-tail gap=154.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | ghost | red@0.0304 | sprite-tail gap=155.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | ghost | red@0.0913 | sprite-tail gap=156.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | owl | green@0.4100 | sprite-tail gap=149.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | owl | warn@0.0304 | sprite-tail gap=145.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | owl | warn@0.0913 | sprite-tail gap=136.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | owl | red@0.0304 | sprite-tail gap=136.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | owl | red@0.0913 | sprite-tail gap=137.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | robot | green@0.4100 | sprite-tail gap=157.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | robot | warn@0.0304 | sprite-tail gap=154.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | robot | warn@0.0913 | sprite-tail gap=145.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | robot | red@0.0304 | sprite-tail gap=145.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | robot | red@0.0913 | sprite-tail gap=146.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | witch | green@0.4100 | sprite-tail gap=166.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | witch | warn@0.0304 | sprite-tail gap=163.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | witch | warn@0.0913 | sprite-tail gap=154.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | witch | red@0.0304 | sprite-tail gap=155.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | witch | red@0.0913 | sprite-tail gap=155.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Desktop 16:9 | cyclops | green@0.4100 | sprite-tail gap=155.8px | full-envelope gap=138.8px | right margin=94.0px | PASS
+Desktop 16:9 | cyclops | warn@0.0304 | sprite-tail gap=151.9px | full-envelope gap=101.9px | right margin=46.9px | PASS
+Desktop 16:9 | cyclops | warn@0.0913 | sprite-tail gap=142.1px | full-envelope gap=92.1px | right margin=56.7px | PASS
+Desktop 16:9 | cyclops | red@0.0304 | sprite-tail gap=143.9px | full-envelope gap=96.9px | right margin=51.9px | PASS
+Desktop 16:9 | cyclops | red@0.0913 | sprite-tail gap=144.1px | full-envelope gap=97.1px | right margin=51.7px | PASS
+Superwide desktop | cat | green@0.4100 | sprite-tail gap=122.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | cat | warn@0.0304 | sprite-tail gap=121.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | cat | warn@0.0913 | sprite-tail gap=112.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | cat | red@0.0304 | sprite-tail gap=113.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | cat | red@0.0913 | sprite-tail gap=113.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | octopus | green@0.4100 | sprite-tail gap=132.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | octopus | warn@0.0304 | sprite-tail gap=129.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | octopus | warn@0.0913 | sprite-tail gap=119.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | octopus | red@0.0304 | sprite-tail gap=121.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | octopus | red@0.0913 | sprite-tail gap=121.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | dragon | green@0.4100 | sprite-tail gap=133.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | dragon | warn@0.0304 | sprite-tail gap=129.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | dragon | warn@0.0913 | sprite-tail gap=120.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | dragon | red@0.0304 | sprite-tail gap=122.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | dragon | red@0.0913 | sprite-tail gap=121.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | ghost | green@0.4100 | sprite-tail gap=147.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | ghost | warn@0.0304 | sprite-tail gap=145.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | ghost | warn@0.0913 | sprite-tail gap=136.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | ghost | red@0.0304 | sprite-tail gap=138.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | ghost | red@0.0913 | sprite-tail gap=137.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | owl | green@0.4100 | sprite-tail gap=132.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | owl | warn@0.0304 | sprite-tail gap=129.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | owl | warn@0.0913 | sprite-tail gap=120.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | owl | red@0.0304 | sprite-tail gap=122.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | owl | red@0.0913 | sprite-tail gap=121.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | robot | green@0.4100 | sprite-tail gap=139.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | robot | warn@0.0304 | sprite-tail gap=137.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | robot | warn@0.0913 | sprite-tail gap=128.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | robot | red@0.0304 | sprite-tail gap=130.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | robot | red@0.0913 | sprite-tail gap=129.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | witch | green@0.4100 | sprite-tail gap=147.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | witch | warn@0.0304 | sprite-tail gap=145.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | witch | warn@0.0913 | sprite-tail gap=136.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | witch | red@0.0304 | sprite-tail gap=138.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | witch | red@0.0913 | sprite-tail gap=137.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+Superwide desktop | cyclops | green@0.4100 | sprite-tail gap=137.1px | full-envelope gap=123.1px | right margin=85.0px | PASS
+Superwide desktop | cyclops | warn@0.0304 | sprite-tail gap=135.2px | full-envelope gap=91.2px | right margin=43.9px | PASS
+Superwide desktop | cyclops | warn@0.0913 | sprite-tail gap=125.4px | full-envelope gap=82.4px | right margin=52.7px | PASS
+Superwide desktop | cyclops | red@0.0304 | sprite-tail gap=127.2px | full-envelope gap=86.2px | right margin=48.9px | PASS
+Superwide desktop | cyclops | red@0.0913 | sprite-tail gap=127.4px | full-envelope gap=86.4px | right margin=48.7px | PASS
+
+SUMMARY: 280 PASS / 0 FAIL; min sprite-tail gap 25.44px; min envelope gap 11.44px; min right margin 12.16px; min rendered boss size 32.18px

@@ -1,0 +1,6 @@
+[PASS] V253-BOSS-VFX-01: All 8 bosses have distinct red-light attack VFX + breathing & lunge scale in renderer.js
+[PASS] V253-DASH-VFX-01: All 8 dash stages have dedicated lightweight atmospheric VFX in drawDashAtmosphereTo
+[PASS] V253-CHAR-VFX-01: Character running dust puffs, dance beat ripple rings, leader shimmer & climax vignette wired
+[PASS] V253-PERF-01: All new VFX respect reducedMotion & lowFx and compiled into index.html
+
+SUMMARY: 4 PASS, 0 FAIL

@@ -1,0 +1,6 @@
+[PASS] V254-FACE-01: All 9 previously inverted-facing characters added to LEFT_FACING_AVATAR_IDS
+[PASS] V254-LIVE-01: Dynamic squash-and-stretch + 6 Troublemaker racial signature trails wired
+[PASS] V254-BOSS-01: Boss Phase 2 Enrage Form (<=15s) & multi-layer parallax drift wired
+[PASS] V254-AUD-01: Boss-specific SFX, Crowd Cheer & automatic 10s Climax BGM tempo speedup wired
+
+SUMMARY: 4 PASS, 0 FAIL

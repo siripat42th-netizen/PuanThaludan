@@ -1,0 +1,5 @@
+[PASS] V230-VOL-01: Null/empty localStorage never coerces to 0 volume via Number(null); migrates to clean v2 volume keys
+[PASS] V230-RACE-01: Multi-event tap (pointerdown/touchstart/touchend/click) never cancels in-flight BGM fetch/decode
+[PASS] V230-APK-VOL-01: Android MainActivity binds hardware volume rocker to AudioManager.STREAM_MUSIC
+
+SUMMARY: 3 PASS, 0 FAIL

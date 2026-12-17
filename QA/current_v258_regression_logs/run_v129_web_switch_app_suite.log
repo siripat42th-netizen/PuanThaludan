@@ -1,0 +1,6 @@
+[PASS] V129-SW-01: Web ON/OFF switch buttons wired on Host Utility, Settings, Mobile/APK Launcher & Maintenance Screen
+[PASS] V129-SW-02: APK fetches live GitHub Pages config, GitHub API PUT enforces noreply email & zero hardcoded token
+[PASS] V129-SW-03: Switch modal protected by SHA-256 Host Gate with clean cancel support
+[PASS] V129-SW-04: All v1.2.9 switch UI & logic built into index.html
+
+SUMMARY: 4 PASS, 0 FAIL

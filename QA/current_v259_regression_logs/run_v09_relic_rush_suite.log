@@ -1,0 +1,9 @@
+[PASS] V09-RELIC-01: Relic Rush registered as GameAdapter & wired into PartyDirector playlist
+[PASS] V09-RELIC-02: Host tab, banner, controls, arena renderer & keyboard/gamepad inputs wired
+[PASS] V09-RELIC-03: Mobile Relic Rush controller (joystick, dash cooldown, carry badge & safe release)
+[PASS] V09-RELIC-04: Milestone B security covers relic_move & relic_dash (allowlist, roundId, msgId, phase, rate limit)
+[PASS] V09-RELIC-05: Dedicated Relic Rush BGM track, 10s climax surge & in-game guide updated
+[PASS] V09-RELIC-06: Gameplay rules verified (max carry 3, rare+normal deposit, streak cap 100, rare-first drop) (g1=450, capped=200, dropped=rare)
+[PASS] V09-SCOPE-01: All 4 original modes + Relic Rush preserved cleanly
+
+SUMMARY: 7 PASS, 0 FAIL

@@ -1,0 +1,10 @@
+[PASS] MD-CI-01: GitHub Actions CI workflow builds, runs all Python suites, node --check, SHA-256 & uploads artifact
+[PASS] MD-PAGES-01: Separate GitHub Pages deploy workflow & root .nojekyll present
+[PASS] MD-DEP-01: Pinned dependency versions, licenses & fallbacks documented (PeerJS 1.5.4, QRCode.js 1.0.0, Fonts)
+[PASS] MD-CDN-01: Secondary CDN fallback & graceful offline/blocked room-code fallback wired for PeerJS & QRCode.js
+[PASS] MD-URL-01: normalizePartyWebBase & custom web base URL setting wired with security guards
+[PASS] MD-URL-02: URL normalization edge cases (Pages subpath, index.html, query/hash, javascript:, credentials, file://) verified
+[PASS] MD-DOC-01: Current project guide and five active modes are documented with accurate roster and Dash-stage counts
+[PASS] MD-ROOT-01: Root static deployment structure ready (index.html, .nojekyll, assets/)
+
+SUMMARY: 8 PASS, 0 FAIL

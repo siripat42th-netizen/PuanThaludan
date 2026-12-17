@@ -1,0 +1,10 @@
+[PASS] V261-BOSS-01: Responsive boss size policy is consistent
+[PASS] V261-BOSS-02: Anchor reserves the full peak lunge width plus fixed/responsive clearance and shake allowance
+[PASS] V261-BOSS-03: Finish marker is drawn after boss/VFX so it remains visible
+[PASS] V261-BOSS-04: Host and User Join call the same canvas renderer
+[PASS] V261-BOSS-05: Generated web bundle carries the corrected geometry and same render order
+[PASS] V261-BOSS-06: Android release metadata and artifact use v2.5.5/code 33
+[PASS] V261-GAME-01: AEIOU finish threshold and scoring are unchanged
+[PASS] V261-GEO-01: Full boss sprite never overlaps finish marker at max lunge/enrage + warning shake (12 viewports; clearance 17.0-37.5px; min left edge 115.5px)
+
+SUMMARY: 8 PASS, 0 FAIL

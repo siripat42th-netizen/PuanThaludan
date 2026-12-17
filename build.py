@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible build script for PuanThaluDan (MAD DASH) v2.5.3 (Boss Finish Anchor Fix, รู้มั้ย? Trivia Elimination, MMORPG Redesign, Audition Dance Orbs, APK 16:9 Proportion Fix) — GitHub Pages ready."""
+"""Reproducible build script for PuanThaluDan (MAD DASH) v2.5.9 (Boss Post-Finish Placement Fix, รู้มั้ย? Trivia Elimination, MMORPG Redesign, Audition Dance Orbs, APK 16:9 Proportion Fix) — GitHub Pages ready."""
 import os
 import hashlib
 

@@ -1,0 +1,8 @@
+[PASS] V228-APK-ADMIN-01: APK Host auto-authenticated without password gate while web retains SHA-256 lock
+[PASS] V228-UI-01: Host chat banner & Emoji/Chat touch orbs hidden during minigames + popup de-overlap & compact APK nameplates
+[PASS] V228-NAV-01: Navigator drawer fixes flex collapse (block scroll + flex: 0 0 auto + minimal readable drawer buttons)
+[PASS] V228-BGM-01: All 15 distinct CC0 stage & sub-stage BGM tracks exist, unique & audible + APK audio/wav MIME + mini-bar audio toggle (unique=15/15, min_rms=0.210)
+[PASS] V228-MINIMAL-01: Minimal translucent frosted-glass style applied to Cheer & Jump buttons on Host & Mobile
+[PASS] V228-TRIVIA-FLOOR-01: Trivia floor A/B/C/D circles removed from drawTriviaArenaBgTo across APK, GitHub Pages & User
+
+SUMMARY: 6 PASS, 0 FAIL

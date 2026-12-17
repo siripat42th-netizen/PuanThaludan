@@ -13,7 +13,7 @@
 
 ## Verification
 
-- New VFX acceptance suite: **12 PASS, 0 FAIL** (`tests/run_v258_epic_boss_dash_vfx_suite.py`).
+- New VFX acceptance suite: **12 PASS, 0 FAIL** (`tests/run_v259_epic_boss_dash_vfx_suite.py`).
 - Existing regression suites: **44 suites / 276 assertions PASS, 0 FAIL**.
 - Combined regression: **45 suites / 288 assertions PASS, 0 FAIL**.
 - `node --check` on every `src/**/*.js`: PASS.

@@ -1,0 +1,10 @@
+[PASS] V200-MASCOT-01: 6 Troublemakers separated into TROUBLEMAKER (6) + BEAST (10) + ANIME (50) + HERO (50) = 116 + Interactive Start Scene (counts={'BEAST': 12, 'ANIME': 12, 'HERO': 22, 'TROUBLEMAKER': 6})
+[PASS] V200-PRAC-01: PracticeMode.end() automatically clears bots and broadcasts clean stage state
+[PASS] V200-BOT-01: Bots strictly limited to Easy & Medium only (hard level removed from catalog, UI & normalizer)
+[PASS] V200-CHEER-01: Stage cheer awards 0 points (no p.score += 10 and no +10 button label)
+[PASS] V200-APK-01: Android APK locks sensorLandscape, immersive fullscreen, shortEdges cutout, Back key hook & current release version 2.5.7 (code 35)
+[PASS] V200-HOST-01: Host Canvas-First slim bar, Hide Navigator Drawer, MOBA Touch Controller (6 modes) & VisualViewport chat wired
+[PASS] V200-USER-01: User joins into Default Fullscreen MOBA mode with zero rotate(90deg), safe 44px exit, quick emoji & chat
+[PASS] V200-PERF-01: 60 FPS Mobile architecture: ResizeObserver, DPR<=1.25, Client-Side Prediction, Offscreen BG Cache & Auto lowFx
+
+SUMMARY: 8 PASS, 0 FAIL

@@ -1,0 +1,114 @@
+Host Web landscape | cat | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | cat | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | octopus | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | octopus | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | dragon | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | dragon | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | ghost | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | ghost | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | owl | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | owl | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | robot | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | robot | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | witch | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | witch | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Host Web landscape | cyclops | red | sprite gap=148.8px | actual alpha-pixel gap=61.3px | PASS
+Host Web landscape | cyclops | warn | sprite gap=148.9px | actual alpha-pixel gap=97.3px | PASS
+Android APK landscape | cat | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | cat | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | octopus | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | octopus | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | dragon | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | dragon | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | ghost | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | ghost | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | owl | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | owl | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | robot | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | robot | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | witch | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | witch | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+Android APK landscape | cyclops | red | sprite gap=157.6px | actual alpha-pixel gap=63.8px | PASS
+Android APK landscape | cyclops | warn | sprite gap=158.0px | actual alpha-pixel gap=102.8px | PASS
+User Join wide mobile | cat | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | cat | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | octopus | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | octopus | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | dragon | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | dragon | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | ghost | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | ghost | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | owl | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | owl | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | robot | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | robot | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | witch | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | witch | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join wide mobile | cyclops | red | sprite gap=146.7px | actual alpha-pixel gap=57.9px | PASS
+User Join wide mobile | cyclops | warn | sprite gap=148.7px | actual alpha-pixel gap=95.9px | PASS
+User Join tablet landscape | cat | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | cat | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | octopus | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | octopus | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | dragon | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | dragon | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | ghost | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | ghost | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | owl | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | owl | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | robot | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | robot | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | witch | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | witch | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join tablet landscape | cyclops | red | sprite gap=105.2px | actual alpha-pixel gap=52.3px | PASS
+User Join tablet landscape | cyclops | warn | sprite gap=105.3px | actual alpha-pixel gap=74.3px | PASS
+User Join portrait | cat | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | cat | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | octopus | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | octopus | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | dragon | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | dragon | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | ghost | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | ghost | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | owl | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | owl | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | robot | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | robot | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | witch | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | witch | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+User Join portrait | cyclops | red | sprite gap=76.2px | actual alpha-pixel gap=48.6px | PASS
+User Join portrait | cyclops | warn | sprite gap=74.9px | actual alpha-pixel gap=58.6px | PASS
+Desktop 16:9 | cat | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | cat | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | octopus | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | octopus | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | dragon | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | dragon | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | ghost | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | ghost | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | owl | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | owl | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | robot | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | robot | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | witch | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | witch | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Desktop 16:9 | cyclops | red | sprite gap=176.8px | actual alpha-pixel gap=83.2px | PASS
+Desktop 16:9 | cyclops | warn | sprite gap=177.2px | actual alpha-pixel gap=122.2px | PASS
+Superwide desktop | cat | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | cat | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | octopus | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | octopus | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | dragon | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | dragon | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | ghost | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | ghost | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | owl | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | owl | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | robot | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | robot | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | witch | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | witch | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+Superwide desktop | cyclops | red | sprite gap=170.0px | actual alpha-pixel gap=76.9px | PASS
+Superwide desktop | cyclops | warn | sprite gap=170.4px | actual alpha-pixel gap=114.9px | PASS
+
+SUMMARY: 112 PASS / 0 FAIL; min sprite gap 74.91px; min envelope gap 48.6px

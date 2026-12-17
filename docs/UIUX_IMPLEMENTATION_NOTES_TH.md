@@ -2,7 +2,7 @@
 
 **โปรเจกต์:** ป่วนทะลุด่าน (PuanThaluDan / MAD DASH)  
 **วันที่ตรวจเอกสาร:** 14 ธันวาคม 2026  
-**Android:** `versionName 2.5.3`, `versionCode 31`
+**Android:** `versionName 2.5.9`, `versionCode 37`
 
 ## ขอบเขต UI ที่ใช้งาน
 

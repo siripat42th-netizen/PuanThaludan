@@ -1,3 +1,5 @@
+> Historical baseline report for release 2.5.3. Host-required User Join behavior remains retained; current package metadata and boss visual acceptance are documented in `docs/BUILD_INFO.txt` and `QA/QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md.
+
 # QA Report — Host-required User Join
 
 **ตรวจวันที่:** 14 ธันวาคม 2026  

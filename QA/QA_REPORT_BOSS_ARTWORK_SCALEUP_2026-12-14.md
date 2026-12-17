@@ -1,3 +1,5 @@
+> Historical artwork scale-up report. Its earlier 480px boss-size policy and pre-finish placement are superseded by the post-finish visual-envelope policy in release 2.5.7; see `QA_BOSS_LAYOUT_CROSS_PLATFORM_2026-12-14.md`.
+
 # QA Report — Boss Artwork Scale-Up + Visual Integrity
 
 **วันที่:** 14 ธันวาคม 2026  

@@ -46,7 +46,7 @@ PASS SUITE tests/run_v253_vfx_all_scenes_suite.py: SUMMARY: 4 PASS, 0 FAIL
 PASS SUITE tests/run_v254_ultimate_polish_suite.py: SUMMARY: 4 PASS, 0 FAIL
 PASS SUITE tests/run_v255_boss_enrage_8s_suite.py: SUMMARY: 2 PASS, 0 FAIL
 PASS SUITE tests/run_v257_realistic_vfx_cleanup_suite.py: SUMMARY: 9 PASS, 0 FAIL
-PASS SUITE tests/run_v258_epic_boss_dash_vfx_suite.py: SUMMARY: 12 PASS, 0 FAIL
+PASS SUITE tests/run_v259_epic_boss_dash_vfx_suite.py: SUMMARY: 12 PASS, 0 FAIL
 
 TOTAL suites=45 assertions_pass=288 assertions_fail=0 failed_suites=0
 

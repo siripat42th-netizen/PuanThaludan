@@ -1,0 +1,9 @@
+[PASS] V1210-REL-01: Current release metadata aligned to 2.5.8 (versionCode >= 30) across Gradle, APK workflow, README & BUILD_INFO (versionName=2.5.8, versionCode=36)
+[PASS] V1210-REL-02: User-requested persistent PAT in localStorage with explicit clear button, zero hardcoded PAT, allowBackup=false & crossorigin pinned
+[PASS] V1210-REL-03: Honest static-site trust boundary stated in UI & Privacy docs
+[PASS] V1210-REL-04: Reusable CI test gate wired to Pages & APK workflows (no publish on fail) + optional Release-signed track
+[PASS] V1210-HERO-01: All 6 final roster entries (char_047..char_052) valid RGBA (200x224 & 128x128), zero EXIF & registered (current total 52) (total=52, HERO=22)
+[PASS] V1210-CI-01: Zero invalid `if: ... secrets.` expressions across all GitHub Actions workflows (bad=[])
+[PASS] V1210-APK-BOM-01: Kotlin BOM (1.8.22) pinned in android/app/build.gradle to prevent duplicate stdlib classes
+
+SUMMARY: 7 PASS, 0 FAIL

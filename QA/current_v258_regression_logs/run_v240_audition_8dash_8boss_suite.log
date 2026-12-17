@@ -1,0 +1,8 @@
+[PASS] V240-BAT-01: start.bat & FORCE_UP_GITHUB.bat wipe obsolete GitHub files via robocopy /MIR and push safely without --force
+[PASS] V240-VER-01: Version aligned to v2.5.8 (versionCode 36) across constants, Gradle, APK workflow & UI
+[PASS] V240-DANCE-01: Audition rhythm beat bar, Spacebar/mobile beat tap (PERFECT/GREAT/GOOD/MISS), +15% timer & 6/8/10/12 rounds
+[PASS] V240-AEIOU-01: All 8 AEIOU bosses (1024x1024 RGBA zero EXIF) wired with unique gimmicks
+[PASS] V240-DASH-01: All 8 Dash stages, 4 new 1600x900 BGs, 4 new CC0 WAVs & strict anti-exploit track Y-bounds verified
+[PASS] V240-UI-01: Ultra-slim single-line Dash & AEIOU top pills prevent stage obstruction
+
+SUMMARY: 6 PASS, 0 FAIL

@@ -1,0 +1,12 @@
+[PASS] MC-HB-01: Host heartbeat loop (host_heartbeat + hostSessionId) & silent-drop detector implemented
+[PASS] MC-HB-02: Client heartbeat (client_heartbeat) & silent-drop watchdog implemented without starving gameplay
+[PASS] MC-REC-01: Client keeps waiting for Host with capped exponential retry interval & closed-room recovery and Host wait state
+[PASS] MC-PEER-01: Host Peer unavailable-id bounded retry & clean room-code rotation with Host/QR notification
+[PASS] MC-PERSIST-01: Versioned Host session persistence (ptd_host_recovery_v1) & explicit Start Fresh Room action
+[PASS] MC-GAME-01: Reconnect restores playerId, score, Relic Rush carry & Fair Judgment private clue via unicast
+[PASS] MC-ICE-01: Explicit public STUN iceServers configured & zero hardcoded TURN secrets in public source
+[PASS] MC-SEC-01: Zero sessionToken leakage in host_heartbeat & Milestone B security preserved
+[PASS] MC-DIAG-01: Diagnostics tracks & displays heartbeats, silent drops, peer conflicts & host recovery status
+[PASS] MC-SIM-01: Lifecycle matrix (silent-drop watchdog / indefinite Host wait / room_closed recovery / unavailable-id rotation) verified
+
+SUMMARY: 10 PASS, 0 FAIL

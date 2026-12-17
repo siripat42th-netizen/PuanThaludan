@@ -1,0 +1,22 @@
+[PASS] QR contains the exact active room code in its query string
+[PASS] Direct room query is routed straight to the Player page
+[PASS] The hostless lounge join CTA and launcher shortcut are absent
+[PASS] Legacy local lounge entry is fail-closed and has no callers
+[PASS] User join button queues the real join and only starts PeerJS Host discovery
+[PASS] Initial QR auto-join also waits for a live Host without local fallback
+[PASS] User keeps retrying indefinitely with capped exponential delay while waiting for Host
+[PASS] Stale Peer and Connection callbacks are invalidated before a reconnect attempt
+[PASS] Peer signalling and Host data-channel opening both have bounded timeouts
+[PASS] Join acknowledgement timeout restores the Join button and explains Host status
+[PASS] Host room_closed returns Player to Join screen and automatically waits for Host to reopen
+[PASS] Join ACK validates room, player identity, session token and active transport
+[PASS] Host ACK is privately sent on the exact open connection with room and session data
+[PASS] Host reports online only after PeerJS open and retries failed PeerJS loading/opening
+[PASS] Host QR explicitly warns while the room is not online
+[PASS] Mobile narrow header keeps right-side controls inside the viewport
+[PASS] Host-only access hash matches requested page password 005162
+[PASS] Two-screen embedded test mode remains isolated and functional
+[PASS] Generated index includes current version, Host-required flow and no local lounge CTA
+[PASS] Android build metadata is advanced consistently for this package
+
+SUMMARY: 20 PASS, 0 FAIL

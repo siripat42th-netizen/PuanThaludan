@@ -1,4 +1,4 @@
-[PASS] V1210-REL-01: Current release metadata aligned to 2.5.3 (versionCode >= 30) across Gradle, APK workflow, README & BUILD_INFO (versionName=2.5.3, versionCode=31)
+[PASS] V1210-REL-01: Current release metadata aligned to 2.5.4 (versionCode >= 30) across Gradle, APK workflow, README & BUILD_INFO (versionName=2.5.4, versionCode=32)
 [PASS] V1210-REL-02: User-requested persistent PAT in localStorage with explicit clear button, zero hardcoded PAT, allowBackup=false & crossorigin pinned
 [PASS] V1210-REL-03: Honest static-site trust boundary stated in UI & Privacy docs
 [PASS] V1210-REL-04: Reusable CI test gate wired to Pages & APK workflows (no publish on fail) + optional Release-signed track

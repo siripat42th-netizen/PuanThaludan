@@ -1,0 +1,5 @@
+[PASS] V224-OFFLINE-01: 10-minute offline user expiry (600s) implemented on Host, Persistence, Client & documented in Handoff
+[PASS] V224-HOSTAV-01: Host entry screen character selection carries directly into Host profile & sprite without resetting to default dragon
+[PASS] V224-DANCE-01: Floating chat toast hidden during Dance/Trivia and Dance 1-4 progress moved cleanly to bottom-left
+
+SUMMARY: 3 PASS, 0 FAIL
